@@ -683,8 +683,8 @@
       "translation": "The app list shows <strong>two icons with the same name, \"A07BillSplitter\"</strong>. Their names and icons are identical, so you cannot tell which one is the intended app."
     },
     {
-      "source": "<strong>Runしたときに、作ったばかりの何もない画面が起動することがあります。</strong>印の付いた画面が2つあるため、どちらから始まるかが決まらないからです。",
-      "translation": "<strong>Run may launch the empty screen you just created.</strong> Since two screens have the marker, it is not clear which one should launch first."
+      "source": "追加したほうのアイコンを押すと、<strong>TOP画面を通らずに <code>BillSplitActivity</code> が開きます。</strong>この時点では、作ったばかりの何もない画面です。",
+      "translation": "Tap the added icon to <strong>open <code>BillSplitActivity</code> directly without going through the TOP screen.</strong> At this point, the newly created screen is blank."
     },
     {
       "source": "入れてしまったときは、<code>BillSplitActivity</code> の <code>&lt;activity&gt;</code> から <code>&lt;intent-filter&gt;</code> を消して、<code>android:exported</code> を <code>false</code> に戻します。上の3行と同じ形になれば直っています。",
@@ -1459,12 +1459,12 @@
       "translation": "Check that you added <code>BillSplitter.java</code> in STEP 07 and that it is in the same location as <code>MainActivity.java</code>. Also check <code>package</code> on the first line."
     },
     {
-      "source": "<code>Snackbar</code>・<code>ArrayList</code>・<code>EditText</code>・<code>TextView</code> が赤い",
-      "translation": "<code>Snackbar</code>, <code>ArrayList</code>, <code>EditText</code>, or <code>TextView</code> is red"
+      "source": "<code>Snackbar</code>・<code>ArrayList</code>・<code>EditText</code>・<code>TextView</code>・<code>Context</code>・<code>Intent</code> が赤い",
+      "translation": "<code>Snackbar</code>, <code>ArrayList</code>, <code>EditText</code>, <code>TextView</code>, <code>Context</code>, or <code>Intent</code> is red"
     },
     {
-      "source": "<kbd>⌥ Enter</kbd> で <code>com.google.android.material.snackbar.Snackbar</code>、<code>java.util.ArrayList</code>、<code>android.widget.EditText</code>、<code>android.widget.TextView</code> を選ぶ。",
-      "translation": "Press <kbd>⌥ Enter</kbd> and select <code>com.google.android.material.snackbar.Snackbar</code>, <code>java.util.ArrayList</code>, <code>android.widget.EditText</code>, and <code>android.widget.TextView</code>."
+      "source": "<kbd>⌥ Enter</kbd> で <code>com.google.android.material.snackbar.Snackbar</code>、<code>java.util.ArrayList</code>、<code>android.widget.EditText</code>、<code>android.widget.TextView</code>、<code>android.content.Context</code>、<code>android.content.Intent</code> を選ぶ。",
+      "translation": "Press <kbd>⌥ Enter</kbd> and select <code>com.google.android.material.snackbar.Snackbar</code>, <code>java.util.ArrayList</code>, <code>android.widget.EditText</code>, <code>android.widget.TextView</code>, <code>android.content.Context</code>, and <code>android.content.Intent</code>."
     },
     {
       "source": "<code>start(…)</code> が赤い（MainActivity）",
@@ -1473,6 +1473,10 @@
     {
       "source": "STEP 06①を <code>BillSplitActivity</code> に追加したか確認。<code>onCreate</code> の中に入れていないかも見る。",
       "translation": "Check that you added STEP 06① to <code>BillSplitActivity</code>. Also check that you did not put it inside <code>onCreate</code>."
+    },
+    {
+      "source": "<code>start</code> を追加したら赤いエラーがたくさん出る",
+      "translation": "Many red errors appear after adding <code>start</code>"
     },
     {
       "source": "<code>start</code> を <code>onCreate</code> の中に書いていないか確認。<code>onCreate</code> の最後の <code>}</code> の下、クラスの最後の <code>}</code> の上に置く。",
@@ -1487,12 +1491,12 @@
       "translation": "Set Logcat to <code>level:ERROR</code> and check for <code>ActivityNotFoundException</code>. Look in <code>AndroidManifest.xml</code> for an <code>&lt;activity&gt;</code> with <code>android:name=\".BillSplitActivity\"</code>. Creating it with New → Java Class does not register it. If the <code>Caused by:</code> line lower down in the error says <code>NullPointerException</code>, look in <code>start</code> from STEP 06① for the line <code>starter.putExtra(EXTRA_KEY_PARTICIPANTS, participants);</code>."
     },
     {
-      "source": "アプリ一覧のアイコンが2つある（Runすると何もない画面から始まることがある）",
-      "translation": "There are two icons in the app list (Run may start with an empty screen)"
+      "source": "アプリ一覧のアイコンが2つある（空の画面・人数が出ない・起動直後の終了）",
+      "translation": "The app list shows two icons (blank screen, missing number of people, or app closes immediately after launch)"
     },
     {
-      "source": "STEP 05でLauncher Activityにチェックを入れた可能性がある。<code>BillSplitActivity</code> の <code>&lt;activity&gt;</code> から <code>&lt;intent-filter&gt;</code> を消し、<code>android:exported=\"false\"</code> にする。",
-      "translation": "You may have checked Launcher Activity in STEP 05. Remove <code>&lt;intent-filter&gt;</code> from the <code>&lt;activity&gt;</code> for <code>BillSplitActivity</code>, and set <code>android:exported=\"false\"</code>."
+      "source": "<code>BillSplitActivity</code> が直接開くと、作成直後は空の画面、レイアウト作成後は人数が出ず、STEP 06②を書いたあとは配列がなく終了する。<code>AndroidManifest.xml</code> のこの画面の <code>&lt;activity&gt;</code> から <code>&lt;intent-filter&gt;</code> を消して <code>android:exported=\"false\"</code> にする。",
+      "translation": "If <code>BillSplitActivity</code> opens directly, the screen is blank just after you create it. Once you create the layout, the number of people does not appear. After you write the code in STEP 06②, the app closes because the array is missing. In <code>AndroidManifest.xml</code>, remove <code>&lt;intent-filter&gt;</code> from the <code>&lt;activity&gt;</code> for this screen, and set <code>android:exported=\"false\"</code>."
     },
     {
       "source": "ワリカン画面が真っ白、または人数が出ない",
