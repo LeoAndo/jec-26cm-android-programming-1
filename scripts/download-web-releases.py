@@ -1,4 +1,4 @@
-"""正式に公開済みの教材ZIPを、Web公開の開始版からまとめて取得する。"""
+"""Web公開の開始版以降の正式な教材ZIPを、公開日時順に取得する。"""
 
 import argparse
 from datetime import datetime
@@ -27,7 +27,7 @@ def published_at(release):
 
 
 def select_releases(releases, first, latest):
-    """日付の古いタグを再公開した場合も、公開日時を基準に保持する。"""
+    """開始版以降を、タグの日付ではなく公開日時で選んで並べる。"""
     eligible = {
         release["tag_name"]: release for release in releases
         if not release["draft"] and not release["prerelease"]
@@ -47,8 +47,11 @@ def release_assets(release):
     checksums = [asset for asset in release["assets"] if asset["name"] == "SHA256SUMS.txt"]
     if len(archives) != 1 or len(checksums) != 1:
         raise ValueError(f"教材ZIPとSHA256SUMS.txtが1つずつ必要です：{release['tag_name']}")
+    dated_asset = "android1-student-materials-" + release["tag_name"][10:20].replace(".", "-") + ".zip"
+    if archives[0]["name"] != dated_asset:
+        raise ValueError(f"教材ZIPの日付が版と一致しません：{release['tag_name']}")
     for asset in [*archives, *checksums]:
-        if not isinstance(asset["id"], int) or asset["id"] <= 0:
+        if type(asset["id"]) is not int or asset["id"] <= 0:
             raise ValueError("リリース添付ファイルのIDが不正です。")
     return archives[0], checksums[0]
 
@@ -90,7 +93,11 @@ def download(repo, config, output):
         actual = hashlib.sha256(target.read_bytes()).hexdigest()
         if actual != expected:
             raise ValueError(f"教材ZIPのSHA-256が一致しません：{release['tag_name']}")
-        entries.append({"version": release["tag_name"], "archive": relative.as_posix(), "sha256": expected})
+        entries.append({
+            "version": release["tag_name"], "archive": relative.as_posix(),
+            "asset": archive["name"], "sha256": expected,
+            "published_at": release["published_at"],
+        })
     manifest = {"latest": latest, "releases": entries}
     (output / "index.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"公開済み教材を取得しました：{len(entries)}版（最新：{latest}）")
