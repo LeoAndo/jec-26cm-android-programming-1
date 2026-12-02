@@ -64,6 +64,20 @@
 
 各単元で、学生自身が毎回Android Studioからプロジェクトを新規作成します。完成版は動作確認とコード比較の参考資料として使います。作成先は `/Users/ユーザ名/Documents/Android1/プロジェクト名` です。HelloAndroidは `A01HelloAndroid`、CalcGameは `A02CalcGame`、RockPaperScissorsGameは `A03RockPaperScissorsGame`、WebViewAppは `A04WebViewApp`、BombGameは `A05BombGame`、ScreenTransitionSampleは `A06ScreenTransitionSample`、BillSplitterは `A07BillSplitter`、SharedPreferencesSampleは `A08SharedPreferencesSample`、MemoAppは `A09MemoApp`、RoomSampleは `A10RoomSample`、VocabularyBookは `A11VocabularyBook` として保存します。
 
+### 教科書をWebで読む
+
+学生が**授業中にPCの横に置いたスマートフォンで教科書を読む**ため、GitHub Pagesで一般公開します。ログインは不要です。PCからも同じ内容を読み、任意でChromeのWebアプリとして利用できます。Google Classroomには授業で使う版・単元のURLを案内します。PCでの演習や画像素材の利用、オフライン閲覧のため、従来の教材ZIPの配布も続けます。
+
+Web版は、正式公開されたGitHub Releasesの教材ZIPから生成します。翻訳を含む教材本文はそのZIPを原本とし、Web用の入口・版表示だけを加えます。日本語本文や対訳カタログをWeb用に二重管理しません。`main`へのpushやPRでは公開せず、正式な手動リリースの成功後にWeb版も更新します。
+
+- サイトの入口は最新版と過去の公開版を案内します。授業では `versions/<教材の版>/docs/<単元>/index.html` の**版が固定されたURL**を使います。各ページの「Version」で、PCの教材ZIPと同じ版か確認します。
+- `config/web-publication.json` の `first_release`（現在は `materials-2026.11.25-d55a2e36932f`）以降の正式公開版を保持します。古い版を自動削除しません。公開サイトが同設定の800 MBを超えると、配信前に処理を止めます。容量不足を理由に開始版を無断で進めず、授業で使っているURLを確認してから対応を決めます。
+- Web公開物は学生用の教科書・共通資料・復習教材と、それに必要な画像・CSS・JavaScript・フォントです。教員用資料、正答PDF、Androidプロジェクト、アプリのZIPは含めません。Pagesの対象外にしても、公開リポジトリ内のファイルへのアクセスは制限されません。
+- PCでアプリとして使う場合は、Chromeでサイトの入口を開き、メニューの「キャスト、保存、共有」→「ページをアプリとしてインストール」を選びます。インストールは任意です。教材を専用ウィンドウで開き、Android Studioと並べて利用できます。
+- 初期版はオンライン閲覧とします。アプリとしてのインストールだけではオフライン閲覧を保証しません。ステップのチェックは同じ端末・ブラウザ・教材の版の中で保存し、その版の言語間で共有します。PCとスマホの間では同期しません。
+
+初回のPages設定と再配信の操作は、下の「Web版の初回設定と公開」を参照してください。
+
 ### 中間テスト対策問題集
 
 [A01〜A10の復習問題集](docs/practice/midterm.html)は、授業で学んだ内容を解き直すための教材です。2026年12月2日（水）2限の中間テストは、日本語のみ・対面・60分、A01〜A10 RoomSampleまでの全内容、4択（ア〜エ）、20問・各5点です。試験当日は教科書・自作プログラムの参照や持ち込み、Android Studioの使用、インターネットでの検索・調査を認めません。解答は別配布のマークシートに記入します。
