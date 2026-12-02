@@ -1,0 +1,351 @@
+"""公開済みの学生用ZIPから、版を保持したGitHub Pages用サイトを作る。"""
+
+import argparse
+import hashlib
+import html
+from html.parser import HTMLParser
+import json
+import os
+from pathlib import Path, PurePosixPath
+import posixpath
+import re
+import stat
+import tempfile
+from urllib.parse import unquote, urlsplit
+from zipfile import BadZipFile, ZipFile
+
+
+ROOT = Path(__file__).resolve().parents[1]
+VERSION_PATTERN = re.compile(r"materials-(\d{4})\.(\d{2})\.(\d{2})-([0-9a-f]{12})")
+BODY_PATTERN = re.compile(r"<body\b(?:[^>\"']|\"[^\"]*\"|'[^']*')*>", re.I)
+PROGRESS_PATTERN = re.compile(r"\sdata-progress-key\s*=\s*(?:\"([^\"]*)\"|'([^']*)'|([^\s>]+))", re.I)
+EXTENSIONS = {".html", ".css", ".js", ".png", ".jpg", ".jpeg", ".webp", ".gif", ".avif", ".svg", ".ico", ".ttf", ".otf", ".woff", ".woff2"}
+ASSETS = ("site.css", "manifest.webmanifest", "icon-192.png", "icon-512.png")
+MARKER = "publication.json"
+
+
+class Document(HTMLParser):
+    """生成済みHTMLから表示名とローカルの参照先を読む。本文は再シリアライズしない。"""
+
+    def __init__(self, source):
+        super().__init__(convert_charrefs=True)
+        self.language = "ja"
+        self.title = ""
+        self.unit = ""
+        self.links = []
+        self.language_names = {}
+        self.stack = []
+        self.feed(source)
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        self.stack.append((tag, attrs))
+        if tag == "html":
+            self.language = attrs.get("lang", "ja")
+        self.links.extend(attrs[key] for key in ("href", "src") if attrs.get(key))
+
+    def handle_startendtag(self, tag, attrs):
+        self.links.extend(value for key, value in attrs if key in {"href", "src"} and value)
+
+    def handle_endtag(self, tag):
+        for index in range(len(self.stack) - 1, -1, -1):
+            if self.stack[index][0] == tag:
+                del self.stack[index:]
+                break
+
+    def handle_data(self, data):
+        if any(tag == "title" for tag, _ in self.stack):
+            self.title += data
+        in_resources = any("resources" in attrs.get("class", "").split() for _, attrs in self.stack)
+        if in_resources and any(attrs.get("aria-current") == "page" and tag == "span" for tag, attrs in self.stack):
+            self.unit += data
+        for tag, attrs in reversed(self.stack):
+            if tag == "li" and attrs.get("lang"):
+                code = attrs["lang"]
+                self.language_names[code] = self.language_names.get(code, "") + data
+                break
+
+
+def version_parts(version):
+    match = VERSION_PATTERN.fullmatch(version) if isinstance(version, str) else None
+    if not match:
+        raise ValueError(f"教材の版の形式が不正です：{version}")
+    return match.groups()
+
+
+def archive_path(name):
+    """除外するファイルも含め、ZIP内の危険・曖昧なパスを拒否する。"""
+    if not name or "\\" in name or any(ord(char) < 32 for char in name):
+        raise ValueError(f"ZIP内のパスが不正です：{name!r}")
+    path = name[:-1] if name.endswith("/") else name
+    parts = path.split("/")
+    if any(part in {"", ".", ".."} or ":" in part for part in parts):
+        raise ValueError(f"ZIP内のパスが不正です：{name}")
+    return path
+
+
+def allowed_document(name):
+    path = PurePosixPath(name)
+    if not name.startswith("docs/") or any(part.startswith(".") or part.lower() in {"teacher", "samples"} for part in path.parts):
+        return False
+    if path.suffix.lower() in EXTENSIONS:
+        return True
+    return name.startswith("docs/assets/fonts/") and path.name in {"OFL.txt", "LICENSE", "LICENSE.txt"}
+
+
+def read_release(entry, manifest_directory, remaining_bytes):
+    version = entry["version"]
+    year, month, day, revision_prefix = version_parts(version)
+    expected_asset = f"android1-student-materials-{year}-{month}-{day}.zip"
+    archive = Path(entry["archive"])
+    if not archive.is_absolute():
+        archive = manifest_directory / archive
+    digest = hashlib.sha256()
+    with archive.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    if digest.hexdigest() != entry["sha256"]:
+        raise ValueError(f"教材ZIPのSHA-256が一致しません：{version}")
+    prefix = expected_asset[:-4] + "/"
+    with ZipFile(archive) as zipped:
+        names = set()
+        entries = {}
+        for info in zipped.infolist():
+            # ZipInfo.filenameはNUL以降を切り捨てるため、元の名前も調べる。
+            name = archive_path(info.orig_filename)
+            if name in names:
+                raise ValueError(f"ZIP内のパスが重複しています：{name}")
+            names.add(name)
+            kind = stat.S_IFMT(info.external_attr >> 16)
+            if kind not in {0, stat.S_IFREG, stat.S_IFDIR} or (kind == stat.S_IFDIR and not info.is_dir()):
+                raise ValueError(f"ZIP内に通常ファイル以外が含まれています：{name}")
+            if not (name + "/").startswith(prefix):
+                raise ValueError(f"ZIP内のルートフォルダが版と一致しません：{name}")
+            if not info.is_dir():
+                entries[name[len(prefix):]] = info
+        metadata_info = entries.get("VERSION.json")
+        if metadata_info is None or metadata_info.file_size > 65536:
+            raise ValueError(f"ZIP内に正しいVERSION.jsonがありません：{version}")
+        metadata = json.loads(zipped.read(metadata_info))
+        revision = metadata.get("revision", "")
+        if (metadata.get("version") != version or metadata.get("asset") != expected_asset
+                or not isinstance(revision, str) or not re.fullmatch(r"[0-9a-f]{40}", revision)
+                or not revision.startswith(revision_prefix)):
+            raise ValueError(f"ZIP内の版・revision・assetが一致しません：{version}")
+        selected = {name: info for name, info in entries.items() if allowed_document(name)}
+        if not any(name.endswith("/index.html") for name in selected):
+            raise ValueError(f"ZIP内に教科書がありません：{version}")
+        if sum(info.file_size for info in selected.values()) > remaining_bytes:
+            raise ValueError("Web公開物の容量がmax_site_bytesを超えます。過去版は自動削除しません。")
+        files = {name: zipped.read(info) for name, info in selected.items()}
+        entrance = entries.get("index.html")
+        if entrance and entrance.file_size > 1024 * 1024:
+            raise ValueError(f"ZIPの入口HTMLが大きすぎます：{version}")
+        names = Document(zipped.read(entrance).decode("utf-8")).language_names if entrance else {}
+    language_names = {code: name.strip().split(" — ", 1)[0] for code, name in names.items()}
+    language_names.setdefault("ja", "日本語")
+    return files, language_names
+
+
+def relative(target, source):
+    return posixpath.relpath(target, posixpath.dirname(source) or ".")
+
+
+def head_links(path):
+    return (f'\n<link rel="manifest" href="{relative("manifest.webmanifest", path)}">'
+            f'\n<link rel="stylesheet" href="{relative("assets/site.css", path)}">\n')
+
+
+def decorate(source, path, version):
+    """本文・掲載コードを変えず、headとbodyの開始部分だけにWebの導線を加える。"""
+    source, count = re.subn(r"</head\s*>", lambda _: head_links(path) + "</head>", source, count=1, flags=re.I)
+    body = BODY_PATTERN.search(source)
+    if count != 1 or body is None:
+        raise ValueError(f"HTMLのhead/bodyが見つかりません：{path}")
+    body_tag = body.group()
+    progress = PROGRESS_PATTERN.search(body_tag)
+    old_key = html.unescape(next(value for value in progress.groups() if value is not None)) if progress else "jec-android1-helloandroid-v1"
+    key = html.escape(f"web:{version}:{old_key}", quote=True)
+    body_tag = PROGRESS_PATTERN.sub("", body_tag)
+    body_tag = body_tag[:-1] + f' data-progress-key="{key}">'
+    entrance = relative(f"versions/{version}/index.html", path)
+    banner = (f'\n<div class="web-version-banner" lang="ja">'
+              f'<span>教材の版：<b>{version}</b></span> '
+              f'<a href="{entrance}">この版の単元・言語を選ぶ</a></div>\n')
+    return source[:body.start()] + body_tag + banner + source[body.end():]
+
+
+def portal(path, title, content):
+    return ('<!doctype html>\n<html lang="ja"><head><meta charset="utf-8">'
+            '<meta name="viewport" content="width=device-width, initial-scale=1">'
+            f'<title>{html.escape(title)}</title>{head_links(path)}</head>'
+            f'<body class="web-portal"><main><h1>{html.escape(title)}</h1>{content}</main></body></html>\n')
+
+
+def release_portal(version, files, names):
+    groups = {}
+    for path, data in sorted(files.items()):
+        if not path.endswith(".html"):
+            continue
+        document = Document(data.decode("utf-8"))
+        if not re.fullmatch(r"[A-Za-z][A-Za-z0-9-]*", document.language):
+            raise ValueError(f"HTMLの言語が不正です：{path}")
+        group = groups.setdefault(document.language, {"units": [], "guides": []})
+        title = document.title.split(" | ", 1)[0].strip() or path
+        label = document.unit.strip() or title
+        item = (path, label, document.unit.strip())
+        group["units" if path.endswith("/index.html") else "guides"].append(item)
+    codes = sorted(groups, key=lambda code: (code != "ja", list(names).index(code) if code in names else len(names), code))
+    navigation = '<nav class="web-languages" aria-label="言語を選ぶ">' + " ".join(
+        f'<a lang="{code}" href="#language-{code}">{html.escape(names.get(code, code))}</a>' for code in codes) + '</nav>'
+    content = (f'<p class="web-edition">教材の版：<b>{version}</b></p>'
+               '<p>先生が案内した版の教科書を開いてください。スマートフォンでは、PCの横で手順を読みながら進められます。</p>'
+               '<p>読む言語を選び、授業で使う単元を開きます。</p>' + navigation)
+    for code in codes:
+        group = groups[code]
+        content += f'<section class="web-language" id="language-{code}"><h2 lang="{code}">{html.escape(names.get(code, code))}</h2>'
+        def unit_order(item):
+            number = re.search(r"A(\d+)", item[2])
+            return (int(number.group(1)) if number else 9999, item[0])
+        content += '<ol class="web-units">' + ''.join(
+            f'<li><a lang="{code}" href="{html.escape(path, quote=True)}">{html.escape(label)}</a></li>'
+            for path, label, _ in sorted(group["units"], key=unit_order)) + '</ol>'
+        if group["guides"]:
+            content += '<details><summary>共通資料・復習</summary><ul>' + ''.join(
+                f'<li><a lang="{code}" href="{html.escape(path, quote=True)}">{html.escape(label)}</a></li>'
+                for path, label, _ in group["guides"]) + '</ul></details>'
+        content += '</section>'
+    content += '<p><a href="../../index.html">最新の入口・ほかの版へ</a></p>'
+    return portal(f"versions/{version}/index.html", "Androidプログラミング1 — 単元と言語", content)
+
+
+def check_links(directory, paths):
+    for path in sorted(paths):
+        file = directory / path
+        if path.endswith(".html"):
+            links = Document(file.read_text(encoding="utf-8")).links
+        elif path.endswith(".css"):
+            links = [value.strip().strip('\"\'') for value in re.findall(r"url\(([^)]+)\)", file.read_text(encoding="utf-8"))]
+        elif path.endswith(".webmanifest"):
+            manifest = json.loads(file.read_text(encoding="utf-8"))
+            links = [item["src"] for item in manifest.get("icons", [])]
+            if manifest.get("start_url"):
+                links.append(manifest["start_url"])
+        else:
+            continue
+        for link in links:
+            url = urlsplit(link)
+            if url.scheme or url.netloc or not url.path:
+                continue
+            if url.path.startswith("/"):
+                raise ValueError(f"ルート絶対パスは公開先のサブパスで使えません：{path} → {link}")
+            target = posixpath.normpath(posixpath.join(posixpath.dirname(path), unquote(url.path)))
+            if target not in paths and posixpath.join(target, "index.html").removeprefix("./") not in paths:
+                raise ValueError(f"Web公開物内にリンク先がありません：{path} → {link}")
+
+
+def build(manifest_path, output, *, config=None, assets_directory=None):
+    manifest_path, output = Path(manifest_path).resolve(), Path(output).absolute()
+    config = config if config is not None else json.loads((ROOT / "config/web-publication.json").read_text(encoding="utf-8"))
+    assets_directory = Path(assets_directory) if assets_directory is not None else ROOT / "scripts/web-assets"
+    maximum = config["max_site_bytes"]
+    if type(maximum) is not int or not 0 < maximum <= 1000000000:
+        raise ValueError("max_site_bytesは1GB以下の正の整数にしてください。")
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    releases = manifest.get("releases")
+    if not isinstance(releases, list) or not releases:
+        raise ValueError("公開する教材の版がありません。")
+    versions = set()
+    for entry in releases:
+        version_parts(entry.get("version"))
+        if entry["version"] in versions:
+            raise ValueError(f"教材の版が重複しています：{entry['version']}")
+        versions.add(entry["version"])
+        if not isinstance(entry.get("archive"), str) or not entry["archive"] or not re.fullmatch(r"[0-9a-f]{64}", str(entry.get("sha256", ""))):
+            raise ValueError(f"ZIPのパスまたはSHA-256が不正です：{entry['version']}")
+    latest = manifest.get("latest")
+    if latest not in versions or config.get("first_release") not in versions:
+        raise ValueError("最新の版または公開開始版が入力に含まれていません。")
+    if output.is_symlink() or (output.exists() and (not output.is_dir() or (any(output.iterdir()) and not (output / MARKER).is_file()))):
+        raise ValueError("出力先には空のフォルダか、このスクリプトの生成済みフォルダを指定してください。")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix=".web-textbooks-", dir=output.parent) as temporary:
+        staging = Path(temporary) / "site"
+        staging.mkdir()
+        paths, total, summaries = set(), 0, []
+        def write(path, data):
+            nonlocal total
+            data = data.encode("utf-8") if isinstance(data, str) else data
+            if path in paths:
+                raise ValueError(f"Web出力のパスが重複しています：{path}")
+            total += len(data)
+            if total > maximum:
+                raise ValueError("Web公開物の容量がmax_site_bytesを超えます。過去版は自動削除しません。")
+            destination = staging / path
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            destination.write_bytes(data)
+            paths.add(path)
+        for name in ASSETS:
+            source = assets_directory / name
+            if source.is_symlink():
+                raise ValueError(f"Web共通ファイルにシンボリックリンクは使えません：{name}")
+            write(name if name == "manifest.webmanifest" else f"assets/{name}", source.read_bytes())
+        for entry in releases:
+            before = total
+            version = entry["version"]
+            files, names = read_release(entry, manifest_path.parent, maximum - total)
+            for name, data in sorted(files.items()):
+                path = f"versions/{version}/{name}"
+                write(path, decorate(data.decode("utf-8"), path, version) if name.endswith(".html") else data)
+            write(f"versions/{version}/index.html", release_portal(version, files, names))
+            summaries.append({"version": version, "sha256": entry["sha256"], "bytes": total - before})
+        content = ('<p>スマートフォンでもPCでも、ブラウザから教科書を読めます。</p>'
+                   f'<p><a class="web-primary" href="versions/{latest}/index.html">最新の公開版を開く</a></p>'
+                   f'<p>最新の版：<b>{latest}</b></p>'
+                   '<p>授業中は、先生がClassroomで案内した版を使ってください。下の一覧からも同じ版を開けます。</p>'
+                   '<h2>公開している版</h2><ul class="web-versions">' + ''.join(
+                       f'<li><a href="versions/{version}/index.html">{version}</a>{"（最新）" if version == latest else ""}</li>'
+                       for version in sorted(versions, reverse=True)) + '</ul>'
+                   '<details><summary>PCでアプリとして使う（任意）</summary>'
+                   '<p>対応ブラウザのメニューから、このサイトをアプリとして追加できます。通常のブラウザ表示でも同じ内容を読めます。閲覧にはインターネット接続が必要です。</p>'
+                   '<p>確認済みのチェックは、この端末のブラウザに保存されます。別の端末とは同期しません。</p></details>')
+        write("index.html", portal("index.html", "Androidプログラミング1 — 教科書", content))
+        write(".nojekyll", "")
+        report = {"latest": latest, "releases": summaries, "max_site_bytes": maximum}
+        write(MARKER, json.dumps(report, ensure_ascii=False, indent=2) + "\n")
+        check_links(staging, paths)
+        # すべて検査してから入れ替える。失敗時に前回生成物を途中まで消さない。
+        previous = Path(temporary) / "previous"
+        if output.exists():
+            output.rename(previous)
+        try:
+            staging.rename(output)
+        except OSError:
+            if previous.exists():
+                previous.rename(output)
+            raise
+    report["bytes"] = total
+    report["files"] = len(paths)
+    return report
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--input-manifest", type=Path, required=True)
+    parser.add_argument("--output", type=Path, default=ROOT / "dist/pages")
+    arguments = parser.parse_args()
+    try:
+        report = build(arguments.input_manifest, arguments.output)
+    except (ValueError, KeyError, TypeError, OSError, BadZipFile) as error:
+        parser.exit(1, f"Web教材の生成に失敗しました：{error}\n")
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        lines = ["## Web教科書の公開容量", "", f"全体：{report['bytes']:,} bytes / 上限 {report['max_site_bytes']:,} bytes（{report['files']:,} ファイル）", "", "| 教材の版 | 容量（bytes） |", "| --- | ---: |"]
+        lines.extend(f"| {item['version']} | {item['bytes']:,} |" for item in report["releases"])
+        with Path(summary).open("a", encoding="utf-8") as stream:
+            stream.write("\n".join(lines) + "\n")
+
+
+if __name__ == "__main__":
+    main()

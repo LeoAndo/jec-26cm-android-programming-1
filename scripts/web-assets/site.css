@@ -1,0 +1,50 @@
+/* Web公開の入口と版表示だけに適用し、配布済み教科書の本文の見た目を保つ。 */
+.web-portal {
+  margin: 0;
+  color: #202124;
+  background: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, "Noto Sans JP", sans-serif;
+  font-size: 18px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.web-portal main {
+  box-sizing: border-box;
+  max-width: 960px;
+  margin: auto;
+  padding: 40px 24px 64px;
+}
+.web-portal h1 { font-size: 30px; line-height: 1.5; }
+.web-portal h2 { font-size: 24px; margin-top: 36px; }
+.web-portal a, .web-version-banner a { color: #185abc; text-underline-offset: 3px; }
+.web-portal a:focus-visible, .web-version-banner a:focus-visible {
+  outline: 3px solid #185abc;
+  outline-offset: 3px;
+}
+.web-portal li { margin-block: 8px; }
+.web-portal li a { display: inline-block; padding-block: 6px; }
+.web-portal ul, .web-portal ol { padding-left: 28px; }
+.web-portal code { font-size: .85em; overflow-wrap: anywhere; }
+.web-language { border-top: 1px solid #dadce0; margin-top: 32px; }
+.web-languages { display: flex; flex-wrap: wrap; gap: 8px; }
+.web-languages a { padding: 6px 10px; border: 1px solid #dadce0; border-radius: 4px; }
+.web-portal .web-units { list-style: none; padding-left: 0; }
+.web-units a { display: block; }
+.web-version-banner {
+  box-sizing: border-box;
+  padding: 10px 24px;
+  border-bottom: 1px solid #dadce0;
+  color: #3c4043;
+  background: #f8f9fa;
+  font: 14px/1.7 -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-wrap: anywhere;
+}
+.web-version-banner a { display: inline-block; padding: 5px 0; }
+@media (max-width: 420px) {
+  .web-portal main { padding: 24px 16px 48px; }
+  .web-portal h1 { font-size: 26px; }
+  .web-version-banner { padding-inline: 16px; }
+}
+@media print {
+  .web-version-banner { padding: 0; border: 0; background: none; font-size: 9pt; }
+}

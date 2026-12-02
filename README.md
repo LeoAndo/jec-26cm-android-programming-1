@@ -64,6 +64,20 @@
 
 各単元で、学生自身が毎回Android Studioからプロジェクトを新規作成します。完成版は動作確認とコード比較の参考資料として使います。作成先は `/Users/ユーザ名/Documents/Android1/プロジェクト名` です。HelloAndroidは `A01HelloAndroid`、CalcGameは `A02CalcGame`、RockPaperScissorsGameは `A03RockPaperScissorsGame`、WebViewAppは `A04WebViewApp`、BombGameは `A05BombGame`、ScreenTransitionSampleは `A06ScreenTransitionSample`、BillSplitterは `A07BillSplitter`、SharedPreferencesSampleは `A08SharedPreferencesSample`、MemoAppは `A09MemoApp`、RoomSampleは `A10RoomSample`、VocabularyBookは `A11VocabularyBook` として保存します。
 
+### 教科書をWebで読む
+
+学生が**授業中にPCの横に置いたスマートフォンで教科書を読む**ため、GitHub Pagesで一般公開します。ログインは不要です。PCからも同じ内容を読み、任意でChromeのWebアプリとして利用できます。Google Classroomには授業で使う版・単元のURLを案内します。PCでの演習や画像素材の利用、オフライン閲覧のため、従来の教材ZIPの配布も続けます。
+
+Web版は、正式公開されたGitHub Releasesの教材ZIPから生成します。翻訳を含む教材本文はそのZIPを原本とし、Web用の入口・版表示だけを加えます。日本語本文や対訳カタログをWeb用に二重管理しません。`main`へのpushやPRでは公開せず、正式な手動リリースの成功後にWeb版も更新します。
+
+- サイトの入口は最新版と過去の公開版を案内します。授業では `versions/<教材の版>/docs/<単元>/index.html` の**版が固定されたURL**を使います。各ページの「教材の版」で、PCの教材ZIPと同じ版か確認します。
+- `config/web-publication.json` の `first_release`（現在は `materials-2026.11.25-d55a2e36932f`）以降の正式公開版を保持します。古い版を自動削除しません。公開サイトが同設定の800 MBを超えると、配信前に処理を止めます。容量不足を理由に開始版を無断で進めず、授業で使っているURLを確認してから対応を決めます。
+- Web公開物は学生用の教科書・共通資料・復習教材と、それに必要な画像・CSS・JavaScript・フォントです。教員用資料、正答PDF、Androidプロジェクト、アプリのZIPは含めません。Pagesの対象外にしても、公開リポジトリ内のファイルへのアクセスは制限されません。
+- PCでアプリとして使う場合は、Chromeでサイトの入口を開き、メニューの「キャスト、保存、共有」→「ページをアプリとしてインストール」を選びます。インストールは任意です。教材を専用ウィンドウで開き、Android Studioと並べて利用できます。
+- 初期版はオンライン閲覧とします。アプリとしてのインストールだけではオフライン閲覧を保証しません。ステップのチェックは同じ端末・ブラウザ・教材の版の中で保存し、その版の言語間で共有します。PCとスマホの間では同期しません。
+
+初回のPages設定と再配信の操作は、下の「Web版の初回設定と公開」を参照してください。
+
 ### 中間テスト対策問題集
 
 [A01〜A10の復習問題集](docs/practice/midterm.html)は、授業で学んだ内容を解き直すための教材です。2026年12月2日（水）2限の中間テストは、日本語のみ・対面・60分、A01〜A10 RoomSampleまでの全内容、4択（ア〜エ）、20問・各5点です。試験当日は教科書・自作プログラムの参照や持ち込み、Android Studioの使用、インターネットでの検索・調査を認めません。解答は別配布のマークシートに記入します。
@@ -232,6 +246,26 @@ ZIPにはGitで管理しているプロジェクトのファイルを収録し�
 手動実行の開始時点のmainをパッケージ化します。以前の自動実行の成果物をそのまま昇格する方式ではないため、自動準備後にmainが変わっている場合は新しい内容になります。公開直前にもmainを確認し、実行中に更新されていた場合は公開を中止します。その場合は最新のmainで新しく実行してください。main以外を選ぶと、パッケージの検証のみ行い、ノート生成・公開は行いません。
 
 版名は `materials-日付-コミットID`（例：`materials-2026.09.15-796cc2d12345`）です。日付はコミット日時の日本時間で、同じコミットは同じ版になります。公開済みの版は再実行しても上書きしません。添付中に失敗した場合は下書きに留まり、mainが変わっていなければ同じ実行の **Re-run failed jobs** で再開できます。mainが更新された場合は新しく実行し、不要になった下書きはGitHubから削除してください。
+
+#### Web版の初回設定と公開
+
+GitHubの **Settings → Pages → Build and deployment → Source** で **GitHub Actions** を選びます。環境 `github-pages` の配信元は `main` に限定します。独自ドメインは初期設定では使いません。設定・マージ後、**Actions → Web textbooks → Run workflow** で `main` を選んで実行すると、公開済み教材から初回のWeb版を配信できます。成功したrunの `github-pages` 環境に表示されるURLを開いて確認します。
+
+以後は **Student materials** の正式な手動公開が成功すると、同じWeb配信処理を呼び出します。通常のpush、PR、`publish`がオフの実行ではWeb公開しません。Web版の配信だけが失敗した場合、教材のReleaseと前回成功したWeb版は残ります。原因を解消して **Web textbooks** を手動実行します。教材Releaseを作り直す必要はありません。
+
+各配信では開始版以降の正式Releaseを取得し、`SHA256SUMS.txt`、ZIP内の`VERSION.json`、相対リンクを確かめてサイト全体を組み立てます。生成HTMLはGitへコミットせず、Pages artifactとして配信します。容量はActionsのSummaryに表示します。保持中のRelease・ZIP・チェックサムは削除・差し替えないでください。授業で案内済みの版の再配信に必要です。
+
+公開後は、Classroomに載せる版固定URLをスマホのブラウザで開き、A01の目次からSTEPへ移動して本文・コード・画像を読めることを確認します。PCではChromeで入口をアプリとしてインストールし、アイコンから起動して同じ教材へ進めることを確認します。手元の作業用headless Chromeで確認できるのは幅ごとの表示・リンク・操作までで、実際のインストールと学校のネットワークからの到達性は公開後に確認します。
+
+ローカルで公開済み教材から確認用サイトを作る場合は、リポジトリ直下で実行します。GitHub CLIの認証が必要です。これらのコマンドでは公開しません。
+
+```sh
+python3 scripts/download-web-releases.py --repo LeoAndo/jec-26cm-android-programming-1
+python3 scripts/build-web-textbooks.py --input-manifest dist/web-releases/index.json --output dist/pages
+python3 -m http.server 8000 --directory dist/pages
+```
+
+参考：[GitHub PagesのActions配信](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)、[ChromeのWebアプリ](https://support.google.com/chrome/answer/9658361?hl=ja)。
 
 #### リリースノートとフィードバックの扱い
 
