@@ -287,10 +287,10 @@
     resize();
     if ('ResizeObserver' in window) {
       const observer = new ResizeObserver(resize);
-      observer.observe(bar);
+      observer.observe(bar, { box: 'border-box' });
       scrollHints.forEach(([container]) => observer.observe(container));
       const menuObserver = new ResizeObserver(resizeMenu);
-      document.querySelectorAll('.language-nav, .translation-note, .topbar').forEach(item => menuObserver.observe(item));
+      document.querySelectorAll('.language-nav, .translation-note, .topbar').forEach(item => menuObserver.observe(item, { box: 'border-box' }));
     } else {
       window.addEventListener('resize', resize);
       main.addEventListener('toggle', resize, true);
@@ -437,7 +437,7 @@
     };
     resizeNav();
     document.documentElement.classList.add('has-language-nav');
-    if ('ResizeObserver' in window) new ResizeObserver(resizeNav).observe(languageNav);
+    if ('ResizeObserver' in window) new ResizeObserver(resizeNav).observe(languageNav, { box: 'border-box' });
     else window.addEventListener('resize', resizeNav);
   }
 
