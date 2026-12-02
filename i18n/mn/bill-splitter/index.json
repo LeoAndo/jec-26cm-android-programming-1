@@ -683,8 +683,8 @@
       "translation": "Аппын жагсаалтад <strong>«A07BillSplitter» гэсэн ижил нэртэй 2 дүрс</strong> гарна. Нэр, дүрс нь ижил тул аль нь жинхэнэ болохыг ялгаж чадахгүй."
     },
     {
-      "source": "<strong>Runしたときに、作ったばかりの何もない画面が起動することがあります。</strong>印の付いた画面が2つあるため、どちらから始まるかが決まらないからです。",
-      "translation": "<strong>Run хийхэд дөнгөж үүсгэсэн хоосон дэлгэц эхлэх тохиолдол бий.</strong> Тэмдэгтэй 2 дэлгэц байгаа учраас алинаас нь эхлэх нь тодорхойгүй болно."
+      "source": "追加したほうのアイコンを押すと、<strong>TOP画面を通らずに <code>BillSplitActivity</code> が開きます。</strong>この時点では、作ったばかりの何もない画面です。",
+      "translation": "Шинээр нэмэгдсэн дүрсийг дарахад <strong>TOP дэлгэцээр дамжилгүй <code>BillSplitActivity</code> нээгдэнэ.</strong> Энэ үед дөнгөж үүсгэсэн хоосон дэлгэц байна."
     },
     {
       "source": "入れてしまったときは、<code>BillSplitActivity</code> の <code>&lt;activity&gt;</code> から <code>&lt;intent-filter&gt;</code> を消して、<code>android:exported</code> を <code>false</code> に戻します。上の3行と同じ形になれば直っています。",
@@ -1459,12 +1459,12 @@
       "translation": "STEP 07-д <code>BillSplitter.java</code>-г байрлуулсан эсэх, <code>MainActivity.java</code>-тай ижил газар байгаа эсэхийг шалгана уу. Эхний мөрийн <code>package</code>-ийг мөн харна уу."
     },
     {
-      "source": "<code>Snackbar</code>・<code>ArrayList</code>・<code>EditText</code>・<code>TextView</code> が赤い",
-      "translation": "<code>Snackbar</code>, <code>ArrayList</code>, <code>EditText</code>, <code>TextView</code> улаан байна"
+      "source": "<code>Snackbar</code>・<code>ArrayList</code>・<code>EditText</code>・<code>TextView</code>・<code>Context</code>・<code>Intent</code> が赤い",
+      "translation": "<code>Snackbar</code>, <code>ArrayList</code>, <code>EditText</code>, <code>TextView</code>, <code>Context</code>, <code>Intent</code> улаан байна"
     },
     {
-      "source": "<kbd>⌥ Enter</kbd> で <code>com.google.android.material.snackbar.Snackbar</code>、<code>java.util.ArrayList</code>、<code>android.widget.EditText</code>、<code>android.widget.TextView</code> を選ぶ。",
-      "translation": "<kbd>⌥ Enter</kbd>-ээр <code>com.google.android.material.snackbar.Snackbar</code>, <code>java.util.ArrayList</code>, <code>android.widget.EditText</code>, <code>android.widget.TextView</code>-ийг сонгоно уу."
+      "source": "<kbd>⌥ Enter</kbd> で <code>com.google.android.material.snackbar.Snackbar</code>、<code>java.util.ArrayList</code>、<code>android.widget.EditText</code>、<code>android.widget.TextView</code>、<code>android.content.Context</code>、<code>android.content.Intent</code> を選ぶ。",
+      "translation": "<kbd>⌥ Enter</kbd>-ээр <code>com.google.android.material.snackbar.Snackbar</code>, <code>java.util.ArrayList</code>, <code>android.widget.EditText</code>, <code>android.widget.TextView</code>, <code>android.content.Context</code>, <code>android.content.Intent</code>-ийг сонгоно уу."
     },
     {
       "source": "<code>start(…)</code> が赤い（MainActivity）",
@@ -1473,6 +1473,10 @@
     {
       "source": "STEP 06①を <code>BillSplitActivity</code> に追加したか確認。<code>onCreate</code> の中に入れていないかも見る。",
       "translation": "STEP 06①-ийг <code>BillSplitActivity</code>-д нэмсэн эсэхийг шалгана уу. <code>onCreate</code> дотор оруулаагүйг мөн харна уу."
+    },
+    {
+      "source": "<code>start</code> を追加したら赤いエラーがたくさん出る",
+      "translation": "<code>start</code>-ийг нэмсний дараа олон улаан алдаа гарна"
     },
     {
       "source": "<code>start</code> を <code>onCreate</code> の中に書いていないか確認。<code>onCreate</code> の最後の <code>}</code> の下、クラスの最後の <code>}</code> の上に置く。",
@@ -1487,12 +1491,12 @@
       "translation": "Logcat-ийг <code>level:ERROR</code> болгож, <code>ActivityNotFoundException</code> мөн эсэхийг шалгана уу. <code>AndroidManifest.xml</code>-д <code>android:name=\".BillSplitActivity\"</code> бүхий <code>&lt;activity&gt;</code> байгаа эсэхийг харна уу. New → Java Class-аар үүсгэвэл бүртгэгдэхгүй. Алдааны доод хэсгийн <code>Caused by:</code> мөрөнд <code>NullPointerException</code> гэж байвал STEP 06①-ийн <code>start</code>-д <code>starter.putExtra(EXTRA_KEY_PARTICIPANTS, participants);</code> мөр байгаа эсэхийг харна уу."
     },
     {
-      "source": "アプリ一覧のアイコンが2つある（Runすると何もない画面から始まることがある）",
-      "translation": "Аппын жагсаалтад 2 дүрс байна (Run хийхэд хоосон дэлгэцээс эхлэх тохиолдол бий)"
+      "source": "アプリ一覧のアイコンが2つある（空の画面・人数が出ない・起動直後の終了）",
+      "translation": "Аппын жагсаалтад 2 дүрс байна (дэлгэц хоосон, хүний тоо харагдахгүй, эсвэл апп нээгдэнгүүт хаагдана)"
     },
     {
-      "source": "STEP 05でLauncher Activityにチェックを入れた可能性がある。<code>BillSplitActivity</code> の <code>&lt;activity&gt;</code> から <code>&lt;intent-filter&gt;</code> を消し、<code>android:exported=\"false\"</code> にする。",
-      "translation": "STEP 05-д Launcher Activity-г чагталсан байж болно. <code>BillSplitActivity</code>-ийн <code>&lt;activity&gt;</code>-аас <code>&lt;intent-filter&gt;</code>-ийг устгаад <code>android:exported=\"false\"</code> болгоно уу."
+      "source": "<code>BillSplitActivity</code> が直接開くと、作成直後は空の画面、レイアウト作成後は人数が出ず、STEP 06②を書いたあとは配列がなく終了する。<code>AndroidManifest.xml</code> のこの画面の <code>&lt;activity&gt;</code> から <code>&lt;intent-filter&gt;</code> を消して <code>android:exported=\"false\"</code> にする。",
+      "translation": "<code>BillSplitActivity</code> шууд нээгдэхэд дөнгөж үүсгэсэн дэлгэц хоосон байна. Дэлгэцийн байрлалыг бүтээсний дараа хүний тоо харагдахгүй. STEP 06②-ын кодыг бичсэний дараа массив байхгүй тул апп хаагдана. <code>AndroidManifest.xml</code> доторх энэ дэлгэцийн <code>&lt;activity&gt;</code>-аас <code>&lt;intent-filter&gt;</code>-ийг устгаад <code>android:exported=\"false\"</code> болгоно уу."
     },
     {
       "source": "ワリカン画面が真っ白、または人数が出ない",

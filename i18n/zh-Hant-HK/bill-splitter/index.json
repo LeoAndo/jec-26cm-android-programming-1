@@ -683,8 +683,8 @@
       "translation": "應用程式列表中會排列<strong>兩個同樣名為「A07BillSplitter」的圖示</strong>。名稱和圖示都相同，無法分辨哪個才是正確的。"
     },
     {
-      "source": "<strong>Runしたときに、作ったばかりの何もない画面が起動することがあります。</strong>印の付いた画面が2つあるため、どちらから始まるかが決まらないからです。",
-      "translation": "<strong>Run 時，有時會啟動剛建立的空白畫面。</strong>因為有兩個畫面附有標記，無法確定從哪個畫面開始。"
+      "source": "追加したほうのアイコンを押すと、<strong>TOP画面を通らずに <code>BillSplitActivity</code> が開きます。</strong>この時点では、作ったばかりの何もない画面です。",
+      "translation": "輕按新增的圖示，<strong>就會跳過 TOP 畫面，直接開啟 <code>BillSplitActivity</code>。</strong>這時畫面剛建立，裏面甚麼也沒有。"
     },
     {
       "source": "入れてしまったときは、<code>BillSplitActivity</code> の <code>&lt;activity&gt;</code> から <code>&lt;intent-filter&gt;</code> を消して、<code>android:exported</code> を <code>false</code> に戻します。上の3行と同じ形になれば直っています。",
@@ -1459,12 +1459,12 @@
       "translation": "確認 STEP 07 已加入 <code>BillSplitter.java</code>，而且位置與 <code>MainActivity.java</code> 相同。也檢查第一行的 <code>package</code>。"
     },
     {
-      "source": "<code>Snackbar</code>・<code>ArrayList</code>・<code>EditText</code>・<code>TextView</code> が赤い",
-      "translation": "<code>Snackbar</code>、<code>ArrayList</code>、<code>EditText</code>、<code>TextView</code> 變紅"
+      "source": "<code>Snackbar</code>・<code>ArrayList</code>・<code>EditText</code>・<code>TextView</code>・<code>Context</code>・<code>Intent</code> が赤い",
+      "translation": "<code>Snackbar</code>、<code>ArrayList</code>、<code>EditText</code>、<code>TextView</code>、<code>Context</code>、<code>Intent</code> 變紅"
     },
     {
-      "source": "<kbd>⌥ Enter</kbd> で <code>com.google.android.material.snackbar.Snackbar</code>、<code>java.util.ArrayList</code>、<code>android.widget.EditText</code>、<code>android.widget.TextView</code> を選ぶ。",
-      "translation": "用 <kbd>⌥ Enter</kbd> 選取 <code>com.google.android.material.snackbar.Snackbar</code>、<code>java.util.ArrayList</code>、<code>android.widget.EditText</code>、<code>android.widget.TextView</code>。"
+      "source": "<kbd>⌥ Enter</kbd> で <code>com.google.android.material.snackbar.Snackbar</code>、<code>java.util.ArrayList</code>、<code>android.widget.EditText</code>、<code>android.widget.TextView</code>、<code>android.content.Context</code>、<code>android.content.Intent</code> を選ぶ。",
+      "translation": "用 <kbd>⌥ Enter</kbd> 選取 <code>com.google.android.material.snackbar.Snackbar</code>、<code>java.util.ArrayList</code>、<code>android.widget.EditText</code>、<code>android.widget.TextView</code>、<code>android.content.Context</code>、<code>android.content.Intent</code>。"
     },
     {
       "source": "<code>start(…)</code> が赤い（MainActivity）",
@@ -1473,6 +1473,10 @@
     {
       "source": "STEP 06①を <code>BillSplitActivity</code> に追加したか確認。<code>onCreate</code> の中に入れていないかも見る。",
       "translation": "確認已將 STEP 06① 加入 <code>BillSplitActivity</code>。也檢查是否放在 <code>onCreate</code> 內。"
+    },
+    {
+      "source": "<code>start</code> を追加したら赤いエラーがたくさん出る",
+      "translation": "加入 <code>start</code> 後出現很多紅色錯誤"
     },
     {
       "source": "<code>start</code> を <code>onCreate</code> の中に書いていないか確認。<code>onCreate</code> の最後の <code>}</code> の下、クラスの最後の <code>}</code> の上に置く。",
@@ -1487,12 +1491,12 @@
       "translation": "將 Logcat 設為 <code>level:ERROR</code>，確認是否為 <code>ActivityNotFoundException</code>。查看 <code>AndroidManifest.xml</code> 是否有 <code>android:name=\".BillSplitActivity\"</code> 的 <code>&lt;activity&gt;</code>。用 New → Java Class 建立時不會登記。如果錯誤較下方的 <code>Caused by:</code> 那一行寫着 <code>NullPointerException</code>，查看 STEP 06① 的 <code>start</code> 是否有 <code>starter.putExtra(EXTRA_KEY_PARTICIPANTS, participants);</code> 這一行。"
     },
     {
-      "source": "アプリ一覧のアイコンが2つある（Runすると何もない画面から始まることがある）",
-      "translation": "應用程式列表有兩個圖示（Run 時有時從空白畫面開始）"
+      "source": "アプリ一覧のアイコンが2つある（空の画面・人数が出ない・起動直後の終了）",
+      "translation": "應用程式列表中有兩個圖示（畫面空白、不顯示人數、啟動後立即結束）"
     },
     {
-      "source": "STEP 05でLauncher Activityにチェックを入れた可能性がある。<code>BillSplitActivity</code> の <code>&lt;activity&gt;</code> から <code>&lt;intent-filter&gt;</code> を消し、<code>android:exported=\"false\"</code> にする。",
-      "translation": "可能在 STEP 05 勾選了 Launcher Activity。從 <code>BillSplitActivity</code> 的 <code>&lt;activity&gt;</code> 刪除 <code>&lt;intent-filter&gt;</code>，並設為 <code>android:exported=\"false\"</code>。"
+      "source": "<code>BillSplitActivity</code> が直接開くと、作成直後は空の画面、レイアウト作成後は人数が出ず、STEP 06②を書いたあとは配列がなく終了する。<code>AndroidManifest.xml</code> のこの画面の <code>&lt;activity&gt;</code> から <code>&lt;intent-filter&gt;</code> を消して <code>android:exported=\"false\"</code> にする。",
+      "translation": "直接開啟 <code>BillSplitActivity</code> 時，剛建立的畫面是空白的。完成版面配置後，畫面不會顯示人數。寫完 STEP 06② 的程式碼後，應用程式會因為沒有陣列而結束。在 <code>AndroidManifest.xml</code> 中，從這個畫面的 <code>&lt;activity&gt;</code> 刪除 <code>&lt;intent-filter&gt;</code>，並設為 <code>android:exported=\"false\"</code>。"
     },
     {
       "source": "ワリカン画面が真っ白、または人数が出ない",
