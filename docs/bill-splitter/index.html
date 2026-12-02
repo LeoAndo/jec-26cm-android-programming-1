@@ -230,7 +230,7 @@ var btnBillSplit = findViewById(R.id.btn_bill_split);</code></pre>
 <p>Launcher Activityにチェックを入れると、<code>BillSplitActivity</code> にもこの印が付いて、次の2つが起きます。</p>
 <ol>
 <li>アプリ一覧に、<strong>「A07BillSplitter」という同じ名前のアイコンが2つ</strong>並びます。名前もアイコンも同じなので、どちらが本物か見分けられません。</li>
-<li><strong>Runしたときに、作ったばかりの何もない画面が起動することがあります。</strong>印の付いた画面が2つあるため、どちらから始まるかが決まらないからです。</li>
+<li>追加したほうのアイコンを押すと、<strong>TOP画面を通らずに <code>BillSplitActivity</code> が開きます。</strong>この時点では、作ったばかりの何もない画面です。</li>
 </ol>
 <p>入れてしまったときは、<code>BillSplitActivity</code> の <code>&lt;activity&gt;</code> から <code>&lt;intent-filter&gt;</code> を消して、<code>android:exported</code> を <code>false</code> に戻します。上の3行と同じ形になれば直っています。</p></div>
 <h3>ワリカン画面のレイアウト</h3>
@@ -650,11 +650,11 @@ txtParticipantList.setText(result);</code></pre>
 <section id="help"><h2>困ったとき</h2><table><thead><tr><th>困ったこと</th><th>最初に確認する場所</th></tr></thead><tbody>
 <tr><td><code>R.id.edt_participant_name</code> などが赤い</td><td>レイアウトのidと同じ綴りか確認。<code>android:id="@+id/main"</code> を消していないかも見る。</td></tr>
 <tr><td><code>BillSplitter</code> が赤い</td><td>STEP 07で <code>BillSplitter.java</code> を置いたか、場所が <code>MainActivity.java</code> と同じか確認。1行目の <code>package</code> も見る。</td></tr>
-<tr><td><code>Snackbar</code>・<code>ArrayList</code>・<code>EditText</code>・<code>TextView</code> が赤い</td><td><kbd>⌥ Enter</kbd> で <code>com.google.android.material.snackbar.Snackbar</code>、<code>java.util.ArrayList</code>、<code>android.widget.EditText</code>、<code>android.widget.TextView</code> を選ぶ。</td></tr>
+<tr><td><code>Snackbar</code>・<code>ArrayList</code>・<code>EditText</code>・<code>TextView</code>・<code>Context</code>・<code>Intent</code> が赤い</td><td><kbd>⌥ Enter</kbd> で <code>com.google.android.material.snackbar.Snackbar</code>、<code>java.util.ArrayList</code>、<code>android.widget.EditText</code>、<code>android.widget.TextView</code>、<code>android.content.Context</code>、<code>android.content.Intent</code> を選ぶ。</td></tr>
 <tr><td><code>start(…)</code> が赤い（MainActivity）</td><td>STEP 06①を <code>BillSplitActivity</code> に追加したか確認。<code>onCreate</code> の中に入れていないかも見る。</td></tr>
 <tr><td><code>start</code> を追加したら赤いエラーがたくさん出る</td><td><code>start</code> を <code>onCreate</code> の中に書いていないか確認。<code>onCreate</code> の最後の <code>}</code> の下、クラスの最後の <code>}</code> の上に置く。</td></tr>
 <tr><td>ワリカン画面へを押すとアプリが終了する</td><td>Logcatを <code>level:ERROR</code> にして <code>ActivityNotFoundException</code> か確認。<code>AndroidManifest.xml</code> に <code>android:name=".BillSplitActivity"</code> の <code>&lt;activity&gt;</code> があるか見る。New → Java Classで作ると登録されない。エラーの下のほうの <code>Caused by:</code> の行に <code>NullPointerException</code> とあるときは、STEP 06①の <code>start</code> に <code>starter.putExtra(EXTRA_KEY_PARTICIPANTS, participants);</code> の行があるか見る。</td></tr>
-<tr><td>アプリ一覧のアイコンが2つある（Runすると何もない画面から始まることがある）</td><td>STEP 05でLauncher Activityにチェックを入れた可能性がある。<code>BillSplitActivity</code> の <code>&lt;activity&gt;</code> から <code>&lt;intent-filter&gt;</code> を消し、<code>android:exported="false"</code> にする。</td></tr>
+<tr><td>アプリ一覧のアイコンが2つある（空の画面・人数が出ない・起動直後の終了）</td><td><code>BillSplitActivity</code> が直接開くと、作成直後は空の画面、レイアウト作成後は人数が出ず、STEP 06②を書いたあとは配列がなく終了する。<code>AndroidManifest.xml</code> のこの画面の <code>&lt;activity&gt;</code> から <code>&lt;intent-filter&gt;</code> を消して <code>android:exported="false"</code> にする。</td></tr>
 <tr><td>ワリカン画面が真っ白、または人数が出ない</td><td>STEP 06②を書いたか確認。<code>txt_number_of_people</code> の綴りも見る。</td></tr>
 <tr><td>計算実行を押しても何も出ない</td><td>STEP 09の2行を、入力チェックの<strong>下</strong>に書いたか確認。<code>return;</code> の上に書くと実行されない。</td></tr>
 <tr><td>参加者一覧が1人分しか出ない</td><td><code>append</code> ではなく <code>setText</code> になっていないか確認。<code>setText</code> は前の文字を消す。</td></tr>
