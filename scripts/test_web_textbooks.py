@@ -29,9 +29,14 @@ class WebTextbooksTest(unittest.TestCase):
         self.old = "materials-2026.12.01-" + "a" * 12
         self.new = "materials-2026.12.02-" + "b" * 12
         self.config = {"first_release": self.old, "max_site_bytes": 800000000}
+        self.fonts = self.root / "fonts"
+        for name in web.FONTS:
+            target = self.fonts / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text("font or license")
         self.output = self.root / "pages"
 
-    def release(self, version=None, *, overrides=None, extra=None):
+    def release(self, version=None, *, overrides=None, extra=None, published_at=None):
         version = version or self.old
         year, month, day, revision = web.version_parts(version)
         asset = f"android1-student-materials-{year}-{month}-{day}.zip"
@@ -59,7 +64,7 @@ class WebTextbooksTest(unittest.TestCase):
                 zipped.writestr(prefix + name, data)
             for name, data in extra or []:
                 zipped.writestr(name if isinstance(name, ZipInfo) else prefix + name, data)
-        return {"version": version, "archive": path.name, "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
+        return {"version": version, "archive": path.name, "asset": asset, "published_at": published_at or f"{year}-{month}-{day}T00:00:00Z", "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
 
     @staticmethod
     def document(language, css, js, body):
@@ -72,7 +77,7 @@ class WebTextbooksTest(unittest.TestCase):
     def build(self, releases, latest=None):
         path = self.root / "input.json"
         path.write_text(json.dumps({"latest": latest or releases[-1]["version"], "releases": releases}), encoding="utf-8")
-        return web.build(path, self.output, config=self.config, assets_directory=self.assets)
+        return web.build(path, self.output, config=self.config, assets_directory=self.assets, fonts_directory=self.fonts)
 
     def test_preserves_releases_languages_and_original_body_with_separate_progress(self):
         self.build([self.release(), self.release(self.new)])
@@ -140,11 +145,42 @@ class WebTextbooksTest(unittest.TestCase):
             self.build([self.release()])
         self.assertEqual((self.output / "index.html").read_bytes(), before)
 
-    def test_refuses_missing_first_release_or_latest(self):
-        with self.assertRaisesRegex(ValueError, "公開開始版"):
-            self.build([self.release(self.new)])
+    def test_refuses_missing_latest(self):
         with self.assertRaisesRegex(ValueError, "最新の版"):
             self.build([self.release()], latest=self.new)
+
+    def test_refuses_missing_boundary_and_pre_policy_release(self):
+        with self.assertRaisesRegex(ValueError, "公開開始版"):
+            self.build([self.release(self.new)])
+        self.config["first_release"] = self.new
+        with self.assertRaisesRegex(ValueError, "公開開始版より前"):
+            self.build([self.release(), self.release(self.new)])
+
+    def test_sorts_by_publication_time_even_with_reverse_tag_order(self):
+        earlier = self.release(self.new, published_at="2026-12-02T05:00:00Z")
+        later = self.release(self.old, published_at="2026-12-02T14:00:00Z")
+        self.config["first_release"] = self.new
+        self.build([later, earlier], latest=self.old)
+        root = (self.output / "index.html").read_text()
+        listing = root.split('<ul class="web-versions">', 1)[1]
+        self.assertLess(listing.index(self.old), listing.index(self.new))
+
+    def test_requires_timezone_and_asset_metadata_from_downloader(self):
+        entry = self.release(published_at="2026-12-01T00:00:00")
+        with self.assertRaisesRegex(ValueError, "タイムゾーン"):
+            self.build([entry])
+        entry = self.release()
+        entry["asset"] = "android1-student-materials.zip"
+        with self.assertRaisesRegex(ValueError, "asset"):
+            self.build([entry])
+
+    def test_entrance_script_does_not_run_in_textbooks_and_manifest_identity_is_preserved(self):
+        self.build([self.release()])
+        book = (self.output / f"versions/{self.old}/docs/one/index.html").read_text()
+        self.assertNotIn("entrance.js", book)
+        self.assertEqual((self.output / "manifest.webmanifest").read_bytes(), (self.assets / "manifest.webmanifest").read_bytes())
+        for name in web.FONTS:
+            self.assertEqual((self.output / "assets/fonts" / name).read_bytes(), (self.fonts / name).read_bytes())
 
     def test_rebuild_replaces_only_its_own_output(self):
         entry = self.release()

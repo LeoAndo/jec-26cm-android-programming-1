@@ -1,50 +1,125 @@
-/* Web公開の入口と版表示だけに適用し、配布済み教科書の本文の見た目を保つ。 */
+/* 入口の書体はA01と同じ同梱フォントを使い、CDNへ依存しない。 */
+@font-face {
+  font-family: "Noto Sans JP";
+  src: url("fonts/noto-sans-jp/NotoSansJP-wght.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Roboto Mono";
+  src: url("fonts/roboto-mono/RobotoMono-wght.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 700;
+  font-display: swap;
+}
+/* 教科書本文のCSSを上書きせず、入口と版表示に範囲を限定する。 */
 .web-portal {
+  --web-ink: #243247;
+  --web-blue: #2458b8;
+  --web-line: #dce3eb;
+  --web-muted: #536279;
   margin: 0;
-  color: #202124;
+  color: var(--web-ink);
   background: #fff;
-  font-family: -apple-system, BlinkMacSystemFont, "Noto Sans JP", sans-serif;
+  font-family: "Noto Sans JP", sans-serif;
   font-size: 18px;
-  line-height: 1.8;
+  line-height: 1.85;
   overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
 }
-.web-portal main {
-  box-sizing: border-box;
-  max-width: 960px;
+.web-portal *, .web-portal *::before, .web-portal *::after { box-sizing: border-box; }
+.web-portal [hidden] { display: none !important; }
+.web-portal main { max-width: 744px; margin: auto; padding: 32px 28px 64px; }
+.web-topbar {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  max-width: 1040px;
   margin: auto;
-  padding: 40px 24px 64px;
+  padding: 15px 28px;
+  border-bottom: 1px solid var(--web-line);
+  font-size: 13px;
+  line-height: 1.5;
 }
-.web-portal h1 { font-size: 30px; line-height: 1.5; }
-.web-portal h2 { font-size: 24px; margin-top: 36px; }
-.web-portal a, .web-version-banner a { color: #185abc; text-underline-offset: 3px; }
-.web-portal a:focus-visible, .web-version-banner a:focus-visible {
-  outline: 3px solid #185abc;
-  outline-offset: 3px;
-}
+.web-brand { font-weight: 750; }
+.web-portal h1 { font-size: 32px; line-height: 1.5; letter-spacing: -.045em; margin: 0 0 24px; }
+.web-portal h2 { font-size: 28px; line-height: 1.5; letter-spacing: -.04em; margin: 0 0 24px; }
+.web-portal p { margin: 0 0 17px; }
+.web-portal a { color: var(--web-blue); text-underline-offset: 4px; }
+.web-portal a:hover { text-decoration-thickness: 2px; }
+.web-portal :focus-visible { outline: 3px solid #9a5200; outline-offset: 4px; }
+.web-portal ul, .web-portal ol { padding-left: 24px; }
 .web-portal li { margin-block: 8px; }
 .web-portal li a { display: inline-block; padding-block: 6px; }
-.web-portal ul, .web-portal ol { padding-left: 28px; }
-.web-portal code { font-size: .85em; overflow-wrap: anywhere; }
-.web-language { border-top: 1px solid #dadce0; margin-top: 32px; }
-.web-languages { display: flex; flex-wrap: wrap; gap: 8px; }
-.web-languages a { padding: 6px 10px; border: 1px solid #dadce0; border-radius: 4px; }
-.web-portal .web-units { list-style: none; padding-left: 0; }
-.web-units a { display: block; }
+.web-portal code, .web-edition b, .web-versions a, .web-unit-number {
+  font-family: "Roboto Mono", "Noto Sans JP", monospace;
+}
+.web-edition { font-size: 14px; color: var(--web-muted); }
+.web-edition b { font-weight: 600; }
+.web-portal .web-primary {
+  display: inline-block;
+  padding: 12px 20px;
+  border-radius: 6px;
+  color: white;
+  background: var(--web-blue);
+  text-decoration: none;
+  font-weight: 600;
+}
+.web-portal .web-versions { list-style: none; margin: 0 0 32px; padding: 0; }
+.web-versions li { padding: 12px 0; margin: 0; border-bottom: 1px solid var(--web-line); }
+.web-versions a { font-size: 16px; }
+.web-language { border-top: 1px solid var(--web-line); margin-top: 32px; padding-top: 32px; }
+.web-languages { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 24px; }
+.web-languages a { padding: 6px 12px; border: 1px solid var(--web-line); border-radius: 4px; }
+.web-language-control { margin-block: 24px; }
+.web-language-control label { display: block; font-weight: 700; margin-bottom: 8px; }
+.web-language-control select {
+  font: inherit;
+  color: var(--web-ink);
+  background: #fff;
+  border: 1px solid #b8c9e3;
+  border-radius: 6px;
+  padding: 8px 12px;
+  width: 100%;
+  max-width: 360px;
+  min-height: 48px;
+}
+.web-portal .web-units { list-style: none; margin: 0; padding: 0; }
+.web-units li { margin: 0; border-bottom: 1px solid var(--web-line); }
+.web-portal .web-units a { display: flex; align-items: baseline; gap: 16px; padding-block: 16px; }
+.web-units a > span:last-child { min-width: 0; }
+.web-unit-number { flex: 0 0 3ch; font-weight: 600; font-size: 16px; }
+.web-portal details { border: 1px solid var(--web-line); border-radius: 6px; padding: 16px 20px; margin: 24px 0; }
+.web-portal summary { cursor: pointer; font-weight: 650; }
+.web-portal details[open] > summary { margin-bottom: 16px; }
+.web-portal details p:last-child { margin-bottom: 0; }
+.web-portal [lang="zh-Hans"] { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", sans-serif; }
+.web-portal [lang="zh-Hant-HK"] { font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "PingFang TC", sans-serif; }
+.web-portal [lang="my"] { font-family: "Myanmar Sangam MN", "Myanmar MN", sans-serif; }
+.web-portal [lang="mn"] { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
 .web-version-banner {
   box-sizing: border-box;
   padding: 10px 24px;
-  border-bottom: 1px solid #dadce0;
-  color: #3c4043;
-  background: #f8f9fa;
+  border-bottom: 1px solid #dce3eb;
+  color: #243247;
+  background: #fff;
   font: 14px/1.7 -apple-system, BlinkMacSystemFont, sans-serif;
   overflow-wrap: anywhere;
 }
-.web-version-banner a { display: inline-block; padding: 5px 0; }
-@media (max-width: 420px) {
-  .web-portal main { padding: 24px 16px 48px; }
-  .web-portal h1 { font-size: 26px; }
+.web-version-banner a { display: inline-block; padding: 5px 0; color: #2458b8; text-underline-offset: 4px; }
+.web-version-banner a:focus-visible { outline: 3px solid #9a5200; outline-offset: 4px; }
+@media (max-width: 620px) {
+  .web-topbar { padding: 12px 20px; }
+  .web-portal main { padding: 28px 20px 48px; }
+  .web-portal h1 { font-size: 28px; }
+  .web-portal h2 { font-size: 25px; }
+  .web-portal details { padding: 12px; }
+  .web-versions a { font-size: 14px; }
   .web-version-banner { padding-inline: 16px; }
 }
 @media print {
+  .web-language-control, .web-languages { display: none !important; }
   .web-version-banner { padding: 0; border: 0; background: none; font-size: 9pt; }
 }

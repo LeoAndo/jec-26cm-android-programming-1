@@ -1,6 +1,7 @@
 """公開済みの学生用ZIPから、版を保持したGitHub Pages用サイトを作る。"""
 
 import argparse
+from datetime import datetime
 import hashlib
 import html
 from html.parser import HTMLParser
@@ -20,7 +21,9 @@ VERSION_PATTERN = re.compile(r"materials-(\d{4})\.(\d{2})\.(\d{2})-([0-9a-f]{12}
 BODY_PATTERN = re.compile(r"<body\b(?:[^>\"']|\"[^\"]*\"|'[^']*')*>", re.I)
 PROGRESS_PATTERN = re.compile(r"\sdata-progress-key\s*=\s*(?:\"([^\"]*)\"|'([^']*)'|([^\s>]+))", re.I)
 EXTENSIONS = {".html", ".css", ".js", ".png", ".jpg", ".jpeg", ".webp", ".gif", ".avif", ".svg", ".ico", ".ttf", ".otf", ".woff", ".woff2"}
-ASSETS = ("site.css", "manifest.webmanifest", "icon-192.png", "icon-512.png")
+ASSETS = ("site.css", "entrance.js", "manifest.webmanifest", "icon-192.png", "icon-512.png")
+FONTS = ("noto-sans-jp/NotoSansJP-wght.ttf", "noto-sans-jp/OFL.txt",
+         "roboto-mono/RobotoMono-wght.ttf", "roboto-mono/OFL.txt")
 MARKER = "publication.json"
 
 
@@ -96,7 +99,9 @@ def allowed_document(name):
 def read_release(entry, manifest_directory, remaining_bytes):
     version = entry["version"]
     year, month, day, revision_prefix = version_parts(version)
-    expected_asset = f"android1-student-materials-{year}-{month}-{day}.zip"
+    expected_asset = entry["asset"]
+    if expected_asset != f"android1-student-materials-{year}-{month}-{day}.zip":
+        raise ValueError(f"ZIP内の版・revision・assetが一致しません：{version}")
     archive = Path(entry["archive"])
     if not archive.is_absolute():
         archive = manifest_directory / archive
@@ -175,11 +180,17 @@ def decorate(source, path, version):
     return source[:body.start()] + body_tag + banner + source[body.end():]
 
 
-def portal(path, title, content):
+def portal(path, title, content, *, language_selection=False):
+    script = (f'<script src="{relative("assets/entrance.js", path)}" defer></script>'
+              if language_selection else "")
+    heading = title.split(" — ", 1)[-1]
     return ('<!doctype html>\n<html lang="ja"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width, initial-scale=1">'
-            f'<title>{html.escape(title)}</title>{head_links(path)}</head>'
-            f'<body class="web-portal"><main><h1>{html.escape(title)}</h1>{content}</main></body></html>\n')
+            f'<title>{html.escape(title)}</title>{head_links(path)}{script}</head>'
+            '<body class="web-portal">'
+            '<header class="web-topbar"><span class="web-brand">JEC / Androidプログラミング1</span>'
+            '<span>授業用教科書 · Java + XML</span></header>'
+            f'<main id="main"><h1>{html.escape(heading)}</h1>{content}</main></body></html>\n')
 
 
 def release_portal(version, files, names):
@@ -187,36 +198,47 @@ def release_portal(version, files, names):
     for path, data in sorted(files.items()):
         if not path.endswith(".html"):
             continue
-        document = Document(data.decode("utf-8"))
+        source = data.decode("utf-8")
+        document = Document(source)
         if not re.fullmatch(r"[A-Za-z][A-Za-z0-9-]*", document.language):
             raise ValueError(f"HTMLの言語が不正です：{path}")
         group = groups.setdefault(document.language, {"units": [], "guides": []})
         title = document.title.split(" | ", 1)[0].strip() or path
         label = document.unit.strip() or title
-        item = (path, label, document.unit.strip())
+        number = re.search(r"\bA(\d+)", document.unit)
+        if number is None:
+            # 古い版にはサイドバーの現在地がないため、表紙の単元番号を使う。
+            number = re.search(r'<(?:span|div) class="unit">(\d+)</(?:span|div)>', source)
+        item = (path, label, int(number.group(1)) if number else 9999)
         group["units" if path.endswith("/index.html") else "guides"].append(item)
     codes = sorted(groups, key=lambda code: (code != "ja", list(names).index(code) if code in names else len(names), code))
-    navigation = '<nav class="web-languages" aria-label="言語を選ぶ">' + " ".join(
+    navigation = '<nav class="web-languages" aria-label="読む言語">' + " ".join(
         f'<a lang="{code}" href="#language-{code}">{html.escape(names.get(code, code))}</a>' for code in codes) + '</nav>'
+    selection = ('<div class="web-language-control" hidden><label for="web-language-select">読む言語</label>'
+                 '<select id="web-language-select" aria-controls="' + " ".join(f"language-{code}" for code in codes) + '">' + ''.join(
+                     f'<option value="{code}" lang="{code}">{html.escape(names.get(code, code))}</option>'
+                     for code in codes) + '</select></div>')
     content = (f'<p class="web-edition">教材の版：<b>{version}</b></p>'
-               '<p>先生が案内した版の教科書を開いてください。スマートフォンでは、PCの横で手順を読みながら進められます。</p>'
-               '<p>読む言語を選び、授業で使う単元を開きます。</p>' + navigation)
+               '<p><a href="../../index.html">ほかの版を選ぶ</a></p>'
+               '<p>読む言語を選び、授業で使う単元を開いてください。</p>' + selection + navigation)
     for code in codes:
         group = groups[code]
         content += f'<section class="web-language" id="language-{code}"><h2 lang="{code}">{html.escape(names.get(code, code))}</h2>'
-        def unit_order(item):
-            number = re.search(r"A(\d+)", item[2])
-            return (int(number.group(1)) if number else 9999, item[0])
+        def unit_label(label, number):
+            if number == 9999:
+                return html.escape(label)
+            label = re.sub(r"^A\d+\s*[：:]\s*", "", label)
+            return f'<span class="web-unit-number">A{number:02d}</span><span>{html.escape(label)}</span>'
         content += '<ol class="web-units">' + ''.join(
-            f'<li><a lang="{code}" href="{html.escape(path, quote=True)}">{html.escape(label)}</a></li>'
-            for path, label, _ in sorted(group["units"], key=unit_order)) + '</ol>'
+            f'<li><a lang="{code}" href="{html.escape(path, quote=True)}">{unit_label(label, number)}</a></li>'
+            for path, label, number in sorted(group["units"], key=lambda item: (item[2], item[0]))) + '</ol>'
         if group["guides"]:
             content += '<details><summary>共通資料・復習</summary><ul>' + ''.join(
                 f'<li><a lang="{code}" href="{html.escape(path, quote=True)}">{html.escape(label)}</a></li>'
                 for path, label, _ in group["guides"]) + '</ul></details>'
         content += '</section>'
-    content += '<p><a href="../../index.html">最新の入口・ほかの版へ</a></p>'
-    return portal(f"versions/{version}/index.html", "Androidプログラミング1 — 単元と言語", content)
+    return portal(f"versions/{version}/index.html", "Androidプログラミング1 — 単元と言語", content,
+                  language_selection=True)
 
 
 def check_links(directory, paths):
@@ -244,10 +266,18 @@ def check_links(directory, paths):
                 raise ValueError(f"Web公開物内にリンク先がありません：{path} → {link}")
 
 
-def build(manifest_path, output, *, config=None, assets_directory=None):
+def publication_time(entry):
+    value = datetime.fromisoformat(entry["published_at"].replace("Z", "+00:00"))
+    if value.tzinfo is None:
+        raise ValueError("公開日時にはタイムゾーンが必要です。")
+    return value
+
+
+def build(manifest_path, output, *, config=None, assets_directory=None, fonts_directory=None):
     manifest_path, output = Path(manifest_path).resolve(), Path(output).absolute()
     config = config if config is not None else json.loads((ROOT / "config/web-publication.json").read_text(encoding="utf-8"))
     assets_directory = Path(assets_directory) if assets_directory is not None else ROOT / "scripts/web-assets"
+    fonts_directory = Path(fonts_directory) if fonts_directory is not None else ROOT / "docs/assets/fonts"
     maximum = config["max_site_bytes"]
     if type(maximum) is not int or not 0 < maximum <= 1000000000:
         raise ValueError("max_site_bytesは1GB以下の正の整数にしてください。")
@@ -263,9 +293,17 @@ def build(manifest_path, output, *, config=None, assets_directory=None):
         versions.add(entry["version"])
         if not isinstance(entry.get("archive"), str) or not entry["archive"] or not re.fullmatch(r"[0-9a-f]{64}", str(entry.get("sha256", ""))):
             raise ValueError(f"ZIPのパスまたはSHA-256が不正です：{entry['version']}")
+        publication_time(entry)
+    releases = sorted(releases, key=lambda entry: (publication_time(entry), entry["version"]), reverse=True)
     latest = manifest.get("latest")
-    if latest not in versions or config.get("first_release") not in versions:
-        raise ValueError("最新の版または公開開始版が入力に含まれていません。")
+    if latest not in versions:
+        raise ValueError("最新の版が入力に含まれていません。")
+    first = config.get("first_release")
+    if first not in versions:
+        raise ValueError("公開開始版が入力に含まれていません。")
+    boundary = publication_time(next(entry for entry in releases if entry["version"] == first))
+    if any(publication_time(entry) < boundary for entry in releases):
+        raise ValueError("公開開始版より前の教材が入力に含まれています。")
     if output.is_symlink() or (output.exists() and (not output.is_dir() or (any(output.iterdir()) and not (output / MARKER).is_file()))):
         raise ValueError("出力先には空のフォルダか、このスクリプトの生成済みフォルダを指定してください。")
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -290,6 +328,11 @@ def build(manifest_path, output, *, config=None, assets_directory=None):
             if source.is_symlink():
                 raise ValueError(f"Web共通ファイルにシンボリックリンクは使えません：{name}")
             write(name if name == "manifest.webmanifest" else f"assets/{name}", source.read_bytes())
+        for name in FONTS:
+            source = fonts_directory / name
+            if source.is_symlink():
+                raise ValueError(f"Web共通フォントにシンボリックリンクは使えません：{name}")
+            write(f"assets/fonts/{name}", source.read_bytes())
         for entry in releases:
             before = total
             version = entry["version"]
@@ -298,14 +341,14 @@ def build(manifest_path, output, *, config=None, assets_directory=None):
                 path = f"versions/{version}/{name}"
                 write(path, decorate(data.decode("utf-8"), path, version) if name.endswith(".html") else data)
             write(f"versions/{version}/index.html", release_portal(version, files, names))
-            summaries.append({"version": version, "sha256": entry["sha256"], "bytes": total - before})
+            summaries.append({"version": version, "published_at": entry["published_at"], "sha256": entry["sha256"], "bytes": total - before})
         content = ('<p>スマートフォンでもPCでも、ブラウザから教科書を読めます。</p>'
                    f'<p><a class="web-primary" href="versions/{latest}/index.html">最新の公開版を開く</a></p>'
-                   f'<p>最新の版：<b>{latest}</b></p>'
+                   f'<p class="web-edition">最新の版：<b>{latest}</b></p>'
                    '<p>授業中は、先生がClassroomで案内した版を使ってください。下の一覧からも同じ版を開けます。</p>'
                    '<h2>公開している版</h2><ul class="web-versions">' + ''.join(
-                       f'<li><a href="versions/{version}/index.html">{version}</a>{"（最新）" if version == latest else ""}</li>'
-                       for version in sorted(versions, reverse=True)) + '</ul>'
+                       f'<li><a href="versions/{entry["version"]}/index.html"><span class="web-version">{entry["version"]}</span></a>{"（最新）" if entry["version"] == latest else ""}</li>'
+                       for entry in releases) + '</ul>'
                    '<details><summary>PCでアプリとして使う（任意）</summary>'
                    '<p>対応ブラウザのメニューから、このサイトをアプリとして追加できます。通常のブラウザ表示でも同じ内容を読めます。閲覧にはインターネット接続が必要です。</p>'
                    '<p>確認済みのチェックは、この端末のブラウザに保存されます。別の端末とは同期しません。</p></details>')
