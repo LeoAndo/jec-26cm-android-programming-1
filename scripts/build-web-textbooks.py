@@ -273,6 +273,47 @@ def publication_time(entry):
     return value
 
 
+def release_links(entry):
+    """Web教材と同じ版・同じ教材ZIPを指す公開URLだけを使う。"""
+    version = entry["version"]
+    release_url = entry.get("release_url", "")
+    match = re.fullmatch(
+        r"https://github\.com/([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)/releases/tag/" + re.escape(version),
+        release_url if isinstance(release_url, str) else "",
+    )
+    if not match:
+        raise ValueError(f"リリースURLが教材の版と一致しません：{version}")
+    download_url = f"https://github.com/{match[1]}/releases/download/{version}/{entry['asset']}"
+    if entry.get("download_url") != download_url:
+        raise ValueError(f"ダウンロードURLが教材の版・ZIPと一致しません：{version}")
+    if not isinstance(entry.get("student_notes"), str):
+        raise ValueError(f"学生向けの補足は文字列にしてください：{version}")
+    return release_url, download_url
+
+
+def release_listing(entry, latest):
+    version = entry["version"]
+    release_url, download_url = release_links(entry)
+    notes = entry["student_notes"].strip()
+    # Releaseの補足は文章として表示する。HTMLとしては解釈しない。
+    paragraphs = ''.join(
+        '<p>' + html.escape(paragraph) + '</p>'
+        for paragraph in re.split(r"\n\s*\n", notes)
+    ) if notes else '<p>この版には学生向けの補足はありません。</p>'
+    badge = '<span class="web-latest">最新</span>' if version == latest else ''
+    return (
+        '<li><div class="web-release-heading">'
+        f'<a class="web-version" href="versions/{version}/index.html">{version}</a>{badge}</div>'
+        f'<a class="web-release-action" href="{html.escape(download_url, quote=True)}" '
+        f'aria-label="{version}の教材をダウンロード（ZIP）">ダウンロード<span class="web-download-format">ZIP</span></a> '
+        '<details class="web-release-notes">'
+        f'<summary aria-label="{version}のリリースノート">リリースノート</summary>'
+        '<div class="web-release-note-body"><h3>学生向けの補足</h3>'
+        f'{paragraphs}<a href="{html.escape(release_url, quote=True)}">詳しい変更履歴（GitHub）</a>'
+        '</div></details></li>'
+    )
+
+
 def build(manifest_path, output, *, config=None, assets_directory=None, fonts_directory=None):
     manifest_path, output = Path(manifest_path).resolve(), Path(output).absolute()
     config = config if config is not None else json.loads((ROOT / "config/web-publication.json").read_text(encoding="utf-8"))
@@ -294,6 +335,7 @@ def build(manifest_path, output, *, config=None, assets_directory=None, fonts_di
         if not isinstance(entry.get("archive"), str) or not entry["archive"] or not re.fullmatch(r"[0-9a-f]{64}", str(entry.get("sha256", ""))):
             raise ValueError(f"ZIPのパスまたはSHA-256が不正です：{entry['version']}")
         publication_time(entry)
+        release_links(entry)
     releases = sorted(releases, key=lambda entry: (publication_time(entry), entry["version"]), reverse=True)
     latest = manifest.get("latest")
     if latest not in versions:
@@ -347,7 +389,7 @@ def build(manifest_path, output, *, config=None, assets_directory=None, fonts_di
                    f'<p class="web-edition">最新の版：<b>{latest}</b></p>'
                    '<p>授業中は、先生がClassroomで案内した版を使ってください。下の一覧からも同じ版を開けます。</p>'
                    '<h2>公開している版</h2><ul class="web-versions">' + ''.join(
-                       f'<li><a href="versions/{entry["version"]}/index.html"><span class="web-version">{entry["version"]}</span></a>{"（最新）" if entry["version"] == latest else ""}</li>'
+                       release_listing(entry, latest)
                        for entry in releases) + '</ul>'
                    '<details><summary>PCでアプリとして使う（任意）</summary>'
                    '<p>対応ブラウザのメニューから、このサイトをアプリとして追加できます。通常のブラウザ表示でも同じ内容を読めます。閲覧にはインターネット接続が必要です。</p>'
