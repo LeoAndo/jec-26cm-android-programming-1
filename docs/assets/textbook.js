@@ -260,15 +260,37 @@
     sidebar.classList.add('lesson-bar');
     sidebar.append(bar);
     document.body.classList.add('has-lesson-nav');
+    let menuHeightQueued = false;
+    const resizeMenu = () => {
+      if (!menu.open || menuHeightQueued) return;
+      menuHeightQueued = true;
+      requestAnimationFrame(() => {
+        menuHeightQueued = false;
+        if (!menu.open) return;
+        // 翻訳注記・topbarやstickyの位置も含め、実際の上端から画面内に収める。
+        const viewport = window.visualViewport;
+        const bottom = viewport ? viewport.offsetTop + viewport.height : window.innerHeight;
+        const height = Math.max(0, bottom - panel.getBoundingClientRect().top - 16);
+        panel.style.setProperty('--lesson-menu-max-height', `${height}px`);
+      });
+    };
+    menu.addEventListener('toggle', resizeMenu);
+    window.addEventListener('scroll', resizeMenu, { passive: true });
+    window.addEventListener('resize', resizeMenu);
+    window.visualViewport?.addEventListener('resize', resizeMenu);
+    window.visualViewport?.addEventListener('scroll', resizeMenu);
     const resize = () => {
       document.documentElement.style.setProperty('--lesson-nav-height', `${bar.getBoundingClientRect().height}px`);
       scrollHints.forEach(([container, hint]) => { hint.hidden = container.scrollWidth <= container.clientWidth; });
+      resizeMenu();
     };
     resize();
     if ('ResizeObserver' in window) {
       const observer = new ResizeObserver(resize);
       observer.observe(bar);
       scrollHints.forEach(([container]) => observer.observe(container));
+      const menuObserver = new ResizeObserver(resizeMenu);
+      document.querySelectorAll('.language-nav, .translation-note, .topbar').forEach(item => menuObserver.observe(item));
     } else {
       window.addEventListener('resize', resize);
       main.addEventListener('toggle', resize, true);
