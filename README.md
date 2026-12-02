@@ -56,26 +56,26 @@
 
 ### 学生への配布
 
-学生には [最新の教材リリース](https://github.com/LeoAndo/jec-26cm-android-programming-1/releases/latest) の Assets にあるZIPを案内します（初回公開後から利用可能）。ファイル名には `android1-student-materials-2026-09-19.zip` のように版の日付が入り、展開してできるフォルダも同じ名前になります。ダウンロードフォルダでどの版か分かり、別の版を同じ場所に展開しても混ざりません。展開後、はじめて授業を受ける学生は [共通資料：授業を始めるまでの準備](docs/common/setup.html) をブラウザで開き、上から順に準備します（同梱の `はじめに.txt` でも、単元一覧より前に案内しています）。日本語以外の言語で読むときは、展開してできたフォルダの `index.html` を開いて言語を選びます。準備が済んだら、授業で使う単元の `docs/hello-android/index.html`、`docs/calc-game/index.html`、`docs/rock-paper-scissors-game/index.html`、`docs/webview-app/index.html`、`docs/bomb-game/index.html`、`docs/screen-transition-sample/index.html`、`docs/bill-splitter/index.html`、`docs/shared-preferences-sample/index.html`、`docs/memo-app/index.html`、`docs/room-sample/index.html`、`docs/vocabulary-book/index.html` のいずれかをブラウザで開きます。完成プロジェクトは、展開済みの見本として配布物の `samples` フォルダと、各単元の `docs/<単元>/downloads/` のZIPに入っています。ただし、教科書・共通資料・`はじめに.txt`・リリースノートからは案内しません（「授業用教科書の基本方針」10）。
+学生には、学校Driveに置いた教材ZIPをGoogle Classroomの「テキスト」で案内します。教員はGitHub ReleasesのAssetsから授業で使う版のZIPを取得し、下記のmaterialsフォルダへ保存します。ファイル名には `android1-student-materials-2026-09-19.zip` のように版の日付が入り、展開してできるフォルダも同じ名前になります。ダウンロードフォルダでどの版か分かり、別の版を同じ場所に展開しても混ざりません。展開後、はじめて授業を受ける学生は [共通資料：授業を始めるまでの準備](docs/common/setup.html) をブラウザで開き、上から順に準備します（同梱の `はじめに.txt` でも、単元一覧より前に案内しています）。日本語以外の言語で読むときは、展開してできたフォルダの `index.html` を開いて言語を選びます。準備が済んだら、授業で使う単元の `docs/hello-android/index.html`、`docs/calc-game/index.html`、`docs/rock-paper-scissors-game/index.html`、`docs/webview-app/index.html`、`docs/bomb-game/index.html`、`docs/screen-transition-sample/index.html`、`docs/bill-splitter/index.html`、`docs/shared-preferences-sample/index.html`、`docs/memo-app/index.html`、`docs/room-sample/index.html`、`docs/vocabulary-book/index.html` のいずれかをブラウザで開きます。完成プロジェクトは、展開済みの見本として配布物の `samples` フォルダと、各単元の `docs/<単元>/downloads/` のZIPに入っています。ただし、教科書・共通資料・`はじめに.txt`・リリースノートからは案内しません（「授業用教科書の基本方針」10）。
 
-学生用ZIPには `docs` 一式と、展開済みの完成プロジェクト（`samples`）、開き方・版情報を収録します。`teacher` フォルダと `Panda2JavaEmptyViewActivity` は収録しません。GitHubが自動で表示する **Source code (zip)** はリポジトリ全体のため、学生用ZIPには使いません。なお、このリポジトリ自体はPublicなので、教員用ファイルもGitHub上では閲覧できます。
+学生用ZIPには `docs` 一式と、展開済みの完成プロジェクト（`samples`）、開き方・版情報を収録します。`teacher` フォルダと `Panda2JavaEmptyViewActivity` は収録しません。GitHubが自動で表示する **Source code (zip)** はリポジトリ全体のため、学生用ZIPには使いません。このリポジトリはprivateで運用し、GitHub Releasesは教員用の原本保管とWeb版の生成に使います。学生への配布のためにリポジトリのアクセス権を付与しません。
 
-授業中は教員が指定した版を使います。授業ごとの案内には、内容が固定された個別リリースのURLを使ってください。更新版は別フォルダに展開し、学生自身のAndroid Studioプロジェクトは上書きしません。
+授業中は教員が指定した版を使います。授業ごとの案内には、教材の版を明記したDriveのZIPと、版が固定されたWeb教科書のURLを使ってください。更新版は別フォルダに展開し、学生自身のAndroid Studioプロジェクトは上書きしません。
 
 各単元で、学生自身が毎回Android Studioからプロジェクトを新規作成します。完成版は動作確認とコード比較の参考資料として使います。作成先は `/Users/ユーザ名/Documents/Android1/プロジェクト名` です。HelloAndroidは `A01HelloAndroid`、CalcGameは `A02CalcGame`、RockPaperScissorsGameは `A03RockPaperScissorsGame`、WebViewAppは `A04WebViewApp`、BombGameは `A05BombGame`、ScreenTransitionSampleは `A06ScreenTransitionSample`、BillSplitterは `A07BillSplitter`、SharedPreferencesSampleは `A08SharedPreferencesSample`、MemoAppは `A09MemoApp`、RoomSampleは `A10RoomSample`、VocabularyBookは `A11VocabularyBook` として保存します。
 
 ### 教科書をWebで読む
 
-学生が**授業中にPCの横に置いたスマートフォンで教科書を読む**ため、GitHub Pagesで一般公開します。ログインは不要です。PCからも同じ内容を読み、任意でChromeのWebアプリとして利用できます。Google Classroomには授業で使う版・単元のURLを案内します。PCでの演習や画像素材の利用、オフライン閲覧のため、従来の教材ZIPの配布も続けます。
+学生が**授業中にPCの横に置いたスマートフォンで教科書を読む**ため、GitHub ProのprivateリポジトリからGitHub Pagesで一般公開します。ログインは不要です。PCからも同じ内容を読み、任意でChromeのWebアプリとして利用できます。Google Classroomには授業で使う版・単元のURLを案内します。PCでの演習や画像素材の利用、オフライン閲覧のため、学校Drive・Classroomでの教材ZIPの配布も続けます。
 
-Web版は、正式公開されたGitHub Releasesの教材ZIPから生成します。翻訳を含む教材本文はそのZIPを原本とし、Web用の入口・版表示だけを加えます。日本語本文や対訳カタログをWeb用に二重管理しません。`main`へのpushやPRでは公開せず、正式な手動リリースの成功後にWeb版も更新します。
+Web版は、privateリポジトリの正式なGitHub Releasesに保存した教材ZIPから生成します。翻訳を含む教材本文はそのZIPを原本とし、Web用の入口・版表示だけを加えます。日本語本文や対訳カタログをWeb用に二重管理しません。`main`へのpushやPRでは公開せず、正式な手動リリースの成功後にWeb版も更新します。
 
 - サイトの入口は最新版と過去の公開版を、Releaseの公開日時が新しい順に案内します。同日公開の版も区別します。授業では `versions/<教材の版>/docs/<単元>/index.html` の**版が固定されたURL**を使います。各ページの「教材の版」で、PCの教材ZIPと同じ版か確認します。
-- 「公開している版」では、各版のWeb教科書に加え、同じReleaseの教材ZIPを直接ダウンロードできます。「リリースノート」を開くと、そのReleaseの「学生向けの補足」を表示します。補足はWeb生成時にRelease本文から取得し、段落と改行を保った文章として表示します（MarkdownやHTMLの装飾は解釈しません）。補足がない版には、その旨を表示します。詳しい変更履歴へのリンクも同じReleaseを指します。Releaseの補足を編集したあとは、Web textbooksワークフローを手動で再実行するとWeb側にも反映されます。
-- Webで公開するのは、完成プロジェクトへ案内しない現行方針に対応した版です。`config/web-publication.json` の `first_release` は `materials-2026.10.06-19cf0f9441f9` とし、それ以降の正式公開版を保持します（2026-12-02時点で6版）。それより前の14版は、本文の案内や実習手順が当時の方針に基づくためWeb公開対象に含めません。原本Release ZIPは変更せず、旧版の本文変換や方針の例外も設けません。Draft・prereleaseは対象外です。
+- 「公開している版」では、各版のWeb教科書を開けます。「リリースノート」を開くと、そのReleaseの「学生向けの補足」を表示します。補足はWeb生成時にRelease本文から取得し、段落と改行を保った文章として表示します（MarkdownやHTMLの装飾は解釈しません）。補足がない版には、その旨を表示します。Webサイトには教材ZIPのダウンロードとGitHubの詳しい変更履歴へのリンクを設けません。Releaseの補足を編集したあとは、Web textbooksワークフローを手動で再実行するとWeb側にも反映されます。
+- Webで公開するのは、完成プロジェクトへ案内しない現行方針に対応した版です。`config/web-publication.json` の `first_release` は `materials-2026.10.06-19cf0f9441f9` とし、それ以降の正式公開版を保持します（2026-12-03時点で7版）。それより前の14版は、本文の案内や実習手順が当時の方針に基づくためWeb公開対象に含めません。原本Release ZIPは変更せず、旧版の本文変換や方針の例外も設けません。Draft・prereleaseは対象外です。
 - 保持する版を自動削除しません。公開サイトが同設定の800 MBを超えると、配信前に処理を止めます。容量不足を理由に開始版を無断で進めず、授業で使っているURLを確認してから対応を決めます。
-- 版の入口では、その版に実在する言語を自称のselectで選び、1言語分の単元と共通資料を表示します。`#language-en` などの直リンク、再読み込み、戻る・進むに選択を合わせます。JavaScriptを使えないときや初期化できないときは、言語リンクと全言語の一覧から開けます。
-- Web公開物は学生用の教科書・共通資料・復習教材と、それに必要な画像・CSS・JavaScript・フォントです。教員用資料、正答PDF、Androidプロジェクト、アプリのZIPは含めません。Pagesの対象外にしても、公開リポジトリ内のファイルへのアクセスは制限されません。
+- 版の入口には、日本語の単元と共通資料・復習を表示します。入口での言語選択は設けず、教科書を開いてから本文冒頭の言語切替で読む言語を選びます。翻訳済みの教科書と、言語間の同じページ・STEPへの移動は維持します。
+- Web公開物は学生用の教科書・共通資料・復習教材と、それに必要な画像・CSS・JavaScript・フォントです。教員用資料、正答PDF、Androidプロジェクト、アプリのZIPは含めません。リポジトリがprivateでも、Pagesへ配信したファイルは一般公開されます。
 - PCでアプリとして使う場合は、Chromeでサイトの入口を開き、メニューの「キャスト、保存、共有」→「ページをアプリとしてインストール」を選びます。インストールは任意です。教材を専用ウィンドウで開き、Android Studioと並べて利用できます。
 - 初期版はオンライン閲覧とします。アプリとしてのインストールだけではオフライン閲覧を保証しません。ステップのチェックは同じ端末・ブラウザ・教材の版の中で保存し、その版の言語間で共有します。PCとスマホの間では同期しません。
 
@@ -111,7 +111,7 @@ Web版は、正式公開されたGitHub Releasesの教材ZIPから生成しま�
 
 復習と本番の各設問では、解くために必要な変数の型・役割・初期状態を、その設問の冒頭に短く明記します。例えば「`edtName`は`EditText`（文字を入力する部品）です」のように対象を示し、その設問だけで条件が分かるようにします。型名そのものを問う場合や、正答となるメソッド名などは前提として示しません。ほかの設問の正答を明かしていないことも確認します。具体的な書き方は[出題手順](skills/prepare-exam-materials/references/authoring.md)にあります。
 
-初回のコース/トピック・学校Drive・教員用保存先・学校フッターの設定は、[安全な設定例](skills/prepare-exam-materials/assets/local-settings.example.json)を使って**Git外の教員用ローカル非公開領域**に保存します。本番PDF・正答・元データ・比較表もそこに置きます。このリポジトリの`teacher/`は非公開保存先ではありません。本番用紙はJIS B4縦・2段組、固定位置の学校フッター付きで、別マークシート用のため解答欄を設けません。
+初回のコース/トピック・学校Drive・教員用保存先・学校フッターの設定は、[安全な設定例](skills/prepare-exam-materials/assets/local-settings.example.json)を使って**Git外の教員用ローカル非公開領域**に保存します。本番PDF・正答・元データ・比較表もそこに置きます。リポジトリのprivate化後も、これらを`teacher/`やGitには保存しません。本番用紙はJIS B4縦・2段組、固定位置の学校フッター付きで、別マークシート用のため解答欄を設けません。
 
 学校指定Excelの記載説明（吹き出し・コメントを含む）と今回の用紙の回収方針を確認し、[フッターの確認手順](skills/prepare-exam-materials/references/printing.md)に沿って、PDFの全ページを照合します。
 
@@ -184,7 +184,7 @@ Python 3とGitを使います。Android SDK Command-Line Toolsの `apkanalyzer` 
 
 ### 完成プロジェクトのZIPを更新する（教員用）
 
-ZIPの再生成には、GitとPython 3、および **`git clone` で取得したリポジトリ** が必要です。GitHubの「Download ZIP」で取得したフォルダにはGit管理情報がないため、再生成には使えません。教材の閲覧と、同梱済みの完成プロジェクトZIPの利用は「Download ZIP」でも可能です。
+ZIPの再生成には、GitとPython 3、および **`git clone` で取得したリポジトリ** が必要です。取得には、このprivateリポジトリへのアクセス権を持つGitHubアカウントでの認証が必要です。GitHubの「Download ZIP」で取得したフォルダにはGit管理情報がないため、再生成には使えません。教材の閲覧と、同梱済みの完成プロジェクトZIPの利用は「Download ZIP」でも可能です。
 
 ```sh
 git clone https://github.com/LeoAndo/jec-26cm-android-programming-1.git
@@ -217,9 +217,9 @@ ZIPにはGitで管理しているプロジェクトのファイルを収録し�
 
 ### GitHub Actionsでパッケージ化・リリースする（教員用）
 
-**main更新時に自動準備し、学生向けの公開は手動で行います。** 学生からのフィードバックは随時mainへ反映し、授業前や修正がまとまったタイミングで公開します。
+**main更新時に自動準備し、教材の正式リリースとWeb公開は手動で開始します。** 学生からのフィードバックは随時mainへ反映し、授業前や修正がまとまったタイミングで公開します。GitHub Releasesへの保存とPagesへの配信はActionsが行います。学生用ZIPの学校Drive・Classroomへの配布は、その後に別途行います。
 
-| 操作 | 自動で行う処理 | 学生向け公開 |
+| 操作 | 自動で行う処理 | Web教科書の公開 |
 | --- | --- | --- |
 | mainへのpush・PRマージ | テスト、完成版ZIPの再生成、教材ZIP生成、HTMLの相対リンク確認、リリースノート生成。未翻訳はSummaryに表示 | しない |
 | main向けのPR | テスト、教材ZIP生成、相対リンク確認。未翻訳はSummaryに表示 | しない |
@@ -244,7 +244,7 @@ ZIPにはGitで管理しているプロジェクトのファイルを収録し�
 3. **Actions → Student materials → Run workflow** を開きます。ブランチに **main** を選び、**publish** にチェックを入れます。**allow_untranslated** はオフのままにします。
 4. **student_notes** に学生向けの案内を日本語で入力します。例：`HelloAndroid STEP 4の説明を修正。すでに完成している人はやり直し不要。`
 5. **Run workflow** を押します。配布対象の言語に未翻訳があると公開前に失敗し、Summaryに言語・ページ別の件数が出ます。差分翻訳を反映してから新しく実行してください。成功すると、Releasesに教材ZIP・チェックサム・リリースノートが掲載されます。
-6. 公開された個別リリースURLを授業で案内します。ここで`docs/`を触るPRのマージを再開します。
+6. Releaseの教材ZIPを学校Driveのmaterialsフォルダへ保存し、Classroomの「テキスト」で配布します。Web版の配信成功を確認し、授業で使う版・単元のPages URLもClassroomで案内します。GitHub ReleasesのURLは学生へ案内しません。ここで`docs/`を触るPRのマージを再開します。
 
 授業を進められない不具合などの緊急修正に限り、**publish** と **allow_untranslated** の両方にチェックを入れて公開できます。未翻訳の文は日本語で表示され、公開ゲートを解除したことと未翻訳の合計・言語別・ページ別の件数がリリースノートに残ります。HTMLや対訳カタログの不正、ZIPの破損、mainの更新は解除できません。`student_notes` には学生への影響と、日本語表示が残ることを補足してください。公開後は残った差分を翻訳PRで反映し、次の通常公開に備えます。
 
@@ -254,7 +254,7 @@ ZIPにはGitで管理しているプロジェクトのファイルを収録し�
 
 #### Web版の初回設定と公開
 
-GitHubの **Settings → Pages → Build and deployment → Source** で **GitHub Actions** を選びます。環境 `github-pages` の配信元は `main` に限定します。独自ドメインは初期設定では使いません。設定・マージ後、**Actions → Web textbooks → Run workflow** で `main` を選んで実行すると、公開済み教材から初回のWeb版を配信できます。成功したrunの `github-pages` 環境に表示されるURLを開いて確認します。
+GitHub Proを利用し、リポジトリはprivate、Pagesは一般公開で運用します。GitHubの **Settings → Pages → Build and deployment → Source** で **GitHub Actions** を選びます。環境 `github-pages` の配信元は `main` に限定します。独自ドメインは初期設定では使いません。設定・マージ後、**Actions → Web textbooks → Run workflow** で `main` を選んで実行すると、正式リリース済みの教材から初回のWeb版を配信できます。成功したrunの `github-pages` 環境に表示されるURLを、GitHubへログインしていない状態でも開けることを確認します。
 
 以後は **Student materials** の正式な手動公開が成功すると、同じWeb配信処理を呼び出します。通常のpush、PR、`publish`がオフの実行ではWeb公開しません。Web版の配信だけが失敗した場合、教材のReleaseと前回成功したWeb版は残ります。原因を解消して **Web textbooks** を手動実行します。教材Releaseを作り直す必要はありません。
 
@@ -308,7 +308,7 @@ python3 scripts/package-student-materials.py
 
 フォントとライセンスは `docs/assets/fonts/` に同梱し、共有CSSの `docs/assets/textbook.css` から相対パスで読み込みます。学生用ZIPでもCDNや端末へのフォントインストールは不要です。中国語（簡体字・香港繁体字）・ミャンマー語・モンゴル語には既存の言語別書体を保ち、翻訳ページ内の日本語にはNoto Sans JPを使います。
 
-Web公開トップと版の入口も、このA01の書体・主要色・本文幅を使います。入口用CSSは `scripts/web-assets/site.css` に置き、Noto Sans JP・Roboto Monoと各ライセンスを生成時に `assets/fonts/` へ1組コピーします。白地、青 `#2458b8`、本文色 `#243247`、罫線 `#dce3eb`、本文18px・行高1.85・最大幅744px（内側の余白を含む）が基準です。PCでは左右28px、スマホでは20pxの余白を取り、単元は番号順の1列で折り返します。言語選択用の `entrance.js` は版の入口だけに読み込み、原本の教科書本文・言語切替・進捗処理は変更しません。
+Web公開トップと版の入口も、このA01の書体・主要色・本文幅を使います。入口用CSSは `scripts/web-assets/site.css` に置き、Noto Sans JP・Roboto Monoと各ライセンスを生成時に `assets/fonts/` へ1組コピーします。白地、青 `#2458b8`、本文色 `#243247`、罫線 `#dce3eb`、本文18px・行高1.85・最大幅744px（内側の余白を含む）が基準です。PCでは左右28px、スマホでは20pxの余白を取り、単元は番号順の1列で折り返します。入口はJavaScriptを使わずに単元を選べる構成とし、原本の教科書本文・言語切替・進捗処理は変更しません。
 
 デザインの決定・編集とコードへの反映はLeo Ando一人で行います。反映には [教科書のデザイン反映スキル](skills/reflect-textbook-design/SKILL.md) を使います。エージェント固有の登録は必須ではなく、依頼でこのファイルを指定できます。
 
