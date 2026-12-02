@@ -131,8 +131,10 @@ class WebTextbooksTest(unittest.TestCase):
         self.assertIn(f'data-progress-key="web:{self.old}:jec-one-v1"', en)
         self.assertIn(f'data-progress-key="web:{self.new}:jec-one-v1"', (new / "docs/one/index.html").read_text())
         entrance = (old / "index.html").read_text()
-        self.assertIn('lang="en">English</h2>', entrance)
-        self.assertIn('href="docs/en/one/index.html"', entrance)
+        self.assertIn('href="docs/one/index.html"', entrance)
+        self.assertNotIn('href="docs/en/one/index.html"', entrance)
+        self.assertIn('<nav class="language-nav">', ja)
+        self.assertIn('<nav class="language-nav">', en)
         self.assertNotIn("日本語A01", entrance)
         root = (self.output / "index.html").read_text()
         self.assertIn(f'href="versions/{self.new}/index.html"', root)
@@ -159,7 +161,7 @@ class WebTextbooksTest(unittest.TestCase):
             with self.subTest(version=entry["version"]):
                 row = next(row for row in rows if f'versions/{entry["version"]}/index.html' in row["links"])
                 self.assertEqual([
-                    f'versions/{entry["version"]}/index.html', entry["download_url"], entry["release_url"],
+                    f'versions/{entry["version"]}/index.html',
                 ], row["links"])
                 self.assertIn(entry["student_notes"], "".join(row["text"]))
                 for other in entries:
@@ -170,7 +172,7 @@ class WebTextbooksTest(unittest.TestCase):
                 self.assertNotIn("open", details[0])
                 self.assertEqual(1, sum(tag == "summary" for tag, _ in row["tags"]))
 
-    def test_empty_notes_show_a_message_and_the_matching_release_link(self):
+    def test_empty_notes_show_a_message_without_private_release_links(self):
         for notes in ("", " \n\t "):
             with self.subTest(notes=notes):
                 entry = self.release()
@@ -178,7 +180,7 @@ class WebTextbooksTest(unittest.TestCase):
                 self.build([entry])
                 row, = ReleaseList((self.output / "index.html").read_text()).rows
                 self.assertIn("この版には学生向けの補足はありません。", "".join(row["text"]))
-                self.assertIn(entry["release_url"], row["links"])
+                self.assertEqual([f'versions/{entry["version"]}/index.html'], row["links"])
 
     def test_notes_preserve_paragraphs_and_line_breaks_without_interpreting_html(self):
         entry = self.release()
@@ -289,6 +291,7 @@ class WebTextbooksTest(unittest.TestCase):
         self.build([self.release()])
         book = (self.output / f"versions/{self.old}/docs/one/index.html").read_text()
         self.assertNotIn("entrance.js", book)
+        self.assertFalse((self.output / "assets/entrance.js").exists())
         self.assertEqual((self.output / "manifest.webmanifest").read_bytes(), (self.assets / "manifest.webmanifest").read_bytes())
         for name in web.FONTS:
             self.assertEqual((self.output / "assets/fonts" / name).read_bytes(), (self.fonts / name).read_bytes())
