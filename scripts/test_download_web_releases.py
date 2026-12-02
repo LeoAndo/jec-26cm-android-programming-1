@@ -19,9 +19,14 @@ ASSET = "android1-student-materials-2026-11-25.zip"
 
 
 def release(tag=FIRST, published="2026-11-25T07:00:00Z", **changes):
+    asset = "android1-student-materials-" + tag[10:20].replace(".", "-") + ".zip"
+    base = "https://github.com/owner/repo/releases"
     result = {
         "tag_name": tag, "published_at": published, "draft": False, "prerelease": False,
-        "assets": [{"name": ASSET, "id": 10}, {"name": "SHA256SUMS.txt", "id": 11}],
+        "html_url": f"{base}/tag/{tag}",
+        "body": "## 学生向けの補足\n\n説明を修正しました。\nやり直しは不要です。\n\n## 変更履歴\n\nPR一覧",
+        "assets": [{"name": asset, "id": 10, "browser_download_url": f"{base}/download/{tag}/{asset}"},
+                   {"name": "SHA256SUMS.txt", "id": 11}],
     }
     result.update(changes)
     return result
@@ -102,6 +107,45 @@ class DownloadWebReleasesTest(unittest.TestCase):
             with self.subTest(checksums=checksums), self.assertRaisesRegex(ValueError, "一意"):
                 web.archive_checksum(checksums, ASSET)
 
+    def test_student_notes_preserve_paragraphs_and_html_and_stop_at_next_section(self):
+        notes = 'A07の説明を修正しました。\nやり直しは不要です。\n\n### 詳細\n<script>alert("x")</script> & <code>'
+        for following in ("## 変更履歴", "# その他", "##"):
+            with self.subTest(following=following):
+                body = f"# 教材\n\n## ダウンロード\n案内\n\n## 学生向けの補足\n\n{notes}\n\n{following}\nPR一覧"
+                self.assertEqual(notes, web.student_notes(body))
+
+    def test_missing_or_empty_student_notes_are_empty(self):
+        for body in (None, "", "## 変更履歴\nPR一覧", "## 学生向けの補足\n\n## 変更履歴\nPR一覧"):
+            with self.subTest(body=body):
+                self.assertEqual("", web.student_notes(body))
+        item = release()
+        del item["body"]
+        self.assertEqual("", web.release_metadata("owner/repo", item, item["assets"][0])["student_notes"])
+
+    def test_student_notes_keep_fenced_headings_and_accept_last_section(self):
+        for fence in ("```", "~~~~"):
+            with self.subTest(fence=fence):
+                before = f"{fence}\n## 学生向けの補足\nこの見出しはコード内\n{fence}\n"
+                notes = f"補足です。\n{fence}text\n## 変更履歴\n# コード内の見出し\n{fence}\n続きです。"
+                body = before + f"\n## 学生向けの補足 ##\r\n\r\n{notes}\n"
+                self.assertEqual(notes, web.student_notes(body))
+
+    def test_release_links_must_target_selected_repository_tag_and_archive(self):
+        for field, value in (
+            ("html_url", None),
+            ("html_url", "https://github.com/owner/repo/releases/latest"),
+            ("html_url", f"https://github.com/owner/other/releases/tag/{FIRST}"),
+            ("browser_download_url", f"https://github.com/owner/repo/releases/download/{SECOND}/{ASSET}"),
+            ("browser_download_url", f"https://github.com/owner/repo/releases/download/{FIRST}/other.zip"),
+            ("browser_download_url", f"https://example.com/owner/repo/releases/download/{FIRST}/{ASSET}"),
+        ):
+            with self.subTest(field=field, value=value):
+                item = release()
+                target = item if field == "html_url" else item["assets"][0]
+                target[field] = value
+                with self.assertRaisesRegex(ValueError, "URLが版と一致"):
+                    web.release_metadata("owner/repo", item, item["assets"][0])
+
     def test_download_manifest_uses_relative_paths_and_verified_hash(self):
         content = b"test archive"
         digest = hashlib.sha256(content).hexdigest()
@@ -119,9 +163,32 @@ class DownloadWebReleasesTest(unittest.TestCase):
             self.assertEqual(digest, entry["sha256"])
             self.assertEqual(ASSET, entry["asset"])
             self.assertEqual(release()["published_at"], entry["published_at"])
+            self.assertEqual(release()["html_url"], entry["release_url"])
+            self.assertEqual(release()["assets"][0]["browser_download_url"], entry["download_url"])
+            self.assertEqual("説明を修正しました。\nやり直しは不要です。", entry["student_notes"])
             self.assertEqual(content, (output / entry["archive"]).read_bytes())
             self.assertFalse(Path(entry["archive"]).is_absolute())
             self.assertEqual(manifest, json.loads((output / "index.json").read_text()))
+
+    def test_same_day_releases_keep_their_own_downloads_and_notes(self):
+        newer = "materials-2026.11.25-222222222222"
+        items = [release(body="## 学生向けの補足\n以前の版の補足\n## 変更履歴\n古いPR"),
+                 release(newer, "2026-11-25T08:00:00Z", body="## 学生向けの補足\n新しい版の補足\n## 変更履歴\n新しいPR")]
+        content = b"test archive"
+        digest = hashlib.sha256(content).hexdigest()
+        replies = [json.dumps([items]), json.dumps(items[-1]), *[f"{digest}  {ASSET}\n"] * 2]
+
+        def fake_run(command, **kwargs):
+            kwargs["stdout"].write(content)
+
+        with tempfile.TemporaryDirectory() as temporary, patch.object(web, "gh", side_effect=replies), patch.object(web.subprocess, "run", side_effect=fake_run):
+            manifest = web.download("owner/repo", {"first_release": FIRST}, Path(temporary))
+        entries = manifest["releases"]
+        self.assertEqual([FIRST, newer], [entry["version"] for entry in entries])
+        self.assertEqual(["以前の版の補足", "新しい版の補足"], [entry["student_notes"] for entry in entries])
+        self.assertEqual([item["html_url"] for item in items], [entry["release_url"] for entry in entries])
+        self.assertEqual([item["assets"][0]["browser_download_url"] for item in items], [entry["download_url"] for entry in entries])
+        self.assertNotEqual(entries[0]["download_url"], entries[1]["download_url"])
 
     def test_corrupted_download_does_not_write_manifest(self):
         replies = [json.dumps([[release()]]), json.dumps(release()), f"{'a' * 64}  {ASSET}\n"]

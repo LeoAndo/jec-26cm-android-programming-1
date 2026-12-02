@@ -53,7 +53,7 @@
 .web-portal ul, .web-portal ol { padding-left: 24px; }
 .web-portal li { margin-block: 8px; }
 .web-portal li a { display: inline-block; padding-block: 6px; }
-.web-portal code, .web-edition b, .web-versions a, .web-unit-number {
+.web-portal code, .web-edition b, .web-version, .web-unit-number {
   font-family: "Roboto Mono", "Noto Sans JP", monospace;
 }
 .web-edition { font-size: 14px; color: var(--web-muted); }
@@ -68,8 +68,11 @@
   font-weight: 600;
 }
 .web-portal .web-versions { list-style: none; margin: 0 0 32px; padding: 0; }
-.web-versions li { padding: 12px 0; margin: 0; border-bottom: 1px solid var(--web-line); }
-.web-versions a { font-size: 16px; }
+.web-versions li { padding: 20px 0; margin: 0; border-bottom: 1px solid var(--web-line); }
+.web-version { font-size: 16px; }
+.web-release-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; margin-bottom: 12px; }
+.web-release-heading a { min-width: 0; }
+.web-latest { color: var(--web-blue); background: #edf3ff; border-radius: 4px; padding: 1px 8px; font-size: 13px; font-weight: 700; }
 .web-language { border-top: 1px solid var(--web-line); margin-top: 32px; padding-top: 32px; }
 .web-languages { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 24px; }
 .web-languages a { padding: 6px 12px; border: 1px solid var(--web-line); border-radius: 4px; }
@@ -95,6 +98,33 @@
 .web-portal summary { cursor: pointer; font-weight: 650; }
 .web-portal details[open] > summary { margin-bottom: 16px; }
 .web-portal details p:last-child { margin-bottom: 0; }
+.web-portal .web-release-notes { display: inline; padding: 0; border: 0; margin: 0; }
+.web-portal .web-release-action, .web-release-notes summary {
+  display: inline-block;
+  vertical-align: top;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #b8c9e3;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--web-blue);
+  font-size: 14px;
+  line-height: 26px;
+  font-weight: 650;
+  text-decoration: none;
+  margin: 0 4px 8px 0;
+}
+.web-release-notes summary { list-style: none; }
+.web-release-notes summary::-webkit-details-marker { display: none; }
+.web-release-notes summary::before { content: "＋"; margin-right: 6px; }
+.web-release-notes[open] summary::before { content: "−"; }
+.web-portal .web-release-notes[open] > summary { margin-bottom: 8px; }
+.web-portal .web-release-action:hover, .web-release-notes summary:hover { background: #edf3ff; }
+.web-download-format { font-size: 11px; margin-left: 6px; color: var(--web-muted); }
+.web-release-note-body { padding: 20px; margin-top: 8px; background: #f5f8fc; border-left: 3px solid #b8c9e3; border-radius: 0 6px 6px 0; font-size: 16px; }
+.web-release-note-body h3 { margin: 0 0 12px; font-size: 16px; }
+.web-release-note-body p { white-space: pre-line; }
+.web-release-note-body a { font-size: 14px; }
 .web-portal [lang="zh-Hans"] { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", sans-serif; }
 .web-portal [lang="zh-Hant-HK"] { font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "PingFang TC", sans-serif; }
 .web-portal [lang="my"] { font-family: "Myanmar Sangam MN", "Myanmar MN", sans-serif; }
@@ -116,7 +146,8 @@
   .web-portal h1 { font-size: 28px; }
   .web-portal h2 { font-size: 25px; }
   .web-portal details { padding: 12px; }
-  .web-versions a { font-size: 14px; }
+  .web-version { font-size: 14px; }
+  .web-release-note-body { padding: 16px; }
   .web-version-banner { padding-inline: 16px; }
 }
 @media print {

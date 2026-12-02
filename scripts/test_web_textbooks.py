@@ -1,6 +1,7 @@
 """公開版の保持、配布範囲、ZIPの整合性と失敗時の振る舞いを確認する。"""
 
 import hashlib
+from html.parser import HTMLParser
 import importlib.util
 import json
 from pathlib import Path
@@ -15,6 +16,39 @@ SCRIPT = Path(__file__).resolve().parent / "build-web-textbooks.py"
 spec = importlib.util.spec_from_file_location("web_textbooks", SCRIPT)
 web = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(web)
+
+
+class ReleaseList(HTMLParser):
+    """生成した入口から、各版のリンクと表示内容を読む。"""
+
+    def __init__(self, source):
+        super().__init__()
+        self.rows = []
+        self.in_versions = False
+        self.row = None
+        self.feed(source)
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "ul" and attrs.get("class") == "web-versions":
+            self.in_versions = True
+        if tag == "li" and self.in_versions:
+            self.row = {"links": [], "tags": [], "text": []}
+            self.rows.append(self.row)
+        if self.row is not None:
+            self.row["tags"].append((tag, attrs))
+            if tag == "a":
+                self.row["links"].append(attrs["href"])
+
+    def handle_data(self, data):
+        if self.row is not None:
+            self.row["text"].append(data)
+
+    def handle_endtag(self, tag):
+        if tag == "li":
+            self.row = None
+        if tag == "ul":
+            self.in_versions = False
 
 
 class WebTextbooksTest(unittest.TestCase):
@@ -64,7 +98,14 @@ class WebTextbooksTest(unittest.TestCase):
                 zipped.writestr(prefix + name, data)
             for name, data in extra or []:
                 zipped.writestr(name if isinstance(name, ZipInfo) else prefix + name, data)
-        return {"version": version, "archive": path.name, "asset": asset, "published_at": published_at or f"{year}-{month}-{day}T00:00:00Z", "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
+        return {
+            "version": version, "archive": path.name, "asset": asset,
+            "published_at": published_at or f"{year}-{month}-{day}T00:00:00Z",
+            "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+            "release_url": f"https://github.com/owner/repo/releases/tag/{version}",
+            "download_url": f"https://github.com/owner/repo/releases/download/{version}/{asset}",
+            "student_notes": "",
+        }
 
     @staticmethod
     def document(language, css, js, body):
@@ -104,6 +145,75 @@ class WebTextbooksTest(unittest.TestCase):
         self.assertFalse(any("/teacher/" in path or "/samples/" in path or path.endswith((".pdf", ".zip")) for path in relative_paths))
         self.assertIn(f"versions/{self.old}/docs/one/downloads/title.png", relative_paths)
         self.assertIn(f"versions/{self.old}/docs/assets/fonts/OFL.txt", relative_paths)
+
+    def test_each_release_keeps_its_own_links_and_notes_even_on_the_same_day(self):
+        same_day = "materials-2026.12.02-" + "c" * 12
+        entries = [self.release(), self.release(self.new), self.release(same_day)]
+        for index, entry in enumerate(entries):
+            entry["student_notes"] = f"この版だけの補足 {index}。"
+        self.assertEqual(entries[1]["asset"], entries[2]["asset"])
+        self.build(entries)
+        rows = ReleaseList((self.output / "index.html").read_text()).rows
+        self.assertEqual(3, len(rows))
+        for entry in entries:
+            with self.subTest(version=entry["version"]):
+                row = next(row for row in rows if f'versions/{entry["version"]}/index.html' in row["links"])
+                self.assertEqual([
+                    f'versions/{entry["version"]}/index.html', entry["download_url"], entry["release_url"],
+                ], row["links"])
+                self.assertIn(entry["student_notes"], "".join(row["text"]))
+                for other in entries:
+                    if other is not entry:
+                        self.assertNotIn(other["student_notes"], "".join(row["text"]))
+                details = [attrs for tag, attrs in row["tags"] if tag == "details"]
+                self.assertEqual(1, len(details))
+                self.assertNotIn("open", details[0])
+                self.assertEqual(1, sum(tag == "summary" for tag, _ in row["tags"]))
+
+    def test_empty_notes_show_a_message_and_the_matching_release_link(self):
+        for notes in ("", " \n\t "):
+            with self.subTest(notes=notes):
+                entry = self.release()
+                entry["student_notes"] = notes
+                self.build([entry])
+                row, = ReleaseList((self.output / "index.html").read_text()).rows
+                self.assertIn("この版には学生向けの補足はありません。", "".join(row["text"]))
+                self.assertIn(entry["release_url"], row["links"])
+
+    def test_notes_preserve_paragraphs_and_line_breaks_without_interpreting_html(self):
+        entry = self.release()
+        entry["student_notes"] = '1段落目です。\n同じ段落の続き。\n\n<script>alert("bad")</script>\n<img src=x onerror=alert(1)> & 補足'
+        self.build([entry])
+        root = (self.output / "index.html").read_text()
+        self.assertIn('<p>1段落目です。\n同じ段落の続き。</p>', root)
+        self.assertIn('<p>&lt;script&gt;alert(&quot;bad&quot;)&lt;/script&gt;\n&lt;img src=x onerror=alert(1)&gt; &amp; 補足</p>', root)
+        row, = ReleaseList(root).rows
+        self.assertFalse(any(tag in {"script", "img"} for tag, _ in row["tags"]))
+        self.assertIn('<script>alert("bad")</script>', "".join(row["text"]))
+
+    def test_invalid_release_links_or_notes_leave_previous_publication_intact(self):
+        entry = self.release()
+        self.build([entry])
+        before = (self.output / "index.html").read_bytes()
+        invalid = [
+            ("release_url", entry["release_url"].replace(self.old, self.new)),
+            ("release_url", "javascript:alert(1)"),
+            ("release_url", entry["release_url"].replace("github.com", "github.com.example.test")),
+            ("release_url", None),
+            ("download_url", entry["download_url"].replace(self.old, self.new)),
+            ("download_url", entry["download_url"].replace("owner/repo", "other/repo")),
+            ("download_url", entry["download_url"].replace(entry["asset"], "source.zip")),
+            ("download_url", "javascript:alert(1)"),
+            ("student_notes", None),
+        ]
+        for field, value in invalid:
+            with self.subTest(field=field, value=value), self.assertRaises(ValueError):
+                self.build([{**entry, field: value}])
+            self.assertEqual(before, (self.output / "index.html").read_bytes())
+        for field in ("release_url", "download_url", "student_notes"):
+            with self.subTest(missing=field), self.assertRaises(ValueError):
+                self.build([{key: value for key, value in entry.items() if key != field}])
+            self.assertEqual(before, (self.output / "index.html").read_bytes())
 
     def test_checksum_and_version_metadata_must_match(self):
         entry = self.release()
@@ -171,6 +281,7 @@ class WebTextbooksTest(unittest.TestCase):
             self.build([entry])
         entry = self.release()
         entry["asset"] = "android1-student-materials.zip"
+        entry["download_url"] = f'https://github.com/owner/repo/releases/download/{self.old}/{entry["asset"]}'
         with self.assertRaisesRegex(ValueError, "asset"):
             self.build([entry])
 

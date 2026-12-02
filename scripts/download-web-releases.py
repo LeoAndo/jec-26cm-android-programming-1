@@ -67,6 +67,47 @@ def archive_checksum(text, name):
     return checksums[0]
 
 
+def student_notes(body):
+    """Release本文から補足だけを取り出し、段落やコード内の見出しを保つ。"""
+    if not isinstance(body, str):
+        return ""
+    lines, active, fence = [], False, None
+    for line in body.splitlines():
+        if fence:
+            if re.fullmatch(rf" {{0,3}}{re.escape(fence[0])}{{{len(fence)},}}[ \t]*", line):
+                fence = None
+        else:
+            opening = re.match(r" {0,3}(`{3,}|~{3,})(.*)$", line)
+            if opening:
+                fence = opening[1]
+            else:
+                heading = re.fullmatch(r" {0,3}(#{1,2})(?:[ \t]+(.*?))?[ \t]*", line)
+                if heading:
+                    if active:
+                        break
+                    title = re.sub(r"[ \t]+#+[ \t]*$", "", heading[2] or "")
+                    active = heading[1] == "##" and title == "学生向けの補足"
+                    continue
+        if active:
+            lines.append(line)
+    return "\n".join(lines).strip()
+
+
+def release_metadata(repo, release, archive):
+    """一覧に載せるURLを、取得した版と教材ZIPに限定する。"""
+    version = release["tag_name"]
+    base = f"https://github.com/{repo}/releases"
+    links = {
+        "release_url": (release.get("html_url"), f"{base}/tag/{version}"),
+        "download_url": (archive.get("browser_download_url"), f"{base}/download/{version}/{archive['name']}"),
+    }
+    for value, expected in links.values():
+        if value != expected:
+            raise ValueError(f"リリースまたは教材ZIPのURLが版と一致しません：{version}")
+    return {**{key: value for key, (value, _) in links.items()},
+            "student_notes": student_notes(release.get("body"))}
+
+
 def download(repo, config, output):
     if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repo):
         raise ValueError("--repo に owner/repository を指定してください。")
@@ -78,6 +119,7 @@ def download(repo, config, output):
     entries = []
     for release in selected:
         archive, checksum = release_assets(release)
+        metadata = release_metadata(repo, release, archive)
         checksum_text = gh("api", f"repos/{repo}/releases/assets/{checksum['id']}",
                            "-H", "Accept: application/octet-stream")
         expected = archive_checksum(checksum_text, archive["name"])
@@ -97,6 +139,7 @@ def download(repo, config, output):
             "version": release["tag_name"], "archive": relative.as_posix(),
             "asset": archive["name"], "sha256": expected,
             "published_at": release["published_at"],
+            **metadata,
         })
     manifest = {"latest": latest, "releases": entries}
     (output / "index.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
