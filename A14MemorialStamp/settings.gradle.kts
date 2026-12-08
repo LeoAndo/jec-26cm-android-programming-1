@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "A12MemorialStamp"
+rootProject.name = "A14MemorialStamp"
 include(":app")

@@ -1,4 +1,4 @@
-package jp.ac.jec.a12memorialstamp;
+package jp.ac.jec.a14memorialstamp;
 
 import android.os.Bundle;
 import android.view.View;
