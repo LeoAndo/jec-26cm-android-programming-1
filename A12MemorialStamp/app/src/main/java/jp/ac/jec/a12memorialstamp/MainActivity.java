@@ -37,7 +37,6 @@ public class MainActivity extends AppCompatActivity {
                 findViewById(R.id.stamp_print_2),
                 findViewById(R.id.stamp_print_3)
         };
-        var txtProgress = (TextView) findViewById(R.id.txt_progress);
         var txtStatus = (TextView) findViewById(R.id.txt_status);
         var btnStamp = (Button) findViewById(R.id.btn_stamp);
 
@@ -46,7 +45,6 @@ public class MainActivity extends AppCompatActivity {
                 getString(R.string.takadanobaba_name),
                 getString(R.string.mejiro_name)
         };
-        txtProgress.setText(getString(R.string.card_progress, stampCount, stations.length));
         btnStamp.setText(getString(R.string.press_at_station, stations[0]));
 
         btnStamp.setOnClickListener(v -> {
@@ -58,15 +56,16 @@ public class MainActivity extends AppCompatActivity {
                 }
                 stampCount = 0;
                 txtStatus.setText(R.string.status_empty);
+                txtStatus.setTextColor(getColor(R.color.station_muted));
             } else {
                 guides[stampCount].setVisibility(View.INVISIBLE);
                 prints[stampCount].setVisibility(View.VISIBLE);
                 prints[stampCount].startAnimation(AnimationUtils.loadAnimation(this, R.anim.stamp_press));
                 txtStatus.setText(getString(R.string.stamped_at_station, stations[stampCount]));
+                txtStatus.setTextColor(getColor(R.color.status_ink));
                 stampCount++;
             }
 
-            txtProgress.setText(getString(R.string.card_progress, stampCount, stations.length));
             if (stampCount == stations.length) {
                 txtStatus.setText(getString(R.string.status_complete, stations.length));
                 btnStamp.setText(R.string.restart_route);

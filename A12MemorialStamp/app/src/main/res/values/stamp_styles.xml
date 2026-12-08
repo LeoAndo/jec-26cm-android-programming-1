@@ -1,46 +1,70 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="StationSlot">
-        <item name="android:layout_width">0dp</item>
+    <style name="StationRow">
+        <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_weight">1</item>
-        <item name="android:gravity">center_horizontal</item>
-        <item name="android:orientation">vertical</item>
-        <item name="android:clipChildren">false</item>
+        <item name="android:layout_marginHorizontal">22dp</item>
+        <item name="android:minHeight">94dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
         <item name="android:screenReaderFocusable">true</item>
     </style>
+    <style name="TrackColumn">
+        <item name="android:layout_width">22dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:importantForAccessibility">noHideDescendants</item>
+    </style>
+    <style name="TrackLine">
+        <item name="android:layout_width">2dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_gravity">center_horizontal</item>
+    </style>
+    <style name="StationMarker">
+        <item name="android:layout_width">8dp</item>
+        <item name="android:layout_height">8dp</item>
+        <item name="android:layout_gravity">center</item>
+        <item name="android:background">@color/rail_line</item>
+    </style>
+    <style name="StationNames">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginStart">12dp</item>
+        <item name="android:layout_marginEnd">8dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginVertical">4dp</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+    <style name="StationLabel">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:textColor">@color/ticket_text</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="StationLatin">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:textColor">@color/ticket_secondary</item>
+        <item name="android:textSize">11sp</item>
+    </style>
     <style name="StampFrame">
-        <item name="android:layout_width">64dp</item>
-        <item name="android:layout_height">64dp</item>
+        <item name="android:layout_width">46dp</item>
+        <item name="android:layout_height">46dp</item>
         <item name="android:clipChildren">false</item>
     </style>
     <style name="StampGuide">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">match_parent</item>
-        <item name="android:gravity">center</item>
-        <item name="android:background">@drawable/stamp_guide_ring</item>
+        <item name="android:background">@drawable/stamp_empty_box</item>
         <item name="android:contentDescription">@string/status_empty</item>
-        <item name="android:textSize">18sp</item>
-        <item name="android:textColor">@color/station_muted</item>
-        <item name="android:textStyle">bold</item>
     </style>
     <style name="StampPrint">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">match_parent</item>
-        <item name="android:background">@drawable/stamp_ink_rings</item>
-        <item name="android:padding">8dp</item>
+        <item name="android:background">@drawable/stamp_ink_box</item>
+        <item name="android:padding">7dp</item>
         <item name="android:scaleType">fitCenter</item>
-        <item name="android:contentDescription">@string/status_stamped</item>
         <item name="android:visibility">invisible</item>
-    </style>
-    <style name="StationLabel">
-        <item name="android:layout_width">match_parent</item>
-        <item name="android:layout_height">wrap_content</item>
-        <item name="android:minHeight">24dp</item>
-        <item name="android:layout_marginTop">12dp</item>
-        <item name="android:gravity">center</item>
-        <item name="android:textColor">@color/station_ink</item>
-        <item name="android:textSize">14sp</item>
-        <item name="android:textStyle">bold</item>
     </style>
 </resources>
