@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="端末の言語に合わせて1つのTextViewに挨拶を表示する、Androidの文字列リソースの実習。">
+<title>A13 LocalizationSample — 挨拶を日本語と英語で表示しよう | Androidプログラミング1</title>
+<link rel="stylesheet" href="../assets/textbook.css"><script src="../assets/textbook.js" defer></script></head>
+<body class="textbook" data-progress-key="jec-android1-localizationsample-v1">
+<a class="skip" href="#main">本文へ移動</a>
+<header class="topbar"><span class="brand">JEC / Androidプログラミング1</span><a href="../dialog-sample/index.html">A12 DialogSample</a></header>
+<div class="shell"><aside class="sidebar"><div class="sidebar-inner"><p class="eyebrow">CONTENTS / 学習の順番</p>
+<nav aria-label="学習ステップ"><ol><li><a href="#step-0">00　完成画面を比べる</a></li>
+<li><a href="#step-1">01　プロジェクトを作る</a></li>
+<li><a href="#step-2">02　日本語の挨拶に名前を付ける</a></li>
+<li><a href="#step-3">03　英語の訳を用意する</a></li>
+<li><a href="#step-4">04　XMLから挨拶を表示する</a></li>
+<li><a href="#step-5">05　端末言語を切り替える</a></li>
+<li><a href="#step-6">06　同じTextViewをJavaから設定する</a></li>
+<li><a href="#step-7">07　文言を変えて確かめる</a></li></ol></nav>
+<div class="progress"><span data-progress-label>0 / 8 ステップ確認済み</span><progress value="0" max="8" aria-label="学習の進み具合"></progress></div>
+<div class="resources"><a href="#help">困ったとき</a><a href="../hello-android/index.html">A01：HelloAndroid</a><a href="../calc-game/index.html">A02：CalcGame</a><a href="../rock-paper-scissors-game/index.html">A03：RockPaperScissorsGame</a><a href="../webview-app/index.html">A04：WebViewApp</a><a href="../bomb-game/index.html">A05：BombGame</a><a href="../screen-transition-sample/index.html">A06：ScreenTransitionSample</a><a href="../bill-splitter/index.html">A07：BillSplitter</a><a href="../shared-preferences-sample/index.html">A08：SharedPreferencesSample</a><a href="../memo-app/index.html">A09：MemoApp</a><a href="../room-sample/index.html">A10：RoomSample</a><a href="../vocabulary-book/index.html">A11：VocabularyBook</a><a href="../dialog-sample/index.html">A12：DialogSample</a><span aria-current="page">A13：LocalizationSample</span><a href="../common/setup.html?from=localization-sample">共通：はじめの準備</a><a href="../common/emulator.html?from=localization-sample">共通：エミュレータ</a><a href="../common/auto-import.html?from=localization-sample">共通：Auto Import</a><a href="../common/apk.html?from=localization-sample">共通：APKの提出</a><a href="../common/dev-tips.html?from=localization-sample">共通：開発Tips</a><a href="../common/other-versions.html?from=localization-sample">共通：Android Studioのバージョン</a><a href="../common/help.html?from=localization-sample">共通：困ったとき</a></div>
+</div></aside><main id="main"><div class="hero"><span class="unit">13</span><p class="eyebrow">LOCALIZATION SAMPLE</p>
+<h1>挨拶を日本語と<br>英語で表示しよう</h1><p class="lede">同じアプリを開いても、端末の言語が変わると中央の挨拶が変わります。画面を1つ作り、言葉の切り替えをAndroidに任せてみましょう。</p>
+<div class="tags"><span>Java / XML</span><span>90分 × 1コマ目安</span></div></div>
+<section id="step-0" aria-labelledby="title-0">
+<p class="step-meta">STEP 00 · 目安 5分</p><h2 id="title-0">完成画面を比べる</h2>
+<p><strong>ローカライズ</strong>とは、使う人の言語や地域に合わせて表示を用意することです。今回は日本語と英語の挨拶を用意します。端末言語が違っても、文字を表示する部品（<code>TextView</code>）は1つです。</p>
+<div class="phones">
+<figure><a href="images/greeting-ja.png"><img src="images/greeting-ja.png" width="1080" height="2424" loading="lazy" alt="日本語に設定した端末の画面中央に「こんにちは、Android」と表示されている"></a><figcaption>日本語を選んだ端末。 <a href="images/greeting-ja.png">拡大して見る</a></figcaption></figure>
+<figure><a href="images/greeting-en.png"><img src="images/greeting-en.png" width="1080" height="2424" loading="lazy" alt="英語に設定した端末の同じ位置に「Hello, Android」と表示されている"></a><figcaption>英語を選んだ端末。 <a href="images/greeting-en.png">拡大して見る</a></figcaption></figure>
+</div>
+<div class="goal"><p class="box-title">今日のゴール</p><ol><li>日英の訳文を2つのファイルに書く。</li><li>XMLで名前を指定し、端末言語に応じた挨拶を表示する。</li><li>同じTextViewをJavaから設定して、同じ結果を得る。</li></ol></div>
+<div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-0"><span>2つの画面で変わるのは中央の挨拶だと確認した。</span></label></div>
+<div class="next"><a href="#step-1">次へ：プロジェクトを作る →</a></div></section>
+<section id="step-1" aria-labelledby="title-1">
+<p class="step-meta">STEP 01 · 目安 10分</p><h2 id="title-1">プロジェクトを作る</h2>
+<p>Android Studioで、自分の <code>Documents/Android1</code> に新しいプロジェクトを作ります。</p>
+<ol><li>起動画面で <strong>New Project</strong> をクリックします。すでにプロジェクトを開いている場合は <strong>File → New → New Project</strong> を選びます。</li><li><strong>Phone and Tablet → Empty Views Activity → Next</strong> と進みます。XMLで画面を作るため、名前に <strong>Views</strong> があるものを選びます。</li></ol>
+<figure><a href="../hello-android/images/empty-views-activity.png"><img src="../hello-android/images/empty-views-activity.png" width="1792" height="1350" loading="lazy" alt="テンプレート一覧でEmpty Views Activityを選んだ画面"></a><figcaption>選ぶテンプレートは Empty Views Activity。 <a href="../hello-android/images/empty-views-activity.png">拡大して見る</a></figcaption></figure>
+<table><thead><tr><th>項目</th><th>入力・選択する値</th></tr></thead><tbody>
+<tr><td>Name</td><td><code>A13LocalizationSample</code></td></tr>
+<tr><td>Package name</td><td><code>jp.ac.jec.a13localizationsample</code></td></tr>
+<tr><td>Save location</td><td><code>/Users/ユーザ名/Documents/Android1/A13LocalizationSample</code>（「ユーザ名」は自分のMacのもの）</td></tr>
+<tr><td>Language</td><td>Java</td></tr><tr><td>Minimum SDK</td><td>API 31（Android 12.0）</td></tr><tr><td>Build configuration language</td><td>Kotlin DSL（build.gradle.kts）</td></tr>
+</tbody></table>
+<ol start="3"><li><strong>Finish</strong> を押し、Gradleの同期が終わるまで待ちます。</li><li>Android Studio上部で <strong>app</strong> と <strong>jec_26cm_android1_Pixel 9a</strong> を選び、<strong>Run ▶</strong> を押します。最初はひな形の <strong>Hello World!</strong> が出ます。</li><li>左のファイル一覧を <strong>Project</strong> 表示にします。以下のファイルはすべて <code>app/src/main</code> の中にあります。</li></ol>
+<p>端末が見つからない場合は<a href="../common/emulator.html?from=localization-sample">共通資料のエミュレータの準備</a>を参照してください。</p>
+<div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-1"><span>指定の端末で、自分のプロジェクトを起動できた。</span></label></div>
+<div class="next"><a href="#step-2">次へ：日本語の挨拶に名前を付ける →</a></div></section>
+<section id="step-2" aria-labelledby="title-2">
+<p class="step-meta">STEP 02 · 目安 10分</p><h2 id="title-2">日本語の挨拶に名前を付ける</h2>
+<p>画面で使う文言には、Javaの変数と同じように名前を付けられます。ここでは挨拶を <code>hello_android</code> と名付けます。</p>
+<ol><li>Projectの <code>app/src/main/res/values/strings.xml</code> を開きます。<code>values</code> は、言語の指定がないときにも使える<strong>既定の値</strong>の場所です。</li>
+<li>ファイル全体を次の内容にします。<code>&lt;resources&gt;</code> の内側に、アプリ名と挨拶を1件ずつ書きます。</li></ol>
+<details open><summary>日本語・既定の <code>res/values/strings.xml</code></summary>
+<pre id="code-default"><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+&lt;resources xmlns:tools=&quot;http://schemas.android.com/tools&quot; tools:locale=&quot;ja&quot;&gt;
+    &lt;string name=&quot;app_name&quot; translatable=&quot;false&quot;&gt;A13LocalizationSample&lt;/string&gt;
+    &lt;string name=&quot;hello_android&quot;&gt;こんにちは、Android&lt;/string&gt;
+&lt;/resources&gt;</code></pre></details>
+<p><code>name="hello_android"</code> が呼び出し用の名前、タグの間の<strong>こんにちは、Android</strong>が実際に表示される文字です。<code>tools:locale="ja"</code> は既定の文言が日本語だと開発ツールに伝えます。この属性で端末の言語は変わりません。</p>
+<p><code>app_name</code> はホーム画面に出るアプリ名です。今回は日英で同じ名前を使うので <code>translatable="false"</code> を付けます。</p>
+<div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-2"><span>既定のstrings.xmlに、hello_androidの日本語を入力できた。</span></label></div>
+<div class="next"><a href="#step-3">次へ：英語の訳を用意する →</a></div></section>
+<section id="step-3" aria-labelledby="title-3">
+<p class="step-meta">STEP 03 · 目安 10分</p><h2 id="title-3">英語の訳を用意する</h2>
+<p>英語の文は <code>res/values-en/strings.xml</code> に書きます。フォルダ名の <code>-en</code> が、英語用の値という目印です。</p>
+<ol><li>Finderで <kbd>⌘</kbd> + <kbd>Shift</kbd> + <kbd>G</kbd> を押し、<code>~/Documents/Android1/A13LocalizationSample/app/src/main/res</code> と入力してReturnを押します。別の場所に作った場合は、自分のプロジェクトの <code>app/src/main/res</code> を開きます。</li>
+<li><kbd>⌘</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd> でフォルダを作り、名前を半角の <code>values-en</code> にします。<code>values</code> と横に並ぶ位置です。</li>
+<li><code>values</code> の中の <code>strings.xml</code> を選び、<kbd>⌘ C</kbd>。今作った <code>values-en</code> を開いて <kbd>⌘ V</kbd> で複製します。</li>
+<li>Android Studioに戻ります。Project表示で <strong>values-en</strong> 内の <code>strings.xml</code> を開き、<strong>このファイルだけ</strong>を次の内容にします。</li></ol>
+<details open><summary>英語の <code>res/values-en/strings.xml</code></summary>
+<pre id="code-en"><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+&lt;resources&gt;
+    &lt;string name=&quot;hello_android&quot;&gt;Hello, Android&lt;/string&gt;
+&lt;/resources&gt;</code></pre></details>
+<table><thead><tr><th>フォルダ</th><th>同じ名前</th><th>表示する文言</th></tr></thead><tbody>
+<tr><td><code>values</code></td><td><code>hello_android</code></td><td>こんにちは、Android</td></tr>
+<tr><td><code>values-en</code></td><td><code>hello_android</code></td><td>Hello, Android</td></tr>
+</tbody></table><p>英語ファイルには翻訳する挨拶だけを書きます。2つの名前がぴったり一致するので、画面のコードには名前を1つ書くだけで済みます。</p>
+<div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-3"><span>valuesとvalues-enに、同じ名前で別の文言を定義できた。</span></label></div>
+<div class="next"><a href="#step-4">次へ：XMLから挨拶を表示する →</a></div></section>
+<section id="step-4" aria-labelledby="title-4">
+<p class="step-meta">STEP 04 · 目安 10分</p><h2 id="title-4">XMLから挨拶を表示する</h2>
+<p>画面いっぱいに1つのTextViewを置き、挨拶をその中央に表示します。</p>
+<ol><li><code>app/src/main/res/layout/activity_main.xml</code> を開き、エディタ右上の <strong>Code</strong> を選びます。</li><li>もとのレイアウトをファイルの先頭から最後まで次のXMLに置き換えます。いちばん外側のタグが <code>TextView</code> になります。</li></ol>
+<figure><a href="../hello-android/images/editor-code-view.png"><img src="../hello-android/images/editor-code-view.png" width="173" height="61" loading="lazy" alt="エディタ右上のCode表示を選ぶアイコン"></a><figcaption>Code表示でXMLを入力します。 <a href="../hello-android/images/editor-code-view.png">拡大して見る</a></figcaption></figure>
+<details open><summary><code>res/layout/activity_main.xml</code> 全体</summary>
+<pre id="code-layout"><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+&lt;TextView xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;
+    android:id=&quot;@+id/main&quot;
+    android:layout_width=&quot;match_parent&quot;
+    android:layout_height=&quot;match_parent&quot;
+    android:gravity=&quot;center&quot;
+    android:text=&quot;@string/hello_android&quot;
+    android:textAppearance=&quot;@style/TextAppearance.Material3.HeadlineMedium&quot; /&gt;</code></pre></details>
+<ul><li><code>@string/hello_android</code> は、STEP 02・03の挨拶を名前から参照します。</li><li><code>gravity="center"</code> はTextViewの内側で文字を中央にそろえます。</li><li><code>@+id/main</code> はひな形のJavaが画面の端の余白を調整する際に使うIDです。TextViewを画面全体にしたので、このTextViewに同じIDを付けます。</li></ul>
+<p><strong>Run ▶</strong> を押します。端末言語が日本語なら <strong>こんにちは、Android</strong>、英語なら <strong>Hello, Android</strong> が中央に出ます。別の言語が設定されている場合は、次のSTEPで日本語を選んで確かめます。</p>
+<div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-4"><span>TextViewを1つ置き、XMLから挨拶を表示できた。</span></label></div>
+<div class="next"><a href="#step-5">次へ：端末言語を切り替える →</a></div></section>
+<section id="step-5" aria-labelledby="title-5">
+<p class="step-meta">STEP 05 · 目安 15分</p><h2 id="title-5">端末言語を切り替える</h2>
+<p>エミュレータの<strong>端末全体の言語</strong>を変えます。設定を変える前に、優先言語を上から順に控えておきましょう。最後にこの順序に戻します。</p>
+<h3>① 言語の一覧を開く</h3><ol><li>エミュレータの画面上端から下へ2回スワイプし、歯車をタップして<strong>設定</strong>を開きます。ホームのアプリ一覧から歯車の「設定」を開いても構いません。</li><li>下へスクロールし、<strong>システム → 言語と地域</strong>を開きます。英語表示のときは <strong>Settings → System → Language &amp; region</strong> です。</li></ol>
+<div class="phones">
+<figure><a href="images/settings-system.png"><img src="images/settings-system.png" width="1080" height="2424" loading="lazy" alt="設定の一覧に「システム」が見えている"></a><figcaption>設定の「システム」をタップ。 <a href="images/settings-system.png">拡大して見る</a></figcaption></figure>
+<figure><a href="images/system-language-region.png"><img src="images/system-language-region.png" width="1080" height="2424" loading="lazy" alt="システム画面の「言語と入力」に「言語と地域」がある"></a><figcaption>次に「言語と地域」をタップ。 <a href="images/system-language-region.png">拡大して見る</a></figcaption></figure>
+</div>
+<h3>② 英語を1番にする</h3><p>上部の<strong>優先言語</strong>を使います。一覧の1番が現在のシステム言語です。まず日本語を1番にしてアプリの日本語表示を見てから、次の操作で英語にします。英語から始める場合の操作は下の④を見てください。</p>
+<ol><li>優先言語の中に <strong>English (United States)</strong> を探します。英語がまだなければ、<strong>言語を追加</strong>をタップし、候補の <strong>English (United States)</strong> を選びます。候補にない場合は言語一覧で <strong>English</strong> を選び、地域の選択で <strong>United States</strong> を指定します。</li><li>英語が2番以降なら、その行の<strong>右端の︙</strong>をタップして<strong>上に移動</strong>を選びます。3番以降から移動する場合は、1番になるまでこの操作を繰り返します。先頭になったときに表示される確認で<strong>変更</strong>をタップします。追加の途中で切り替えの確認が出たときも、言語名を確かめて「変更」を選びます。</li></ol>
+<div class="phones">
+<figure><a href="images/language-list-ja-only.png"><img src="images/language-list-ja-only.png" width="1080" height="2424" loading="lazy" alt="言語と地域の一覧には日本語だけがあり、その下に「言語を追加」ボタンがある"></a><figcaption>英語がまだ一覧にない場合は「言語を追加」。 <a href="images/language-list-ja-only.png">拡大して見る</a></figcaption></figure>
+<figure><a href="images/add-language-en.png"><img src="images/add-language-en.png" width="1080" height="2424" loading="lazy" alt="言語を追加する画面の候補にEnglish (United States)が表示されている"></a><figcaption>候補にある English (United States) を選べます。 <a href="images/add-language-en.png">拡大して見る</a></figcaption></figure>
+</div>
+<div class="phones">
+<figure><a href="images/preferred-languages-ja.png"><img src="images/preferred-languages-ja.png" width="1080" height="2424" loading="lazy" alt="優先言語の1番が日本語、2番がEnglish。各言語の行の右端に編集メニューがある"></a><figcaption>2番のEnglishの右端にあるメニューを開きます。 <a href="images/preferred-languages-ja.png">拡大して見る</a></figcaption></figure>
+<figure><a href="images/move-language-up.png"><img src="images/move-language-up.png" width="1080" height="2424" loading="lazy" alt="英語の行のメニューが開き、「上に移動」「削除」の選択肢が表示された"></a><figcaption>「上に移動」を選びます。 <a href="images/move-language-up.png">拡大して見る</a></figcaption></figure>
+</div>
+<div class="phones">
+<figure><a href="images/confirm-system-language.png"><img src="images/confirm-system-language.png" width="1080" height="2424" loading="lazy" alt="システムの言語をEnglishに変更するか確認するダイアログ"></a><figcaption>言語名を確認して「変更」。 <a href="images/confirm-system-language.png">拡大して見る</a></figcaption></figure>
+<figure><a href="images/preferred-languages-en.png"><img src="images/preferred-languages-en.png" width="1080" height="2424" loading="lazy" alt="英語になった設定でEnglishが1番、日本語が2番の言語一覧"></a><figcaption>Englishに「System language」が付きました。 <a href="images/preferred-languages-en.png">拡大して見る</a></figcaption></figure>
+</div>
+<h3>③ アプリに戻って英語を見る</h3><p>Android Studioの <strong>Run ▶</strong> を押して自分のアプリを開き直します。XMLやJavaを変えていないのに、中央の挨拶が <strong>Hello, Android</strong> になったことを確かめましょう。</p>
+<h3>④ 日本語に戻す</h3><p><strong>Settings → System → Language &amp; region</strong> を開きます。<strong>Preferred Languages</strong> で <strong>日本語 (日本)</strong> の行の右端の <strong>︙</strong> を開き、<strong>Move up</strong> をタップします。3番以降から戻す場合は、日本語が1番になるまで繰り返します。日本語が1番になるときの確認で <strong>Change</strong> を選びます。日本語が一覧にないときは <strong>Add a language</strong> から日本語を追加してください。日本語に戻ったら、アプリを開き直して中央の<strong>こんにちは、Android</strong>を確認します。</p>
+<div class="phones">
+<figure><a href="images/move-japanese-up.png"><img src="images/move-japanese-up.png" width="1080" height="2424" loading="lazy" alt="日本語の行のメニューに英語でMove upとRemoveが表示されている"></a><figcaption>日本語の行の右端を開き、Move up。 <a href="images/move-japanese-up.png">拡大して見る</a></figcaption></figure>
+<figure><a href="images/confirm-japanese.png"><img src="images/confirm-japanese.png" width="1080" height="2424" loading="lazy" alt="日本語に戻すかの英語のダイアログ。CancelとChangeがある"></a><figcaption>日本語に切り替える確認で Change。 <a href="images/confirm-japanese.png">拡大して見る</a></figcaption></figure>
+</div>
+
+<div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-5"><span>端末言語を変えると同じ位置の挨拶が切り替わった。</span></label></div>
+<div class="next"><a href="#step-6">次へ：同じTextViewをJavaから設定する →</a></div></section>
+<section id="step-6" aria-labelledby="title-6">
+<p class="step-meta">STEP 06 · 目安 20分</p><h2 id="title-6">同じTextViewをJavaから設定する</h2>
+<p>STEP 04ではXMLを読んだ時点で挨拶が入りました。今度はJavaで文字列を受け取り、<strong>同じTextView</strong>へ渡してみましょう。日英の2つの <code>strings.xml</code> はそのまま使います。</p>
+<h3>① XMLの参照を1行外す</h3><p><code>activity_main.xml</code> から <code>android:text="@string/hello_android"</code> の1行を削除します。<code>android:id="@+id/main"</code> と文字の位置・大きさの指定は残します。この段階でRunすると、挨拶を渡す箇所がまだないため文字は空です。</p>
+<details><summary>変更後の <code>activity_main.xml</code> を確認する</summary>
+<pre id="code-java-layout"><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+&lt;TextView xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;
+    android:id=&quot;@+id/main&quot;
+    android:layout_width=&quot;match_parent&quot;
+    android:layout_height=&quot;match_parent&quot;
+    android:gravity=&quot;center&quot;
+    android:textAppearance=&quot;@style/TextAppearance.Material3.HeadlineMedium&quot; /&gt;</code></pre></details>
+<h3>② Javaから同じ名前を参照する</h3>
+<ol><li><code>app/src/main/java/jp/ac/jec/a13localizationsample/MainActivity.java</code> を開きます。<code>import android.os.Bundle;</code> の次に <code>import android.widget.TextView;</code> を加えます。</li>
+<li><code>setContentView(R.layout.activity_main);</code> のすぐ後に、下のコードの <code>var txtHello</code> と <code>txtHello.setText</code> の2行を加えます。レイアウトを読み込んだ後なら <code>R.id.main</code> でそのTextViewを取り出せます。</li>
+<li>その次の <code>ViewCompat.setOnApplyWindowInsetsListener</code> の最初の引数を <code>findViewById(R.id.main)</code> から <code>txtHello</code> に書き換えます。画面端の余白の設定にも、今取り出した同じ部品を使います。</li></ol>
+<details open><summary>書き換え後の <code>MainActivity.java</code> 全体</summary>
+<pre id="code-java-alternative"><code>package jp.ac.jec.a13localizationsample;
+
+import android.os.Bundle;
+import android.widget.TextView;
+
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+public class MainActivity extends AppCompatActivity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_main);
+        var txtHello = (TextView) findViewById(R.id.main);
+        txtHello.setText(getString(R.string.hello_android));
+        ViewCompat.setOnApplyWindowInsetsListener(txtHello, (v, insets) -&gt; {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
+    }
+}</code></pre></details>
+<p><code>R.string.hello_android</code> は挨拶のIDです。<code>getString(...)</code> が端末言語に合う文言を取り出し、<code>setText(...)</code> がその文字を <code>txtHello</code> に表示します。言語を調べる <code>if</code> を自分で書く必要はありません。</p>
+<h3>③ 表示を確かめる</h3>
+<p><strong>Run ▶</strong> を押し、STEP 05の操作で日本語・英語を切り替えます。どちらでもSTEP 00の写真と同じ位置・同じ文字になれば成功です。</p>
+<div class="phones">
+<figure><a href="images/java-greeting-ja.png"><img src="images/java-greeting-ja.png" width="1080" height="2424" loading="lazy" alt="Javaから文字列を設定した日本語画面。中央にこんにちは、Android"></a><figcaption>Javaで設定し、日本語で実行した結果。 <a href="images/java-greeting-ja.png">拡大して見る</a></figcaption></figure>
+<figure><a href="images/java-greeting-en.png"><img src="images/java-greeting-en.png" width="1080" height="2424" loading="lazy" alt="同じJavaのコードで英語表示に切り替えた画面。中央にHello, Android"></a><figcaption>同じJavaのコードを英語で実行した結果。 <a href="images/java-greeting-en.png">拡大して見る</a></figcaption></figure>
+</div>
+<details><summary>XMLで表示する形に戻すとき</summary>
+<p><code>activity_main.xml</code> はSTEP 04の内容に戻し、<code>android:text="@string/hello_android"</code> を復元します。Javaは次のひな形の内容に戻します。もう一度Runし、端末言語の挨拶が出ることを確認します。</p>
+<details open><summary>XMLで表示するときの <code>MainActivity.java</code></summary>
+<pre id="code-original-java"><code>package jp.ac.jec.a13localizationsample;
+
+import android.os.Bundle;
+
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+public class MainActivity extends AppCompatActivity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_main);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -&gt; {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
+    }
+}</code></pre></details>
+</details>
+<div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-6"><span>同じTextViewとリソースを使い、Javaからも日英の挨拶を表示できた。</span></label></div>
+<div class="next"><a href="#step-7">次へ：文言を変えて確かめる →</a></div></section>
+<section id="step-7" aria-labelledby="title-7">
+<p class="step-meta">STEP 07 · 目安 10分</p><h2 id="title-7">文言を変えて確かめる</h2>
+<p>英語の訳を1件だけ変えます。最初に、日本語の画面も変わるか予想してください。</p>
+<ol><li><code>res/values-en/strings.xml</code> を開き、<code>hello_android</code> の値を <code>Good morning, Android</code> に変えます。<code>name</code> はそのままにします。</li>
+<li>端末言語を英語にして <strong>Run ▶</strong>。中央に <strong>Good morning, Android</strong> と表示されます。</li>
+<li>STEP 05の手順で日本語を最優先にし、アプリに戻ります。<strong>こんにちは、Android</strong> のままなら、Androidが言語に応じて別々のファイルを選んだことを確認できました。</li>
+<li>英語の値を <code>Hello, Android</code> に戻し、端末の言語も授業開始時に控えた順序に戻します。<strong>Run ▶</strong> で修正を反映します。</li></ol>
+<div class="goal"><p class="box-title">完成チェック</p><ul><li>画面にはTextViewが1つあり、中央に挨拶が出る。</li><li>XMLでもJavaでも参照する名前は <code>hello_android</code> である。</li><li>日本語の値は <code>values</code>、英語の値は <code>values-en</code> で見つけられる。</li></ul></div>
+<div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-7"><span>一方の訳だけを書き換え、表示の違いを確かめて元に戻せた。</span></label></div>
+</section>
+<section id="help"><p class="step-meta">HELP</p><h2>困ったとき</h2>
+<table><thead><tr><th>見えていること</th><th>確認する場所</th></tr></thead><tbody>
+<tr><td>英語にしても日本語が出る</td><td>最優先の端末言語が英語か確認します。Project表示で <code>app/src/main/res/values-en/strings.xml</code> を開き、ハイフンと <code>hello_android</code> の綴りを確かめ、Runします。</td></tr>
+<tr><td>英語のファイルを作ったら、日本語まで変わった</td><td><code>values</code> と <code>values-en</code> を1つずつ開き、STEP 02・03の表と照合します。フォルダ名が同じタブを2回見ていないか、ファイルのパスを確かめます。</td></tr>
+<tr><td><code>@string/hello_android</code> が赤い</td><td>既定の <code>values/strings.xml</code> に同じ <code>name</code> があるか、<code>&lt;resources&gt;</code> の中に書いたかを確認します。</td></tr>
+<tr><td>Javaに書き換えたら <code>TextView</code> が赤い／画面が空になる</td><td>STEP 06のJavaの全体と比べ、<code>import android.widget.TextView;</code>、<code>setContentView</code> の後の <code>setText</code>、XMLの <code>id</code> を確認します。</td></tr>
+<tr><td>英語の設定画面から戻れない</td><td>STEP 05の「日本語に戻す」を開き、<strong>System</strong> から端末の言語一覧に戻ります。</td></tr>
+</tbody></table><p>解決できないときは、開いているファイル名・端末の画面・止まったSTEPを先生に見せてください。</p></section>
+<section><h2>公式資料</h2><ul><li><a href="https://developer.android.com/guide/topics/resources/localization?hl=ja">Android Developers：アプリをローカライズする</a></li><li><a href="https://developer.android.com/guide/topics/resources/string-resource?hl=ja">Android Developers：文字列リソース</a></li></ul></section>
+</main></div></body></html>
