@@ -37,6 +37,7 @@ public class MainActivity extends AppCompatActivity {
                 findViewById(R.id.stamp_print_2),
                 findViewById(R.id.stamp_print_3)
         };
+        var txtProgress = (TextView) findViewById(R.id.txt_progress);
         var txtStatus = (TextView) findViewById(R.id.txt_status);
         var btnStamp = (Button) findViewById(R.id.btn_stamp);
 
@@ -56,14 +57,15 @@ public class MainActivity extends AppCompatActivity {
                 }
                 stampCount = 0;
                 txtStatus.setText(R.string.status_empty);
-                txtStatus.setTextColor(getColor(R.color.station_muted));
+                txtProgress.setVisibility(View.INVISIBLE);
             } else {
                 guides[stampCount].setVisibility(View.INVISIBLE);
                 prints[stampCount].setVisibility(View.VISIBLE);
                 prints[stampCount].startAnimation(AnimationUtils.loadAnimation(this, R.anim.stamp_press));
                 txtStatus.setText(getString(R.string.stamped_at_station, stations[stampCount]));
-                txtStatus.setTextColor(getColor(R.color.status_ink));
                 stampCount++;
+                txtProgress.setText(getString(R.string.card_progress, stampCount, stations.length));
+                txtProgress.setVisibility(View.VISIBLE);
             }
 
             if (stampCount == stations.length) {

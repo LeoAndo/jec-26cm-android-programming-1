@@ -10,6 +10,7 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:clipChildren="false"
         android:gravity="center_vertical"
         android:orientation="vertical">
 
@@ -20,7 +21,7 @@
             android:layout_marginTop="24dp"
             android:accessibilityHeading="true"
             android:gravity="center_vertical"
-            android:minHeight="34dp"
+            android:minHeight="36dp"
             android:text="@string/app_name"
             android:textColor="@color/station_ink"
             android:textSize="24sp"
@@ -31,73 +32,73 @@
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="24dp"
             android:gravity="center_vertical"
-            android:minHeight="22dp"
+            android:minHeight="24dp"
             android:text="@string/route_subtitle"
             android:textColor="@color/station_muted"
             android:textSize="14sp" />
 
-        <androidx.constraintlayout.widget.ConstraintLayout
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="16dp"
-            android:layout_marginTop="14dp">
+            android:layout_marginHorizontal="24dp"
+            android:layout_marginTop="20dp"
+            android:background="@drawable/stamp_ticket"
+            android:clipToOutline="true"
+            android:elevation="2dp"
+            android:orientation="vertical">
 
             <LinearLayout
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@drawable/stamp_ticket"
-                android:orientation="vertical"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintWidth_max="288dp">
+                android:layout_marginHorizontal="18dp"
+                android:layout_marginTop="16dp"
+                android:gravity="center_vertical"
+                android:minHeight="26dp"
+                android:orientation="horizontal">
 
                 <TextView
-                    android:layout_width="match_parent"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginHorizontal="22dp"
-                    android:layout_marginTop="14dp"
-                    android:gravity="center_vertical"
-                    android:minHeight="30dp"
-                    android:text="@string/ticket_title"
-                    android:textColor="@color/ticket_text"
-                    android:textSize="20sp"
+                    android:layout_weight="1"
+                    android:text="@string/card_title"
+                    android:textColor="@color/station_ink"
+                    android:textSize="16sp"
                     android:textStyle="bold" />
 
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:layout_marginHorizontal="22dp"
-                    android:layout_marginTop="8dp"
-                    android:background="@color/rail_line" />
+                <TextView
+                    android:id="@+id/txt_progress"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/stamp_progress_pill"
+                    android:gravity="center"
+                    android:minWidth="72dp"
+                    android:minHeight="25dp"
+                    android:paddingHorizontal="10dp"
+                    android:textColor="@color/station_muted"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:visibility="invisible" />
+            </LinearLayout>
 
-                <LinearLayout style="@style/StationRow">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="11dp"
+                android:layout_marginTop="44dp"
+                android:layout_marginBottom="26dp"
+                android:baselineAligned="false"
+                android:clipChildren="false"
+                android:orientation="horizontal">
 
-                    <FrameLayout style="@style/TrackColumn">
-
-                        <View
-                            style="@style/TrackLine"
-                            android:background="@drawable/rail_from_center" />
-
-                        <View style="@style/StationMarker" />
-                    </FrameLayout>
-
-                    <LinearLayout style="@style/StationNames">
-
-                        <TextView
-                            style="@style/StationLabel"
-                            android:text="@string/station_name" />
-
-                        <TextView
-                            style="@style/StationLatin"
-                            android:text="@string/station_latin" />
-                    </LinearLayout>
+                <LinearLayout style="@style/StationSlot">
 
                     <FrameLayout style="@style/StampFrame">
 
-                        <View
+                        <TextView
                             android:id="@+id/stamp_guide_1"
-                            style="@style/StampGuide" />
+                            style="@style/StampGuide"
+                            android:text="1" />
 
                         <ImageView
                             android:id="@+id/stamp_print_1"
@@ -105,35 +106,20 @@
                             android:contentDescription="@string/status_stamped"
                             android:src="@drawable/stamp_music" />
                     </FrameLayout>
+
+                    <TextView
+                        style="@style/StationLabel"
+                        android:text="@string/station_name" />
                 </LinearLayout>
 
-                <LinearLayout style="@style/StationRow">
-
-                    <FrameLayout style="@style/TrackColumn">
-
-                        <View
-                            style="@style/TrackLine"
-                            android:background="@color/rail_line" />
-
-                        <View style="@style/StationMarker" />
-                    </FrameLayout>
-
-                    <LinearLayout style="@style/StationNames">
-
-                        <TextView
-                            style="@style/StationLabel"
-                            android:text="@string/takadanobaba_name" />
-
-                        <TextView
-                            style="@style/StationLatin"
-                            android:text="@string/takadanobaba_latin" />
-                    </LinearLayout>
+                <LinearLayout style="@style/StationSlot">
 
                     <FrameLayout style="@style/StampFrame">
 
-                        <View
+                        <TextView
                             android:id="@+id/stamp_guide_2"
-                            style="@style/StampGuide" />
+                            style="@style/StampGuide"
+                            android:text="2" />
 
                         <ImageView
                             android:id="@+id/stamp_print_2"
@@ -141,37 +127,20 @@
                             android:contentDescription="@string/status_stamped"
                             android:src="@drawable/stamp_book" />
                     </FrameLayout>
+
+                    <TextView
+                        style="@style/StationLabel"
+                        android:text="@string/takadanobaba_name" />
                 </LinearLayout>
 
-                <LinearLayout
-                    style="@style/StationRow"
-                    android:layout_marginBottom="13dp">
-
-                    <FrameLayout style="@style/TrackColumn">
-
-                        <View
-                            style="@style/TrackLine"
-                            android:background="@drawable/rail_to_center" />
-
-                        <View style="@style/StationMarker" />
-                    </FrameLayout>
-
-                    <LinearLayout style="@style/StationNames">
-
-                        <TextView
-                            style="@style/StationLabel"
-                            android:text="@string/mejiro_name" />
-
-                        <TextView
-                            style="@style/StationLatin"
-                            android:text="@string/mejiro_latin" />
-                    </LinearLayout>
+                <LinearLayout style="@style/StationSlot">
 
                     <FrameLayout style="@style/StampFrame">
 
-                        <View
+                        <TextView
                             android:id="@+id/stamp_guide_3"
-                            style="@style/StampGuide" />
+                            style="@style/StampGuide"
+                            android:text="3" />
 
                         <ImageView
                             android:id="@+id/stamp_print_3"
@@ -179,16 +148,20 @@
                             android:contentDescription="@string/status_stamped"
                             android:src="@drawable/stamp_leaf" />
                     </FrameLayout>
+
+                    <TextView
+                        style="@style/StationLabel"
+                        android:text="@string/mejiro_name" />
                 </LinearLayout>
             </LinearLayout>
-        </androidx.constraintlayout.widget.ConstraintLayout>
+        </LinearLayout>
 
         <TextView
             android:id="@+id/txt_status"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="24dp"
-            android:layout_marginTop="14dp"
+            android:layout_marginTop="20dp"
             android:accessibilityLiveRegion="polite"
             android:gravity="center"
             android:minHeight="24dp"
@@ -201,16 +174,16 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="24dp"
-            android:layout_marginTop="6dp"
+            android:layout_marginTop="8dp"
             android:layout_marginBottom="24dp"
             android:insetTop="0dp"
             android:insetBottom="0dp"
-            android:minHeight="52dp"
-            android:textColor="@color/ticket_text"
+            android:minHeight="56dp"
+            android:textColor="@color/stamp_paper"
             android:textSize="16sp"
             android:textStyle="bold"
             app:backgroundTint="@color/station_ink"
-            app:cornerRadius="4dp"
+            app:cornerRadius="8dp"
             tools:text="新大久保駅のスタンプを押す" />
     </LinearLayout>
 </ScrollView>
