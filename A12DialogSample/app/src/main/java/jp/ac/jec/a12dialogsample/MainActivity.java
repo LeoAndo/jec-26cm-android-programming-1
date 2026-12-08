@@ -29,11 +29,11 @@ public class MainActivity extends AppCompatActivity {
         var btnChooseColor = findViewById(R.id.btnChooseColor);
 
         btnConfirm.setOnClickListener(v -> new MaterialAlertDialogBuilder(this)
-                .setTitle(R.string.confirm_save)
-                .setPositiveButton(R.string.save, (dialog, which) ->
-                        Snackbar.make(v, R.string.result_save, Snackbar.LENGTH_SHORT).show())
-                .setNegativeButton(R.string.cancel, (dialog, which) ->
-                        Snackbar.make(v, R.string.result_cancel, Snackbar.LENGTH_SHORT).show())
+                .setTitle("メモを保存しますか？")
+                .setPositiveButton("保存", (dialog, which) ->
+                        Snackbar.make(v, "「保存」を選びました", Snackbar.LENGTH_SHORT).show())
+                .setNegativeButton("キャンセル", (dialog, which) ->
+                        Snackbar.make(v, "キャンセルしました", Snackbar.LENGTH_SHORT).show())
                 .show());
 
         var sheet = new BottomSheetDialog(this);
@@ -44,11 +44,11 @@ public class MainActivity extends AppCompatActivity {
         btnChooseColor.setOnClickListener(v -> sheet.show());
         btnBlue.setOnClickListener(v -> {
             sheet.dismiss();
-            Snackbar.make(btnChooseColor, R.string.result_blue, Snackbar.LENGTH_SHORT).show();
+            Snackbar.make(btnChooseColor, "青を選びました", Snackbar.LENGTH_SHORT).show();
         });
         btnOrange.setOnClickListener(v -> {
             sheet.dismiss();
-            Snackbar.make(btnChooseColor, R.string.result_orange, Snackbar.LENGTH_SHORT).show();
+            Snackbar.make(btnChooseColor, "オレンジを選びました", Snackbar.LENGTH_SHORT).show();
         });
     }
 }
