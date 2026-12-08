@@ -56,7 +56,7 @@
     &lt;string name=&quot;app_name&quot; translatable=&quot;false&quot;&gt;A13LocalizationSample&lt;/string&gt;
     &lt;string name=&quot;hello_android&quot;&gt;こんにちは、Android&lt;/string&gt;
 &lt;/resources&gt;</code></pre></details>
-<p><code>name="hello_android"</code> が呼び出し用の名前、タグの間の<strong>こんにちは、Android</strong>が実際に表示される文字です。<code>tools:locale="ja"</code> は既定の文言が日本語だと開発ツールに伝えます。この属性で端末の言語は変わりません。</p>
+<p>Androidは端末の優先言語に合う訳を探します。使える訳が見つからないときも挨拶を表示できるように、<code>values</code> に既定の文言を用意します。</p><p><code>name="hello_android"</code> が呼び出し用の名前、タグの間の<strong>こんにちは、Android</strong>が実際に表示される文字です。<code>tools:locale="ja"</code> は既定の文言が日本語だと開発ツールに伝えます。この属性で端末の言語は変わりません。</p>
 <p><code>app_name</code> はホーム画面に出るアプリ名です。今回は日英で同じ名前を使うので <code>translatable="false"</code> を付けます。</p>
 <div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-2"><span>既定のstrings.xmlに、hello_androidの日本語を入力できた。</span></label></div>
 <div class="next"><a href="#step-3">次へ：英語の訳を用意する →</a></div></section>
@@ -105,11 +105,15 @@
 <figure><a href="images/system-language-region.png"><img src="images/system-language-region.png" width="1080" height="2424" loading="lazy" alt="システム画面の「言語と入力」に「言語と地域」がある"></a><figcaption>次に「言語と地域」をタップ。 <a href="images/system-language-region.png">拡大して見る</a></figcaption></figure>
 </div>
 <h3>② 英語を1番にする</h3><p>上部の<strong>優先言語</strong>を使います。一覧の1番が現在のシステム言語です。まず日本語を1番にしてアプリの日本語表示を見てから、次の操作で英語にします。英語から始める場合の操作は下の④を見てください。</p>
-<ol><li>優先言語の中に <strong>English (United States)</strong> を探します。英語がまだなければ、<strong>言語を追加</strong>をタップし、候補の <strong>English (United States)</strong> を選びます。候補にない場合は言語一覧で <strong>English</strong> を選び、地域の選択で <strong>United States</strong> を指定します。</li><li>英語が2番以降なら、その行の<strong>右端の︙</strong>をタップして<strong>上に移動</strong>を選びます。3番以降から移動する場合は、1番になるまでこの操作を繰り返します。先頭になったときに表示される確認で<strong>変更</strong>をタップします。追加の途中で切り替えの確認が出たときも、言語名を確かめて「変更」を選びます。</li></ol>
+<ol><li>優先言語の中に <strong>English (United States)</strong> を探します。英語がまだなければ、<strong>言語を追加</strong>をタップし、候補の <strong>English (United States)</strong> を選びます。候補にない場合は言語一覧で <strong>English</strong> を選び、地域の選択で <strong>United States</strong> を指定します。英語が2番に加わった段階では、表示はまだ日本語です。</li><li>英語が2番以降なら、その行の<strong>右端の︙</strong>をタップして<strong>上に移動</strong>を選びます。3番以降から移動する場合は、1番になるまでこの操作を繰り返します。先頭になったときに表示される確認で<strong>変更</strong>をタップします。</li></ol>
 <div class="phones">
 <figure><a href="images/language-list-ja-only.png"><img src="images/language-list-ja-only.png" width="1080" height="2424" loading="lazy" alt="言語と地域の一覧には日本語だけがあり、その下に「言語を追加」ボタンがある"></a><figcaption>英語がまだ一覧にない場合は「言語を追加」。 <a href="images/language-list-ja-only.png">拡大して見る</a></figcaption></figure>
 <figure><a href="images/add-language-en.png"><img src="images/add-language-en.png" width="1080" height="2424" loading="lazy" alt="言語を追加する画面の候補にEnglish (United States)が表示されている"></a><figcaption>候補にある English (United States) を選べます。 <a href="images/add-language-en.png">拡大して見る</a></figcaption></figure>
 </div>
+<details><summary>英語が候補にない場合の画面を見る</summary><div class="phones">
+<figure><a href="images/all-languages-english.png"><img src="images/all-languages-english.png" width="1080" height="2424" loading="lazy" alt="すべての言語の一覧にEnglishがある"></a><figcaption>「すべての言語」をスクロールし、Englishを選びます。 <a href="images/all-languages-english.png">拡大して見る</a></figcaption></figure>
+<figure><a href="images/english-region-us.png"><img src="images/english-region-us.png" width="1080" height="2424" loading="lazy" alt="地域の選択でUnited Statesが表示されている"></a><figcaption>地域は United States。優先言語の一覧に戻り、英語が加わります。 <a href="images/english-region-us.png">拡大して見る</a></figcaption></figure>
+</div></details>
 <div class="phones">
 <figure><a href="images/preferred-languages-ja.png"><img src="images/preferred-languages-ja.png" width="1080" height="2424" loading="lazy" alt="優先言語の1番が日本語、2番がEnglish。各言語の行の右端に編集メニューがある"></a><figcaption>2番のEnglishの右端にあるメニューを開きます。 <a href="images/preferred-languages-ja.png">拡大して見る</a></figcaption></figure>
 <figure><a href="images/move-language-up.png"><img src="images/move-language-up.png" width="1080" height="2424" loading="lazy" alt="英語の行のメニューが開き、「上に移動」「削除」の選択肢が表示された"></a><figcaption>「上に移動」を選びます。 <a href="images/move-language-up.png">拡大して見る</a></figcaption></figure>
