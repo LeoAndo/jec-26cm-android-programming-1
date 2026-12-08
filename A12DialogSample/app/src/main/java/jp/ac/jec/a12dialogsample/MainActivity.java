@@ -1,4 +1,4 @@
-package jp.ac.jec.a13dialogsample;
+package jp.ac.jec.a12dialogsample;
 
 import android.os.Bundle;
 

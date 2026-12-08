@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace = "jp.ac.jec.a13dialogsample"
+    namespace = "jp.ac.jec.a12dialogsample"
     compileSdk {
         version = release(36) {
             minorApiLevel = 1
@@ -11,7 +11,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "jp.ac.jec.a13dialogsample"
+        applicationId = "jp.ac.jec.a12dialogsample"
         minSdk = 31
         targetSdk = 36
         versionCode = 1

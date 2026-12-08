@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "A13DialogSample"
+rootProject.name = "A12DialogSample"
 include(":app")
