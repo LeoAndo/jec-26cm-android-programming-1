@@ -6,7 +6,7 @@
 <body class="plain"><a class="skip" href="#main">本文へ移動</a>
 <header class="topbar"><span class="brand">JEC / Androidプログラミング1</span><a href="../../docs/vocabulary-book/index.html">VocabularyBookの教科書へ戻る</a></header>
 <main id="main">
-<div class="hero"><p class="eyebrow">ANDROID PROGRAMMING 1 / 授業サポート</p><h1>教員用ガイド<br>VocabularyBook</h1><p class="lede">A10で学んだRoomを、2つの画面で共有する単元です。新出概念は <code>LiveData</code> だけ。Androidプログラミング1の最終単元です。90分×1コマを目安に調整します。</p></div>
+<div class="hero"><p class="eyebrow">ANDROID PROGRAMMING 1 / 授業サポート</p><h1>教員用ガイド<br>VocabularyBook</h1><p class="lede">A10で学んだRoomを、2つの画面で共有する単元です。新出概念は <code>LiveData</code> だけ。90分×1コマを目安に調整します。</p></div>
 
 <section><h2>1. 授業前の準備</h2>
 <ul>
@@ -23,7 +23,7 @@
 <section><h2>2. この単元の教材方針</h2>
 <p>README「単元の範囲の決め方（全単元共通）」に沿って、新概念を <code>LiveData</code> 1つに絞っています。</p>
 <table><thead><tr><th>方針</th><th>理由</th><th>授業での扱い</th></tr></thead><tbody>
-<tr><td><strong><code>allowMainThreadQueries()</code> を残し、別スレッドは扱わない</strong></td><td>A10で「別スレッドを意識しない構成」にした方針を最終単元まで通す。スレッドを入れると、この単元の新概念が <code>LiveData</code> とワーカースレッドの2つになり、基準1を超える。</td><td>質問が出たら「実務では別スレッドで行う。Androidプログラミング2以降で扱う」とだけ答える。</td></tr>
+<tr><td><strong><code>allowMainThreadQueries()</code> を残し、別スレッドは扱わない</strong></td><td>A10で「別スレッドを意識しない構成」にした方針をこの単元でも使う。スレッドを入れると、この単元の新概念が <code>LiveData</code> とワーカースレッドの2つになり、基準1を超える。</td><td>質問が出たら「実務では別スレッドで行う。Androidプログラミング2以降で扱う」とだけ答える。</td></tr>
 <tr><td><strong>単語追加画面に「登録ずみの単語」を置く</strong></td><td><code>LiveData</code> の利点は、画面上の変化として見せないと伝わらない（基準2）。追加した瞬間に一覧が変わり、しかもコードに <code>setText</code> を書いていない、という対比が要る。</td><td>STEP 05の解説と、STEP 07の練習1（<code>observe</code> の中を消す）で扱う。<strong>この対比を飛ばすと「なぜ <code>LiveData</code> なのか」が残らない。</strong></td></tr>
 <tr><td>画面を開く処理を <code>start(Context)</code> に寄せる</td><td>A07 <code>BillSplitActivity.start(...)</code> と同じ形。開かれる側が自分の開き方を持つので、あとでEXTRAを足すときも呼び出し側を直さずに済む。</td><td>STEP 05③で、<code>start</code> の各行の意味を表で確認する（A07 STEP 06①の表と同じ文面）。A07と同じ形だと一言添える。</td></tr>
 <tr><td><code>btn_back</code> / <code>btn_next</code> を <code>enabled="false"</code> から始める</td><td><code>LiveData</code> は<strong>あとから</strong>データを届ける。届く前に押せると空のリストに触れて落ちる。非同期に届くという性質が、そのままUIの初期状態に効く例。</td><td>STEP 06①で理由を短く扱う。練習3で実際に落としてみせる。</td></tr>
