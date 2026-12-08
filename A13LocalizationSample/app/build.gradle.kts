@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace = "jp.ac.jec.a14localizationsample"
+    namespace = "jp.ac.jec.a13localizationsample"
     compileSdk {
         version = release(36) {
             minorApiLevel = 1
@@ -11,7 +11,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "jp.ac.jec.a14localizationsample"
+        applicationId = "jp.ac.jec.a13localizationsample"
         minSdk = 31
         targetSdk = 36
         versionCode = 1

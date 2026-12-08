@@ -1,4 +1,4 @@
-package jp.ac.jec.a14localizationsample;
+package jp.ac.jec.a13localizationsample;
 
 import android.os.Bundle;
 import android.widget.TextView;

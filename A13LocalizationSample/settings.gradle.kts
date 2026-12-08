@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "A14LocalizationSample"
+rootProject.name = "A13LocalizationSample"
 include(":app")
