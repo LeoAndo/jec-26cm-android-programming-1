@@ -4,7 +4,6 @@ import android.os.Bundle;
 import android.view.View;
 import android.view.animation.AnimationUtils;
 import android.widget.Button;
-import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
@@ -15,7 +14,7 @@ import androidx.core.view.WindowInsetsCompat;
 
 public class MainActivity extends AppCompatActivity {
 
-    private int stationIndex = 0;
+    private int stampCount = 0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -28,53 +27,52 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
-        var stampGuide = findViewById(R.id.stamp_guide);
-        var stampPrint = findViewById(R.id.stamp_print);
+        var guides = new View[]{
+                findViewById(R.id.stamp_guide_1),
+                findViewById(R.id.stamp_guide_2),
+                findViewById(R.id.stamp_guide_3)
+        };
+        var prints = new View[]{
+                findViewById(R.id.stamp_print_1),
+                findViewById(R.id.stamp_print_2),
+                findViewById(R.id.stamp_print_3)
+        };
         var txtProgress = (TextView) findViewById(R.id.txt_progress);
-        var txtStation = (TextView) findViewById(R.id.txt_station);
-        var txtStationLatin = (TextView) findViewById(R.id.txt_station_latin);
-        var txtStampStation = (TextView) findViewById(R.id.txt_stamp_station);
-        var imgStampSymbol = (ImageView) findViewById(R.id.img_stamp_symbol);
         var txtStatus = (TextView) findViewById(R.id.txt_status);
         var btnStamp = (Button) findViewById(R.id.btn_stamp);
-        var stampPress = AnimationUtils.loadAnimation(this, R.anim.stamp_press);
 
-        int[] names = {R.string.station_name, R.string.takadanobaba_name, R.string.mejiro_name};
-        int[] latinNames = {R.string.station_latin, R.string.takadanobaba_latin, R.string.mejiro_latin};
-        int[] symbols = {R.drawable.stamp_music, R.drawable.stamp_book, R.drawable.stamp_leaf};
-        txtProgress.setText(getString(R.string.station_progress, stationIndex + 1, names.length));
+        String[] stations = {
+                getString(R.string.station_name),
+                getString(R.string.takadanobaba_name),
+                getString(R.string.mejiro_name)
+        };
+        txtProgress.setText(getString(R.string.card_progress, stampCount, stations.length));
+        btnStamp.setText(getString(R.string.press_at_station, stations[0]));
 
         btnStamp.setOnClickListener(v -> {
-            if (stampGuide.getVisibility() == View.VISIBLE) {
-                stampGuide.setVisibility(View.INVISIBLE);
-                stampPrint.setVisibility(View.VISIBLE);
-                stampPrint.startAnimation(stampPress);
-                txtStatus.setTextColor(getColor(R.color.seal_red));
-                if (stationIndex == names.length - 1) {
-                    txtStatus.setText(getString(R.string.status_complete, names.length));
-                    btnStamp.setText(R.string.restart_route);
-                } else {
-                    txtStatus.setText(R.string.status_stamped);
-                    btnStamp.setText(R.string.next_station);
+            if (stampCount == stations.length) {
+                for (int i = 0; i < stations.length; i++) {
+                    prints[i].clearAnimation();
+                    prints[i].setVisibility(View.INVISIBLE);
+                    guides[i].setVisibility(View.VISIBLE);
                 }
-                return;
+                stampCount = 0;
+                txtStatus.setText(R.string.status_empty);
+            } else {
+                guides[stampCount].setVisibility(View.INVISIBLE);
+                prints[stampCount].setVisibility(View.VISIBLE);
+                prints[stampCount].startAnimation(AnimationUtils.loadAnimation(this, R.anim.stamp_press));
+                txtStatus.setText(getString(R.string.stamped_at_station, stations[stampCount]));
+                stampCount++;
             }
 
-            stationIndex++;
-            if (stationIndex == names.length) {
-                stationIndex = 0;
+            txtProgress.setText(getString(R.string.card_progress, stampCount, stations.length));
+            if (stampCount == stations.length) {
+                txtStatus.setText(getString(R.string.status_complete, stations.length));
+                btnStamp.setText(R.string.restart_route);
+            } else {
+                btnStamp.setText(getString(R.string.press_at_station, stations[stampCount]));
             }
-            stampPrint.clearAnimation();
-            stampPrint.setVisibility(View.INVISIBLE);
-            stampGuide.setVisibility(View.VISIBLE);
-            txtProgress.setText(getString(R.string.station_progress, stationIndex + 1, names.length));
-            txtStation.setText(names[stationIndex]);
-            txtStampStation.setText(names[stationIndex]);
-            txtStationLatin.setText(latinNames[stationIndex]);
-            imgStampSymbol.setImageResource(symbols[stationIndex]);
-            txtStatus.setText(R.string.status_empty);
-            txtStatus.setTextColor(getColor(R.color.station_muted));
-            btnStamp.setText(R.string.press_stamp);
         });
     }
 }
