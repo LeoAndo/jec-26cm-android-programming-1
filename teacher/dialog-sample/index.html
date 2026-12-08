@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>教員用ガイド　ダイアログ | Androidプログラミング1</title>
+<link rel="stylesheet" href="../../docs/assets/textbook.css"><script src="../../docs/assets/textbook.js" defer></script></head>
+<body class="plain"><a class="skip" href="#main">本文へ移動</a><header class="topbar"><span class="brand">JEC / Androidプログラミング1</span><a href="../../docs/dialog-sample/index.html">A12 学生用教科書</a></header>
+<main id="main"><div class="hero"><p class="eyebrow">A12 / 授業サポート</p><h1>ダイアログ<br>教員用ガイド</h1><p class="lede">「返事を求める」「選択肢から選んでもらう」という場面から始めます。保存と色選びで、どのボタンを押したときにどの処理を実行するかを学生が画面とコードで照合できれば到達です。</p></div>
+<section><h2>授業前の準備</h2><ul>
+<li>プロジェクトは <code>A12DialogSample</code>、パッケージは <code>jp.ac.jec.a12dialogsample</code> です。学生はEmpty Views Activity、Java、Minimum SDK API 31で新規作成します。配布して追加する素材はありません。</li>
+<li>Android Studio Panda 2 | 2025.3.2、指定エミュレータ <strong>jec_26cm_android1_Pixel 9a</strong> で進行します。教材中の新しい部品はひな形のMaterial Componentsで使えます。学生が依存関係を追加する手順はありません。</li>
+<li>学生には<a href="../../docs/dialog-sample/index.html">A12の教科書</a>を案内します。教員の照合用には <a href="../../docs/dialog-sample/downloads/A12DialogSample.zip">プロジェクトのZIP</a> もあります。</li></ul></section>
+<section><h2>この単元の教材方針</h2><table><thead><tr><th>採用した形</th><th>授業での理由</th></tr></thead><tbody>
+<tr><td>1つのActivityに2つの入り口</td><td>同じメイン画面から確認と色選びを開き、入力の目的による違いを見比べます。確認はMaterialAlertDialogBuilder、色の選択はBottomSheetDialogです。</td></tr>
+<tr><td>表示文言は授業コードに直接書く</td><td>メイン画面・シートの見出しやボタン6件はXMLの <code>android:text</code>、確認の質問・返事・Snackbarの7件はJavaに書きます。編集箇所と表示結果を一対一で追えます。アプリ名だけ、ひな形の <code>@string/app_name</code> を使います。</td></tr>
+<tr><td>選んだ結果はSnackbarで知らせる</td><td>ファイルへの保存や、選んだ色の記憶は扱いません。学生はダイアログとクリック処理に集中できます。「保存」を押すと通知する文言も「『保存』を選びました」という意味に合わせています。</td></tr>
+<tr><td>シートの上部にMaterialのドラッグハンドルを1つ置く</td><td>ボタンを押さずに閉じられることを画面で示します。<code>BottomSheetDragHandleView</code> はXMLのみ。下ドラッグを実装する個別のタッチ処理は要りません。</td></tr></tbody></table></section>
+<section><h2>2コマの進め方</h2><table><thead><tr><th>コマ</th><th>手順と目安</th><th>確認する画面</th></tr></thead><tbody><tr><td>1コマ目（90分）</td><td>STEP 00〜01で完成イメージ・プロジェクト作成（20分）。STEP 02でホームを作る（25分）。STEP 03で確認ダイアログとSnackbar（35分）。残り10分は入力の見直し。</td><td>「保存」「キャンセル」で、それぞれ違う文言が出る。</td></tr><tr><td>2コマ目（90分）</td><td>STEP 04のレイアウト（25分）、STEP 05のJavaと実行（35分）、STEP 06の比較（20分）。残り10分はエラーの調査や振り返り。</td><td>シート上に横棒・2色がある。色を押すと結果が出て、下ドラッグで閉じると新しい結果が出ない。</td></tr></tbody></table></section>
+<section><h2>STEPごとの照合コード</h2><p>そのSTEPで編集するファイルの全体です。前のSTEPで作ったほかのファイルは続けて使います。</p><ul>
+<li>STEP 01のひな形　<a href="code/01-MainActivity.java">MainActivity.java</a> ／ <a href="code/01-activity_main.xml">activity_main.xml</a></li>
+<li>STEP 02　<a href="code/02-activity_main.xml">2つのボタンを置いたactivity_main.xml</a></li>
+<li>STEP 03　<a href="code/03-MainActivity.java">保存を確認するMainActivity.java</a></li>
+<li>STEP 04　<a href="code/04-sheet_color.xml">ハンドルと色ボタンを置いたsheet_color.xml</a></li>
+<li>STEP 05〜06　<a href="code/05-MainActivity.java">2種類のダイアログを開くMainActivity.java</a></li></ul></section>
+<section><h2>実演とつまずきへの対応</h2><ul>
+<li>「メモの保存を確認」で、学生にダイアログと背後の画面を見分けてもらいます。先に「保存」、次に「キャンセル」を押し、別々のリスナーで結果が出ることを実演します。「戻る」で閉じるとどちらのリスナーも通りません。</li>
+<li>「メモの色を選ぶ」で、まずハンドルを下にドラッグします。いったん元の画面に戻ってから、再度開いて「青」「オレンジ」をそれぞれ選ぶと比較できます。シートの外側タップとAndroidの「戻る」も選択せずに閉じる操作です。</li>
+<li>メッセージが読めない場合は繰り返して押し、閉じた瞬間の画面下を見てもらいます。前回の表示が消えてから下ドラッグの実演を始めます。</li>
+<li>View探索のエラーは、どのレイアウトにボタンがいるかを先に質問します。シートのボタンは <code>sheet.setContentView</code> でレイアウトを設定後、<code>sheet.requireViewById</code> で取得します。シートを閉じたあとのSnackbarにはメイン画面のボタンを渡します。</li></ul></section>
+<section><h2>画像と教材の確認</h2><p>掲載画像は指定のPixel 9aで撮影したホーム、確認、保存、キャンセル、ハンドル付きシート、青、オレンジの7場面です。シートの構成や文言を変えたら、その画面と直後のSnackbarを対にして照合してください。教材は初回起動から最後の比較まで、学生と同じ順に確認します。</p><p>アプリを直したときは該当するSTEPの照合コードと教科書を更新し、<code>python3 scripts/package-hello-android.py --project A12DialogSample --output docs/dialog-sample/downloads/A12DialogSample.zip</code> でZIPを作り直します。</p></section>
+<footer class="footer"><a href="../../docs/dialog-sample/index.html">A12 学生用教科書へ</a></footer></main></body></html>
