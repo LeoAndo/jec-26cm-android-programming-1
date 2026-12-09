@@ -23,10 +23,10 @@
 <p>メモの画面に「保存」と「色の選択」という2つの操作を用意します。「保存してよいですか？」と確かめたいときは、画面の中央に質問を出します。色を選んでほしいときは、画面の下から選択肢を出します。</p>
 <p>どちらも、いまの画面の上に一時的に開く小さな画面です。下の2枚の画像で、選べる項目と、元の画面がどこに見えているかを比べてみましょう。</p>
 <div class="phones">
-<figure><a href="images/confirm.png"><img src="images/confirm.png" width="1080" height="2424" loading="lazy" alt="暗くなったメイン画面の中央に「メモを保存しますか？」と「キャンセル」「保存」が表示されている"></a><figcaption>確認ダイアログが開いたところ。どちらのボタンを押すかで結果が変わります。 <a href="images/confirm.png">画像を大きく開く</a></figcaption></figure>
-<figure><a href="images/sheet.png"><img src="images/sheet.png" width="1080" height="2424" loading="lazy" alt="画面下のシート。上端中央の短い横棒、その下に「メモの色」「青」「オレンジ」の順で並ぶ"></a><figcaption>ボトムシートを開いたところ。短い横棒に指を置いて下へ動かすと閉じられます。 <a href="images/sheet.png">画像を大きく開く</a></figcaption></figure>
+<figure><a href="images/confirm.png"><img src="images/confirm.png" width="1080" height="2424" loading="lazy" alt="画面中央のダイアログに見出し「タイトル」、本文「メモを保存しますか？」、ボタン「キャンセル」「保存」が表示されている"></a><figcaption>確認ダイアログが開いたところ。どちらのボタンを押すかで結果が変わります。 <a href="images/confirm.png">画像を大きく開く</a></figcaption></figure>
+<figure><a href="images/sheet.png"><img src="images/sheet.png" width="1080" height="2424" loading="lazy" alt="画面下のシート。上端中央の短い横棒、その下に「メモの色」「アオ」「オレンジ」の順で並ぶ"></a><figcaption>ボトムシートを開いたところ。短い横棒に指を置いて下へ動かすと閉じられます。 <a href="images/sheet.png">画像を大きく開く</a></figcaption></figure>
 </div>
-<h3>この演習で作る動き</h3><ul><li>「保存」と「キャンセル」の結果を画面下に短く表示する。</li><li>「青」か「オレンジ」を押すとシートを閉じ、元の画面で選んだ色を知らせる。</li><li>色を選ばずに、シートのハンドルを下にドラッグして元の画面に戻る。</li></ul><p>演習で扱うのは、何を選んだかを知らせるところまでです。「保存」を選ぶと選択の結果が表示されます。</p>
+<h3>この演習で作る動き</h3><ul><li>「保存」と「キャンセル」の結果を画面下に短く表示する。</li><li>「アオ」か「オレンジ」を押すとシートを閉じ、元の画面で選んだ色を知らせる。</li><li>色を選ばずに、シートのハンドルを下にドラッグして元の画面に戻る。</li></ul><p>演習で扱うのは、何を選んだかを知らせるところまでです。「保存」を選ぶと選択の結果が表示されます。</p>
 <div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-0"><span>確認には画面中央のダイアログ、色の選択には画面下のシートを使うことが分かった。</span></label></div>
 <div class="next"><a href="#step-1">次へ：プロジェクトを作って実行する →</a></div></section>
 
@@ -57,7 +57,6 @@
         android:layout_height=&quot;wrap_content&quot;
         android:layout_marginHorizontal=&quot;24dp&quot;
         android:layout_marginTop=&quot;32dp&quot;
-        android:accessibilityHeading=&quot;true&quot;
         android:text=&quot;メモの操作&quot;
         android:textAppearance=&quot;@style/TextAppearance.Material3.HeadlineMedium&quot; /&gt;
 
@@ -97,16 +96,22 @@ import com.google.android.material.snackbar.Snackbar;</code></pre>
 <pre id="part-confirm" tabindex="0"><code>        var btnConfirm = findViewById(R.id.btnConfirm);
         var btnChooseColor = findViewById(R.id.btnChooseColor);
 
-        btnConfirm.setOnClickListener(v -&gt; new MaterialAlertDialogBuilder(this)
-                .setTitle(&quot;メモを保存しますか？&quot;)
-                .setPositiveButton(&quot;保存&quot;, (dialog, which) -&gt;
-                        Snackbar.make(v, &quot;「保存」を選びました&quot;, Snackbar.LENGTH_SHORT).show())
-                .setNegativeButton(&quot;キャンセル&quot;, (dialog, which) -&gt;
-                        Snackbar.make(v, &quot;キャンセルしました&quot;, Snackbar.LENGTH_SHORT).show())
-                .show());</code></pre>
-<p><code>setTitle</code> が質問、<code>setPositiveButton</code> と <code>setNegativeButton</code> が返事を設定します。最後の <code>.show()</code> で質問が開きます。引数の <code>v</code> は最初に押したメイン画面のボタンです。<code>Snackbar.make(v, 文言, 表示時間).show()</code> と書くと、その画面の下に結果がしばらく表示されます。</p>
-<ol start="4"><li><strong>Run</strong> して「メモの保存を確認」を押します。画面中央の質問と2つのボタンを見つけましょう。</li></ol>
-<div class="phone"><figure><a href="images/confirm.png"><img src="images/confirm.png" width="1080" height="2424" loading="lazy" alt="暗くなったメイン画面の中央に「メモを保存しますか？」と「キャンセル」「保存」が表示されている"></a><figcaption>確認ダイアログが開いたところ。どちらのボタンを押すかで結果が変わります。 <a href="images/confirm.png">画像を大きく開く</a></figcaption></figure></div>
+        btnConfirm.setOnClickListener(v -&gt; {
+            var alertDialog = new MaterialAlertDialogBuilder(this)
+                    .setTitle(&quot;タイトル&quot;)
+                    .setMessage(&quot;メモを保存しますか？&quot;)
+                    .setPositiveButton(&quot;保存&quot;, (dialog, which) -&gt; {
+                        Snackbar.make(v, &quot;「保存」を選びました&quot;, Snackbar.LENGTH_SHORT).show();
+                    })
+                    .setNegativeButton(&quot;キャンセル&quot;, (dialog, which) -&gt; {
+                        Snackbar.make(v, &quot;キャンセルしました&quot;, Snackbar.LENGTH_SHORT).show();
+                    });
+
+            alertDialog.show();
+        });</code></pre>
+<p><code>setTitle</code> で見出しの「タイトル」を、<code>setMessage</code> で本文の「メモを保存しますか？」を設定します。<code>setPositiveButton</code> と <code>setNegativeButton</code> で返事のボタンと押したときの処理を設定します。これらを設定したビルダーが <code>alertDialog</code> に入ります。<code>alertDialog.show();</code> でダイアログを開きます。引数の <code>v</code> は最初に押したメイン画面のボタンです。<code>Snackbar.make(v, 文言, 表示時間).show()</code> と書くと、その画面の下に結果がしばらく表示されます。</p>
+<ol start="4"><li><strong>Run</strong> して「メモの保存を確認」を押します。画面中央に見出し「タイトル」と質問「メモを保存しますか？」が並び、その下に2つのボタンがあることを確認します。</li></ol>
+<div class="phone"><figure><a href="images/confirm.png"><img src="images/confirm.png" width="1080" height="2424" loading="lazy" alt="画面中央のダイアログに見出し「タイトル」、本文「メモを保存しますか？」、ボタン「キャンセル」「保存」が表示されている"></a><figcaption>確認ダイアログが開いたところ。どちらのボタンを押すかで結果が変わります。 <a href="images/confirm.png">画像を大きく開く</a></figcaption></figure></div>
 <ol start="5"><li>「保存」を押します。質問が閉じたらすぐ、元の画面の下を見ます。</li><li>同じ質問をもう一度開き、今度は「キャンセル」を押します。「キャンセルしました」と出ることを確認します。</li></ol>
 <div class="phones">
 <figure><a href="images/saved.png"><img src="images/saved.png" width="1080" height="2424" loading="lazy" alt="メイン画面の下に「保存」を選びましたと表示されている"></a><figcaption>「保存」を押した直後。画面下の短いメッセージをSnackbarと呼びます。 <a href="images/saved.png">画像を大きく開く</a></figcaption></figure>
@@ -122,7 +127,7 @@ import com.google.android.material.snackbar.Snackbar;</code></pre>
 <pre id="code-sheet-layout" tabindex="0"><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
 &lt;LinearLayout xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;
     android:layout_width=&quot;match_parent&quot;
-    android:layout_height=&quot;wrap_content&quot;
+    android:layout_height=&quot;match_parent&quot;
     android:orientation=&quot;vertical&quot;&gt;
 
     &lt;com.google.android.material.bottomsheet.BottomSheetDragHandleView
@@ -134,7 +139,6 @@ import com.google.android.material.snackbar.Snackbar;</code></pre>
         android:layout_width=&quot;wrap_content&quot;
         android:layout_height=&quot;wrap_content&quot;
         android:layout_marginHorizontal=&quot;24dp&quot;
-        android:accessibilityHeading=&quot;true&quot;
         android:text=&quot;メモの色&quot;
         android:textAppearance=&quot;@style/TextAppearance.Material3.TitleLarge&quot; /&gt;
 
@@ -145,7 +149,7 @@ import com.google.android.material.snackbar.Snackbar;</code></pre>
         android:layout_height=&quot;wrap_content&quot;
         android:layout_marginHorizontal=&quot;24dp&quot;
         android:layout_marginTop=&quot;16dp&quot;
-        android:text=&quot;青&quot; /&gt;
+        android:text=&quot;アオ&quot; /&gt;
 
     &lt;Button
         android:id=&quot;@+id/btnOrange&quot;
@@ -153,11 +157,12 @@ import com.google.android.material.snackbar.Snackbar;</code></pre>
         android:layout_width=&quot;match_parent&quot;
         android:layout_height=&quot;wrap_content&quot;
         android:layout_marginHorizontal=&quot;24dp&quot;
-        android:layout_marginTop=&quot;4dp&quot;
-        android:layout_marginBottom=&quot;24dp&quot;
+        android:layout_marginVertical=&quot;12dp&quot;
         android:text=&quot;オレンジ&quot; /&gt;
+
+
 &lt;/LinearLayout&gt;</code></pre>
-<p>一番外側の高さを <code>wrap_content</code> にすると、中身が収まる高さになります。<code>BottomSheetDragHandleView</code> はシートを動かせることを示す横棒です。最初の子要素に置き、<code>layout_gravity="center_horizontal"</code> で上端中央に寄せます。</p><p>この時点ではファイルを作ったところです。次のSTEPでJavaからこのレイアウトを開きます。</p>
+<p>一番外側の <code>LinearLayout</code> は、<code>android:layout_height="match_parent"</code> でシートの親レイアウトに高さを合わせます。<code>BottomSheetDragHandleView</code> はシートを動かせることを示す横棒です。最初の子要素に置き、<code>layout_gravity="center_horizontal"</code> で上端中央に寄せます。</p><p>この時点ではファイルを作ったところです。次のSTEPでJavaからこのレイアウトを開きます。</p>
 <div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-4"><span>layoutフォルダに2つのXMLがあり、sheet_color.xmlにはハンドルと2つの色のボタンがある。</span></label></div>
 <div class="next"><a href="#step-5">次へ：色を選んで結果を表示する →</a></div></section>
 
@@ -165,31 +170,35 @@ import com.google.android.material.snackbar.Snackbar;</code></pre>
 <p>「メモの色を選ぶ」を押したときだけ下からシートを開きます。ボタンを押すたびに同じシートを開けるように、<code>onCreate</code> で先に準備します。</p><ol><li><code>MainActivity.java</code> の <code>import</code> に、次の行を追加します。</li></ol>
 <div class="code-head">MainActivity.java · importに追加</div>
 <pre id="imports-sheet" tabindex="0"><code>import com.google.android.material.bottomsheet.BottomSheetDialog;</code></pre>
-<ol start="2"><li><code>onCreate</code> に戻り、STEP 03で書いた確認ダイアログの <code>.show());</code> の下に次のコードを追加します。</li></ol>
+<ol start="2"><li><code>onCreate</code> に戻り、STEP 03の <code>alertDialog.show();</code> の次にある <code>});</code> を探します。この行で保存確認ボタンのクリック処理が終わります。そのすぐ下に次のコードを追加します。</li></ol>
 <div class="code-head">MainActivity.java · 確認ダイアログの処理の下に追加</div>
 <pre id="part-sheet" tabindex="0"><code>        var sheet = new BottomSheetDialog(this);
         sheet.setContentView(R.layout.sheet_color);
         var btnBlue = sheet.requireViewById(R.id.btnBlue);
         var btnOrange = sheet.requireViewById(R.id.btnOrange);
 
-        btnChooseColor.setOnClickListener(v -&gt; sheet.show());
+        btnChooseColor.setOnClickListener(v -&gt; {
+            sheet.show();
+        });
+
         btnBlue.setOnClickListener(v -&gt; {
             sheet.dismiss();
             Snackbar.make(btnChooseColor, &quot;青を選びました&quot;, Snackbar.LENGTH_SHORT).show();
         });
+
         btnOrange.setOnClickListener(v -&gt; {
             sheet.dismiss();
             Snackbar.make(btnChooseColor, &quot;オレンジを選びました&quot;, Snackbar.LENGTH_SHORT).show();
         });</code></pre>
-<p><code>sheet.setContentView</code> に渡すのは <code>R.layout.sheet_color</code> です。青とオレンジはシートの中にあるので、<code>sheet.requireViewById</code> で探します。メイン画面の「メモの色を選ぶ」はSTEP 03で先に取得した <code>btnChooseColor</code> です。</p>
+<p><code>sheet.setContentView</code> に渡すのは <code>R.layout.sheet_color</code> です。「アオ」と「オレンジ」のボタンはシートの中にあるので、<code>sheet.requireViewById</code> で探します。メイン画面の「メモの色を選ぶ」はSTEP 03で先に取得した <code>btnChooseColor</code> です。</p>
 <p>色を押すと、まず <code>sheet.dismiss()</code> がシートを閉じます。続いてメイン画面の <code>btnChooseColor</code> を <code>Snackbar.make</code> の第1引数に渡すので、結果はシートを閉じたあとも読めます。</p>
-<ol start="3"><li><strong>Run</strong> を押し、「メモの色を選ぶ」を押します。上端中央の横棒と、青・オレンジの位置を確認しましょう。</li></ol>
+<ol start="3"><li><strong>Run</strong> を押し、「メモの色を選ぶ」を押します。上端中央の横棒と、「アオ」「オレンジ」の位置を確認しましょう。</li></ol>
 <div class="phone">
-<figure><a href="images/sheet.png"><img src="images/sheet.png" width="1080" height="2424" loading="lazy" alt="画面下のシート。上端中央の短い横棒、その下に「メモの色」「青」「オレンジ」の順で並ぶ"></a><figcaption>ボトムシートを開いたところ。短い横棒に指を置いて下へ動かすと閉じられます。 <a href="images/sheet.png">画像を大きく開く</a></figcaption></figure>
+<figure><a href="images/sheet.png"><img src="images/sheet.png" width="1080" height="2424" loading="lazy" alt="画面下のシート。上端中央の短い横棒、その下に「メモの色」「アオ」「オレンジ」の順で並ぶ"></a><figcaption>ボトムシートを開いたところ。短い横棒に指を置いて下へ動かすと閉じられます。 <a href="images/sheet.png">画像を大きく開く</a></figcaption></figure>
 </div>
-<ol start="4"><li>「青」を押してシートが閉じたら、画面下のメッセージを見ます。</li><li>シートを開き直し、「オレンジ」を押して見比べます。Snackbarが消えたら、同じ操作で何度でも表示できます。</li></ol>
+<ol start="4"><li>「アオ」を押してシートが閉じたら、画面下のメッセージを見ます。</li><li>シートを開き直し、「オレンジ」を押して見比べます。Snackbarが消えたら、同じ操作で何度でも表示できます。</li></ol>
 <div class="phones">
-<figure><a href="images/blue.png"><img src="images/blue.png" width="1080" height="2424" loading="lazy" alt="シートが閉じたあと、メイン画面の下に青を選びましたと表示されている"></a><figcaption>「青」を押すと、元の画面に「青を選びました」と出ます。 <a href="images/blue.png">画像を大きく開く</a></figcaption></figure>
+<figure><a href="images/blue.png"><img src="images/blue.png" width="1080" height="2424" loading="lazy" alt="シートが閉じたあと、メイン画面の下に青を選びましたと表示されている"></a><figcaption>「アオ」を押すと、元の画面に「青を選びました」と出ます。 <a href="images/blue.png">画像を大きく開く</a></figcaption></figure>
 <figure><a href="images/orange.png"><img src="images/orange.png" width="1080" height="2424" loading="lazy" alt="シートが閉じたあと、メイン画面の下にオレンジを選びましたと表示されている"></a><figcaption>「オレンジ」を押したときは、選んだ色の名前も変わります。 <a href="images/orange.png">画像を大きく開く</a></figcaption></figure>
 </div>
 <div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-5"><span>色を選ぶたびにシートが閉じ、選んだ色が元の画面に表示された。</span></label></div>
@@ -200,7 +209,7 @@ import com.google.android.material.snackbar.Snackbar;</code></pre>
 <table><thead><tr><th>開いた画面</th><th>操作</th><th>閉じた直後に見る場所</th></tr></thead><tbody>
 <tr><td>保存の確認</td><td>「保存」／「キャンセル」を押す</td><td>画面下に押したボタンの結果が出る。</td></tr>
 <tr><td>保存の確認</td><td>Androidの「戻る」を操作する</td><td>元の画面に戻る。新しいSnackbarは出ない。</td></tr>
-<tr><td>色のシート</td><td>「青」／「オレンジ」を押す</td><td>画面下に選んだ色が出る。</td></tr>
+<tr><td>色のシート</td><td>「アオ」／「オレンジ」を押す</td><td>画面下に選んだ色が出る。</td></tr>
 <tr><td>色のシート</td><td>上端中央の横棒から、下に向かってドラッグして指を離す</td><td>シートが閉じる。色の結果は出ない。</td></tr>
 <tr><td>色のシート</td><td>もう一度開き、シートの外の暗い部分を押すか「戻る」を操作する</td><td>色を選ばず、元の2つのボタンに戻れる。</td></tr></tbody></table>
 <h3>コードを見て確かめよう</h3><p>「キャンセル」を押すとメッセージが出て、「戻る」では出ないのはなぜでしょう。STEP 03のどこに <code>Snackbar.make</code> が書かれているか探します。</p>
@@ -237,28 +246,39 @@ public class MainActivity extends AppCompatActivity {
         var btnConfirm = findViewById(R.id.btnConfirm);
         var btnChooseColor = findViewById(R.id.btnChooseColor);
 
-        btnConfirm.setOnClickListener(v -&gt; new MaterialAlertDialogBuilder(this)
-                .setTitle(&quot;メモを保存しますか？&quot;)
-                .setPositiveButton(&quot;保存&quot;, (dialog, which) -&gt;
-                        Snackbar.make(v, &quot;「保存」を選びました&quot;, Snackbar.LENGTH_SHORT).show())
-                .setNegativeButton(&quot;キャンセル&quot;, (dialog, which) -&gt;
-                        Snackbar.make(v, &quot;キャンセルしました&quot;, Snackbar.LENGTH_SHORT).show())
-                .show());
+        btnConfirm.setOnClickListener(v -&gt; {
+            var alertDialog = new MaterialAlertDialogBuilder(this)
+                    .setTitle(&quot;タイトル&quot;)
+                    .setMessage(&quot;メモを保存しますか？&quot;)
+                    .setPositiveButton(&quot;保存&quot;, (dialog, which) -&gt; {
+                        Snackbar.make(v, &quot;「保存」を選びました&quot;, Snackbar.LENGTH_SHORT).show();
+                    })
+                    .setNegativeButton(&quot;キャンセル&quot;, (dialog, which) -&gt; {
+                        Snackbar.make(v, &quot;キャンセルしました&quot;, Snackbar.LENGTH_SHORT).show();
+                    });
+
+            alertDialog.show();
+        });
 
         var sheet = new BottomSheetDialog(this);
         sheet.setContentView(R.layout.sheet_color);
         var btnBlue = sheet.requireViewById(R.id.btnBlue);
         var btnOrange = sheet.requireViewById(R.id.btnOrange);
 
-        btnChooseColor.setOnClickListener(v -&gt; sheet.show());
+        btnChooseColor.setOnClickListener(v -&gt; {
+            sheet.show();
+        });
+
         btnBlue.setOnClickListener(v -&gt; {
             sheet.dismiss();
             Snackbar.make(btnChooseColor, &quot;青を選びました&quot;, Snackbar.LENGTH_SHORT).show();
         });
+
         btnOrange.setOnClickListener(v -&gt; {
             sheet.dismiss();
             Snackbar.make(btnChooseColor, &quot;オレンジを選びました&quot;, Snackbar.LENGTH_SHORT).show();
         });
+
     }
 }</code></pre>
 </details><p>Finderの「書類 → Android1」で <code>A12DialogSample</code> を確認します。次に編集するときは、このフォルダをAndroid Studioで開きます。</p>
@@ -268,7 +288,7 @@ public class MainActivity extends AppCompatActivity {
 <tr><td>最初のRunでレイアウトXMLが見つからない</td><td>プロジェクト名とテンプレートを確認します。Empty Views Activityで作ると <code>app/src/main/res/layout/activity_main.xml</code> が用意されます。</td></tr>
 <tr><td>XMLの日本語に黄色い下線が付く</td><td>画面の文言を直接書いたことを知らせる警告です。この演習はそのままRunできます。ビルドに失敗したら、Buildの赤いエラーから確認します。</td></tr>
 <tr><td>MaterialAlertDialogBuilderやSnackbarが赤くなる</td><td>STEP 03のimportをファイル先頭に入れたか確認します。ボトムシートのimportはSTEP 05にあります。</td></tr>
-<tr><td>保存ボタンを押しても何も起きない</td><td>STEP 03の処理が <code>onCreate</code> の中にあり、最後が <code>.show());</code> かを見ます。「メモの保存を確認」が <code>btnConfirm</code> であることも確認します。</td></tr>
+<tr><td>「メモの保存を確認」を押しても質問が出ない</td><td>STEP 03の <code>btnConfirm.setOnClickListener</code> が <code>onCreate</code> の中にあり、そのクリック処理の最後に <code>alertDialog.show();</code> があるか確認します。</td></tr>
 <tr><td>色のボタンを追加したらエラーが出た</td><td><code>sheet_color.xml</code> のファイル名と <code>btnBlue</code>、<code>btnOrange</code> の大文字・小文字を見比べます。<code>sheet.setContentView</code> を、シートの中のボタンを探す行より先に実行します。</td></tr>
 <tr><td>色を押すとシートは閉じるのに結果を読めない</td><td>シートを開き直してもう一度色を選びます。<code>Snackbar.LENGTH_SHORT</code> は短く表示します。<code>Snackbar.make</code> の最初の引数がメイン画面の <code>btnChooseColor</code> か確かめます。</td></tr>
 </tbody></table><p>解決しないときは、STEP番号、編集したファイル、最初の赤い行または押した順番と画面を先生に伝えましょう。</p></section>
