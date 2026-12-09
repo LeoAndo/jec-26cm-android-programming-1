@@ -1,6 +1,7 @@
 package jp.ac.jec.a13localizationsample;
 
 import android.os.Bundle;
+import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -19,6 +20,12 @@ public class MainActivity extends AppCompatActivity {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
+        });
+
+        var textView = (TextView) findViewById(R.id.textView);
+        textView.setOnClickListener(v -> {
+            var appName = getString(R.string.app_name);
+            textView.setText(appName);
         });
     }
 }
