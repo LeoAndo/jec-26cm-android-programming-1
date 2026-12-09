@@ -142,3 +142,6 @@
 | 中間テスト対策 | Préparation à l'examen de mi-semestre |
 | 主キー | clé primaire |
 | データの永続化 | persistance des données |
+| ボトムシート | panneau inférieur |
+| ドラッグハンドル | poignée |
+| ローカライズ | localisation |

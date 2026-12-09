@@ -3,6 +3,14 @@
   "language": "zh-Hant-HK",
   "entries": [
     {
+      "source": "端末の言語に合わせて1つのTextViewに挨拶を表示する、Androidの文字列リソースの実習。",
+      "translation": "透過 Android 字串資源練習，根據裝置語言在一個 TextView 中顯示問候語。"
+    },
+    {
+      "source": "A13 LocalizationSample — 挨拶を日本語と英語で表示しよう | Androidプログラミング1",
+      "translation": "A13 LocalizationSample — 用日語和英語顯示問候語 | Android 程式設計 1"
+    },
+    {
       "source": "本文へ移動",
       "translation": "跳至正文"
     },
@@ -19,8 +27,36 @@
       "translation": "學習步驟"
     },
     {
+      "source": "00　完成画面を比べる",
+      "translation": "00　比較完成後的畫面"
+    },
+    {
       "source": "01　プロジェクトを作る",
       "translation": "01　建立專案"
+    },
+    {
+      "source": "02　日本語の挨拶に名前を付ける",
+      "translation": "02　為日語問候語命名"
+    },
+    {
+      "source": "03　英語の訳を用意する",
+      "translation": "03　準備英語譯文"
+    },
+    {
+      "source": "04　XMLから挨拶を表示する",
+      "translation": "04　透過 XML 顯示問候語"
+    },
+    {
+      "source": "05　端末言語を切り替える",
+      "translation": "05　切換裝置語言"
+    },
+    {
+      "source": "06　同じTextViewをJavaから設定する",
+      "translation": "06　用 Java 設定同一個 TextView"
+    },
+    {
+      "source": "07　文言を変えて確かめる",
+      "translation": "07　修改文字並檢查結果"
     },
     {
       "source": "0 / 8 ステップ確認済み",
@@ -63,6 +99,14 @@
       "translation": "共通：遇到困難時"
     },
     {
+      "source": "挨拶を日本語と<br>英語で表示しよう",
+      "translation": "用日語和<br>英語顯示問候語"
+    },
+    {
+      "source": "同じアプリを開いても、端末の言語が変わると中央の挨拶が変わります。画面を1つ作り、言葉の切り替えをAndroidに任せてみましょう。",
+      "translation": "即使開啟的是同一個應用程式，裝置語言改變後，中央的問候語也會改變。只製作一個畫面，讓 Android 來切換文字。"
+    },
+    {
       "source": "90分 × 1コマ目安",
       "translation": "約 90 分鐘 × 1 節課"
     },
@@ -71,12 +115,52 @@
       "translation": "STEP 00 · 約 5 分鐘"
     },
     {
+      "source": "完成画面を比べる",
+      "translation": "比較完成後的畫面"
+    },
+    {
+      "source": "<strong>ローカライズ</strong>とは、使う人の言語や地域に合わせて表示を用意することです。今回は日本語と英語の挨拶を用意します。端末言語が違っても、文字を表示する部品（<code>TextView</code>）は1つです。",
+      "translation": "<strong>本地化</strong>就是為使用者的語言或地區準備相應的顯示內容。本次準備日語和英語兩種問候語。無論裝置使用哪種語言，顯示文字的元件（<code>TextView</code>）都只有一個。"
+    },
+    {
+      "source": "日本語に設定した端末の画面中央に「こんにちは、Android」と表示されている",
+      "translation": "裝置設為日語時，螢幕中央顯示「こんにちは、Android」（你好，Android）"
+    },
+    {
+      "source": "日本語を選んだ端末。 <a1>拡大して見る</a1>",
+      "translation": "選取日語的裝置。<a1>開啟大圖</a1>"
+    },
+    {
+      "source": "英語に設定した端末の同じ位置に「Hello, Android」と表示されている",
+      "translation": "裝置設為英語時，同一位置顯示「Hello, Android」"
+    },
+    {
+      "source": "英語を選んだ端末。 <a1>拡大して見る</a1>",
+      "translation": "選取英語的裝置。<a1>開啟大圖</a1>"
+    },
+    {
       "source": "今日のゴール",
       "translation": "今天的目標"
     },
     {
+      "source": "日英の訳文を2つのファイルに書く。",
+      "translation": "將日語和英語的文字寫入兩個檔案。"
+    },
+    {
+      "source": "XMLで名前を指定し、端末言語に応じた挨拶を表示する。",
+      "translation": "在 XML 中指定名稱，顯示與裝置語言對應的問候語。"
+    },
+    {
+      "source": "同じTextViewをJavaから設定して、同じ結果を得る。",
+      "translation": "用 Java 設定同一個 TextView，得到相同的結果。"
+    },
+    {
       "source": "ここで止まって、確認",
       "translation": "在這裏停下來確認"
+    },
+    {
+      "source": "2つの画面で変わるのは中央の挨拶だと確認した。",
+      "translation": "已確認兩張圖中變化的是中央的問候語。"
     },
     {
       "source": "次へ：プロジェクトを作る →",
@@ -91,40 +175,588 @@
       "translation": "建立專案"
     },
     {
+      "source": "Android Studioで、自分の <code>Documents/Android1</code> に新しいプロジェクトを作ります。",
+      "translation": "在 Android Studio 中，把新專案建在自己的 <code>Documents/Android1</code> 下。"
+    },
+    {
+      "source": "起動画面で <strong>New Project</strong> をクリックします。すでにプロジェクトを開いている場合は <strong>File → New → New Project</strong> を選びます。",
+      "translation": "在啟動畫面按一下 <strong>New Project</strong>。如果已經開啟了一個專案，選取 <strong>File → New → New Project</strong>。"
+    },
+    {
+      "source": "<strong>Phone and Tablet → Empty Views Activity → Next</strong> と進みます。XMLで画面を作るため、名前に <strong>Views</strong> があるものを選びます。",
+      "translation": "依次選取 <strong>Phone and Tablet → Empty Views Activity → Next</strong>。因為要用 XML 製作畫面，所以選取名稱中帶 <strong>Views</strong> 的範本。"
+    },
+    {
+      "source": "テンプレート一覧でEmpty Views Activityを選んだ画面",
+      "translation": "範本清單中選取了 Empty Views Activity 的畫面"
+    },
+    {
+      "source": "選ぶテンプレートは Empty Views Activity。 <a1>拡大して見る</a1>",
+      "translation": "要選的範本是 Empty Views Activity。<a1>開啟大圖</a1>"
+    },
+    {
       "source": "項目",
       "translation": "項目"
+    },
+    {
+      "source": "入力・選択する値",
+      "translation": "要輸入或選取的值"
+    },
+    {
+      "source": "<code>/Users/ユーザ名/Documents/Android1/A13LocalizationSample</code>（「ユーザ名」は自分のMacのもの）",
+      "translation": "<code>/Users/ユーザ名/Documents/Android1/A13LocalizationSample</code>（把「ユーザ名」（使用者名稱）換成自己 Mac 上的使用者名稱）"
+    },
+    {
+      "source": "<strong>Finish</strong> を押し、Gradleの同期が終わるまで待ちます。",
+      "translation": "按一下 <strong>Finish</strong>，等待 Gradle 同步完成。"
+    },
+    {
+      "source": "Android Studio上部で <strong>app</strong> と <strong>jec_26cm_android1_Pixel 9a</strong> を選び、<strong>Run ▶</strong> を押します。最初はひな形の <strong>Hello World!</strong> が出ます。",
+      "translation": "在 Android Studio 頂部選取 <strong>app</strong> 和 <strong>jec_26cm_android1_Pixel 9a</strong>，然後按一下 <strong>Run ▶</strong>。最初會顯示範本中的 <strong>Hello World!</strong>。"
+    },
+    {
+      "source": "左のファイル一覧を <strong>Project</strong> 表示にします。以下のファイルはすべて <code>app/src/main</code> の中にあります。",
+      "translation": "把左方的檔案清單切換到 <strong>Project</strong> 檢視模式。下面提到的檔案都在 <code>app/src/main</code> 內。"
+    },
+    {
+      "source": "端末が見つからない場合は<a1>共通資料のエミュレータの準備</a1>を参照してください。",
+      "translation": "如果找不到裝置，請參閱<a1>共通資料中準備模擬器的說明</a1>。"
+    },
+    {
+      "source": "指定の端末で、自分のプロジェクトを起動できた。",
+      "translation": "已在指定裝置上啟動自己的專案。"
+    },
+    {
+      "source": "次へ：日本語の挨拶に名前を付ける →",
+      "translation": "下一步：為日語問候語命名 →"
     },
     {
       "source": "STEP 02 · 目安 10分",
       "translation": "STEP 02 · 約 10 分鐘"
     },
     {
+      "source": "日本語の挨拶に名前を付ける",
+      "translation": "為日語問候語命名"
+    },
+    {
+      "source": "画面で使う文言には、Javaの変数と同じように名前を付けられます。ここでは挨拶を <code>hello_android</code> と名付けます。",
+      "translation": "畫面上的文字也可以像 Java 變數一樣命名。這裏將問候語命名為 <code>hello_android</code>。"
+    },
+    {
+      "source": "Projectの <code>app/src/main/res/values/strings.xml</code> を開きます。<code>values</code> は、言語の指定がないときにも使える<strong>既定の値</strong>の場所です。",
+      "translation": "在 Project 中開啟 <code>app/src/main/res/values/strings.xml</code>。<code>values</code> 存放<strong>預設值</strong>（既定の値，きていのあたい），未指定語言時也能使用。"
+    },
+    {
+      "source": "ファイル全体を次の内容にします。<code>&lt;resources&gt;</code> の内側に、アプリ名と挨拶を1件ずつ書きます。",
+      "translation": "用下面的內容取代整個檔案。在 <code>&lt;resources&gt;</code> 中分別寫一項應用程式名稱和一項問候語。"
+    },
+    {
+      "source": "日本語・既定の <code>res/values/strings.xml</code>",
+      "translation": "日語（預設）使用的 <code>res/values/strings.xml</code>"
+    },
+    {
+      "source": "Androidは端末の優先言語に合う訳を探します。使える訳が見つからないときも挨拶を表示できるように、<code>values</code> に既定の文言を用意します。",
+      "translation": "Android 會尋找符合裝置偏好語言的譯文。要讓裝置在找不到符合譯文時也能顯示問候語，應在 <code>values</code> 中準備預設文字。"
+    },
+    {
+      "source": "<code>name=\"hello_android\"</code> が呼び出し用の名前、タグの間の<strong>こんにちは、Android</strong>が実際に表示される文字です。<code>tools:locale=\"ja\"</code> は既定の文言が日本語だと開発ツールに伝えます。この属性で端末の言語は変わりません。",
+      "translation": "<code>name=\"hello_android\"</code> 是引用時使用的名稱，標籤之間的<strong>こんにちは、Android</strong>（你好，Android）是實際顯示的文字。<code>tools:locale=\"ja\"</code> 告訴開發工具預設文字是日語。這個屬性不會更改裝置語言。"
+    },
+    {
+      "source": "<code>app_name</code> はホーム画面に出るアプリ名です。今回は日英で同じ名前を使うので <code>translatable=\"false\"</code> を付けます。",
+      "translation": "<code>app_name</code> 是主畫面上顯示的應用程式名稱。本次日語和英語都使用同一名稱，所以要加入 <code>translatable=\"false\"</code>。"
+    },
+    {
+      "source": "既定のstrings.xmlに、hello_androidの日本語を入力できた。",
+      "translation": "已在預設的 strings.xml 中輸入 hello_android 的日語文字。"
+    },
+    {
+      "source": "次へ：英語の訳を用意する →",
+      "translation": "下一步：準備英語譯文 →"
+    },
+    {
       "source": "STEP 03 · 目安 10分",
       "translation": "STEP 03 · 約 10 分鐘"
+    },
+    {
+      "source": "英語の訳を用意する",
+      "translation": "準備英語譯文"
+    },
+    {
+      "source": "英語の文は <code>res/values-en/strings.xml</code> に書きます。フォルダ名の <code>-en</code> が、英語用の値という目印です。",
+      "translation": "把英語文字寫在 <code>res/values-en/strings.xml</code> 中。資料夾名稱中的 <code>-en</code> 表示裏面的值用於英語。"
+    },
+    {
+      "source": "Finderで <kbd>⌘</kbd> + <kbd>Shift</kbd> + <kbd>G</kbd> を押し、<code>~/Documents/Android1/A13LocalizationSample/app/src/main/res</code> と入力してReturnを押します。別の場所に作った場合は、自分のプロジェクトの <code>app/src/main/res</code> を開きます。",
+      "translation": "在 Finder 中按 <kbd>⌘</kbd> + <kbd>Shift</kbd> + <kbd>G</kbd>，輸入 <code>~/Documents/Android1/A13LocalizationSample/app/src/main/res</code> 並按 Return。如果專案建在其他位置，開啟自己專案中的 <code>app/src/main/res</code>。"
+    },
+    {
+      "source": "<kbd>⌘</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd> でフォルダを作り、名前を半角の <code>values-en</code> にします。<code>values</code> と横に並ぶ位置です。",
+      "translation": "按 <kbd>⌘</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd> 建立資料夾，用半形字元將它命名為 <code>values-en</code>。它應該與 <code>values</code> 位於同一層。"
+    },
+    {
+      "source": "<code>values</code> の中の <code>strings.xml</code> を選び、<kbd>⌘ C</kbd>。今作った <code>values-en</code> を開いて <kbd>⌘ V</kbd> で複製します。",
+      "translation": "選取 <code>values</code> 中的 <code>strings.xml</code>，按 <kbd>⌘ C</kbd>。開啟剛建立的 <code>values-en</code>，按 <kbd>⌘ V</kbd> 複製一份。"
+    },
+    {
+      "source": "Android Studioに戻ります。Project表示で <strong>values-en</strong> 内の <code>strings.xml</code> を開き、<strong>このファイルだけ</strong>を次の内容にします。",
+      "translation": "回到 Android Studio。在 Project 檢視模式中開啟 <strong>values-en</strong> 下的 <code>strings.xml</code>，<strong>只把這個檔案</strong>改成下面的內容。"
+    },
+    {
+      "source": "英語の <code>res/values-en/strings.xml</code>",
+      "translation": "英語使用的 <code>res/values-en/strings.xml</code>"
+    },
+    {
+      "source": "フォルダ",
+      "translation": "資料夾"
+    },
+    {
+      "source": "同じ名前",
+      "translation": "相同的名稱"
+    },
+    {
+      "source": "表示する文言",
+      "translation": "要顯示的文字"
+    },
+    {
+      "source": "こんにちは、Android",
+      "translation": "こんにちは、Android（你好，Android）"
+    },
+    {
+      "source": "英語ファイルには翻訳する挨拶だけを書きます。2つの名前がぴったり一致するので、画面のコードには名前を1つ書くだけで済みます。",
+      "translation": "在英語檔案中只寫需要翻譯的問候語。兩個檔案裏的名稱完全相同，所以在畫面程式碼中只需寫一個名稱。"
+    },
+    {
+      "source": "valuesとvalues-enに、同じ名前で別の文言を定義できた。",
+      "translation": "已在 values 和 values-en 中使用同一名稱定義了不同的文字。"
+    },
+    {
+      "source": "次へ：XMLから挨拶を表示する →",
+      "translation": "下一步：透過 XML 顯示問候語 →"
     },
     {
       "source": "STEP 04 · 目安 10分",
       "translation": "STEP 04 · 約 10 分鐘"
     },
     {
+      "source": "XMLから挨拶を表示する",
+      "translation": "透過 XML 顯示問候語"
+    },
+    {
+      "source": "画面いっぱいに1つのTextViewを置き、挨拶をその中央に表示します。",
+      "translation": "放置一個佔滿螢幕的 TextView，在它的中央顯示問候語。"
+    },
+    {
+      "source": "<code>app/src/main/res/layout/activity_main.xml</code> を開き、エディタ右上の <strong>Code</strong> を選びます。",
+      "translation": "開啟 <code>app/src/main/res/layout/activity_main.xml</code>，在編輯器右上角選取 <strong>Code</strong>。"
+    },
+    {
+      "source": "もとのレイアウトをファイルの先頭から最後まで次のXMLに置き換えます。いちばん外側のタグが <code>TextView</code> になります。",
+      "translation": "用下面的 XML 從頭到尾取代原來的版面配置。最外層標籤將變為 <code>TextView</code>。"
+    },
+    {
+      "source": "エディタ右上のCode表示を選ぶアイコン",
+      "translation": "編輯器右上角用來選取 Code 檢視模式的圖示"
+    },
+    {
+      "source": "Code表示でXMLを入力します。 <a1>拡大して見る</a1>",
+      "translation": "在 Code 檢視模式中輸入 XML。<a1>開啟大圖</a1>"
+    },
+    {
+      "source": "<code>res/layout/activity_main.xml</code> 全体",
+      "translation": "<code>res/layout/activity_main.xml</code> 的全部內容"
+    },
+    {
+      "source": "<code>@string/hello_android</code> は、STEP 02・03の挨拶を名前から参照します。",
+      "translation": "<code>@string/hello_android</code> 透過名稱引用 STEP 02 和 STEP 03 中寫好的問候語。"
+    },
+    {
+      "source": "<code>gravity=\"center\"</code> はTextViewの内側で文字を中央にそろえます。",
+      "translation": "<code>gravity=\"center\"</code> 讓文字在 TextView 內置中。"
+    },
+    {
+      "source": "<code>@+id/main</code> はひな形のJavaが画面の端の余白を調整する際に使うIDです。TextViewを画面全体にしたので、このTextViewに同じIDを付けます。",
+      "translation": "<code>@+id/main</code> 是範本中的 Java 程式碼調整螢幕邊緣間距時使用的 ID。現在整個畫面就是這個 TextView，所以給它設定相同的 ID。"
+    },
+    {
+      "source": "<strong>Run ▶</strong> を押します。端末言語が日本語なら <strong>こんにちは、Android</strong>、英語なら <strong>Hello, Android</strong> が中央に出ます。別の言語が設定されている場合は、次のSTEPで日本語を選んで確かめます。",
+      "translation": "按一下 <strong>Run ▶</strong>。裝置語言是日語時，螢幕中央會出現<strong>こんにちは、Android</strong>（你好，Android）；是英語時，會出現 <strong>Hello, Android</strong>。如果設定為其他語言，請在下一個 STEP 選取日語後檢查。"
+    },
+    {
+      "source": "TextViewを1つ置き、XMLから挨拶を表示できた。",
+      "translation": "已放置一個 TextView，並透過 XML 顯示問候語。"
+    },
+    {
+      "source": "次へ：端末言語を切り替える →",
+      "translation": "下一步：切換裝置語言 →"
+    },
+    {
       "source": "STEP 05 · 目安 15分",
       "translation": "STEP 05 · 約 15 分鐘"
+    },
+    {
+      "source": "端末言語を切り替える",
+      "translation": "切換裝置語言"
+    },
+    {
+      "source": "エミュレータの<strong>端末全体の言語</strong>を変えます。設定を変える前に、優先言語を上から順に控えておきましょう。最後にこの順序に戻します。",
+      "translation": "現在要更改模擬器的<strong>整個裝置的語言</strong>。更改設定前，由上至下記下偏好語言的次序，最後要恢復這個次序。"
+    },
+    {
+      "source": "① 言語の一覧を開く",
+      "translation": "① 開啟語言清單"
+    },
+    {
+      "source": "エミュレータの画面上端から下へ2回スワイプし、歯車をタップして<strong>設定</strong>を開きます。ホームのアプリ一覧から歯車の「設定」を開いても構いません。",
+      "translation": "從模擬器螢幕頂端向下滑動兩次，按一下齒輪圖示開啟<strong>設定</strong>（設定）。也可以在主畫面的應用程式清單中按一下齒輪圖示「設定」（設定）。"
+    },
+    {
+      "source": "下へスクロールし、<strong>システム → 言語と地域</strong>を開きます。英語表示のときは <strong>Settings → System → Language &amp; region</strong> です。",
+      "translation": "向下捲動，開啟<strong>システム → 言語と地域</strong>（系統 → 語言和地區）。使用英語畫面時，路徑為 <strong>Settings → System → Language &amp; region</strong>。"
+    },
+    {
+      "source": "設定の一覧に「システム」が見えている",
+      "translation": "設定清單中可以看到「システム」（系統）"
+    },
+    {
+      "source": "設定の「システム」をタップ。 <a1>拡大して見る</a1>",
+      "translation": "在設定中按一下「システム」（系統）。<a1>開啟大圖</a1>"
+    },
+    {
+      "source": "システム画面の「言語と入力」に「言語と地域」がある",
+      "translation": "系統畫面的「言語と入力」（語言和輸入）下有「言語と地域」（語言和地區）"
+    },
+    {
+      "source": "次に「言語と地域」をタップ。 <a1>拡大して見る</a1>",
+      "translation": "然後按一下「言語と地域」（語言和地區）。<a1>開啟大圖</a1>"
+    },
+    {
+      "source": "② 英語を1番にする",
+      "translation": "② 把英語移到第一位"
+    },
+    {
+      "source": "上部の<strong>優先言語</strong>を使います。一覧の1番が現在のシステム言語です。まず日本語を1番にしてアプリの日本語表示を見てから、次の操作で英語にします。英語から始める場合の操作は下の④を見てください。",
+      "translation": "使用頂部的<strong>優先言語</strong>（偏好語言）。清單第一項是目前的系統語言。先將日語移到第一位，看看應用程式的日語畫面，然後按下面的步驟切換為英語。如果一開始就是英語，請參閱下面的④。"
+    },
+    {
+      "source": "優先言語の中に <strong>English (United States)</strong> を探します。英語がまだなければ、<strong>言語を追加</strong>をタップし、候補の <strong>English (United States)</strong> を選びます。候補にない場合は言語一覧で <strong>English</strong> を選び、地域の選択で <strong>United States</strong> を指定します。英語が2番に加わった段階では、表示はまだ日本語です。",
+      "translation": "在偏好語言中尋找 <strong>English (United States)</strong>。如果還沒有英語，按一下<strong>言語を追加</strong>（加入語言），在建議選項中選取 <strong>English (United States)</strong>。如果沒有這個建議選項，就在語言清單中選取 <strong>English</strong>，再在選取地區的畫面指定 <strong>United States</strong>。剛把英語加到第二位時，畫面仍是日語。"
+    },
+    {
+      "source": "英語が2番以降なら、その行の<strong>右端の︙</strong>をタップして<strong>上に移動</strong>を選びます。3番以降から移動する場合は、1番になるまでこの操作を繰り返します。先頭になったときに表示される確認で<strong>変更</strong>をタップします。",
+      "translation": "如果英語排在第二位或之後，按一下該行<strong>最右方的 ︙</strong>，選取<strong>上に移動</strong>（上移）。如果從第三位或之後開始移動，就重複這個操作，直到英語升至第一位。移至第一位時會出現確認提示，按一下<strong>変更</strong>（更改）。"
+    },
+    {
+      "source": "言語と地域の一覧には日本語だけがあり、その下に「言語を追加」ボタンがある",
+      "translation": "語言和地區清單中只有「日本語」（日語），下方有「言語を追加」（加入語言）按鈕"
+    },
+    {
+      "source": "英語がまだ一覧にない場合は「言語を追加」。 <a1>拡大して見る</a1>",
+      "translation": "如果清單中還沒有英語，按一下「言語を追加」（加入語言）。<a1>開啟大圖</a1>"
+    },
+    {
+      "source": "言語を追加する画面の候補にEnglish (United States)が表示されている",
+      "translation": "加入語言的畫面中，建議選項裏顯示 English (United States)"
+    },
+    {
+      "source": "候補にある English (United States) を選べます。 <a1>拡大して見る</a1>",
+      "translation": "可以從建議選項中選取 English (United States)。<a1>開啟大圖</a1>"
+    },
+    {
+      "source": "英語が候補にない場合の画面を見る",
+      "translation": "查看建議選項中沒有英語時的畫面"
+    },
+    {
+      "source": "すべての言語の一覧にEnglishがある",
+      "translation": "全部語言的清單中有 English"
+    },
+    {
+      "source": "「すべての言語」をスクロールし、Englishを選びます。 <a1>拡大して見る</a1>",
+      "translation": "捲動「すべての言語」（所有語言）清單，選取 English。<a1>開啟大圖</a1>"
+    },
+    {
+      "source": "地域の選択でUnited Statesが表示されている",
+      "translation": "選取地區的畫面顯示 United States"
+    },
+    {
+      "source": "地域は United States。優先言語の一覧に戻り、英語が加わります。 <a1>拡大して見る</a1>",
+      "translation": "地區選取 United States。返回偏好語言清單後，裏面會多出英語。<a1>開啟大圖</a1>"
+    },
+    {
+      "source": "優先言語の1番が日本語、2番がEnglish。各言語の行の右端に編集メニューがある",
+      "translation": "偏好語言的第一位是「日本語」（日語），第二位是 English。每種語言所在行的最右方都有編輯選單"
+    },
+    {
+      "source": "2番のEnglishの右端にあるメニューを開きます。 <a1>拡大して見る</a1>",
+      "translation": "開啟第二行 English 最右方的選單。<a1>開啟大圖</a1>"
+    },
+    {
+      "source": "英語の行のメニューが開き、「上に移動」「削除」の選択肢が表示された",
+      "translation": "英語所在行的選單已開啟，顯示「上に移動」（上移）和「削除」（刪除）兩個選項"
+    },
+    {
+      "source": "「上に移動」を選びます。 <a1>拡大して見る</a1>",
+      "translation": "選取「上に移動」（上移）。<a1>開啟大圖</a1>"
+    },
+    {
+      "source": "システムの言語をEnglishに変更するか確認するダイアログ",
+      "translation": "詢問是否將系統語言改為 English 的對話框"
+    },
+    {
+      "source": "言語名を確認して「変更」。 <a1>拡大して見る</a1>",
+      "translation": "確認語言名稱，然後按一下「変更」（更改）。<a1>開啟大圖</a1>"
+    },
+    {
+      "source": "英語になった設定でEnglishが1番、日本語が2番の言語一覧",
+      "translation": "設定畫面切換為英語後，語言清單中 English 排在第一位，「日本語」（日語）排在第二位"
+    },
+    {
+      "source": "Englishに「System language」が付きました。 <a1>拡大して見る</a1>",
+      "translation": "English 旁邊顯示「System language」標記。<a1>開啟大圖</a1>"
+    },
+    {
+      "source": "③ アプリに戻って英語を見る",
+      "translation": "③ 返回應用程式，查看英語問候語"
+    },
+    {
+      "source": "Android Studioの <strong>Run ▶</strong> を押して自分のアプリを開き直します。XMLやJavaを変えていないのに、中央の挨拶が <strong>Hello, Android</strong> になったことを確かめましょう。",
+      "translation": "按一下 Android Studio 的 <strong>Run ▶</strong>，重新開啟自己的應用程式。確認即使沒有修改 XML 或 Java，中央的問候語也變成了 <strong>Hello, Android</strong>。"
+    },
+    {
+      "source": "④ 日本語に戻す",
+      "translation": "④ 恢復日語"
+    },
+    {
+      "source": "<strong>Settings → System → Language &amp; region</strong> を開きます。<strong>Preferred Languages</strong> で <strong>日本語 (日本)</strong> の行の右端の <strong>︙</strong> を開き、<strong>Move up</strong> をタップします。3番以降から戻す場合は、日本語が1番になるまで繰り返します。日本語が1番になるときの確認で <strong>Change</strong> を選びます。日本語が一覧にないときは <strong>Add a language</strong> から日本語を追加してください。日本語に戻ったら、アプリを開き直して中央の<strong>こんにちは、Android</strong>を確認します。",
+      "translation": "開啟 <strong>Settings → System → Language &amp; region</strong>。在 <strong>Preferred Languages</strong> 中，開啟 <strong>日本語 (日本)</strong>（日語，日本）一行最右方的 <strong>︙</strong>，按一下 <strong>Move up</strong>。如果從第三位或之後開始，就重複此操作，直到日語排在第一位。在日語移至第一位時出現的確認提示中選取 <strong>Change</strong>。如果清單中沒有日語，可透過 <strong>Add a language</strong> 加入。恢復日語後，重新開啟應用程式，確認中央顯示<strong>こんにちは、Android</strong>（你好，Android）。"
+    },
+    {
+      "source": "日本語の行のメニューに英語でMove upとRemoveが表示されている",
+      "translation": "日語所在行的選單中以英語顯示 Move up 和 Remove"
+    },
+    {
+      "source": "日本語の行の右端を開き、Move up。 <a1>拡大して見る</a1>",
+      "translation": "開啟日語所在行最右方的選單，按一下 Move up。<a1>開啟大圖</a1>"
+    },
+    {
+      "source": "日本語に戻すかの英語のダイアログ。CancelとChangeがある",
+      "translation": "詢問是否恢復日語的英語對話框，設有 Cancel 和 Change"
+    },
+    {
+      "source": "日本語に切り替える確認で Change。 <a1>拡大して見る</a1>",
+      "translation": "在確認切換為日語的對話框中按一下 Change。<a1>開啟大圖</a1>"
+    },
+    {
+      "source": "端末言語を変えると同じ位置の挨拶が切り替わった。",
+      "translation": "已確認切換裝置語言後，同一位置的問候語隨之改變。"
+    },
+    {
+      "source": "次へ：同じTextViewをJavaから設定する →",
+      "translation": "下一步：用 Java 設定同一個 TextView →"
     },
     {
       "source": "STEP 06 · 目安 20分",
       "translation": "STEP 06 · 約 20 分鐘"
     },
     {
+      "source": "同じTextViewをJavaから設定する",
+      "translation": "用 Java 設定同一個 TextView"
+    },
+    {
+      "source": "STEP 04ではXMLを読んだ時点で挨拶が入りました。今度はJavaで文字列を受け取り、<strong>同じTextView</strong>へ渡してみましょう。日英の2つの <code>strings.xml</code> はそのまま使います。",
+      "translation": "在 STEP 04 中，讀取 XML 時就已填入問候語。這次用 Java 取得字串，再傳給<strong>同一個 TextView</strong>。日語和英語的兩個 <code>strings.xml</code> 檔案保持不變。"
+    },
+    {
+      "source": "① XMLの参照を1行外す",
+      "translation": "① 刪除 XML 中引用字串的一行"
+    },
+    {
+      "source": "<code>activity_main.xml</code> から <code>android:text=\"@string/hello_android\"</code> の1行を削除します。<code>android:id=\"@+id/main\"</code> と文字の位置・大きさの指定は残します。この段階でRunすると、挨拶を渡す箇所がまだないため文字は空です。",
+      "translation": "從 <code>activity_main.xml</code> 中刪除 <code>android:text=\"@string/hello_android\"</code> 這一行。保留 <code>android:id=\"@+id/main\"</code> 以及文字位置和大小的設定。此時 Run，文字會是空的，因為還沒有程式碼傳入問候語。"
+    },
+    {
+      "source": "変更後の <code>activity_main.xml</code> を確認する",
+      "translation": "檢查修改後的 <code>activity_main.xml</code>"
+    },
+    {
+      "source": "② Javaから同じ名前を参照する",
+      "translation": "② 從 Java 引用相同的名稱"
+    },
+    {
+      "source": "<code>app/src/main/java/jp/ac/jec/a13localizationsample/MainActivity.java</code> を開きます。<code>import android.os.Bundle;</code> の次に <code>import android.widget.TextView;</code> を加えます。",
+      "translation": "開啟 <code>app/src/main/java/jp/ac/jec/a13localizationsample/MainActivity.java</code>。在 <code>import android.os.Bundle;</code> 的下一行加入 <code>import android.widget.TextView;</code>。"
+    },
+    {
+      "source": "<code>setContentView(R.layout.activity_main);</code> のすぐ後に、下のコードの <code>var txtHello</code> と <code>txtHello.setText</code> の2行を加えます。レイアウトを読み込んだ後なら <code>R.id.main</code> でそのTextViewを取り出せます。",
+      "translation": "緊接在 <code>setContentView(R.layout.activity_main);</code> 之後，從下面的程式碼中加入 <code>var txtHello</code> 和 <code>txtHello.setText</code> 這兩行。載入版面配置後，就能用 <code>R.id.main</code> 取得那個 TextView。"
+    },
+    {
+      "source": "その次の <code>ViewCompat.setOnApplyWindowInsetsListener</code> の最初の引数を <code>findViewById(R.id.main)</code> から <code>txtHello</code> に書き換えます。画面端の余白の設定にも、今取り出した同じ部品を使います。",
+      "translation": "接下來，在 <code>ViewCompat.setOnApplyWindowInsetsListener</code> 中，把第一個參數從 <code>findViewById(R.id.main)</code> 改為 <code>txtHello</code>。設定螢幕邊緣間距時也使用剛取得的同一個元件。"
+    },
+    {
+      "source": "書き換え後の <code>MainActivity.java</code> 全体",
+      "translation": "修改後 <code>MainActivity.java</code> 的全部內容"
+    },
+    {
+      "source": "<code>R.string.hello_android</code> は挨拶のIDです。<code>getString(...)</code> が端末言語に合う文言を取り出し、<code>setText(...)</code> がその文字を <code>txtHello</code> に表示します。言語を調べる <code>if</code> を自分で書く必要はありません。",
+      "translation": "<code>R.string.hello_android</code> 是問候語的 ID。<code>getString(...)</code> 取出符合裝置語言的文字，<code>setText(...)</code> 把文字顯示在 <code>txtHello</code> 中。無需自己編寫 <code>if</code> 來判斷語言。"
+    },
+    {
+      "source": "③ 表示を確かめる",
+      "translation": "③ 檢查顯示結果"
+    },
+    {
+      "source": "<strong>Run ▶</strong> を押し、STEP 05の操作で日本語・英語を切り替えます。どちらでもSTEP 00の写真と同じ位置・同じ文字になれば成功です。",
+      "translation": "按一下 <strong>Run ▶</strong>，按 STEP 05 的操作在日語和英語之間切換。兩種語言的顯示位置和文字都與 STEP 00 對應的相片一致，就成功了。"
+    },
+    {
+      "source": "Javaから文字列を設定した日本語画面。中央にこんにちは、Android",
+      "translation": "用 Java 設定字串後的日語畫面，中央顯示「こんにちは、Android」（你好，Android）"
+    },
+    {
+      "source": "Javaで設定し、日本語で実行した結果。 <a1>拡大して見る</a1>",
+      "translation": "用 Java 設定後，以日語執行的結果。<a1>開啟大圖</a1>"
+    },
+    {
+      "source": "同じJavaのコードで英語表示に切り替えた画面。中央にHello, Android",
+      "translation": "使用同樣的 Java 程式碼切換為英語的畫面，中央顯示 Hello, Android"
+    },
+    {
+      "source": "同じJavaのコードを英語で実行した結果。 <a1>拡大して見る</a1>",
+      "translation": "使用同樣的 Java 程式碼以英語執行的結果。<a1>開啟大圖</a1>"
+    },
+    {
+      "source": "XMLで表示する形に戻すとき",
+      "translation": "恢復為透過 XML 顯示時"
+    },
+    {
+      "source": "<code>activity_main.xml</code> はSTEP 04の内容に戻し、<code>android:text=\"@string/hello_android\"</code> を復元します。Javaは次のひな形の内容に戻します。もう一度Runし、端末言語の挨拶が出ることを確認します。",
+      "translation": "將 <code>activity_main.xml</code> 恢復為 STEP 04 的內容，重新寫上 <code>android:text=\"@string/hello_android\"</code>。將 Java 恢復為下面範本的內容。再次 Run，確認顯示與裝置語言對應的問候語。"
+    },
+    {
+      "source": "XMLで表示するときの <code>MainActivity.java</code>",
+      "translation": "透過 XML 顯示時的 <code>MainActivity.java</code>"
+    },
+    {
+      "source": "同じTextViewとリソースを使い、Javaからも日英の挨拶を表示できた。",
+      "translation": "已使用同一個 TextView 和相同的資源，透過 Java 也能顯示日語和英語問候語。"
+    },
+    {
+      "source": "次へ：文言を変えて確かめる →",
+      "translation": "下一步：修改文字並檢查結果 →"
+    },
+    {
       "source": "STEP 07 · 目安 10分",
       "translation": "STEP 07 · 約 10 分鐘"
+    },
+    {
+      "source": "文言を変えて確かめる",
+      "translation": "修改文字並檢查結果"
+    },
+    {
+      "source": "英語の訳を1件だけ変えます。最初に、日本語の画面も変わるか予想してください。",
+      "translation": "只改一句英語譯文。先猜猜日語畫面是否也會改變。"
+    },
+    {
+      "source": "<code>res/values-en/strings.xml</code> を開き、<code>hello_android</code> の値を <code>Good morning, Android</code> に変えます。<code>name</code> はそのままにします。",
+      "translation": "開啟 <code>res/values-en/strings.xml</code>，將 <code>hello_android</code> 的值改為 <code>Good morning, Android</code>。<code>name</code> 保持不變。"
+    },
+    {
+      "source": "端末言語を英語にして <strong>Run ▶</strong>。中央に <strong>Good morning, Android</strong> と表示されます。",
+      "translation": "將裝置語言設為英語後按一下 <strong>Run ▶</strong>。中央會顯示 <strong>Good morning, Android</strong>。"
+    },
+    {
+      "source": "STEP 05の手順で日本語を最優先にし、アプリに戻ります。<strong>こんにちは、Android</strong> のままなら、Androidが言語に応じて別々のファイルを選んだことを確認できました。",
+      "translation": "按 STEP 05 的步驟把日語移到首位，再返回應用程式。如果仍然是<strong>こんにちは、Android</strong>（你好，Android），就說明 Android 會根據語言選取不同的檔案。"
+    },
+    {
+      "source": "英語の値を <code>Hello, Android</code> に戻し、端末の言語も授業開始時に控えた順序に戻します。<strong>Run ▶</strong> で修正を反映します。",
+      "translation": "把英語的值恢復為 <code>Hello, Android</code>，再把裝置語言恢復為上課開始時記下的次序。按一下 <strong>Run ▶</strong> 套用這些修改。"
     },
     {
       "source": "完成チェック",
       "translation": "完成檢查"
     },
     {
+      "source": "画面にはTextViewが1つあり、中央に挨拶が出る。",
+      "translation": "畫面上只有一個 TextView，問候語顯示在中央。"
+    },
+    {
+      "source": "XMLでもJavaでも参照する名前は <code>hello_android</code> である。",
+      "translation": "XML 和 Java 引用的名稱都是 <code>hello_android</code>。"
+    },
+    {
+      "source": "日本語の値は <code>values</code>、英語の値は <code>values-en</code> で見つけられる。",
+      "translation": "日語的值可以在 <code>values</code> 中找到，英語的值可以在 <code>values-en</code> 中找到。"
+    },
+    {
+      "source": "一方の訳だけを書き換え、表示の違いを確かめて元に戻せた。",
+      "translation": "已單獨修改一種語言的文字，檢查了顯示上的差異，然後恢復了原樣。"
+    },
+    {
+      "source": "見えていること",
+      "translation": "看到的情況"
+    },
+    {
+      "source": "確認する場所",
+      "translation": "要檢查的位置"
+    },
+    {
+      "source": "英語にしても日本語が出る",
+      "translation": "切換為英語後仍顯示日語"
+    },
+    {
+      "source": "最優先の端末言語が英語か確認します。Project表示で <code>app/src/main/res/values-en/strings.xml</code> を開き、ハイフンと <code>hello_android</code> の綴りを確かめ、Runします。",
+      "translation": "確認裝置中優先次序最高的語言是英語。在 Project 檢視模式中開啟 <code>app/src/main/res/values-en/strings.xml</code>，核對路徑中的連字號以及 <code>hello_android</code> 的拼法，然後 Run。"
+    },
+    {
+      "source": "英語のファイルを作ったら、日本語まで変わった",
+      "translation": "建立英語檔案之後，連日語文字也變了"
+    },
+    {
+      "source": "<code>values</code> と <code>values-en</code> を1つずつ開き、STEP 02・03の表と照合します。フォルダ名が同じタブを2回見ていないか、ファイルのパスを確かめます。",
+      "translation": "分別開啟 <code>values</code> 和 <code>values-en</code>，對照 STEP 02 和 STEP 03 的表格。檢查檔案路徑，確認沒有兩次都查看來自同一資料夾的分頁。"
+    },
+    {
+      "source": "<code>@string/hello_android</code> が赤い",
+      "translation": "<code>@string/hello_android</code> 顯示為紅色"
+    },
+    {
+      "source": "既定の <code>values/strings.xml</code> に同じ <code>name</code> があるか、<code>&lt;resources&gt;</code> の中に書いたかを確認します。",
+      "translation": "檢查預設的 <code>values/strings.xml</code> 中是否有相同的 <code>name</code>，並且寫在 <code>&lt;resources&gt;</code> 內。"
+    },
+    {
+      "source": "Javaに書き換えたら <code>TextView</code> が赤い／画面が空になる",
+      "translation": "改用 Java 後，<code>TextView</code> 顯示為紅色，或畫面變空"
+    },
+    {
+      "source": "STEP 06のJavaの全体と比べ、<code>import android.widget.TextView;</code>、<code>setContentView</code> の後の <code>setText</code>、XMLの <code>id</code> を確認します。",
+      "translation": "對照 STEP 06 完整的 Java 程式碼，檢查 <code>import android.widget.TextView;</code>、<code>setContentView</code> 之後的 <code>setText</code> 以及 XML 中的 <code>id</code>。"
+    },
+    {
+      "source": "英語の設定画面から戻れない",
+      "translation": "無法從英語設定畫面切換回來"
+    },
+    {
+      "source": "STEP 05の「日本語に戻す」を開き、<strong>System</strong> から端末の言語一覧に戻ります。",
+      "translation": "開啟 STEP 05 中的「恢復日語」，從 <strong>System</strong> 返回裝置的語言清單。"
+    },
+    {
+      "source": "解決できないときは、開いているファイル名・端末の画面・止まったSTEPを先生に見せてください。",
+      "translation": "如果還沒解決，請把開啟的檔案名稱、裝置螢幕和卡住的 STEP 給老師看。"
+    },
+    {
       "source": "公式資料",
       "translation": "官方資料"
+    },
+    {
+      "source": "Android Developers：アプリをローカライズする",
+      "translation": "Android Developers：本地化應用程式"
+    },
+    {
+      "source": "Android Developers：文字列リソース",
+      "translation": "Android Developers：字串資源"
     }
   ]
 }
