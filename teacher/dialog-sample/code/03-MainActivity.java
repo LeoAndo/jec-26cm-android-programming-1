@@ -27,12 +27,18 @@ public class MainActivity extends AppCompatActivity {
         var btnConfirm = findViewById(R.id.btnConfirm);
         var btnChooseColor = findViewById(R.id.btnChooseColor);
 
-        btnConfirm.setOnClickListener(v -> new MaterialAlertDialogBuilder(this)
-                .setTitle("メモを保存しますか？")
-                .setPositiveButton("保存", (dialog, which) ->
-                        Snackbar.make(v, "「保存」を選びました", Snackbar.LENGTH_SHORT).show())
-                .setNegativeButton("キャンセル", (dialog, which) ->
-                        Snackbar.make(v, "キャンセルしました", Snackbar.LENGTH_SHORT).show())
-                .show());
+        btnConfirm.setOnClickListener(v -> {
+            var alertDialog = new MaterialAlertDialogBuilder(this)
+                    .setTitle("タイトル")
+                    .setMessage("メモを保存しますか？")
+                    .setPositiveButton("保存", (dialog, which) -> {
+                        Snackbar.make(v, "「保存」を選びました", Snackbar.LENGTH_SHORT).show();
+                    })
+                    .setNegativeButton("キャンセル", (dialog, which) -> {
+                        Snackbar.make(v, "キャンセルしました", Snackbar.LENGTH_SHORT).show();
+                    });
+
+            alertDialog.show();
+        });
     }
 }
