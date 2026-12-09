@@ -135,16 +135,16 @@
       "translation": "两者都是临时出现在当前界面上的小界面。对比下面两张图，看看有哪些选项，以及哪些地方还能看到原来的界面。"
     },
     {
-      "source": "暗くなったメイン画面の中央に「メモを保存しますか？」と「キャンセル」「保存」が表示されている",
-      "translation": "主界面变暗，中央显示「メモを保存しますか？」（要保存备忘录吗？），下方有「キャンセル」（取消）和「保存」（保存）"
+      "source": "画面中央のダイアログに見出し「タイトル」、本文「メモを保存しますか？」、ボタン「キャンセル」「保存」が表示されている",
+      "translation": "屏幕中央的对话框中显示标题「タイトル」（标题）、正文「メモを保存しますか？」（要保存备忘录吗？），以及「キャンセル」（取消）和「保存」（保存）两个按钮"
     },
     {
       "source": "確認ダイアログが開いたところ。どちらのボタンを押すかで結果が変わります。 <a1>画像を大きく開く</a1>",
       "translation": "确认对话框已打开。按下不同的按钮，结果也不同。<a1>查看大图</a1>"
     },
     {
-      "source": "画面下のシート。上端中央の短い横棒、その下に「メモの色」「青」「オレンジ」の順で並ぶ",
-      "translation": "屏幕底部的面板。顶边中央有一条短横线，下面依次是「メモの色」（备忘录颜色）、「青」（蓝色）和「オレンジ」（橙色）"
+      "source": "画面下のシート。上端中央の短い横棒、その下に「メモの色」「アオ」「オレンジ」の順で並ぶ",
+      "translation": "屏幕底部的面板。顶边中央有一条短横线，下面依次是「メモの色」（备忘录颜色）、「アオ」（蓝色）和「オレンジ」（橙色）"
     },
     {
       "source": "ボトムシートを開いたところ。短い横棒に指を置いて下へ動かすと閉じられます。 <a1>画像を大きく開く</a1>",
@@ -159,8 +159,8 @@
       "translation": "在屏幕底部短暂显示选择「保存」（保存）或「キャンセル」（取消）的结果。"
     },
     {
-      "source": "「青」か「オレンジ」を押すとシートを閉じ、元の画面で選んだ色を知らせる。",
-      "translation": "点击「青」（蓝色）或「オレンジ」（橙色）后，关闭面板，在原来的界面上显示选中的颜色。"
+      "source": "「アオ」か「オレンジ」を押すとシートを閉じ、元の画面で選んだ色を知らせる。",
+      "translation": "点击「アオ」（蓝色）或「オレンジ」（橙色）后，关闭面板，在原来的界面上显示选中的颜色。"
     },
     {
       "source": "色を選ばずに、シートのハンドルを下にドラッグして元の画面に戻る。",
@@ -335,12 +335,12 @@
       "translation": "MainActivity.java · 添加在 onCreate 内"
     },
     {
-      "source": "<code>setTitle</code> が質問、<code>setPositiveButton</code> と <code>setNegativeButton</code> が返事を設定します。最後の <code>.show()</code> で質問が開きます。引数の <code>v</code> は最初に押したメイン画面のボタンです。<code>Snackbar.make(v, 文言, 表示時間).show()</code> と書くと、その画面の下に結果がしばらく表示されます。",
-      "translation": "用 <code>setTitle</code> 设置问题，用 <code>setPositiveButton</code> 和 <code>setNegativeButton</code> 设置两个回答。最后的 <code>.show()</code> 会显示问题。参数 <code>v</code> 是最初在主界面上点击的那个按钮。写下 <code>Snackbar.make(v, 文言, 表示時間).show()</code>，就能在该界面底部短暂显示结果。"
+      "source": "<code>setTitle</code> で見出しの「タイトル」を、<code>setMessage</code> で本文の「メモを保存しますか？」を設定します。<code>setPositiveButton</code> と <code>setNegativeButton</code> で返事のボタンと押したときの処理を設定します。これらを設定したビルダーが <code>alertDialog</code> に入ります。<code>alertDialog.show();</code> でダイアログを開きます。引数の <code>v</code> は最初に押したメイン画面のボタンです。<code>Snackbar.make(v, 文言, 表示時間).show()</code> と書くと、その画面の下に結果がしばらく表示されます。",
+      "translation": "用 <code>setTitle</code> 设置标题「タイトル」（标题），用 <code>setMessage</code> 设置正文「メモを保存しますか？」（要保存备忘录吗？）。用 <code>setPositiveButton</code> 和 <code>setNegativeButton</code> 设置两个回答按钮及点击各按钮时执行的操作。变量 <code>alertDialog</code> 保存配置好的构建器。调用 <code>alertDialog.show();</code> 打开对话框。参数 <code>v</code> 是最初在主界面上点击的那个按钮。写下 <code>Snackbar.make(v, 文言, 表示時間).show()</code>，就能在该界面底部短暂显示结果。"
     },
     {
-      "source": "<strong>Run</strong> して「メモの保存を確認」を押します。画面中央の質問と2つのボタンを見つけましょう。",
-      "translation": "点击 <strong>Run</strong>，再点击「メモの保存を確認」（确认保存备忘录）。找到屏幕中央的问题和两个按钮。"
+      "source": "<strong>Run</strong> して「メモの保存を確認」を押します。画面中央に見出し「タイトル」と質問「メモを保存しますか？」が並び、その下に2つのボタンがあることを確認します。",
+      "translation": "点击 <strong>Run</strong>，再点击「メモの保存を確認」（确认保存备忘录）。确认屏幕中央显示标题「タイトル」（标题）和问题「メモを保存しますか？」（要保存备忘录吗？），下方有两个按钮。"
     },
     {
       "source": "「保存」を押します。質問が閉じたらすぐ、元の画面の下を見ます。",
@@ -403,8 +403,8 @@
       "translation": "sheet_color.xml · 新文件的全部内容"
     },
     {
-      "source": "一番外側の高さを <code>wrap_content</code> にすると、中身が収まる高さになります。<code>BottomSheetDragHandleView</code> はシートを動かせることを示す横棒です。最初の子要素に置き、<code>layout_gravity=\"center_horizontal\"</code> で上端中央に寄せます。",
-      "translation": "将最外层的高度设为 <code>wrap_content</code>，高度就会随内容调整。<code>BottomSheetDragHandleView</code> 是一条横线，提示用户可以拖动面板。把它放在第一个子元素的位置，再用 <code>layout_gravity=\"center_horizontal\"</code> 让它在顶边居中。"
+      "source": "一番外側の <code>LinearLayout</code> は、<code>android:layout_height=\"match_parent\"</code> でシートの親レイアウトに高さを合わせます。<code>BottomSheetDragHandleView</code> はシートを動かせることを示す横棒です。最初の子要素に置き、<code>layout_gravity=\"center_horizontal\"</code> で上端中央に寄せます。",
+      "translation": "最外层的 <code>LinearLayout</code> 通过 <code>android:layout_height=\"match_parent\"</code> 将自身高度设为与面板的父布局相同。<code>BottomSheetDragHandleView</code> 是一条横线，提示用户可以拖动面板。把它放在第一个子元素的位置，再用 <code>layout_gravity=\"center_horizontal\"</code> 让它在顶边居中。"
     },
     {
       "source": "この時点ではファイルを作ったところです。次のSTEPでJavaからこのレイアウトを開きます。",
@@ -439,28 +439,28 @@
       "translation": "MainActivity.java · 添加到 import 部分"
     },
     {
-      "source": "<code>onCreate</code> に戻り、STEP 03で書いた確認ダイアログの <code>.show());</code> の下に次のコードを追加します。",
-      "translation": "回到 <code>onCreate</code>，在 STEP 03 编写的确认对话框代码的 <code>.show());</code> 下方添加下面的代码。"
+      "source": "<code>onCreate</code> に戻り、STEP 03の <code>alertDialog.show();</code> の次にある <code>});</code> を探します。この行で保存確認ボタンのクリック処理が終わります。そのすぐ下に次のコードを追加します。",
+      "translation": "回到 <code>onCreate</code>，找到 STEP 03 的 <code>alertDialog.show();</code> 后面紧接着的 <code>});</code>。这一行表示保存确认按钮的点击处理结束。在这一行正下方添加以下代码。"
     },
     {
       "source": "MainActivity.java · 確認ダイアログの処理の下に追加",
       "translation": "MainActivity.java · 添加在确认对话框的处理代码下方"
     },
     {
-      "source": "<code>sheet.setContentView</code> に渡すのは <code>R.layout.sheet_color</code> です。青とオレンジはシートの中にあるので、<code>sheet.requireViewById</code> で探します。メイン画面の「メモの色を選ぶ」はSTEP 03で先に取得した <code>btnChooseColor</code> です。",
-      "translation": "传给 <code>sheet.setContentView</code> 的是 <code>R.layout.sheet_color</code>。「青」（蓝色）和「オレンジ」（橙色）按钮都在面板内，所以要用 <code>sheet.requireViewById</code> 查找它们。主界面上的「メモの色を選ぶ」（选择备忘录颜色）就是在 STEP 03 中已获取的 <code>btnChooseColor</code>。"
+      "source": "<code>sheet.setContentView</code> に渡すのは <code>R.layout.sheet_color</code> です。「アオ」と「オレンジ」のボタンはシートの中にあるので、<code>sheet.requireViewById</code> で探します。メイン画面の「メモの色を選ぶ」はSTEP 03で先に取得した <code>btnChooseColor</code> です。",
+      "translation": "传给 <code>sheet.setContentView</code> 的是 <code>R.layout.sheet_color</code>。「アオ」（蓝色）和「オレンジ」（橙色）按钮都在面板内，所以要用 <code>sheet.requireViewById</code> 查找它们。主界面上的「メモの色を選ぶ」（选择备忘录颜色）就是在 STEP 03 中已获取的 <code>btnChooseColor</code>。"
     },
     {
       "source": "色を押すと、まず <code>sheet.dismiss()</code> がシートを閉じます。続いてメイン画面の <code>btnChooseColor</code> を <code>Snackbar.make</code> の第1引数に渡すので、結果はシートを閉じたあとも読めます。",
       "translation": "点击颜色时，先由 <code>sheet.dismiss()</code> 关闭面板。接着把主界面的 <code>btnChooseColor</code> 作为第一个参数传给 <code>Snackbar.make</code>，这样关闭面板后仍能看到结果。"
     },
     {
-      "source": "<strong>Run</strong> を押し、「メモの色を選ぶ」を押します。上端中央の横棒と、青・オレンジの位置を確認しましょう。",
-      "translation": "点击 <strong>Run</strong>，再点击「メモの色を選ぶ」（选择备忘录颜色）。确认顶边中央的横线以及「青」（蓝色）和「オレンジ」（橙色）按钮的位置。"
+      "source": "<strong>Run</strong> を押し、「メモの色を選ぶ」を押します。上端中央の横棒と、「アオ」「オレンジ」の位置を確認しましょう。",
+      "translation": "点击 <strong>Run</strong>，再点击「メモの色を選ぶ」（选择备忘录颜色）。确认顶边中央的横线以及「アオ」（蓝色）和「オレンジ」（橙色）按钮的位置。"
     },
     {
-      "source": "「青」を押してシートが閉じたら、画面下のメッセージを見ます。",
-      "translation": "点击「青」（蓝色），面板关闭后查看屏幕底部的消息。"
+      "source": "「アオ」を押してシートが閉じたら、画面下のメッセージを見ます。",
+      "translation": "点击「アオ」（蓝色），面板关闭后查看屏幕底部的消息。"
     },
     {
       "source": "シートを開き直し、「オレンジ」を押して見比べます。Snackbarが消えたら、同じ操作で何度でも表示できます。",
@@ -471,8 +471,8 @@
       "translation": "面板关闭后，主界面底部显示「青を選びました」（已选择蓝色）"
     },
     {
-      "source": "「青」を押すと、元の画面に「青を選びました」と出ます。 <a1>画像を大きく開く</a1>",
-      "translation": "点击「青」（蓝色）后，原来的界面上会出现「青を選びました」（已选择蓝色）。<a1>查看大图</a1>"
+      "source": "「アオ」を押すと、元の画面に「青を選びました」と出ます。 <a1>画像を大きく開く</a1>",
+      "translation": "点击「アオ」（蓝色）后，原来的界面上会出现「青を選びました」（已选择蓝色）。<a1>查看大图</a1>"
     },
     {
       "source": "シートが閉じたあと、メイン画面の下にオレンジを選びましたと表示されている",
@@ -539,8 +539,8 @@
       "translation": "颜色选择面板"
     },
     {
-      "source": "「青」／「オレンジ」を押す",
-      "translation": "点击「青」（蓝色）或「オレンジ」（橙色）"
+      "source": "「アオ」／「オレンジ」を押す",
+      "translation": "点击「アオ」（蓝色）或「オレンジ」（橙色）"
     },
     {
       "source": "画面下に選んだ色が出る。",
@@ -627,12 +627,12 @@
       "translation": "确认 STEP 03 的 import 已写在文件开头。底部面板的 import 在 STEP 05。"
     },
     {
-      "source": "保存ボタンを押しても何も起きない",
-      "translation": "点击保存按钮后没有反应"
+      "source": "「メモの保存を確認」を押しても質問が出ない",
+      "translation": "点击「メモの保存を確認」（确认保存备忘录）后，未显示询问是否保存的提示"
     },
     {
-      "source": "STEP 03の処理が <code>onCreate</code> の中にあり、最後が <code>.show());</code> かを見ます。「メモの保存を確認」が <code>btnConfirm</code> であることも確認します。",
-      "translation": "检查 STEP 03 的处理是否在 <code>onCreate</code> 内，并且末尾是 <code>.show());</code>。还要确认「メモの保存を確認」（确认保存备忘录）对应 <code>btnConfirm</code>。"
+      "source": "STEP 03の <code>btnConfirm.setOnClickListener</code> が <code>onCreate</code> の中にあり、そのクリック処理の最後に <code>alertDialog.show();</code> があるか確認します。",
+      "translation": "确认 STEP 03 的 <code>btnConfirm.setOnClickListener</code> 位于 <code>onCreate</code> 内，并且点击处理的末尾有 <code>alertDialog.show();</code>。"
     },
     {
       "source": "色のボタンを追加したらエラーが出た",

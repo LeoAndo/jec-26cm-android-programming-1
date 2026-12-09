@@ -135,16 +135,16 @@
       "translation": "Both are small screens that open temporarily over the current screen. Compare the two images below. What can you select, and where can you still see the original screen?"
     },
     {
-      "source": "暗くなったメイン画面の中央に「メモを保存しますか？」と「キャンセル」「保存」が表示されている",
-      "translation": "In the center of the dimmed main screen are 「メモを保存しますか？」 (Save this memo?), 「キャンセル」 (Cancel) and 「保存」 (Save)"
+      "source": "画面中央のダイアログに見出し「タイトル」、本文「メモを保存しますか？」、ボタン「キャンセル」「保存」が表示されている",
+      "translation": "The dialog in the center of the screen shows the heading 「タイトル」 (Title), the message 「メモを保存しますか？」 (Save this memo?) and the buttons 「キャンセル」 (Cancel) and 「保存」 (Save)."
     },
     {
       "source": "確認ダイアログが開いたところ。どちらのボタンを押すかで結果が変わります。 <a1>画像を大きく開く</a1>",
       "translation": "The confirmation dialog is open. The result depends on which button you press. <a1>Open the full-size image</a1>"
     },
     {
-      "source": "画面下のシート。上端中央の短い横棒、その下に「メモの色」「青」「オレンジ」の順で並ぶ",
-      "translation": "At the bottom of the screen, the sheet has a short bar centered at the top, followed by 「メモの色」 (Memo color), 「青」 (Blue) and 「オレンジ」 (Orange)"
+      "source": "画面下のシート。上端中央の短い横棒、その下に「メモの色」「アオ」「オレンジ」の順で並ぶ",
+      "translation": "At the bottom of the screen, the sheet has a short bar centered at the top, followed by 「メモの色」 (Memo color), 「アオ」 (Blue) and 「オレンジ」 (Orange)"
     },
     {
       "source": "ボトムシートを開いたところ。短い横棒に指を置いて下へ動かすと閉じられます。 <a1>画像を大きく開く</a1>",
@@ -159,8 +159,8 @@
       "translation": "Briefly show the result of pressing 「保存」 (Save) or 「キャンセル」 (Cancel) at the bottom of the screen."
     },
     {
-      "source": "「青」か「オレンジ」を押すとシートを閉じ、元の画面で選んだ色を知らせる。",
-      "translation": "When you press 「青」 (Blue) or 「オレンジ」 (Orange), close the sheet and show the selected color on the original screen."
+      "source": "「アオ」か「オレンジ」を押すとシートを閉じ、元の画面で選んだ色を知らせる。",
+      "translation": "When you press 「アオ」 (Blue) or 「オレンジ」 (Orange), the app closes the sheet and shows the selected color on the original screen."
     },
     {
       "source": "色を選ばずに、シートのハンドルを下にドラッグして元の画面に戻る。",
@@ -335,12 +335,12 @@
       "translation": "MainActivity.java · Add inside onCreate"
     },
     {
-      "source": "<code>setTitle</code> が質問、<code>setPositiveButton</code> と <code>setNegativeButton</code> が返事を設定します。最後の <code>.show()</code> で質問が開きます。引数の <code>v</code> は最初に押したメイン画面のボタンです。<code>Snackbar.make(v, 文言, 表示時間).show()</code> と書くと、その画面の下に結果がしばらく表示されます。",
-      "translation": "<code>setTitle</code> sets the question. <code>setPositiveButton</code> and <code>setNegativeButton</code> set the answers. The final <code>.show()</code> opens the question. The argument <code>v</code> is the button you first pressed on the main screen. Writing <code>Snackbar.make(v, 文言, 表示時間).show()</code> briefly shows the result at the bottom of that screen."
+      "source": "<code>setTitle</code> で見出しの「タイトル」を、<code>setMessage</code> で本文の「メモを保存しますか？」を設定します。<code>setPositiveButton</code> と <code>setNegativeButton</code> で返事のボタンと押したときの処理を設定します。これらを設定したビルダーが <code>alertDialog</code> に入ります。<code>alertDialog.show();</code> でダイアログを開きます。引数の <code>v</code> は最初に押したメイン画面のボタンです。<code>Snackbar.make(v, 文言, 表示時間).show()</code> と書くと、その画面の下に結果がしばらく表示されます。",
+      "translation": "<code>setTitle</code> sets the heading to 「タイトル」 (Title), and <code>setMessage</code> sets the message to 「メモを保存しますか？」 (Save this memo?). Use <code>setPositiveButton</code> and <code>setNegativeButton</code> to set the two response buttons and what happens when you press each one. The variable <code>alertDialog</code> holds the configured builder. Call <code>alertDialog.show();</code> to open the dialog. The argument <code>v</code> is the button you first pressed on the main screen. Writing <code>Snackbar.make(v, 文言, 表示時間).show()</code> briefly shows the result at the bottom of that screen."
     },
     {
-      "source": "<strong>Run</strong> して「メモの保存を確認」を押します。画面中央の質問と2つのボタンを見つけましょう。",
-      "translation": "Click <strong>Run</strong> and press 「メモの保存を確認」 (Confirm saving the memo). Find the question and the two buttons in the center of the screen."
+      "source": "<strong>Run</strong> して「メモの保存を確認」を押します。画面中央に見出し「タイトル」と質問「メモを保存しますか？」が並び、その下に2つのボタンがあることを確認します。",
+      "translation": "Click <strong>Run</strong> and press 「メモの保存を確認」 (Confirm saving the memo). In the center of the screen, check that you see the heading 「タイトル」 (Title) and the question 「メモを保存しますか？」 (Save this memo?), with two buttons below them."
     },
     {
       "source": "「保存」を押します。質問が閉じたらすぐ、元の画面の下を見ます。",
@@ -403,8 +403,8 @@
       "translation": "sheet_color.xml · Entire new file"
     },
     {
-      "source": "一番外側の高さを <code>wrap_content</code> にすると、中身が収まる高さになります。<code>BottomSheetDragHandleView</code> はシートを動かせることを示す横棒です。最初の子要素に置き、<code>layout_gravity=\"center_horizontal\"</code> で上端中央に寄せます。",
-      "translation": "Set the outermost element's height to <code>wrap_content</code> so it fits its contents. <code>BottomSheetDragHandleView</code> is a horizontal bar that shows you can move the sheet. Put it first among the child elements and use <code>layout_gravity=\"center_horizontal\"</code> to center it along the top edge."
+      "source": "一番外側の <code>LinearLayout</code> は、<code>android:layout_height=\"match_parent\"</code> でシートの親レイアウトに高さを合わせます。<code>BottomSheetDragHandleView</code> はシートを動かせることを示す横棒です。最初の子要素に置き、<code>layout_gravity=\"center_horizontal\"</code> で上端中央に寄せます。",
+      "translation": "The outermost <code>LinearLayout</code> uses <code>android:layout_height=\"match_parent\"</code> to match the height of the sheet's parent layout. <code>BottomSheetDragHandleView</code> is a horizontal bar that shows you can move the sheet. Put it first among the child elements and use <code>layout_gravity=\"center_horizontal\"</code> to center it along the top edge."
     },
     {
       "source": "この時点ではファイルを作ったところです。次のSTEPでJavaからこのレイアウトを開きます。",
@@ -439,28 +439,28 @@
       "translation": "MainActivity.java · Add to the imports"
     },
     {
-      "source": "<code>onCreate</code> に戻り、STEP 03で書いた確認ダイアログの <code>.show());</code> の下に次のコードを追加します。",
-      "translation": "Go back to <code>onCreate</code>. Add the following code below the confirmation dialog's <code>.show());</code> from STEP 03."
+      "source": "<code>onCreate</code> に戻り、STEP 03の <code>alertDialog.show();</code> の次にある <code>});</code> を探します。この行で保存確認ボタンのクリック処理が終わります。そのすぐ下に次のコードを追加します。",
+      "translation": "Go back to <code>onCreate</code> and find the <code>});</code> immediately after <code>alertDialog.show();</code> from STEP 03. This line ends the click handler for the save confirmation button. Add the following code directly below it."
     },
     {
       "source": "MainActivity.java · 確認ダイアログの処理の下に追加",
       "translation": "MainActivity.java · Add below the confirmation dialog code"
     },
     {
-      "source": "<code>sheet.setContentView</code> に渡すのは <code>R.layout.sheet_color</code> です。青とオレンジはシートの中にあるので、<code>sheet.requireViewById</code> で探します。メイン画面の「メモの色を選ぶ」はSTEP 03で先に取得した <code>btnChooseColor</code> です。",
-      "translation": "Pass <code>R.layout.sheet_color</code> to <code>sheet.setContentView</code>. The blue and orange buttons are inside the sheet, so find them with <code>sheet.requireViewById</code>. On the main screen, 「メモの色を選ぶ」 (Choose a memo color) is the <code>btnChooseColor</code> button you found in STEP 03."
+      "source": "<code>sheet.setContentView</code> に渡すのは <code>R.layout.sheet_color</code> です。「アオ」と「オレンジ」のボタンはシートの中にあるので、<code>sheet.requireViewById</code> で探します。メイン画面の「メモの色を選ぶ」はSTEP 03で先に取得した <code>btnChooseColor</code> です。",
+      "translation": "Pass <code>R.layout.sheet_color</code> to <code>sheet.setContentView</code>. The 「アオ」 (Blue) and 「オレンジ」 (Orange) buttons are inside the sheet, so find them with <code>sheet.requireViewById</code>. On the main screen, 「メモの色を選ぶ」 (Choose a memo color) is the <code>btnChooseColor</code> button you found in STEP 03."
     },
     {
       "source": "色を押すと、まず <code>sheet.dismiss()</code> がシートを閉じます。続いてメイン画面の <code>btnChooseColor</code> を <code>Snackbar.make</code> の第1引数に渡すので、結果はシートを閉じたあとも読めます。",
       "translation": "When you press a color, <code>sheet.dismiss()</code> closes the sheet first. Then you pass <code>btnChooseColor</code> from the main screen as the first argument to <code>Snackbar.make</code>. This lets you read the result after the sheet closes."
     },
     {
-      "source": "<strong>Run</strong> を押し、「メモの色を選ぶ」を押します。上端中央の横棒と、青・オレンジの位置を確認しましょう。",
-      "translation": "Click <strong>Run</strong> and press 「メモの色を選ぶ」 (Choose a memo color). Find the bar at the center of the top edge and locate 「青」 (Blue) and 「オレンジ」 (Orange)."
+      "source": "<strong>Run</strong> を押し、「メモの色を選ぶ」を押します。上端中央の横棒と、「アオ」「オレンジ」の位置を確認しましょう。",
+      "translation": "Click <strong>Run</strong> and press 「メモの色を選ぶ」 (Choose a memo color). Find the bar at the center of the top edge and locate 「アオ」 (Blue) and 「オレンジ」 (Orange)."
     },
     {
-      "source": "「青」を押してシートが閉じたら、画面下のメッセージを見ます。",
-      "translation": "Press 「青」 (Blue). Once the sheet closes, look at the message at the bottom of the screen."
+      "source": "「アオ」を押してシートが閉じたら、画面下のメッセージを見ます。",
+      "translation": "Press 「アオ」 (Blue). Once the sheet closes, look at the message at the bottom of the screen."
     },
     {
       "source": "シートを開き直し、「オレンジ」を押して見比べます。Snackbarが消えたら、同じ操作で何度でも表示できます。",
@@ -471,8 +471,8 @@
       "translation": "After the sheet closes, 「青を選びました」 (You chose blue) appears at the bottom of the main screen"
     },
     {
-      "source": "「青」を押すと、元の画面に「青を選びました」と出ます。 <a1>画像を大きく開く</a1>",
-      "translation": "Press 「青」 (Blue) to see 「青を選びました」 (You chose blue) on the original screen. <a1>Open the full-size image</a1>"
+      "source": "「アオ」を押すと、元の画面に「青を選びました」と出ます。 <a1>画像を大きく開く</a1>",
+      "translation": "Press 「アオ」 (Blue) to see 「青を選びました」 (You chose blue) on the original screen. <a1>Open the full-size image</a1>"
     },
     {
       "source": "シートが閉じたあと、メイン画面の下にオレンジを選びましたと表示されている",
@@ -539,8 +539,8 @@
       "translation": "Color selection sheet"
     },
     {
-      "source": "「青」／「オレンジ」を押す",
-      "translation": "Press 「青」 (Blue) or 「オレンジ」 (Orange)"
+      "source": "「アオ」／「オレンジ」を押す",
+      "translation": "Press 「アオ」 (Blue) or 「オレンジ」 (Orange)"
     },
     {
       "source": "画面下に選んだ色が出る。",
@@ -627,12 +627,12 @@
       "translation": "Check that you put the imports from STEP 03 at the top of the file. The bottom sheet import is in STEP 05."
     },
     {
-      "source": "保存ボタンを押しても何も起きない",
-      "translation": "Nothing happens when you press the save button"
+      "source": "「メモの保存を確認」を押しても質問が出ない",
+      "translation": "The question does not appear when you press 「メモの保存を確認」 (Confirm saving the memo)"
     },
     {
-      "source": "STEP 03の処理が <code>onCreate</code> の中にあり、最後が <code>.show());</code> かを見ます。「メモの保存を確認」が <code>btnConfirm</code> であることも確認します。",
-      "translation": "Check that the code from STEP 03 is inside <code>onCreate</code> and ends with <code>.show());</code>. Also check that the 「メモの保存を確認」 (Confirm saving the memo) button has the ID <code>btnConfirm</code>."
+      "source": "STEP 03の <code>btnConfirm.setOnClickListener</code> が <code>onCreate</code> の中にあり、そのクリック処理の最後に <code>alertDialog.show();</code> があるか確認します。",
+      "translation": "Check that <code>btnConfirm.setOnClickListener</code> from STEP 03 is inside <code>onCreate</code> and that <code>alertDialog.show();</code> is at the end of that click handler."
     },
     {
       "source": "色のボタンを追加したらエラーが出た",

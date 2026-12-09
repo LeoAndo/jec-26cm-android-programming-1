@@ -135,16 +135,16 @@
       "translation": "Dans les deux cas, une petite fenêtre s'ouvre temporairement par-dessus l'écran actuel. Comparez les deux images : quels choix sont proposés et quelle partie de l'écran de départ reste visible ?"
     },
     {
-      "source": "暗くなったメイン画面の中央に「メモを保存しますか？」と「キャンセル」「保存」が表示されている",
-      "translation": "Au centre de l'écran assombri, 「メモを保存しますか？」 (Enregistrer la note ?) avec les boutons 「キャンセル」 (Annuler) et 「保存」 (Enregistrer)."
+      "source": "画面中央のダイアログに見出し「タイトル」、本文「メモを保存しますか？」、ボタン「キャンセル」「保存」が表示されている",
+      "translation": "Au centre de l'écran, la boîte de dialogue affiche le titre 「タイトル」 (Titre), le message 「メモを保存しますか？」 (Enregistrer la note ?) et les boutons 「キャンセル」 (Annuler) et 「保存」 (Enregistrer)."
     },
     {
       "source": "確認ダイアログが開いたところ。どちらのボタンを押すかで結果が変わります。 <a1>画像を大きく開く</a1>",
       "translation": "La boîte de confirmation est ouverte. Le résultat dépend du bouton que vous touchez. <a1>Ouvrir l'image en grand</a1>"
     },
     {
-      "source": "画面下のシート。上端中央の短い横棒、その下に「メモの色」「青」「オレンジ」の順で並ぶ",
-      "translation": "En bas de l'écran, un panneau avec une courte barre horizontale centrée en haut, puis 「メモの色」 (couleur de la note), 「青」 (bleu) et 「オレンジ」 (orange)."
+      "source": "画面下のシート。上端中央の短い横棒、その下に「メモの色」「アオ」「オレンジ」の順で並ぶ",
+      "translation": "En bas de l'écran, un panneau avec une courte barre horizontale centrée en haut, puis 「メモの色」 (couleur de la note), 「アオ」 (bleu) et 「オレンジ」 (orange)."
     },
     {
       "source": "ボトムシートを開いたところ。短い横棒に指を置いて下へ動かすと閉じられます。 <a1>画像を大きく開く</a1>",
@@ -159,8 +159,8 @@
       "translation": "Afficher brièvement en bas de l'écran le résultat de 「保存」 (Enregistrer) ou de 「キャンセル」 (Annuler)."
     },
     {
-      "source": "「青」か「オレンジ」を押すとシートを閉じ、元の画面で選んだ色を知らせる。",
-      "translation": "Toucher 「青」 (bleu) ou 「オレンジ」 (orange) pour fermer le panneau et afficher la couleur choisie sur l'écran de départ."
+      "source": "「アオ」か「オレンジ」を押すとシートを閉じ、元の画面で選んだ色を知らせる。",
+      "translation": "Toucher 「アオ」 (bleu) ou 「オレンジ」 (orange) pour fermer le panneau et afficher la couleur choisie sur l'écran de départ."
     },
     {
       "source": "色を選ばずに、シートのハンドルを下にドラッグして元の画面に戻る。",
@@ -335,12 +335,12 @@
       "translation": "MainActivity.java · Ajouter dans onCreate"
     },
     {
-      "source": "<code>setTitle</code> が質問、<code>setPositiveButton</code> と <code>setNegativeButton</code> が返事を設定します。最後の <code>.show()</code> で質問が開きます。引数の <code>v</code> は最初に押したメイン画面のボタンです。<code>Snackbar.make(v, 文言, 表示時間).show()</code> と書くと、その画面の下に結果がしばらく表示されます。",
-      "translation": "<code>setTitle</code> définit la question, et <code>setPositiveButton</code> et <code>setNegativeButton</code> définissent les réponses. L'appel final à <code>.show()</code> affiche la question. L'argument <code>v</code> est le bouton touché au départ sur l'écran principal. Avec <code>Snackbar.make(v, 文言, 表示時間).show()</code>, le message choisi apparaît en bas de cet écran pendant la durée indiquée."
+      "source": "<code>setTitle</code> で見出しの「タイトル」を、<code>setMessage</code> で本文の「メモを保存しますか？」を設定します。<code>setPositiveButton</code> と <code>setNegativeButton</code> で返事のボタンと押したときの処理を設定します。これらを設定したビルダーが <code>alertDialog</code> に入ります。<code>alertDialog.show();</code> でダイアログを開きます。引数の <code>v</code> は最初に押したメイン画面のボタンです。<code>Snackbar.make(v, 文言, 表示時間).show()</code> と書くと、その画面の下に結果がしばらく表示されます。",
+      "translation": "<code>setTitle</code> définit le titre 「タイトル」 (Titre) et <code>setMessage</code> le message 「メモを保存しますか？」 (Enregistrer la note ?). Avec <code>setPositiveButton</code> et <code>setNegativeButton</code>, définissez les deux boutons de réponse et l'action à exécuter quand vous touchez chacun d'eux. La variable <code>alertDialog</code> contient le builder ainsi configuré. L'appel à <code>alertDialog.show();</code> ouvre la boîte de dialogue. L'argument <code>v</code> est le bouton touché au départ sur l'écran principal. Avec <code>Snackbar.make(v, 文言, 表示時間).show()</code>, le résultat s'affiche brièvement en bas de cet écran."
     },
     {
-      "source": "<strong>Run</strong> して「メモの保存を確認」を押します。画面中央の質問と2つのボタンを見つけましょう。",
-      "translation": "Cliquez sur <strong>Run</strong> et touchez 「メモの保存を確認」 (confirmer l'enregistrement de la note). Repérez la question au centre de l'écran et ses deux boutons."
+      "source": "<strong>Run</strong> して「メモの保存を確認」を押します。画面中央に見出し「タイトル」と質問「メモを保存しますか？」が並び、その下に2つのボタンがあることを確認します。",
+      "translation": "Cliquez sur <strong>Run</strong> et touchez 「メモの保存を確認」 (confirmer l'enregistrement de la note). Au centre de l'écran, vérifiez que le titre 「タイトル」 (Titre) et la question 「メモを保存しますか？」 (Enregistrer la note ?) apparaissent avec deux boutons en dessous."
     },
     {
       "source": "「保存」を押します。質問が閉じたらすぐ、元の画面の下を見ます。",
@@ -403,8 +403,8 @@
       "translation": "sheet_color.xml · Contenu complet du nouveau fichier"
     },
     {
-      "source": "一番外側の高さを <code>wrap_content</code> にすると、中身が収まる高さになります。<code>BottomSheetDragHandleView</code> はシートを動かせることを示す横棒です。最初の子要素に置き、<code>layout_gravity=\"center_horizontal\"</code> で上端中央に寄せます。",
-      "translation": "Si vous donnez la hauteur <code>wrap_content</code> au conteneur extérieur, sa hauteur s'adapte au contenu. <code>BottomSheetDragHandleView</code> est la barre horizontale qui indique que le panneau peut être déplacé. Placez-la comme premier élément enfant et utilisez <code>layout_gravity=\"center_horizontal\"</code> pour la centrer en haut."
+      "source": "一番外側の <code>LinearLayout</code> は、<code>android:layout_height=\"match_parent\"</code> でシートの親レイアウトに高さを合わせます。<code>BottomSheetDragHandleView</code> はシートを動かせることを示す横棒です。最初の子要素に置き、<code>layout_gravity=\"center_horizontal\"</code> で上端中央に寄せます。",
+      "translation": "Avec <code>android:layout_height=\"match_parent\"</code>, le <code>LinearLayout</code> le plus externe prend la même hauteur que le conteneur parent du panneau. <code>BottomSheetDragHandleView</code> est la barre horizontale qui indique que le panneau peut être déplacé. Placez-la comme premier élément enfant et utilisez <code>layout_gravity=\"center_horizontal\"</code> pour la centrer en haut."
     },
     {
       "source": "この時点ではファイルを作ったところです。次のSTEPでJavaからこのレイアウトを開きます。",
@@ -439,28 +439,28 @@
       "translation": "MainActivity.java · Ajouter aux imports"
     },
     {
-      "source": "<code>onCreate</code> に戻り、STEP 03で書いた確認ダイアログの <code>.show());</code> の下に次のコードを追加します。",
-      "translation": "Revenez dans <code>onCreate</code>. Ajoutez le code suivant sous le <code>.show());</code> de la boîte de confirmation écrite au STEP 03."
+      "source": "<code>onCreate</code> に戻り、STEP 03の <code>alertDialog.show();</code> の次にある <code>});</code> を探します。この行で保存確認ボタンのクリック処理が終わります。そのすぐ下に次のコードを追加します。",
+      "translation": "Revenez dans <code>onCreate</code> et repérez la ligne <code>});</code> qui suit <code>alertDialog.show();</code> du STEP 03. Elle termine le traitement du clic sur le bouton de confirmation de l'enregistrement. Ajoutez le code suivant juste en dessous."
     },
     {
       "source": "MainActivity.java · 確認ダイアログの処理の下に追加",
       "translation": "MainActivity.java · Ajouter sous le code de la boîte de confirmation"
     },
     {
-      "source": "<code>sheet.setContentView</code> に渡すのは <code>R.layout.sheet_color</code> です。青とオレンジはシートの中にあるので、<code>sheet.requireViewById</code> で探します。メイン画面の「メモの色を選ぶ」はSTEP 03で先に取得した <code>btnChooseColor</code> です。",
-      "translation": "Passez <code>R.layout.sheet_color</code> à <code>sheet.setContentView</code>. Les boutons bleu et orange se trouvent dans le panneau : utilisez <code>sheet.requireViewById</code> pour les retrouver. Sur l'écran principal, le bouton 「メモの色を選ぶ」 (choisir la couleur de la note) correspond à <code>btnChooseColor</code>, déjà récupéré au STEP 03."
+      "source": "<code>sheet.setContentView</code> に渡すのは <code>R.layout.sheet_color</code> です。「アオ」と「オレンジ」のボタンはシートの中にあるので、<code>sheet.requireViewById</code> で探します。メイン画面の「メモの色を選ぶ」はSTEP 03で先に取得した <code>btnChooseColor</code> です。",
+      "translation": "Passez <code>R.layout.sheet_color</code> à <code>sheet.setContentView</code>. Les boutons 「アオ」 (bleu) et 「オレンジ」 (orange) se trouvent dans le panneau : utilisez <code>sheet.requireViewById</code> pour les retrouver. Sur l'écran principal, le bouton 「メモの色を選ぶ」 (choisir la couleur de la note) correspond à <code>btnChooseColor</code>, déjà récupéré au STEP 03."
     },
     {
       "source": "色を押すと、まず <code>sheet.dismiss()</code> がシートを閉じます。続いてメイン画面の <code>btnChooseColor</code> を <code>Snackbar.make</code> の第1引数に渡すので、結果はシートを閉じたあとも読めます。",
       "translation": "Quand vous touchez une couleur, <code>sheet.dismiss()</code> ferme d'abord le panneau. Le code passe ensuite <code>btnChooseColor</code>, un bouton de l'écran principal, comme premier argument de <code>Snackbar.make</code>. Le résultat reste donc lisible après la fermeture du panneau."
     },
     {
-      "source": "<strong>Run</strong> を押し、「メモの色を選ぶ」を押します。上端中央の横棒と、青・オレンジの位置を確認しましょう。",
-      "translation": "Cliquez sur <strong>Run</strong>, puis touchez 「メモの色を選ぶ」 (choisir la couleur de la note). Repérez la barre horizontale au centre du bord supérieur et les boutons 「青」 (bleu) et 「オレンジ」 (orange)."
+      "source": "<strong>Run</strong> を押し、「メモの色を選ぶ」を押します。上端中央の横棒と、「アオ」「オレンジ」の位置を確認しましょう。",
+      "translation": "Cliquez sur <strong>Run</strong>, puis touchez 「メモの色を選ぶ」 (choisir la couleur de la note). Repérez la barre horizontale au centre du bord supérieur et les boutons 「アオ」 (bleu) et 「オレンジ」 (orange)."
     },
     {
-      "source": "「青」を押してシートが閉じたら、画面下のメッセージを見ます。",
-      "translation": "Touchez 「青」 (bleu). Dès que le panneau se ferme, regardez le message en bas de l'écran."
+      "source": "「アオ」を押してシートが閉じたら、画面下のメッセージを見ます。",
+      "translation": "Touchez 「アオ」 (bleu). Dès que le panneau se ferme, regardez le message en bas de l'écran."
     },
     {
       "source": "シートを開き直し、「オレンジ」を押して見比べます。Snackbarが消えたら、同じ操作で何度でも表示できます。",
@@ -471,8 +471,8 @@
       "translation": "Après la fermeture du panneau, le message 「青を選びました」 (vous avez choisi le bleu) apparaît en bas de l'écran principal."
     },
     {
-      "source": "「青」を押すと、元の画面に「青を選びました」と出ます。 <a1>画像を大きく開く</a1>",
-      "translation": "Touchez 「青」 (bleu) : 「青を選びました」 (vous avez choisi le bleu) s'affiche sur l'écran de départ. <a1>Ouvrir l'image en grand</a1>"
+      "source": "「アオ」を押すと、元の画面に「青を選びました」と出ます。 <a1>画像を大きく開く</a1>",
+      "translation": "Touchez 「アオ」 (bleu) : 「青を選びました」 (vous avez choisi le bleu) s'affiche sur l'écran de départ. <a1>Ouvrir l'image en grand</a1>"
     },
     {
       "source": "シートが閉じたあと、メイン画面の下にオレンジを選びましたと表示されている",
@@ -539,8 +539,8 @@
       "translation": "Panneau de choix de couleur"
     },
     {
-      "source": "「青」／「オレンジ」を押す",
-      "translation": "Toucher 「青」 (bleu) ou 「オレンジ」 (orange)"
+      "source": "「アオ」／「オレンジ」を押す",
+      "translation": "Toucher 「アオ」 (bleu) ou 「オレンジ」 (orange)"
     },
     {
       "source": "画面下に選んだ色が出る。",
@@ -627,12 +627,12 @@
       "translation": "Vérifiez que vous avez ajouté les imports du STEP 03 au début du fichier. L'import du panneau inférieur se trouve au STEP 05."
     },
     {
-      "source": "保存ボタンを押しても何も起きない",
-      "translation": "Rien ne se passe quand je touche le bouton d'enregistrement"
+      "source": "「メモの保存を確認」を押しても質問が出ない",
+      "translation": "La question ne s'affiche pas quand vous touchez 「メモの保存を確認」 (confirmer l'enregistrement de la note)"
     },
     {
-      "source": "STEP 03の処理が <code>onCreate</code> の中にあり、最後が <code>.show());</code> かを見ます。「メモの保存を確認」が <code>btnConfirm</code> であることも確認します。",
-      "translation": "Vérifiez que le code du STEP 03 est dans <code>onCreate</code> et se termine par <code>.show());</code>. Vérifiez aussi que le bouton 「メモの保存を確認」 (confirmer l'enregistrement de la note) correspond à <code>btnConfirm</code>."
+      "source": "STEP 03の <code>btnConfirm.setOnClickListener</code> が <code>onCreate</code> の中にあり、そのクリック処理の最後に <code>alertDialog.show();</code> があるか確認します。",
+      "translation": "Vérifiez que <code>btnConfirm.setOnClickListener</code> du STEP 03 se trouve dans <code>onCreate</code> et que <code>alertDialog.show();</code> figure à la fin du traitement de ce clic."
     },
     {
       "source": "色のボタンを追加したらエラーが出た",
