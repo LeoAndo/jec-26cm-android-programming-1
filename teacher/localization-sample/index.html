@@ -9,25 +9,25 @@
 <li>指定端末 <strong>jec_26cm_android1_Pixel 9a</strong> を使用します。設定の言語一覧で授業開始時の順序を把握し、日本語・英語を選択できることを確認します。端末全体の表示が変わるため、学生には英語に変える前に戻し方も見せます。</li>
 <li>学生用教科書は <a href="../../docs/localization-sample/index.html">A13 多言語対応</a>。基準となるプロジェクトは <code>A13LocalizationSample/</code>、授業用の完成版は <a href="../../docs/localization-sample/downloads/A13LocalizationSample.zip">A13LocalizationSample.zip</a> です。</li></ul></section>
 <section><h2>この単元の教材方針</h2><table><thead><tr><th>採用した形</th><th>理由・教え方</th></tr></thead><tbody>
-<tr><td>日本語の既定値、英語の訳を1件</td><td>新しく扱うのは言語に応じたリソースの選択です。<code>hello_android</code> が同じで、フォルダ名と値が違うことを比較します。<code>tools:locale</code> は開発ツール用の宣言、言語を選ぶのはAndroidと区別します。</td></tr>
-<tr><td>画面全体を1つのTextViewにする</td><td>画面位置とIDをそろえることで、学生は言語変更の効果を挨拶だけで確認できます。ボタン、別画面、アプリ内の言語切替処理は扱いません。</td></tr>
-<tr><td>XML版を標準とし、同じTextViewのJava版を順に試す</td><td>1つの文字に2回値を設定すると、どちらが表示を決めたか分からなくなります。STEP 06でXMLの参照を外してから、同じIDに <code>setText(getString(R.string.hello_android))</code> を設定します。インセット処理は同じ変数を使います。</td></tr>
+<tr><td>日本語の既定値、英語の訳を1件</td><td>新しく扱うのは言語に応じたリソースの選択です。<code>hello_android</code> が同じで、フォルダ名と値が違うことを比較します。英語の訳が使えないときにも、既定のファイルから日本語の挨拶を表示できます。</td></tr>
+<tr><td>LinearLayoutの中央にTextViewを1つ置く</td><td>画面端の余白を調整する親のIDは <code>main</code>、学生がタップする文字のIDは <code>textView</code> です。ボタン、別画面、アプリ内の言語切替処理は扱いません。</td></tr>
+<tr><td>XMLで挨拶を表示し、タップ時にJavaでアプリ名に変える</td><td>STEP 04のXMLをSTEP 06でも使います。起動直後はXMLの <code>@string/hello_android</code>、文字をタップした後はJavaの <code>getString(R.string.app_name)</code> と <code>setText</code> が表示を決めます。</td></tr>
 <tr><td>端末のシステム言語で動作を比較する</td><td>日本語・英語の順序と画面の変化が直接結び付きます。アプリ別言語設定、アプリ名の翻訳、複数形・書式付き文字列は範囲外です。アプリ名は <code>translatable="false"</code> で共通にします。</td></tr></tbody></table></section>
 <section><h2>90分の進め方</h2><table><thead><tr><th>時間</th><th>学生の作業</th><th>確認するところ</th></tr></thead><tbody>
 <tr><td>0〜15分</td><td>STEP 00〜01。完成画像を見比べ、プロジェクトを新規作成する。</td><td>Panda 2、Java、プロジェクト名、AVD。ひな形の <code>Hello World!</code> が起動する。</td></tr>
 <tr><td>15〜35分</td><td>STEP 02〜03。既定の文言を作り、英語用ファイルを作る。</td><td><code>res/values-en</code> が <code>values</code> と同じ階層。2ファイルのキーが一致する。</td></tr>
 <tr><td>35〜60分</td><td>STEP 04〜05。XMLで表示し、端末言語を切り替える。</td><td>同じ位置に違う言葉が出る。Runし直す場合は実行対象アプリ・端末を確かめる。</td></tr>
-<tr><td>60〜80分</td><td>STEP 06。XMLの参照を外し、Javaの書き換え例を実行する。</td><td>同じTextViewを1回取得して使う。英語と日本語の両方がXML版と同じ結果になる。</td></tr>
+<tr><td>60〜80分</td><td>STEP 06。Javaで挨拶をタップする処理を加える。</td><td>文字をタップする前は日英の挨拶、タップ後はどちらも A13LocalizationSample になる。</td></tr>
 <tr><td>80〜90分</td><td>STEP 07。英語の訳を一度変え、動作を確かめて元に戻す。</td><td>英語だけが変わるか尋ね、予想と結果を比較する。端末言語とコードを授業で決めた状態に戻す。</td></tr></tbody></table></section>
-<section><h2>STEPごとの照合コード</h2><p>次のファイルは教員が学生の入力位置・綴りを確かめるためのものです。XML版とJava版のレイアウトを別々に用意しています。</p>
+<section><h2>STEPごとの照合コード</h2><p>次のファイルは教員が学生の入力位置・綴りを確かめるためのものです。STEP 04のレイアウトを保ち、STEP 06でJavaのタップ処理を加えます。</p>
 <table><thead><tr><th>STEP</th><th>ファイル</th><th>確認する値</th></tr></thead><tbody>
 <tr><td>02</td><td><a href="code/02-default-strings.xml">既定の strings.xml</a></td><td>日本語と共通のアプリ名</td></tr>
 <tr><td>03</td><td><a href="code/03-en-strings.xml">英語の strings.xml</a></td><td>翻訳するキーは <code>hello_android</code> の1件</td></tr>
 <tr><td>04</td><td><a href="code/04-activity_main.xml">標準の activity_main.xml</a> ／ <a href="code/04-MainActivity.java">標準の MainActivity.java</a></td><td>XMLに <code>android:text</code>、Javaはひな形のインセット処理</td></tr>
-<tr><td>06</td><td><a href="code/06-activity_main.xml">書き換え後の activity_main.xml</a> ／ <a href="code/06-MainActivity.java">書き換え後の MainActivity.java</a></td><td>XMLの文字指定を外し、Javaにimportと <code>setText</code> を加える</td></tr>
+<tr><td>06</td><td><a href="code/06-MainActivity.java">タップ処理を加えた MainActivity.java</a></td><td>子のTextViewを取得し、リスナー内でアプリ名を読んで <code>setText</code> に渡す</td></tr>
 </tbody></table></section>
 <section><h2>つまずいた学生への確認</h2><ul>
-<li><strong>文字が消えた。</strong> XMLの <code>android:text</code> を外した直後は空欄が正しい状態です。Javaを書いた後も空なら、<code>setContentView</code> より後の <code>setText</code> と <code>R.id.main</code> を照合します。</li>
+<li><strong>挨拶が出ない、またはタップしても変わらない。</strong> 起動時の挨拶は子の <code>android:text</code> を確認します。中央の文字をタップしても変わらなければ、<code>R.id.textView</code> で取得した部品にリスナーを付け、その中で <code>setText</code> を呼んだか確認します。</li>
 <li><strong>英文に切り替わらない。</strong> 端末が英語表示に切り替わったか、<code>values-en</code> が <code>res</code> の直下か、英語ファイルの <code>name</code> が既定の綴りと同じかを順に見ます。</li>
 <li><strong>値が二重というエラー。</strong> 同じ言語フォルダ内に <code>name="hello_android"</code> を2回書いていないか、二つ目のファイルを英語用フォルダに置いたかを確認します。</li>
 <li><strong>質問例。</strong>「英語の訳を変えたとき、日本語でもその文が出るでしょうか」。学生に予想してもらい、STEP 07で確かめます。</li>

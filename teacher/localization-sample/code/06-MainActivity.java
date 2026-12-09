@@ -16,12 +16,16 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
-        var txtHello = (TextView) findViewById(R.id.main);
-        txtHello.setText(getString(R.string.hello_android));
-        ViewCompat.setOnApplyWindowInsetsListener(txtHello, (v, insets) -> {
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
+        });
+
+        var textView = (TextView) findViewById(R.id.textView);
+        textView.setOnClickListener(v -> {
+            var appName = getString(R.string.app_name);
+            textView.setText(appName);
         });
     }
 }

@@ -141,7 +141,7 @@ Web版は、privateリポジトリの正式なGitHub Releasesに保存した教�
 | `A10RoomSample` | 完成プロジェクト。配布用ZIPを教科書に同梱し、初回から学生も参照可能。配布する画像やクラスはなく、結果はすべてアプリの画面に表示する |
 | `A11VocabularyBook` | 完成プロジェクト。配布用ZIPを教科書に同梱し、初回から学生も参照可能。STEP 2の画像 `logoeng.png` もこのZIPから取り出す |
 | `A12DialogSample` | 確認ダイアログとボトムシートを開き、選んだ操作の結果をSnackbarに表示する演習 |
-| `A13LocalizationSample` | 1つのTextViewの挨拶を端末の言語に合わせ、日本語と英語で表示する演習 |
+| `A13LocalizationSample` | 端末の言語に合わせて日本語・英語の挨拶を表示し、タップすると同じTextViewにアプリ名を表示する演習 |
 
 教員用ガイドとステップごとの照合用コードは `teacher/hello-android`、`teacher/calc-game`、`teacher/rock-paper-scissors-game`、`teacher/webview-app`、`teacher/bomb-game`、`teacher/screen-transition-sample`、`teacher/bill-splitter`、`teacher/shared-preferences-sample`、`teacher/memo-app`、`teacher/room-sample`、`teacher/vocabulary-book`、`teacher/dialog-sample`、`teacher/localization-sample` にまとめています。完成版の見本は、配布物の `samples` フォルダに展開済みで入っています（`samples/A01HelloAndroid` / `A02CalcGame` / `A03RockPaperScissorsGame` / `A04WebViewApp` / `A05BombGame` / `A06ScreenTransitionSample` / `A07BillSplitter` / `A08SharedPreferencesSample` / `A09MemoApp` / `A10RoomSample` / `A11VocabularyBook` / `A12DialogSample` / `A13LocalizationSample`）。学生が自分で置き場所を作ったり、ZIPを展開したりする必要はありません。授業で作るプロジェクトは `Documents/Android1/A01HelloAndroid` / `A02CalcGame` / `A03RockPaperScissorsGame` / `A04WebViewApp` / `A05BombGame` / `A06ScreenTransitionSample` / `A07BillSplitter` / `A08SharedPreferencesSample` / `A09MemoApp` / `A10RoomSample` / `A11VocabularyBook` / `A12DialogSample` / `A13LocalizationSample` に置きます。
 
