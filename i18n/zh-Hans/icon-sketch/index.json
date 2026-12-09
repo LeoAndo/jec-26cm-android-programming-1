@@ -1,0 +1,442 @@
+{
+  "source": "docs/icon-sketch/index.html",
+  "language": "zh-Hans",
+  "entries": [
+    {
+      "source": "手描きの絵を透明PNGで保存し、Android Studioでアプリ一覧のランチャーアイコンに設定する実習。",
+      "translation": "在这个练习中，你将把手绘图保存为透明背景的 PNG，再用 Android Studio 将它设为应用列表中的启动器图标。"
+    },
+    {
+      "source": "A14 IconSketch — 自分の絵をアプリのアイコンにしよう | Androidプログラミング1",
+      "translation": "A14 IconSketch — 用自己的画制作应用图标 | Android 编程 1"
+    },
+    {
+      "source": "本文へ移動",
+      "translation": "跳转到正文"
+    },
+    {
+      "source": "JEC / Androidプログラミング1",
+      "translation": "JEC / Android编程1"
+    },
+    {
+      "source": "CONTENTS / 学習の順番",
+      "translation": "CONTENTS / 学习顺序"
+    },
+    {
+      "source": "学習ステップ",
+      "translation": "学习步骤"
+    },
+    {
+      "source": "00　完成したアイコンを比べる",
+      "translation": "00　比较完成后的图标和原图标"
+    },
+    {
+      "source": "01　アプリを作る",
+      "translation": "01　创建应用"
+    },
+    {
+      "source": "02　最初のアイコンを見る",
+      "translation": "02　查看初始图标"
+    },
+    {
+      "source": "03　絵を描いてPNGを保存する",
+      "translation": "03　绘图并保存 PNG"
+    },
+    {
+      "source": "04　Android Studioで自分のPNGを選ぶ",
+      "translation": "04　在 Android Studio 中选择自己的 PNG"
+    },
+    {
+      "source": "05　背景の色と絵の大きさを決める",
+      "translation": "05　设置背景色和图案大小"
+    },
+    {
+      "source": "06　自分の絵をタップして起動する",
+      "translation": "06　点按自己的画启动应用"
+    },
+    {
+      "source": "0 / 7 ステップ確認済み",
+      "translation": "已确认 0 / 7 个步骤"
+    },
+    {
+      "source": "学習の進み具合",
+      "translation": "学习进度"
+    },
+    {
+      "source": "困ったとき",
+      "translation": "遇到问题时"
+    },
+    {
+      "source": "共通：はじめの準備",
+      "translation": "通用：初始准备"
+    },
+    {
+      "source": "共通：エミュレータ",
+      "translation": "通用：模拟器"
+    },
+    {
+      "source": "共通：Auto Import",
+      "translation": "通用：Auto Import"
+    },
+    {
+      "source": "共通：APKの提出",
+      "translation": "通用：提交APK"
+    },
+    {
+      "source": "共通：開発Tips",
+      "translation": "通用：开发技巧"
+    },
+    {
+      "source": "共通：Android Studioのバージョン",
+      "translation": "通用：Android Studio版本"
+    },
+    {
+      "source": "共通：困ったとき",
+      "translation": "通用：遇到问题时"
+    },
+    {
+      "source": "自分の絵をアプリのアイコンにしよう",
+      "translation": "用自己的画制作应用图标"
+    },
+    {
+      "source": "好きな絵をトラックパッドやマウスで描き、アプリ一覧に並べましょう。自分の絵をタップすると、作ったアプリが開きます。",
+      "translation": "用触控板或鼠标画出喜欢的图案，让它出现在应用列表中。点按自己的画，就能打开自己创建的应用。"
+    },
+    {
+      "source": "完成したアイコンを比べる",
+      "translation": "比较完成后的图标和原图标"
+    },
+    {
+      "source": "アプリ一覧で絵をタップすると、そのアプリが開きます。この絵が「ランチャーアイコン」です。見本では左の標準アイコンを右の猫に変えました。授業では好きな絵を描きます。",
+      "translation": "在应用列表中点按一个图案，对应的应用就会打开。这个图案叫作“启动器图标”。示例把左边的默认图标换成了右边的小猫。上课时可以画自己喜欢的图案。"
+    },
+    {
+      "source": "A14IconSketchの変更前と変更後のアイコン",
+      "translation": "A14IconSketch 更改前后的图标"
+    },
+    {
+      "source": "変更前のAndroid標準アイコン",
+      "translation": "更改前的 Android 默认图标"
+    },
+    {
+      "source": "変更前 ／ 標準",
+      "translation": "更改前 / 默认图标"
+    },
+    {
+      "source": "変更後の淡い黄色の背景に描いた猫のアイコン",
+      "translation": "更改后的小猫图标，背景为浅黄色"
+    },
+    {
+      "source": "変更後 ／ 自作の猫",
+      "translation": "更改后 / 自己画的小猫"
+    },
+    {
+      "source": "ここで止まって、確認",
+      "translation": "先停下来，检查一下"
+    },
+    {
+      "source": "アプリ一覧で、どの絵が変わるのか確認できた。",
+      "translation": "已确认应用列表中哪个图案会改变。"
+    },
+    {
+      "source": "アプリを作る",
+      "translation": "创建应用"
+    },
+    {
+      "source": "Android Studio Panda 2を開き、<strong>New Project</strong> をクリックします。プロジェクトを開いているときは <strong>File → New → New Project</strong> を選びます。",
+      "translation": "打开 Android Studio Panda 2，点击 <strong>New Project</strong>。如果已经打开了项目，选择 <strong>File → New → New Project</strong>。"
+    },
+    {
+      "source": "Android Studioの起動画面。右上のNew Projectボタンを赤い枠で囲んでいる",
+      "translation": "Android Studio 欢迎界面，右上角的 New Project 按钮用红框标出"
+    },
+    {
+      "source": "右上の <strong>New Project</strong> が入口です。<a1>画像を拡大</a1>",
+      "translation": "从右上角的 <strong>New Project</strong> 开始。<a1>查看大图</a1>"
+    },
+    {
+      "source": "<strong>Phone and Tablet → Empty Views Activity → Next</strong> と進みます。名前に <strong>Views</strong> が付いたテンプレートを選びます。",
+      "translation": "依次选择 <strong>Phone and Tablet → Empty Views Activity → Next</strong>。请选择名称中带有 <strong>Views</strong> 的模板。"
+    },
+    {
+      "source": "新規プロジェクトのテンプレート一覧でEmpty Views Activityが選択されている",
+      "translation": "新建项目的模板列表中已选中 Empty Views Activity"
+    },
+    {
+      "source": "テンプレート一覧で <strong>Empty Views Activity</strong> を選びます。<a1>画像を拡大</a1>",
+      "translation": "在模板列表中选择 <strong>Empty Views Activity</strong>。<a1>查看大图</a1>"
+    },
+    {
+      "source": "次の値を入力し、<strong>Finish</strong> をクリックします。初回のGradle同期が終わるまで待ちます。",
+      "translation": "输入下列值，点击 <strong>Finish</strong>。等待 Gradle 首次同步完成。"
+    },
+    {
+      "source": "項目",
+      "translation": "项目"
+    },
+    {
+      "source": "入力する値",
+      "translation": "要输入的值"
+    },
+    {
+      "source": "自分の <strong>書類 → Android1</strong> の中に新しく作る <code>A14IconSketch</code>",
+      "translation": "在自己的 <strong>書類 → Android1</strong>（文稿 → Android1）中新建的 <code>A14IconSketch</code>"
+    },
+    {
+      "source": "設定表のプロジェクト名・パッケージ名で新しいプロジェクトを作れた。",
+      "translation": "已使用设置表中的项目名和软件包名创建新项目。"
+    },
+    {
+      "source": "最初のアイコンを見る",
+      "translation": "查看初始图标"
+    },
+    {
+      "source": "Android Studio上部の実行先で <strong>jec_26cm_android1_Pixel 9a</strong> を選び、<strong>Run ▶</strong> を押します。画面の中央に、ひな形の <strong>Hello World!</strong> が出ることを確かめます。",
+      "translation": "在 Android Studio 顶部的运行设备列表中选择 <strong>jec_26cm_android1_Pixel 9a</strong>，点击 <strong>Run ▶</strong>。确认屏幕中央显示模板中的 <strong>Hello World!</strong>。"
+    },
+    {
+      "source": "エミュレータ下部のホームボタン（○）を押します。下端に横棒がある端末では、そこから上にスワイプしてホームに戻ります。ホーム画面の中央からもう一度上にスワイプすると、アプリ一覧が開きます。",
+      "translation": "点击模拟器底部的主屏幕按钮（○）。如果屏幕底边有一条横线，从横线向上滑动回到主屏幕。再从主屏幕中央向上滑动，即可打开应用列表。"
+    },
+    {
+      "source": "<strong>A14IconSketch</strong> を探し、今のアイコンの色と絵柄を見ます。あとで同じアプリ名の上に、自分の絵が表示されます。",
+      "translation": "找到 <strong>A14IconSketch</strong>，看看当前图标的颜色和图案。稍后，同一个应用名上方将显示你画的图。"
+    },
+    {
+      "source": "変更前のアプリ一覧にあるA14IconSketchの標準アイコン",
+      "translation": "更改前应用列表中 A14IconSketch 的默认图标"
+    },
+    {
+      "source": "変更前 ／ 標準のアイコン <a1>画像を拡大</a1>",
+      "translation": "更改前 / 默认图标 <a1>查看大图</a1>"
+    },
+    {
+      "source": "アプリ一覧で、アプリ名と標準のアイコンを見つけられた。",
+      "translation": "已在应用列表中找到应用名及其默认图标。"
+    },
+    {
+      "source": "絵を描いてPNGを保存する",
+      "translation": "绘图并保存 PNG"
+    },
+    {
+      "source": "太い線で、好きな絵をひとつ描きましょう。顔・花・好きな食べ物など、小さく表示しても見分けやすい形がおすすめです。",
+      "translation": "用粗线条画一个喜欢的图案。可以画一张脸、一朵花或喜欢的食物，尽量选择缩小后也容易辨认的形状。"
+    },
+    {
+      "source": "お絵描きページを別タブで開く",
+      "translation": "在新标签页中打开绘图页面"
+    },
+    {
+      "source": "お絵描きページを開いたところ。市松模様の描画欄と色や線の太さを選ぶ操作欄がある",
+      "translation": "刚打开的绘图页面，有棋盘格绘图区，以及选择颜色和线条粗细的控件"
+    },
+    {
+      "source": "市松模様の部分は透明です。背景の色は後でAndroid Studioで付けます。<a1>画像を拡大</a1>",
+      "translation": "棋盘格区域是透明的。稍后会在 Android Studio 中添加背景色。<a1>查看大图</a1>"
+    },
+    {
+      "source": "色と線の太さを選び、正方形の中央に絵を描きます。マウスは左ボタンを、トラックパッドは指を押し込んだまま動かすと線を引けます。絵のまわりに少し余白を残しましょう。",
+      "translation": "选择颜色和线条粗细，在正方形中央画图。使用鼠标时，按住左键移动鼠标即可画线。使用触控板时，用手指按住触控板并移动。在图案四周留一点空白。"
+    },
+    {
+      "source": "描き直したい線があれば <strong>1つ戻す</strong> を押します。気に入ったら <strong>PNGを保存</strong> を押します。",
+      "translation": "如果想重画刚才的一笔，点击 <strong>撤销一笔</strong>。对图案满意后，点击 <strong>保存 PNG</strong>。"
+    },
+    {
+      "source": "Finderで保存先を開き、<code>my-icon.png</code> を見つけます。Chromeの標準の保存先は「ダウンロード」です。何度か保存した場合は、一番新しく保存したPNGの名前を確認します。",
+      "translation": "在 Finder 中打开保存位置，找到 <code>my-icon.png</code>。Chrome 默认保存在「ダウンロード」（下载）文件夹。如果保存过几次，请确认最近保存的 PNG 的文件名。"
+    },
+    {
+      "source": "お絵描きページで絵を描き終わり、PNGを保存できる状態",
+      "translation": "绘图页面中图案已画好，可以保存 PNG"
+    },
+    {
+      "source": "書き出す画像は512 × 512ピクセルです。描いた線のまわりの透明な部分も一緒に保存されます。<a1>画像を拡大</a1>",
+      "translation": "导出的图像为 512 × 512 像素。线条四周的透明部分也会一起保存。<a1>查看大图</a1>"
+    },
+    {
+      "source": "保存先のフォルダで、自分の絵を描いたPNGを見つけられた。",
+      "translation": "已在目标文件夹中找到包含自己所画图案的 PNG。"
+    },
+    {
+      "source": "Android Studioで自分のPNGを選ぶ",
+      "translation": "在 Android Studio 中选择自己的 PNG"
+    },
+    {
+      "source": "Android Studioに戻り、左の <strong>Project</strong> ウィンドウ上端を <strong>Android</strong> 表示にします。<strong>app</strong> を開いて <strong>res</strong> フォルダを右クリックします。トラックパッドでは、Controlキーを押しながらクリックしてもメニューが開きます。",
+      "translation": "回到 Android Studio，在左侧 <strong>Project</strong> 窗口顶部切换到 <strong>Android</strong> 视图。展开 <strong>app</strong>，右键点击 <strong>res</strong> 文件夹。使用触控板时，也可以按住 Control 键并点击来打开菜单。"
+    },
+    {
+      "source": "Android表示でappを展開し、resの行が選択されている画面",
+      "translation": "Android 视图中已展开 app 并选中 res 这一行"
+    },
+    {
+      "source": "appの中にあるresの行を右クリックします。 <a1>画像を拡大</a1>",
+      "translation": "右键点击 app 中的 res 这一行。<a1>查看大图</a1>"
+    },
+    {
+      "source": "<strong>New → Image Asset</strong> を選びます。<strong>Configure Image Asset</strong> が開いたら <strong>Icon type</strong> を <strong>Launcher Icons (Adaptive and Legacy)</strong> にします。",
+      "translation": "选择 <strong>New → Image Asset</strong>。打开 <strong>Configure Image Asset</strong> 后，将 <strong>Icon type</strong> 设为 <strong>Launcher Icons (Adaptive and Legacy)</strong>。"
+    },
+    {
+      "source": "<strong>Name</strong> は <code>ic_launcher</code> のまま進みます。アプリがすでに使っているアイコンと同じ名前で保存することで、絵柄を入れ替えられます。",
+      "translation": "将 <strong>Name</strong> 保持为 <code>ic_launcher</code>。使用与应用当前图标相同的名称保存，就可以替换图案。"
+    },
+    {
+      "source": "Configure Image Assetの初期画面。左のIcon typeとNameにLauncher Iconsとic_launcherが表示され、右に標準アイコンが並ぶ",
+      "translation": "Configure Image Asset 初始界面，左侧的 Icon type 和 Name 分别显示 Launcher Icons 和 ic_launcher，右侧列出默认图标"
+    },
+    {
+      "source": "左のIcon typeとNameを確認します。この時点では右のプレビューに標準のAndroidが出ています。 <a1>画像を拡大</a1>",
+      "translation": "确认左侧的 Icon type 和 Name。这时右侧预览中显示的是默认的 Android 图案。<a1>查看大图</a1>"
+    },
+    {
+      "source": "<strong>Foreground Layer</strong>（前景）の <strong>Asset type</strong> で <strong>Image</strong> を選びます。<strong>Path</strong> の右のフォルダボタンから、先ほど自分で保存したPNGを開きます。",
+      "translation": "在 <strong>Foreground Layer</strong>（前景图层）的 <strong>Asset type</strong> 下选择 <strong>Image</strong>。点击 <strong>Path</strong> 右侧的文件夹按钮，打开刚保存的 PNG。"
+    },
+    {
+      "source": "Foreground LayerのSource Asset。Imageが選択され、Path欄の右端にフォルダボタンがある",
+      "translation": "Foreground Layer 中的 Source Asset 已选中 Image，Path 栏的右端有一个文件夹按钮"
+    },
+    {
+      "source": "Pathの右端のフォルダを押すと、保存したPNGを選べます。 <a1>画像を拡大</a1>",
+      "translation": "点击 Path 右端的文件夹按钮即可选择保存的 PNG。<a1>查看大图</a1>"
+    },
+    {
+      "source": "my-icon.pngを選んだ後のConfigure Image Asset。CircleとSquircleの緑の背景に猫が表示され、左下に同名アイコンの上書き予告が出ている",
+      "translation": "选择 my-icon.png 后的 Configure Image Asset 界面。Circle 和 Squircle 的绿色背景上显示小猫，左下方提示将覆盖同名图标"
+    },
+    {
+      "source": "PNGを選んだ直後の見本です。Circle（丸形）とSquircle（角丸）の両方に猫が出ています。背景はまだ緑色です。次の手順で好きな色に変えます。 <a1>画像を拡大</a1>",
+      "translation": "这是刚选好 PNG 时的示例。Circle（圆形）和 Squircle（圆角方形）中都出现了小猫。背景还是绿色，下一步可以换成自己喜欢的颜色。<a1>查看大图</a1>"
+    },
+    {
+      "source": "見本を撮影した時の設定は <strong>Trim</strong> が <strong>No</strong>、<strong>Resize</strong> が <strong>100%</strong> です。自分の絵の大きさは、次の手順で耳や線の端を見ながら決めます。",
+      "translation": "截取示例图片时，<strong>Trim</strong> 设为 <strong>No</strong>，<strong>Resize</strong> 设为 <strong>100%</strong>。下一步请留意耳朵或线条的末端，再决定自己的图案要多大。"
+    },
+    {
+      "source": "画面左下の黄色い印は、同じ名前のアイコンを上書きするという予告です。今回は、先ほどアプリ一覧で見た標準の <code>ic_launcher</code> を自分の絵に更新します。",
+      "translation": "界面左下方的黄色标记提醒你将覆盖同名图标。这次要把刚才在应用列表中看到的默认 <code>ic_launcher</code> 换成自己的画。"
+    },
+    {
+      "source": "右側のプレビューに、自分の絵が表示された。",
+      "translation": "已在右侧预览中看到自己的画。"
+    },
+    {
+      "source": "背景の色と絵の大きさを決める",
+      "translation": "设置背景色和图案大小"
+    },
+    {
+      "source": "<strong>Background Layer</strong>（背景）タブに切り替え、<strong>Asset type → Color</strong> を選びます。色の見本をクリックし、前景の絵がよく見える色を指定します。濃い線で描いた絵なら、薄い色を選んでみましょう。見本と同じ淡い黄色にする場合は、色選択画面の <strong>Hex</strong> 欄に <code>FFF1C2</code> の6文字を入力します。先頭の <code>#</code> は付きません。",
+      "translation": "切换到 <strong>Background Layer</strong>（背景图层）标签页，选择 <strong>Asset type → Color</strong>。点击色块，选一个能衬托前景图案的颜色。如果用深色线条绘图，可以尝试浅色背景。要使用与示例相同的浅黄色，在选色界面的 <strong>Hex</strong> 栏输入 <code>FFF1C2</code> 这六个字符。开头不用加 <code>#</code>。"
+    },
+    {
+      "source": "背景の色選択ポップアップ。Rが255、Gが241、Bが194、HexがFFF1C2になっている",
+      "translation": "背景选色弹窗中，R 为 255，G 为 241，B 为 194，Hex 为 FFF1C2"
+    },
+    {
+      "source": "見本の淡い黄色を指定したところです。Hex欄にFFF1C2と入力すると、R・G・B欄には255・241・194が入ります。 <a1>画像を拡大</a1>",
+      "translation": "这里选用了示例中的浅黄色。在 Hex 栏输入 FFF1C2，R、G、B 三栏就会分别显示 255、241、194。<a1>查看大图</a1>"
+    },
+    {
+      "source": "右側の丸形と角丸のプレビューを見比べます。耳や線の先が切れていたら、<strong>Foreground Layer</strong> に戻り、<strong>Resize</strong> で少し縮めます。どちらの形でも大切な部分が見える大きさにします。",
+      "translation": "比较右侧圆形与圆角方形的预览。如果耳朵或线条末端被裁掉，回到 <strong>Foreground Layer</strong>，用 <strong>Resize</strong> 将图案稍微缩小。调整到两种形状中都能看清重要部分的大小。"
+    },
+    {
+      "source": "Background LayerでColorを選んだ後、Circle、Squircle、Rounded Squareに淡い黄色の背景と猫が表示されている",
+      "translation": "在 Background Layer 中选择 Color 后，Circle、Squircle 和 Rounded Square 都显示浅黄色背景和小猫"
+    },
+    {
+      "source": "背景色を選んだ後の画面です。Circle（丸形）、Squircle、Rounded Square（角丸）を見比べ、輪郭やひげがどこまで表示されるか確かめましょう。 <a1>画像を拡大</a1>",
+      "translation": "这是选好背景色后的界面。比较 Circle（圆形）、Squircle 和 Rounded Square（圆角方形），看看轮廓和胡须能显示到哪里。<a1>查看大图</a1>"
+    },
+    {
+      "source": "<strong>Next</strong> を押すと <strong>Confirm Icon Path</strong> が開きます。<strong>Source set</strong> が <strong>main</strong>（<code>src/main/res</code>）であることを確認します。左の一覧に赤字で出ているのは、STEP 02の標準アイコンと入れ替わるファイルです。今回作った <strong>A14IconSketch</strong> のプロジェクトであることを確かめて、<strong>Finish</strong> を押します。",
+      "translation": "点击 <strong>Next</strong>，打开 <strong>Confirm Icon Path</strong>。确认 <strong>Source set</strong> 为 <strong>main</strong>（<code>src/main/res</code>）。左侧列表中红色显示的文件将替换 STEP 02 的默认图标文件。确认当前项目是这次创建的 <strong>A14IconSketch</strong>，然后点击 <strong>Finish</strong>。"
+    },
+    {
+      "source": "Confirm Icon Path画面。左にSource setと赤字を含むファイル一覧、右に猫のプレビュー、右下にFinishがある",
+      "translation": "Confirm Icon Path 界面左侧有 Source set 和包含红色文件名的列表，右侧是小猫的预览，右下角是 Finish"
+    },
+    {
+      "source": "Confirm Icon Pathでは、左の赤字が書き換えられるファイルです。右の画像は左で選択中のファイルのプレビューです。右下のFinishで保存します。 <a1>画像を拡大</a1>",
+      "translation": "在 Confirm Icon Path 中，左边以红色显示的文件将被覆盖。右边的图像是左边当前所选文件的预览。点击右下角的 Finish 保存。<a1>查看大图</a1>"
+    },
+    {
+      "source": "色と大きさを決め、出力先を確認してアイコンを保存できた。",
+      "translation": "已设置颜色和大小，确认输出位置并保存了图标。"
+    },
+    {
+      "source": "自分の絵をタップして起動する",
+      "translation": "点按自己的画启动应用"
+    },
+    {
+      "source": "Android Studioの <strong>Run ▶</strong> を押して、変更を同じエミュレータに反映します。",
+      "translation": "点击 Android Studio 中的 <strong>Run ▶</strong>，将更改应用到同一个模拟器。"
+    },
+    {
+      "source": "ホームに戻り、画面中央から上にスワイプしてアプリ一覧を開きます。<strong>A14IconSketch</strong> を見つけ、STEP 02のアイコンと見比べます。",
+      "translation": "回到主屏幕，从屏幕中央向上滑动，打开应用列表。找到 <strong>A14IconSketch</strong>，与 STEP 02 中的图标比较。"
+    },
+    {
+      "source": "自分の絵をタップします。中央にSTEP 02と同じ <strong>Hello World!</strong> が表示されれば完成です。",
+      "translation": "点按自己的画。如果中央显示与 STEP 02 相同的 <strong>Hello World!</strong>，就完成了。"
+    },
+    {
+      "source": "同じ標準アイコンが2つ並んだ変更前のアプリ一覧。右側がA14IconSketch",
+      "translation": "更改前的应用列表中并排显示两个相同的默认图标，右边的是 A14IconSketch"
+    },
+    {
+      "source": "変更前 ／ 右のA14IconSket…が今回のアプリです。 <a1>画像を拡大</a1> ／ <a2>アプリ一覧全体を見る</a2>",
+      "translation": "更改前 / 右边的 A14IconSket… 是这次的应用。<a1>查看大图</a1> / <a2>查看完整应用列表</a2>"
+    },
+    {
+      "source": "左のアプリは標準アイコンのままで、右のA14IconSketchだけ猫の絵になったアプリ一覧",
+      "translation": "应用列表中左边的应用仍使用默认图标，只有右边的 A14IconSketch 已变成小猫"
+    },
+    {
+      "source": "変更後 ／ 同じ位置で、標準アイコンが自分の絵に変わります。 <a1>画像を拡大</a1> ／ <a2>アプリ一覧全体を見る</a2>",
+      "translation": "更改后 / 在同一个位置，默认图标变成了你自己的画。<a1>查看大图</a1> / <a2>查看完整应用列表</a2>"
+    },
+    {
+      "source": "A14IconSketchの画面中央にHello World!と表示されている",
+      "translation": "A14IconSketch 的屏幕中央显示 Hello World!"
+    },
+    {
+      "source": "自分のアイコンをタップすると、ひな形のHello World!が表示されます。 <a1>画像を拡大</a1>",
+      "translation": "点按自己的图标，就会显示模板中的 Hello World!。<a1>查看大图</a1>"
+    },
+    {
+      "source": "アプリ一覧で自分の絵を見分け、タップすると <code>Hello World!</code> が表示された。",
+      "translation": "已在应用列表中认出自己的画，点按后看到了 <code>Hello World!</code>。"
+    },
+    {
+      "source": "PNGが見つからない",
+      "translation": "找不到 PNG"
+    },
+    {
+      "source": "お絵描きページで線を描いて <strong>PNGを保存</strong> を押します。Chrome右上のダウンロード履歴で、直近の <code>my-icon.png</code> の保存先を開けます。",
+      "translation": "在绘图页面画一条线，点击 <strong>保存 PNG</strong>。在 Chrome 右上角的下载记录中，可以打开最近一次下载 <code>my-icon.png</code> 的保存位置。"
+    },
+    {
+      "source": "右クリックしても「Image Asset」が見つからない",
+      "translation": "右键点击后找不到 Image Asset"
+    },
+    {
+      "source": "左端で <strong>Project</strong> を開き、上端で <strong>Android</strong> 表示を選びます。<strong>app</strong> を展開して <strong>res</strong> と書かれた行を右クリックし、<strong>New</strong> にポインタを合わせます。",
+      "translation": "在最左侧打开 <strong>Project</strong>，在顶部选择 <strong>Android</strong> 视图。展开 <strong>app</strong>，右键点击写着 <strong>res</strong> 的那一行，再将指针移到 <strong>New</strong> 上。"
+    },
+    {
+      "source": "プレビューでは絵が変わったのに、端末には前のアイコンが出る",
+      "translation": "预览中的图案已经变了，设备上仍显示旧图标"
+    },
+    {
+      "source": "保存時の <strong>Name</strong> が <code>ic_launcher</code> だったか確かめます。<strong>Finish</strong> まで進み、指定のエミュレータに <strong>Run ▶</strong> してアプリ一覧を開き直します。",
+      "translation": "确认保存时的 <strong>Name</strong> 是 <code>ic_launcher</code>。完成向导直到点击 <strong>Finish</strong>，在指定的模拟器上点击 <strong>Run ▶</strong> 运行应用，再重新打开应用列表。"
+    },
+    {
+      "source": "解決できないときは、止まったSTEPと画面を先生に見せてください。",
+      "translation": "如果仍未解决，请把遇到问题的 STEP 和当时的界面给老师看。"
+    }
+  ]
+}
