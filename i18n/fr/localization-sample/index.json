@@ -51,8 +51,8 @@
       "translation": "05　Changer la langue de l'appareil"
     },
     {
-      "source": "06　同じTextViewをJavaから設定する",
-      "translation": "06　Configurer le même TextView en Java"
+      "source": "06　挨拶をタップしてアプリ名を表示する",
+      "translation": "06 Toucher la salutation pour afficher le nom de l'application"
     },
     {
       "source": "07　文言を変えて確かめる",
@@ -151,8 +151,8 @@
       "translation": "Indiquer le nom de la ressource en XML pour afficher la salutation dans la langue de l'appareil."
     },
     {
-      "source": "同じTextViewをJavaから設定して、同じ結果を得る。",
-      "translation": "Configurer le même TextView en Java et obtenir le même résultat."
+      "source": "挨拶をタップし、Javaから同じTextViewにアプリ名を表示する。",
+      "translation": "Touchez la salutation et utilisez Java pour afficher le nom de l'application dans le même TextView."
     },
     {
       "source": "ここで止まって、確認",
@@ -259,8 +259,8 @@
       "translation": "Android cherche une traduction correspondant aux langues préférées de l'appareil. Placez un texte par défaut dans <code>values</code> pour que la salutation puisse s'afficher même si aucune traduction adaptée n'est disponible."
     },
     {
-      "source": "<code>name=\"hello_android\"</code> が呼び出し用の名前、タグの間の<strong>こんにちは、Android</strong>が実際に表示される文字です。<code>tools:locale=\"ja\"</code> は既定の文言が日本語だと開発ツールに伝えます。この属性で端末の言語は変わりません。",
-      "translation": "<code>name=\"hello_android\"</code> est le nom à utiliser pour faire référence au texte. Entre les balises, <strong>こんにちは、Android</strong> (こんにちは signifie « bonjour ») est le texte affiché. L'attribut <code>tools:locale=\"ja\"</code> indique aux outils de développement que le texte par défaut est en japonais. Cet attribut ne change pas la langue de l'appareil."
+      "source": "<code>name=\"hello_android\"</code> が呼び出し用の名前、タグの間の<strong>こんにちは、Android</strong>が実際に表示される文字です。",
+      "translation": "<code>name=\"hello_android\"</code> est le nom à utiliser pour faire référence au texte. Entre les balises, <strong>こんにちは、Android</strong> (こんにちは signifie « bonjour ») est le texte affiché."
     },
     {
       "source": "<code>app_name</code> はホーム画面に出るアプリ名です。今回は日英で同じ名前を使うので <code>translatable=\"false\"</code> を付けます。",
@@ -343,16 +343,16 @@
       "translation": "Afficher la salutation depuis le XML"
     },
     {
-      "source": "画面いっぱいに1つのTextViewを置き、挨拶をその中央に表示します。",
-      "translation": "Placez un seul TextView sur toute la surface de l'écran et affichez la salutation en son centre."
+      "source": "画面いっぱいのLinearLayoutの中央に、挨拶を表示するTextViewを1つ置きます。",
+      "translation": "Placez un seul TextView au centre d'un LinearLayout qui occupe tout l'écran. Il affichera la salutation."
     },
     {
       "source": "<code>app/src/main/res/layout/activity_main.xml</code> を開き、エディタ右上の <strong>Code</strong> を選びます。",
       "translation": "Ouvrez <code>app/src/main/res/layout/activity_main.xml</code> et sélectionnez <strong>Code</strong> en haut à droite de l'éditeur."
     },
     {
-      "source": "もとのレイアウトをファイルの先頭から最後まで次のXMLに置き換えます。いちばん外側のタグが <code>TextView</code> になります。",
-      "translation": "Remplacez le layout existant, de la première à la dernière ligne, par le XML suivant. La balise extérieure devient <code>TextView</code>."
+      "source": "もとのレイアウトをファイルの先頭から最後まで次のXMLに置き換えます。子の <code>TextView</code> の幅と高さを <code>wrap_content</code> にすると、文字に合わせて部品の大きさが決まります。",
+      "translation": "Remplacez le layout existant, de la première à la dernière ligne, par le XML suivant. Réglez la largeur et la hauteur du <code>TextView</code> enfant sur <code>wrap_content</code> pour que ses dimensions s'adaptent au texte."
     },
     {
       "source": "エディタ右上のCode表示を選ぶアイコン",
@@ -371,12 +371,12 @@
       "translation": "<code>@string/hello_android</code> fait référence par son nom à la salutation des STEP 02 et 03."
     },
     {
-      "source": "<code>gravity=\"center\"</code> はTextViewの内側で文字を中央にそろえます。",
-      "translation": "<code>gravity=\"center\"</code> centre le texte à l'intérieur du TextView."
+      "source": "親の <code>android:gravity=\"center\"</code> が、子のTextViewを画面の中央に配置します。",
+      "translation": "L'attribut <code>android:gravity=\"center\"</code> du parent place le TextView enfant au centre de l'écran."
     },
     {
-      "source": "<code>@+id/main</code> はひな形のJavaが画面の端の余白を調整する際に使うIDです。TextViewを画面全体にしたので、このTextViewに同じIDを付けます。",
-      "translation": "<code>@+id/main</code> est l'identifiant utilisé par le code Java du modèle pour ajuster l'espacement aux bords de l'écran. Puisque le TextView occupe désormais tout l'écran, attribuez-lui ce même identifiant."
+      "source": "<code>@+id/main</code> は余白を調整する親のIDです。子の <code>@+id/textView</code> は、STEP 06でJavaからこのTextViewを取得するときに使います。",
+      "translation": "<code>@+id/main</code> est l'identifiant du parent dont on ajuste les marges intérieures. Au STEP 06, vous utiliserez l'identifiant de l'enfant, <code>@+id/textView</code>, pour récupérer ce TextView en Java."
     },
     {
       "source": "<strong>Run ▶</strong> を押します。端末言語が日本語なら <strong>こんにちは、Android</strong>、英語なら <strong>Hello, Android</strong> が中央に出ます。別の言語が設定されている場合は、次のSTEPで日本語を選んで確かめます。",
@@ -551,96 +551,72 @@
       "translation": "J'ai changé la langue de l'appareil et vu la salutation changer au même endroit."
     },
     {
-      "source": "次へ：同じTextViewをJavaから設定する →",
-      "translation": "Suite : configurer le même TextView en Java →"
+      "source": "次へ：挨拶をタップしてアプリ名を表示する →",
+      "translation": "Suite : toucher la salutation pour afficher le nom de l'application →"
     },
     {
       "source": "STEP 06 · 目安 20分",
       "translation": "STEP 06 · Durée indicative : 20 min"
     },
     {
-      "source": "同じTextViewをJavaから設定する",
-      "translation": "Configurer le même TextView en Java"
+      "source": "挨拶をタップしてアプリ名を表示する",
+      "translation": "Toucher la salutation pour afficher le nom de l'application"
     },
     {
-      "source": "STEP 04ではXMLを読んだ時点で挨拶が入りました。今度はJavaで文字列を受け取り、<strong>同じTextView</strong>へ渡してみましょう。日英の2つの <code>strings.xml</code> はそのまま使います。",
-      "translation": "Au STEP 04, la salutation était définie à la lecture du XML. Cette fois, récupérez la chaîne de caractères en Java et transmettez-la au <strong>même TextView</strong>. Conservez les deux fichiers <code>strings.xml</code>, japonais et anglais."
+      "source": "起動時はXMLから挨拶を表示し、その挨拶をタップしたときだけ、Javaで同じTextViewの文字をアプリ名に変えます。STEP 04で書いた <code>android:text=\"@string/hello_android\"</code> を残しておきます。",
+      "translation": "Au lancement, le XML affiche la salutation. C'est seulement quand vous la touchez que Java remplace le texte du même TextView par le nom de l'application. Conservez <code>android:text=\"@string/hello_android\"</code> du STEP 04."
     },
     {
-      "source": "① XMLの参照を1行外す",
-      "translation": "① Retirer la ligne qui fait référence à la ressource en XML"
-    },
-    {
-      "source": "<code>activity_main.xml</code> から <code>android:text=\"@string/hello_android\"</code> の1行を削除します。<code>android:id=\"@+id/main\"</code> と文字の位置・大きさの指定は残します。この段階でRunすると、挨拶を渡す箇所がまだないため文字は空です。",
-      "translation": "Dans <code>activity_main.xml</code>, supprimez la ligne <code>android:text=\"@string/hello_android\"</code>. Conservez <code>android:id=\"@+id/main\"</code> et les réglages de position et de taille du texte. Si vous utilisez Run maintenant, le texte est vide : aucun code ne fournit encore la salutation."
-    },
-    {
-      "source": "変更後の <code>activity_main.xml</code> を確認する",
-      "translation": "Vérifier <code>activity_main.xml</code> après la modification"
-    },
-    {
-      "source": "② Javaから同じ名前を参照する",
-      "translation": "② Faire référence au même nom en Java"
+      "source": "① 中央のTextViewにタップ処理を追加する",
+      "translation": "① Ajouter la gestion de l'appui sur le TextView central"
     },
     {
       "source": "<code>app/src/main/java/jp/ac/jec/a13localizationsample/MainActivity.java</code> を開きます。<code>import android.os.Bundle;</code> の次に <code>import android.widget.TextView;</code> を加えます。",
       "translation": "Ouvrez <code>app/src/main/java/jp/ac/jec/a13localizationsample/MainActivity.java</code>. Après <code>import android.os.Bundle;</code>, ajoutez <code>import android.widget.TextView;</code>."
     },
     {
-      "source": "<code>setContentView(R.layout.activity_main);</code> のすぐ後に、下のコードの <code>var txtHello</code> と <code>txtHello.setText</code> の2行を加えます。レイアウトを読み込んだ後なら <code>R.id.main</code> でそのTextViewを取り出せます。",
-      "translation": "Juste après <code>setContentView(R.layout.activity_main);</code>, ajoutez les deux lignes du code ci-dessous qui commencent par <code>var txtHello</code> et <code>txtHello.setText</code>. Une fois le layout chargé, <code>R.id.main</code> permet de récupérer ce TextView."
-    },
-    {
-      "source": "その次の <code>ViewCompat.setOnApplyWindowInsetsListener</code> の最初の引数を <code>findViewById(R.id.main)</code> から <code>txtHello</code> に書き換えます。画面端の余白の設定にも、今取り出した同じ部品を使います。",
-      "translation": "Dans le <code>ViewCompat.setOnApplyWindowInsetsListener</code> qui suit, remplacez le premier argument <code>findViewById(R.id.main)</code> par <code>txtHello</code>. Vous utilisez ainsi le même composant, que vous venez de récupérer, pour régler l'espacement aux bords de l'écran."
+      "source": "<code>onCreate</code> の中で、ひな形の <code>ViewCompat.setOnApplyWindowInsetsListener</code> を閉じる <code>});</code> の次の行に、下のコードの <code>var textView</code> からクリック処理の最後の <code>});</code> までを加えます。",
+      "translation": "Dans <code>onCreate</code>, repérez le <code>});</code> qui ferme l'appel à <code>ViewCompat.setOnApplyWindowInsetsListener</code> du modèle. À la ligne suivante, ajoutez le code ci-dessous, de <code>var textView</code> jusqu'au <code>});</code> qui termine le traitement du clic."
     },
     {
       "source": "書き換え後の <code>MainActivity.java</code> 全体",
       "translation": "Contenu complet de <code>MainActivity.java</code> après la modification"
     },
     {
-      "source": "<code>R.string.hello_android</code> は挨拶のIDです。<code>getString(...)</code> が端末言語に合う文言を取り出し、<code>setText(...)</code> がその文字を <code>txtHello</code> に表示します。言語を調べる <code>if</code> を自分で書く必要はありません。",
-      "translation": "<code>R.string.hello_android</code> est l'identifiant de la salutation. <code>getString(...)</code> récupère le texte correspondant à la langue de l'appareil et <code>setText(...)</code> l'affiche dans <code>txtHello</code>. Vous n'avez pas besoin d'écrire de condition <code>if</code> pour déterminer la langue."
+      "source": "<code>findViewById(R.id.textView)</code> で中央のTextViewを取得します。<code>setOnClickListener</code> の中は文字をタップしたときに動きます。<code>getString(R.string.app_name)</code> でアプリ名を読み、<code>textView.setText(appName)</code> でタップしたTextViewに表示します。",
+      "translation": "<code>findViewById(R.id.textView)</code> récupère le TextView central. Le code à l'intérieur de <code>setOnClickListener</code> s'exécute quand vous touchez le texte. <code>getString(R.string.app_name)</code> lit le nom de l'application et <code>textView.setText(appName)</code> l'affiche dans le TextView que vous avez touché."
     },
     {
-      "source": "③ 表示を確かめる",
-      "translation": "③ Vérifier l'affichage"
+      "source": "② タップの前後を比べる",
+      "translation": "② Comparer le texte avant et après avoir touché la salutation"
     },
     {
-      "source": "<strong>Run ▶</strong> を押し、STEP 05の操作で日本語・英語を切り替えます。どちらでもSTEP 00の写真と同じ位置・同じ文字になれば成功です。",
-      "translation": "Cliquez sur <strong>Run ▶</strong> et passez du japonais à l'anglais en suivant le STEP 05. Dans les deux langues, le texte et sa position doivent correspondre à la photo du STEP 00."
+      "source": "<strong>Run ▶</strong> を押します。日本語の端末では <strong>こんにちは、Android</strong>、英語の端末では <strong>Hello, Android</strong> が中央に表示されます。",
+      "translation": "Cliquez sur <strong>Run ▶</strong>. Au centre, un appareil réglé en japonais affiche <strong>こんにちは、Android</strong> (こんにちは signifie « bonjour ») et un appareil réglé en anglais affiche <strong>Hello, Android</strong>."
     },
     {
-      "source": "Javaから文字列を設定した日本語画面。中央にこんにちは、Android",
-      "translation": "Écran japonais après la définition de la chaîne en Java. Au centre, 「こんにちは、Android」 (こんにちは signifie « bonjour »)."
+      "source": "中央の挨拶の文字をタップします。同じ位置に <strong>A13LocalizationSample</strong> が表示されます。STEP 05の手順でもう一方の言語に切り替え、<strong>Run ▶</strong> でアプリを起動し直して挨拶をタップします。<code>app_name</code> は両言語で共通なので、タップした後の文字は同じです。",
+      "translation": "Touchez le texte de la salutation au centre. <strong>A13LocalizationSample</strong> apparaît au même endroit. Passez à l'autre langue en suivant le STEP 05, relancez l'application avec <strong>Run ▶</strong>, puis touchez la salutation. Comme les deux langues utilisent le même <code>app_name</code>, le texte affiché après le toucher est identique."
     },
     {
-      "source": "Javaで設定し、日本語で実行した結果。 <a1>拡大して見る</a1>",
-      "translation": "Résultat après la configuration en Java et l'exécution en japonais. <a1>Ouvrir l'image en grand</a1>"
+      "source": "日本語の挨拶をタップした後、中央のTextViewにA13LocalizationSampleと表示された画面",
+      "translation": "Le TextView central affiche A13LocalizationSample après un appui sur la salutation en japonais"
     },
     {
-      "source": "同じJavaのコードで英語表示に切り替えた画面。中央にHello, Android",
-      "translation": "Écran passé en anglais avec le même code Java. « Hello, Android » apparaît au centre."
+      "source": "日本語で「こんにちは、Android」をタップした後。 <a1>拡大して見る</a1>",
+      "translation": "Après un appui sur la salutation en japonais 「こんにちは、Android」 (こんにちは signifie « bonjour »). <a1>Ouvrir l'image en grand</a1>"
     },
     {
-      "source": "同じJavaのコードを英語で実行した結果。 <a1>拡大して見る</a1>",
-      "translation": "Résultat avec le même code Java exécuté en anglais. <a1>Ouvrir l'image en grand</a1>"
+      "source": "英語の挨拶をタップした後、同じ位置にA13LocalizationSampleと表示された画面",
+      "translation": "A13LocalizationSample apparaît au même endroit après un appui sur la salutation en anglais"
     },
     {
-      "source": "XMLで表示する形に戻すとき",
-      "translation": "Pour revenir à l'affichage défini en XML"
+      "source": "英語で「Hello, Android」をタップした後。 <a1>拡大して見る</a1>",
+      "translation": "Après un appui sur la salutation anglaise « Hello, Android ». <a1>Ouvrir l'image en grand</a1>"
     },
     {
-      "source": "<code>activity_main.xml</code> はSTEP 04の内容に戻し、<code>android:text=\"@string/hello_android\"</code> を復元します。Javaは次のひな形の内容に戻します。もう一度Runし、端末言語の挨拶が出ることを確認します。",
-      "translation": "Rétablissez le contenu de <code>activity_main.xml</code> du STEP 04, avec la ligne <code>android:text=\"@string/hello_android\"</code>. Pour Java, reprenez le code du modèle ci-dessous. Cliquez de nouveau sur Run et vérifiez que la salutation apparaît dans la langue de l'appareil."
-    },
-    {
-      "source": "XMLで表示するときの <code>MainActivity.java</code>",
-      "translation": "<code>MainActivity.java</code> lorsque l'affichage est défini en XML"
-    },
-    {
-      "source": "同じTextViewとリソースを使い、Javaからも日英の挨拶を表示できた。",
-      "translation": "J'ai affiché la salutation en japonais et en anglais depuis Java avec le même TextView et la même ressource."
+      "source": "日英それぞれの挨拶をタップし、同じTextViewにアプリ名を表示できた。",
+      "translation": "J'ai touché les salutations en japonais et en anglais et j'ai affiché chaque fois le nom de l'application dans le même TextView."
     },
     {
       "source": "次へ：文言を変えて確かめる →",
@@ -663,12 +639,12 @@
       "translation": "Ouvrez <code>res/values-en/strings.xml</code> et remplacez la valeur de <code>hello_android</code> par <code>Good morning, Android</code>. Gardez le même <code>name</code>."
     },
     {
-      "source": "端末言語を英語にして <strong>Run ▶</strong>。中央に <strong>Good morning, Android</strong> と表示されます。",
-      "translation": "Réglez l'appareil en anglais et cliquez sur <strong>Run ▶</strong>. <strong>Good morning, Android</strong> apparaît au centre."
+      "source": "端末言語を英語にして <strong>Run ▶</strong>。タップする前の挨拶が <strong>Good morning, Android</strong> に変わります。",
+      "translation": "Réglez la langue de l'appareil sur l'anglais et cliquez sur <strong>Run ▶</strong>. Avant même de toucher la salutation, vous voyez <strong>Good morning, Android</strong>."
     },
     {
-      "source": "STEP 05の手順で日本語を最優先にし、アプリに戻ります。<strong>こんにちは、Android</strong> のままなら、Androidが言語に応じて別々のファイルを選んだことを確認できました。",
-      "translation": "Suivez le STEP 05 pour remettre le japonais en tête, puis revenez à l'application. Si <strong>こんにちは、Android</strong> (こんにちは signifie « bonjour ») est toujours affiché, vous avez vérifié qu'Android choisit un fichier différent selon la langue."
+      "source": "STEP 05の手順で日本語を最優先にし、<strong>Run ▶</strong> でアプリを起動し直します。タップする前の挨拶が <strong>こんにちは、Android</strong> のままなら、Androidが言語に応じて別々のファイルを選んだことを確認できました。",
+      "translation": "Suivez le STEP 05 pour placer le japonais en tête de la liste, puis relancez l'application avec <strong>Run ▶</strong>. Si la salutation affiche toujours <strong>こんにちは、Android</strong> (こんにちは signifie « bonjour ») avant que vous la touchiez, vous avez vérifié qu'Android choisit un fichier différent selon la langue."
     },
     {
       "source": "英語の値を <code>Hello, Android</code> に戻し、端末の言語も授業開始時に控えた順序に戻します。<strong>Run ▶</strong> で修正を反映します。",
@@ -683,8 +659,8 @@
       "translation": "L'écran contient un seul TextView et la salutation apparaît au centre."
     },
     {
-      "source": "XMLでもJavaでも参照する名前は <code>hello_android</code> である。",
-      "translation": "En XML comme en Java, le nom utilisé pour faire référence à la ressource est <code>hello_android</code>."
+      "source": "XMLは <code>@string/hello_android</code> から挨拶を表示し、タップするとJavaが <code>R.string.app_name</code> からアプリ名を表示する。",
+      "translation": "Le XML affiche la salutation à partir de <code>@string/hello_android</code>. Quand vous la touchez, Java affiche le nom de l'application à partir de <code>R.string.app_name</code>."
     },
     {
       "source": "日本語の値は <code>values</code>、英語の値は <code>values-en</code> で見つけられる。",
@@ -727,12 +703,12 @@
       "translation": "Vérifiez que <code>values/strings.xml</code>, le fichier par défaut, contient le même <code>name</code> et que vous avez écrit l'entrée entre les balises <code>&lt;resources&gt;</code>."
     },
     {
-      "source": "Javaに書き換えたら <code>TextView</code> が赤い／画面が空になる",
-      "translation": "Après le passage à Java, <code>TextView</code> apparaît en rouge ou l'écran est vide"
+      "source": "挨拶をタップしてもアプリ名に変わらない",
+      "translation": "La salutation ne change pas en nom d'application quand on la touche"
     },
     {
-      "source": "STEP 06のJavaの全体と比べ、<code>import android.widget.TextView;</code>、<code>setContentView</code> の後の <code>setText</code>、XMLの <code>id</code> を確認します。",
-      "translation": "Comparez votre code avec le fichier Java complet du STEP 06. Vérifiez <code>import android.widget.TextView;</code>, l'appel à <code>setText</code> après <code>setContentView</code> et l'attribut <code>id</code> dans le XML."
+      "source": "中央の文字をタップします。STEP 06と比べ、<code>R.id.textView</code> で子のTextViewを取得し、<code>setOnClickListener</code> の中に <code>setText</code> を書いたか確認します。",
+      "translation": "Touchez le texte au centre. Comparez votre code à celui du STEP 06. Vérifiez que vous récupérez le TextView enfant avec <code>R.id.textView</code> et que l'appel à <code>setText</code> se trouve dans <code>setOnClickListener</code>."
     },
     {
       "source": "英語の設定画面から戻れない",

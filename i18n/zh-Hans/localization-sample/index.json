@@ -51,8 +51,8 @@
       "translation": "05　切换设备语言"
     },
     {
-      "source": "06　同じTextViewをJavaから設定する",
-      "translation": "06　用 Java 设置同一个 TextView"
+      "source": "06　挨拶をタップしてアプリ名を表示する",
+      "translation": "06 点击问候语，显示应用名称"
     },
     {
       "source": "07　文言を変えて確かめる",
@@ -151,8 +151,8 @@
       "translation": "在 XML 中指定名称，显示与设备语言对应的问候语。"
     },
     {
-      "source": "同じTextViewをJavaから設定して、同じ結果を得る。",
-      "translation": "用 Java 设置同一个 TextView，得到相同的结果。"
+      "source": "挨拶をタップし、Javaから同じTextViewにアプリ名を表示する。",
+      "translation": "点击问候语，用 Java 在同一个 TextView 中显示应用名称。"
     },
     {
       "source": "ここで止まって、確認",
@@ -259,8 +259,8 @@
       "translation": "Android 会查找匹配设备首选语言的译文。要让设备在找不到匹配译文时也能显示问候语，应在 <code>values</code> 中准备默认文字。"
     },
     {
-      "source": "<code>name=\"hello_android\"</code> が呼び出し用の名前、タグの間の<strong>こんにちは、Android</strong>が実際に表示される文字です。<code>tools:locale=\"ja\"</code> は既定の文言が日本語だと開発ツールに伝えます。この属性で端末の言語は変わりません。",
-      "translation": "<code>name=\"hello_android\"</code> 是引用时使用的名称，标签之间的<strong>こんにちは、Android</strong>（你好，Android）是实际显示的文字。<code>tools:locale=\"ja\"</code> 告诉开发工具默认文字是日语。这个属性不会更改设备语言。"
+      "source": "<code>name=\"hello_android\"</code> が呼び出し用の名前、タグの間の<strong>こんにちは、Android</strong>が実際に表示される文字です。",
+      "translation": "<code>name=\"hello_android\"</code> 是引用时使用的名称，标签之间的<strong>こんにちは、Android</strong>（你好，Android）是实际显示的文字。"
     },
     {
       "source": "<code>app_name</code> はホーム画面に出るアプリ名です。今回は日英で同じ名前を使うので <code>translatable=\"false\"</code> を付けます。",
@@ -343,16 +343,16 @@
       "translation": "通过 XML 显示问候语"
     },
     {
-      "source": "画面いっぱいに1つのTextViewを置き、挨拶をその中央に表示します。",
-      "translation": "放置一个占满屏幕的 TextView，在它的中央显示问候语。"
+      "source": "画面いっぱいのLinearLayoutの中央に、挨拶を表示するTextViewを1つ置きます。",
+      "translation": "让 LinearLayout 占满屏幕，在它的中央放置一个 TextView，用来显示问候语。"
     },
     {
       "source": "<code>app/src/main/res/layout/activity_main.xml</code> を開き、エディタ右上の <strong>Code</strong> を選びます。",
       "translation": "打开 <code>app/src/main/res/layout/activity_main.xml</code>，在编辑器右上角选择 <strong>Code</strong>。"
     },
     {
-      "source": "もとのレイアウトをファイルの先頭から最後まで次のXMLに置き換えます。いちばん外側のタグが <code>TextView</code> になります。",
-      "translation": "用下面的 XML 从头到尾替换原来的布局。最外层标签将变为 <code>TextView</code>。"
+      "source": "もとのレイアウトをファイルの先頭から最後まで次のXMLに置き換えます。子の <code>TextView</code> の幅と高さを <code>wrap_content</code> にすると、文字に合わせて部品の大きさが決まります。",
+      "translation": "用下面的 XML 从头到尾替换原来的布局。将子控件 <code>TextView</code> 的宽度和高度设为 <code>wrap_content</code>，控件的大小就会随文字内容调整。"
     },
     {
       "source": "エディタ右上のCode表示を選ぶアイコン",
@@ -371,12 +371,12 @@
       "translation": "<code>@string/hello_android</code> 通过名称引用 STEP 02 和 STEP 03 中写好的问候语。"
     },
     {
-      "source": "<code>gravity=\"center\"</code> はTextViewの内側で文字を中央にそろえます。",
-      "translation": "<code>gravity=\"center\"</code> 让文字在 TextView 内居中。"
+      "source": "親の <code>android:gravity=\"center\"</code> が、子のTextViewを画面の中央に配置します。",
+      "translation": "父布局的 <code>android:gravity=\"center\"</code> 将子控件 TextView 放在屏幕中央。"
     },
     {
-      "source": "<code>@+id/main</code> はひな形のJavaが画面の端の余白を調整する際に使うIDです。TextViewを画面全体にしたので、このTextViewに同じIDを付けます。",
-      "translation": "<code>@+id/main</code> 是模板中的 Java 代码调整屏幕边缘间距时使用的 ID。现在整个界面就是这个 TextView，所以给它设置相同的 ID。"
+      "source": "<code>@+id/main</code> は余白を調整する親のIDです。子の <code>@+id/textView</code> は、STEP 06でJavaからこのTextViewを取得するときに使います。",
+      "translation": "<code>@+id/main</code> 是父布局的 ID，调整内边距时会用到它。子控件的 ID 是 <code>@+id/textView</code>，在 STEP 06 中会在 Java 代码里用这个 ID 获取该 TextView。"
     },
     {
       "source": "<strong>Run ▶</strong> を押します。端末言語が日本語なら <strong>こんにちは、Android</strong>、英語なら <strong>Hello, Android</strong> が中央に出ます。別の言語が設定されている場合は、次のSTEPで日本語を選んで確かめます。",
@@ -551,96 +551,72 @@
       "translation": "已确认切换设备语言后，同一位置的问候语随之改变。"
     },
     {
-      "source": "次へ：同じTextViewをJavaから設定する →",
-      "translation": "下一步：用 Java 设置同一个 TextView →"
+      "source": "次へ：挨拶をタップしてアプリ名を表示する →",
+      "translation": "下一步：点击问候语，显示应用名称 →"
     },
     {
       "source": "STEP 06 · 目安 20分",
       "translation": "STEP 06 · 参考时间20分钟"
     },
     {
-      "source": "同じTextViewをJavaから設定する",
-      "translation": "用 Java 设置同一个 TextView"
+      "source": "挨拶をタップしてアプリ名を表示する",
+      "translation": "点击问候语，显示应用名称"
     },
     {
-      "source": "STEP 04ではXMLを読んだ時点で挨拶が入りました。今度はJavaで文字列を受け取り、<strong>同じTextView</strong>へ渡してみましょう。日英の2つの <code>strings.xml</code> はそのまま使います。",
-      "translation": "在 STEP 04 中，读取 XML 时就已填入问候语。这次用 Java 获取字符串，再传给<strong>同一个 TextView</strong>。日语和英语的两个 <code>strings.xml</code> 文件保持不变。"
+      "source": "起動時はXMLから挨拶を表示し、その挨拶をタップしたときだけ、Javaで同じTextViewの文字をアプリ名に変えます。STEP 04で書いた <code>android:text=\"@string/hello_android\"</code> を残しておきます。",
+      "translation": "启动时由 XML 显示问候语。只有在点击问候语时，Java 才会把同一个 TextView 中的文字改为应用名称。保留 STEP 04 中写的 <code>android:text=\"@string/hello_android\"</code>。"
     },
     {
-      "source": "① XMLの参照を1行外す",
-      "translation": "① 删除 XML 中引用字符串的一行"
-    },
-    {
-      "source": "<code>activity_main.xml</code> から <code>android:text=\"@string/hello_android\"</code> の1行を削除します。<code>android:id=\"@+id/main\"</code> と文字の位置・大きさの指定は残します。この段階でRunすると、挨拶を渡す箇所がまだないため文字は空です。",
-      "translation": "从 <code>activity_main.xml</code> 中删除 <code>android:text=\"@string/hello_android\"</code> 这一行。保留 <code>android:id=\"@+id/main\"</code> 以及文字位置和大小的设置。此时 Run，文字会是空的，因为还没有代码传入问候语。"
-    },
-    {
-      "source": "変更後の <code>activity_main.xml</code> を確認する",
-      "translation": "检查修改后的 <code>activity_main.xml</code>"
-    },
-    {
-      "source": "② Javaから同じ名前を参照する",
-      "translation": "② 从 Java 引用相同的名称"
+      "source": "① 中央のTextViewにタップ処理を追加する",
+      "translation": "① 为中央的 TextView 添加点击处理"
     },
     {
       "source": "<code>app/src/main/java/jp/ac/jec/a13localizationsample/MainActivity.java</code> を開きます。<code>import android.os.Bundle;</code> の次に <code>import android.widget.TextView;</code> を加えます。",
       "translation": "打开 <code>app/src/main/java/jp/ac/jec/a13localizationsample/MainActivity.java</code>。在 <code>import android.os.Bundle;</code> 的下一行添加 <code>import android.widget.TextView;</code>。"
     },
     {
-      "source": "<code>setContentView(R.layout.activity_main);</code> のすぐ後に、下のコードの <code>var txtHello</code> と <code>txtHello.setText</code> の2行を加えます。レイアウトを読み込んだ後なら <code>R.id.main</code> でそのTextViewを取り出せます。",
-      "translation": "紧接在 <code>setContentView(R.layout.activity_main);</code> 之后，从下面的代码中添加 <code>var txtHello</code> 和 <code>txtHello.setText</code> 这两行。加载布局后，就能用 <code>R.id.main</code> 获取那个 TextView。"
-    },
-    {
-      "source": "その次の <code>ViewCompat.setOnApplyWindowInsetsListener</code> の最初の引数を <code>findViewById(R.id.main)</code> から <code>txtHello</code> に書き換えます。画面端の余白の設定にも、今取り出した同じ部品を使います。",
-      "translation": "接下来，在 <code>ViewCompat.setOnApplyWindowInsetsListener</code> 中，把第一个参数从 <code>findViewById(R.id.main)</code> 改为 <code>txtHello</code>。设置屏幕边缘间距时也使用刚获取的同一个控件。"
+      "source": "<code>onCreate</code> の中で、ひな形の <code>ViewCompat.setOnApplyWindowInsetsListener</code> を閉じる <code>});</code> の次の行に、下のコードの <code>var textView</code> からクリック処理の最後の <code>});</code> までを加えます。",
+      "translation": "在 <code>onCreate</code> 中，找到模板中 <code>ViewCompat.setOnApplyWindowInsetsListener</code> 结尾的 <code>});</code>。从下一行开始，加入下方从 <code>var textView</code> 到点击处理结尾的 <code>});</code> 这一段代码。"
     },
     {
       "source": "書き換え後の <code>MainActivity.java</code> 全体",
       "translation": "修改后 <code>MainActivity.java</code> 的全部内容"
     },
     {
-      "source": "<code>R.string.hello_android</code> は挨拶のIDです。<code>getString(...)</code> が端末言語に合う文言を取り出し、<code>setText(...)</code> がその文字を <code>txtHello</code> に表示します。言語を調べる <code>if</code> を自分で書く必要はありません。",
-      "translation": "<code>R.string.hello_android</code> 是问候语的 ID。<code>getString(...)</code> 取出匹配设备语言的文字，<code>setText(...)</code> 把文字显示在 <code>txtHello</code> 中。无需自己编写 <code>if</code> 来判断语言。"
+      "source": "<code>findViewById(R.id.textView)</code> で中央のTextViewを取得します。<code>setOnClickListener</code> の中は文字をタップしたときに動きます。<code>getString(R.string.app_name)</code> でアプリ名を読み、<code>textView.setText(appName)</code> でタップしたTextViewに表示します。",
+      "translation": "用 <code>findViewById(R.id.textView)</code> 获取中央的 TextView。点击文字时，<code>setOnClickListener</code> 中的代码就会运行。用 <code>getString(R.string.app_name)</code> 读取应用名称，再用 <code>textView.setText(appName)</code> 将它显示在刚才点击的 TextView 中。"
     },
     {
-      "source": "③ 表示を確かめる",
-      "translation": "③ 检查显示结果"
+      "source": "② タップの前後を比べる",
+      "translation": "② 对比点击前后的文字"
     },
     {
-      "source": "<strong>Run ▶</strong> を押し、STEP 05の操作で日本語・英語を切り替えます。どちらでもSTEP 00の写真と同じ位置・同じ文字になれば成功です。",
-      "translation": "点击 <strong>Run ▶</strong>，按 STEP 05 的操作在日语和英语之间切换。两种语言的显示位置和文字都与 STEP 00 对应的照片一致，就成功了。"
+      "source": "<strong>Run ▶</strong> を押します。日本語の端末では <strong>こんにちは、Android</strong>、英語の端末では <strong>Hello, Android</strong> が中央に表示されます。",
+      "translation": "点击 <strong>Run ▶</strong>。设备语言为日语时，屏幕中央显示<strong>こんにちは、Android</strong>（你好，Android）；设备语言为英语时，显示 <strong>Hello, Android</strong>。"
     },
     {
-      "source": "Javaから文字列を設定した日本語画面。中央にこんにちは、Android",
-      "translation": "用 Java 设置字符串后的日语界面，中央是「こんにちは、Android」（你好，Android）"
+      "source": "中央の挨拶の文字をタップします。同じ位置に <strong>A13LocalizationSample</strong> が表示されます。STEP 05の手順でもう一方の言語に切り替え、<strong>Run ▶</strong> でアプリを起動し直して挨拶をタップします。<code>app_name</code> は両言語で共通なので、タップした後の文字は同じです。",
+      "translation": "点击中央的问候文字。原处会显示 <strong>A13LocalizationSample</strong>。按 STEP 05 的步骤切换到另一种语言，用 <strong>Run ▶</strong> 重新启动应用，然后点击问候语。两种语言使用相同的 <code>app_name</code>，所以点击后显示的文字相同。"
     },
     {
-      "source": "Javaで設定し、日本語で実行した結果。 <a1>拡大して見る</a1>",
-      "translation": "用 Java 设置后，以日语运行的结果。<a1>查看大图</a1>"
+      "source": "日本語の挨拶をタップした後、中央のTextViewにA13LocalizationSampleと表示された画面",
+      "translation": "点击日语问候语后，中央的 TextView 显示 A13LocalizationSample 的界面"
     },
     {
-      "source": "同じJavaのコードで英語表示に切り替えた画面。中央にHello, Android",
-      "translation": "使用同样的 Java 代码切换为英语的界面，中央是 Hello, Android"
+      "source": "日本語で「こんにちは、Android」をタップした後。 <a1>拡大して見る</a1>",
+      "translation": "点击日语问候语「こんにちは、Android」（你好，Android）后。<a1>查看大图</a1>"
     },
     {
-      "source": "同じJavaのコードを英語で実行した結果。 <a1>拡大して見る</a1>",
-      "translation": "使用同样的 Java 代码以英语运行的结果。<a1>查看大图</a1>"
+      "source": "英語の挨拶をタップした後、同じ位置にA13LocalizationSampleと表示された画面",
+      "translation": "点击英语问候语后，原处显示 A13LocalizationSample 的界面"
     },
     {
-      "source": "XMLで表示する形に戻すとき",
-      "translation": "恢复为通过 XML 显示时"
+      "source": "英語で「Hello, Android」をタップした後。 <a1>拡大して見る</a1>",
+      "translation": "点击英语问候语“Hello, Android”后。<a1>查看大图</a1>"
     },
     {
-      "source": "<code>activity_main.xml</code> はSTEP 04の内容に戻し、<code>android:text=\"@string/hello_android\"</code> を復元します。Javaは次のひな形の内容に戻します。もう一度Runし、端末言語の挨拶が出ることを確認します。",
-      "translation": "将 <code>activity_main.xml</code> 恢复为 STEP 04 的内容，重新写上 <code>android:text=\"@string/hello_android\"</code>。将 Java 恢复为下面模板的内容。再次 Run，确认显示与设备语言对应的问候语。"
-    },
-    {
-      "source": "XMLで表示するときの <code>MainActivity.java</code>",
-      "translation": "通过 XML 显示时的 <code>MainActivity.java</code>"
-    },
-    {
-      "source": "同じTextViewとリソースを使い、Javaからも日英の挨拶を表示できた。",
-      "translation": "已使用同一个 TextView 和相同的资源，通过 Java 也能显示日语和英语问候语。"
+      "source": "日英それぞれの挨拶をタップし、同じTextViewにアプリ名を表示できた。",
+      "translation": "已分别点击日语和英语问候语，并在同一个 TextView 中显示了应用名称。"
     },
     {
       "source": "次へ：文言を変えて確かめる →",
@@ -663,12 +639,12 @@
       "translation": "打开 <code>res/values-en/strings.xml</code>，将 <code>hello_android</code> 的值改为 <code>Good morning, Android</code>。<code>name</code> 保持不变。"
     },
     {
-      "source": "端末言語を英語にして <strong>Run ▶</strong>。中央に <strong>Good morning, Android</strong> と表示されます。",
-      "translation": "将设备语言设为英语后点击 <strong>Run ▶</strong>。中央会显示 <strong>Good morning, Android</strong>。"
+      "source": "端末言語を英語にして <strong>Run ▶</strong>。タップする前の挨拶が <strong>Good morning, Android</strong> に変わります。",
+      "translation": "将设备语言设为英语后点击 <strong>Run ▶</strong>。点击问候语之前，显示的问候语已变为 <strong>Good morning, Android</strong>。"
     },
     {
-      "source": "STEP 05の手順で日本語を最優先にし、アプリに戻ります。<strong>こんにちは、Android</strong> のままなら、Androidが言語に応じて別々のファイルを選んだことを確認できました。",
-      "translation": "按 STEP 05 的步骤把日语设为首选，再返回应用。如果仍然是<strong>こんにちは、Android</strong>（你好，Android），就说明 Android 会根据语言选择不同的文件。"
+      "source": "STEP 05の手順で日本語を最優先にし、<strong>Run ▶</strong> でアプリを起動し直します。タップする前の挨拶が <strong>こんにちは、Android</strong> のままなら、Androidが言語に応じて別々のファイルを選んだことを確認できました。",
+      "translation": "按 STEP 05 的步骤把日语设为首选，再用 <strong>Run ▶</strong> 重新启动应用。如果在点击问候语之前看到的仍是<strong>こんにちは、Android</strong>（你好，Android），就说明 Android 会根据语言选择不同的文件。"
     },
     {
       "source": "英語の値を <code>Hello, Android</code> に戻し、端末の言語も授業開始時に控えた順序に戻します。<strong>Run ▶</strong> で修正を反映します。",
@@ -683,8 +659,8 @@
       "translation": "界面上只有一个 TextView，问候语显示在中央。"
     },
     {
-      "source": "XMLでもJavaでも参照する名前は <code>hello_android</code> である。",
-      "translation": "XML 和 Java 引用的名称都是 <code>hello_android</code>。"
+      "source": "XMLは <code>@string/hello_android</code> から挨拶を表示し、タップするとJavaが <code>R.string.app_name</code> からアプリ名を表示する。",
+      "translation": "XML 从 <code>@string/hello_android</code> 读取并显示问候语。点击问候语后，Java 从 <code>R.string.app_name</code> 读取并显示应用名称。"
     },
     {
       "source": "日本語の値は <code>values</code>、英語の値は <code>values-en</code> で見つけられる。",
@@ -727,12 +703,12 @@
       "translation": "检查默认的 <code>values/strings.xml</code> 中是否有相同的 <code>name</code>，并且写在 <code>&lt;resources&gt;</code> 内。"
     },
     {
-      "source": "Javaに書き換えたら <code>TextView</code> が赤い／画面が空になる",
-      "translation": "改用 Java 后，<code>TextView</code> 显示为红色，或界面变空"
+      "source": "挨拶をタップしてもアプリ名に変わらない",
+      "translation": "点击问候语后，文字没有变为应用名称"
     },
     {
-      "source": "STEP 06のJavaの全体と比べ、<code>import android.widget.TextView;</code>、<code>setContentView</code> の後の <code>setText</code>、XMLの <code>id</code> を確認します。",
-      "translation": "对照 STEP 06 完整的 Java 代码，检查 <code>import android.widget.TextView;</code>、<code>setContentView</code> 之后的 <code>setText</code> 以及 XML 中的 <code>id</code>。"
+      "source": "中央の文字をタップします。STEP 06と比べ、<code>R.id.textView</code> で子のTextViewを取得し、<code>setOnClickListener</code> の中に <code>setText</code> を書いたか確認します。",
+      "translation": "点击中央的文字。对照 STEP 06，确认已用 <code>R.id.textView</code> 获取子控件 TextView，并将 <code>setText</code> 写在 <code>setOnClickListener</code> 中。"
     },
     {
       "source": "英語の設定画面から戻れない",
