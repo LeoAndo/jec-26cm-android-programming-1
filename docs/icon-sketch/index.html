@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="手描きの絵を透明PNGで保存し、Android Studioでアプリ一覧のランチャーアイコンに設定する実習。">
+<title>A14 IconSketch — 自分の絵をアプリのアイコンにしよう | Androidプログラミング1</title>
+<link rel="stylesheet" href="../assets/textbook.css"><script src="../assets/textbook.js" defer></script>
+<style>
+.icon-pair { display:flex; flex-wrap:wrap; gap:24px; }
+.icon-pair img { width:82px; height:auto; }
+.icon-pair figure { margin:0; }
+.icon-compare { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.icon-compare figure { min-width:0; margin:0; }
+@media(max-width:560px) { .icon-compare { grid-template-columns:1fr; } }
+</style></head><body class="textbook" data-progress-key="jec-android1-iconsketch-v1">
+<a class="skip" href="#main">本文へ移動</a>
+<header class="topbar"><span class="brand">JEC / Androidプログラミング1</span><a href="../localization-sample/index.html">A13 LocalizationSample</a></header>
+<div class="shell"><aside class="sidebar"><div class="sidebar-inner"><p class="eyebrow">CONTENTS / 学習の順番</p>
+<nav aria-label="学習ステップ"><ol><li><a href="#step-0">00　完成したアイコンを比べる</a></li>
+<li><a href="#step-1">01　アプリを作る</a></li>
+<li><a href="#step-2">02　最初のアイコンを見る</a></li>
+<li><a href="#step-3">03　絵を描いてPNGを保存する</a></li>
+<li><a href="#step-4">04　Android Studioで自分のPNGを選ぶ</a></li>
+<li><a href="#step-5">05　背景の色と絵の大きさを決める</a></li>
+<li><a href="#step-6">06　自分の絵をタップして起動する</a></li></ol></nav>
+<div class="progress"><span data-progress-label>0 / 7 ステップ確認済み</span><progress value="0" max="7" aria-label="学習の進み具合"></progress></div>
+<div class="resources"><a href="#help">困ったとき</a><a href="../hello-android/index.html">A01：HelloAndroid</a><a href="../calc-game/index.html">A02：CalcGame</a><a href="../rock-paper-scissors-game/index.html">A03：RockPaperScissorsGame</a><a href="../webview-app/index.html">A04：WebViewApp</a><a href="../bomb-game/index.html">A05：BombGame</a><a href="../screen-transition-sample/index.html">A06：ScreenTransitionSample</a><a href="../bill-splitter/index.html">A07：BillSplitter</a><a href="../shared-preferences-sample/index.html">A08：SharedPreferencesSample</a><a href="../memo-app/index.html">A09：MemoApp</a><a href="../room-sample/index.html">A10：RoomSample</a><a href="../vocabulary-book/index.html">A11：VocabularyBook</a><a href="../dialog-sample/index.html">A12：DialogSample</a><a href="../localization-sample/index.html">A13：LocalizationSample</a><span aria-current="page">A14：IconSketch</span><a href="../common/setup.html?from=icon-sketch">共通：はじめの準備</a><a href="../common/emulator.html?from=icon-sketch">共通：エミュレータ</a><a href="../common/auto-import.html?from=icon-sketch">共通：Auto Import</a><a href="../common/apk.html?from=icon-sketch">共通：APKの提出</a><a href="../common/dev-tips.html?from=icon-sketch">共通：開発Tips</a><a href="../common/other-versions.html?from=icon-sketch">共通：Android Studioのバージョン</a><a href="../common/help.html?from=icon-sketch">共通：困ったとき</a></div>
+</div></aside><main id="main"><div class="hero"><span class="unit">14</span><p class="eyebrow">ICON SKETCH</p>
+<h1>自分の絵をアプリのアイコンにしよう</h1><p class="lede">好きな絵をトラックパッドやマウスで描き、アプリ一覧に並べましょう。自分の絵をタップすると、作ったアプリが開きます。</p></div>
+<section id="step-0" aria-labelledby="title-0"><p class="step-meta">STEP 00</p><h2 id="title-0">完成したアイコンを比べる</h2>
+<p>アプリ一覧で絵をタップすると、そのアプリが開きます。この絵が「ランチャーアイコン」です。見本では左の標準アイコンを右の猫に変えました。授業では好きな絵を描きます。</p>
+<div class="icon-pair" role="group" aria-label="A14IconSketchの変更前と変更後のアイコン">
+    <figure><img src="images/icon-before.webp" width="82" height="82" alt="変更前のAndroid標準アイコン"><figcaption>変更前 ／ 標準</figcaption></figure>
+    <figure><img src="images/icon-after.webp" width="82" height="82" alt="変更後の淡い黄色の背景に描いた猫のアイコン"><figcaption>変更後 ／ 自作の猫</figcaption></figure>
+  </div>
+<div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-0"><span>アプリ一覧で、どの絵が変わるのか確認できた。</span></label></div>
+</section>
+<section id="step-1" aria-labelledby="title-1"><p class="step-meta">STEP 01</p><h2 id="title-1">アプリを作る</h2>
+<ol><li>Android Studio Panda 2を開き、<strong>New Project</strong> をクリックします。プロジェクトを開いているときは <strong>File → New → New Project</strong> を選びます。</li></ol>
+  <figure><a href="../hello-android/images/new-project.png"><img src="../hello-android/images/new-project.png" width="1614" height="662" alt="Android Studioの起動画面。右上のNew Projectボタンを赤い枠で囲んでいる" loading="lazy"></a><figcaption>右上の <strong>New Project</strong> が入口です。<a href="../hello-android/images/new-project.png">画像を拡大</a></figcaption></figure>
+  <ol start="2"><li><strong>Phone and Tablet → Empty Views Activity → Next</strong> と進みます。名前に <strong>Views</strong> が付いたテンプレートを選びます。</li></ol>
+  <figure><a href="../hello-android/images/empty-views-activity.png"><img src="../hello-android/images/empty-views-activity.png" alt="新規プロジェクトのテンプレート一覧でEmpty Views Activityが選択されている" loading="lazy"></a><figcaption>テンプレート一覧で <strong>Empty Views Activity</strong> を選びます。<a href="../hello-android/images/empty-views-activity.png">画像を拡大</a></figcaption></figure>
+  <p>次の値を入力し、<strong>Finish</strong> をクリックします。初回のGradle同期が終わるまで待ちます。</p>
+  <table><thead><tr><th>項目</th><th>入力する値</th></tr></thead><tbody><tr><td>Name</td><td><code>A14IconSketch</code></td></tr><tr><td>Package name</td><td><code>jp.ac.jec.a14iconsketch</code></td></tr>
+    <tr><td>Save location</td><td>自分の <strong>書類 → Android1</strong> の中に新しく作る <code>A14IconSketch</code></td></tr>
+    <tr><td>Language</td><td>Java</td></tr><tr><td>Minimum SDK</td><td>API 31（Android 12.0）</td></tr><tr><td>Build configuration language</td><td>Kotlin DSL（build.gradle.kts）</td></tr></tbody></table>
+<div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-1"><span>設定表のプロジェクト名・パッケージ名で新しいプロジェクトを作れた。</span></label></div>
+</section>
+<section id="step-2" aria-labelledby="title-2"><p class="step-meta">STEP 02</p><h2 id="title-2">最初のアイコンを見る</h2>
+<ol><li>Android Studio上部の実行先で <strong>jec_26cm_android1_Pixel 9a</strong> を選び、<strong>Run ▶</strong> を押します。画面の中央に、ひな形の <strong>Hello World!</strong> が出ることを確かめます。</li>
+    <li>エミュレータ下部のホームボタン（○）を押します。下端に横棒がある端末では、そこから上にスワイプしてホームに戻ります。ホーム画面の中央からもう一度上にスワイプすると、アプリ一覧が開きます。</li>
+    <li><strong>A14IconSketch</strong> を探し、今のアイコンの色と絵柄を見ます。あとで同じアプリ名の上に、自分の絵が表示されます。</li></ol>
+<figure class="phone"><a href="images/launcher-before.png"><img src="images/launcher-before.png" width="1080" height="2424" loading="lazy" alt="変更前のアプリ一覧にあるA14IconSketchの標準アイコン"></a><figcaption>変更前 ／ 標準のアイコン <a href="images/launcher-before.png">画像を拡大</a></figcaption></figure>
+<div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-2"><span>アプリ一覧で、アプリ名と標準のアイコンを見つけられた。</span></label></div>
+</section>
+<section id="step-3" aria-labelledby="title-3"><p class="step-meta">STEP 03</p><h2 id="title-3">絵を描いてPNGを保存する</h2>
+<p>太い線で、好きな絵をひとつ描きましょう。顔・花・好きな食べ物など、小さく表示しても見分けやすい形がおすすめです。</p>
+  <p><a class="button-link" href="draw.html" target="_blank" rel="noopener">お絵描きページを別タブで開く</a></p>
+  <figure><a href="images/draw-start.png"><img src="images/draw-start.png" alt="お絵描きページを開いたところ。市松模様の描画欄と色や線の太さを選ぶ操作欄がある" loading="lazy"></a><figcaption>市松模様の部分は透明です。背景の色は後でAndroid Studioで付けます。<a href="images/draw-start.png">画像を拡大</a></figcaption></figure>
+  <ol><li>色と線の太さを選び、正方形の中央に絵を描きます。マウスは左ボタンを、トラックパッドは指を押し込んだまま動かすと線を引けます。絵のまわりに少し余白を残しましょう。</li>
+    <li>描き直したい線があれば <strong>1つ戻す</strong> を押します。気に入ったら <strong>PNGを保存</strong> を押します。</li>
+    <li>Finderで保存先を開き、<code>my-icon.png</code> を見つけます。Chromeの標準の保存先は「ダウンロード」です。何度か保存した場合は、一番新しく保存したPNGの名前を確認します。</li></ol>
+  <figure><a href="images/draw-finish.png"><img src="images/draw-finish.png" alt="お絵描きページで絵を描き終わり、PNGを保存できる状態" loading="lazy"></a><figcaption>書き出す画像は512 × 512ピクセルです。描いた線のまわりの透明な部分も一緒に保存されます。<a href="images/draw-finish.png">画像を拡大</a></figcaption></figure>
+<div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-3"><span>保存先のフォルダで、自分の絵を描いたPNGを見つけられた。</span></label></div>
+</section>
+<section id="step-4" aria-labelledby="title-4"><p class="step-meta">STEP 04</p><h2 id="title-4">Android Studioで自分のPNGを選ぶ</h2>
+<ol><li>Android Studioに戻り、左の <strong>Project</strong> ウィンドウ上端を <strong>Android</strong> 表示にします。<strong>app</strong> を開いて <strong>res</strong> フォルダを右クリックします。トラックパッドでは、Controlキーを押しながらクリックしてもメニューが開きます。<figure class="studio-shot"><a href="images/studio-res.png"><img src="images/studio-res.png" width="980" height="450" loading="lazy" alt="Android表示でappを展開し、resの行が選択されている画面"></a><figcaption>appの中にあるresの行を右クリックします。 <a href="images/studio-res.png">画像を拡大</a></figcaption></figure></li>
+    <li><strong>New → Image Asset</strong> を選びます。<strong>Configure Image Asset</strong> が開いたら <strong>Icon type</strong> を <strong>Launcher Icons (Adaptive and Legacy)</strong> にします。</li>
+    <li><strong>Name</strong> は <code>ic_launcher</code> のまま進みます。アプリがすでに使っているアイコンと同じ名前で保存することで、絵柄を入れ替えられます。<figure class="studio-shot"><a href="images/studio-asset-start.png"><img src="images/studio-asset-start.png" width="2040" height="1418" loading="lazy" alt="Configure Image Assetの初期画面。左のIcon typeとNameにLauncher Iconsとic_launcherが表示され、右に標準アイコンが並ぶ"></a><figcaption>左のIcon typeとNameを確認します。この時点では右のプレビューに標準のAndroidが出ています。 <a href="images/studio-asset-start.png">画像を拡大</a></figcaption></figure></li>
+    <li><strong>Foreground Layer</strong>（前景）の <strong>Asset type</strong> で <strong>Image</strong> を選びます。<strong>Path</strong> の右のフォルダボタンから、先ほど自分で保存したPNGを開きます。<figure class="studio-shot"><a href="images/studio-asset-path.png"><img src="images/studio-asset-path.png" width="995" height="385" loading="lazy" alt="Foreground LayerのSource Asset。Imageが選択され、Path欄の右端にフォルダボタンがある"></a><figcaption>Pathの右端のフォルダを押すと、保存したPNGを選べます。 <a href="images/studio-asset-path.png">画像を拡大</a></figcaption></figure>
+<figure class="studio-shot"><a href="images/studio-cat-selected.png"><img src="images/studio-cat-selected.png" width="2048" height="1410" loading="lazy" alt="my-icon.pngを選んだ後のConfigure Image Asset。CircleとSquircleの緑の背景に猫が表示され、左下に同名アイコンの上書き予告が出ている"></a><figcaption>PNGを選んだ直後の見本です。Circle（丸形）とSquircle（角丸）の両方に猫が出ています。背景はまだ緑色です。次の手順で好きな色に変えます。 <a href="images/studio-cat-selected.png">画像を拡大</a></figcaption></figure><p>見本を撮影した時の設定は <strong>Trim</strong> が <strong>No</strong>、<strong>Resize</strong> が <strong>100%</strong> です。自分の絵の大きさは、次の手順で耳や線の端を見ながら決めます。</p><p>画面左下の黄色い印は、同じ名前のアイコンを上書きするという予告です。今回は、先ほどアプリ一覧で見た標準の <code>ic_launcher</code> を自分の絵に更新します。</p></li></ol>
+<div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-4"><span>右側のプレビューに、自分の絵が表示された。</span></label></div>
+</section>
+<section id="step-5" aria-labelledby="title-5"><p class="step-meta">STEP 05</p><h2 id="title-5">背景の色と絵の大きさを決める</h2>
+<ol><li><strong>Background Layer</strong>（背景）タブに切り替え、<strong>Asset type → Color</strong> を選びます。色の見本をクリックし、前景の絵がよく見える色を指定します。濃い線で描いた絵なら、薄い色を選んでみましょう。見本と同じ淡い黄色にする場合は、色選択画面の <strong>Hex</strong> 欄に <code>FFF1C2</code> の6文字を入力します。先頭の <code>#</code> は付きません。<figure class="studio-shot"><a href="images/studio-cat-color.png"><img src="images/studio-cat-color.png" width="2040" height="1418" loading="lazy" alt="背景の色選択ポップアップ。Rが255、Gが241、Bが194、HexがFFF1C2になっている"></a><figcaption>見本の淡い黄色を指定したところです。Hex欄にFFF1C2と入力すると、R・G・B欄には255・241・194が入ります。 <a href="images/studio-cat-color.png">画像を拡大</a></figcaption></figure></li>
+    <li>右側の丸形と角丸のプレビューを見比べます。耳や線の先が切れていたら、<strong>Foreground Layer</strong> に戻り、<strong>Resize</strong> で少し縮めます。どちらの形でも大切な部分が見える大きさにします。<figure class="studio-shot"><a href="images/studio-cat-background.png"><img src="images/studio-cat-background.png" width="2040" height="1418" loading="lazy" alt="Background LayerでColorを選んだ後、Circle、Squircle、Rounded Squareに淡い黄色の背景と猫が表示されている"></a><figcaption>背景色を選んだ後の画面です。Circle（丸形）、Squircle、Rounded Square（角丸）を見比べ、輪郭やひげがどこまで表示されるか確かめましょう。 <a href="images/studio-cat-background.png">画像を拡大</a></figcaption></figure></li>
+    <li><strong>Next</strong> を押すと <strong>Confirm Icon Path</strong> が開きます。<strong>Source set</strong> が <strong>main</strong>（<code>src/main/res</code>）であることを確認します。左の一覧に赤字で出ているのは、STEP 02の標準アイコンと入れ替わるファイルです。今回作った <strong>A14IconSketch</strong> のプロジェクトであることを確かめて、<strong>Finish</strong> を押します。<figure class="studio-shot"><a href="images/studio-cat-output.png"><img src="images/studio-cat-output.png" width="2040" height="1418" loading="lazy" alt="Confirm Icon Path画面。左にSource setと赤字を含むファイル一覧、右に猫のプレビュー、右下にFinishがある"></a><figcaption>Confirm Icon Pathでは、左の赤字が書き換えられるファイルです。右の画像は左で選択中のファイルのプレビューです。右下のFinishで保存します。 <a href="images/studio-cat-output.png">画像を拡大</a></figcaption></figure></li></ol>
+<div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-5"><span>色と大きさを決め、出力先を確認してアイコンを保存できた。</span></label></div>
+</section>
+<section id="step-6" aria-labelledby="title-6"><p class="step-meta">STEP 06</p><h2 id="title-6">自分の絵をタップして起動する</h2>
+<ol><li>Android Studioの <strong>Run ▶</strong> を押して、変更を同じエミュレータに反映します。</li>
+    <li>ホームに戻り、画面中央から上にスワイプしてアプリ一覧を開きます。<strong>A14IconSketch</strong> を見つけ、STEP 02のアイコンと見比べます。</li>
+    <li>自分の絵をタップします。中央にSTEP 02と同じ <strong>Hello World!</strong> が表示されれば完成です。</li></ol>
+  <div class="icon-compare"><figure class="phone"><a href="images/launcher-before-crop.png"><img src="images/launcher-before-crop.png" width="540" height="275" loading="lazy" alt="同じ標準アイコンが2つ並んだ変更前のアプリ一覧。右側がA14IconSketch"></a><figcaption>変更前 ／ 右のA14IconSket…が今回のアプリです。 <a href="images/launcher-before-crop.png">画像を拡大</a> ／ <a href="images/launcher-before.png">アプリ一覧全体を見る</a></figcaption></figure><figure class="phone"><a href="images/launcher-after-crop.png"><img src="images/launcher-after-crop.png" width="540" height="275" loading="lazy" alt="左のアプリは標準アイコンのままで、右のA14IconSketchだけ猫の絵になったアプリ一覧"></a><figcaption>変更後 ／ 同じ位置で、標準アイコンが自分の絵に変わります。 <a href="images/launcher-after-crop.png">画像を拡大</a> ／ <a href="images/launcher-after.png">アプリ一覧全体を見る</a></figcaption></figure></div>
+  <figure class="phone"><a href="images/launched.png"><img src="images/launched.png" width="1080" height="2424" loading="lazy" alt="A14IconSketchの画面中央にHello World!と表示されている"></a><figcaption>自分のアイコンをタップすると、ひな形のHello World!が表示されます。 <a href="images/launched.png">画像を拡大</a></figcaption></figure>
+<div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-6"><span>アプリ一覧で自分の絵を見分け、タップすると <code>Hello World!</code> が表示された。</span></label></div>
+</section>
+<section id="help">
+  <h2>困ったとき</h2>
+  <details class="help"><summary>PNGが見つからない</summary><p>お絵描きページで線を描いて <strong>PNGを保存</strong> を押します。Chrome右上のダウンロード履歴で、直近の <code>my-icon.png</code> の保存先を開けます。</p></details>
+  <details class="help"><summary>右クリックしても「Image Asset」が見つからない</summary><p>左端で <strong>Project</strong> を開き、上端で <strong>Android</strong> 表示を選びます。<strong>app</strong> を展開して <strong>res</strong> と書かれた行を右クリックし、<strong>New</strong> にポインタを合わせます。</p></details>
+  <details class="help"><summary>プレビューでは絵が変わったのに、端末には前のアイコンが出る</summary><p>保存時の <strong>Name</strong> が <code>ic_launcher</code> だったか確かめます。<strong>Finish</strong> まで進み、指定のエミュレータに <strong>Run ▶</strong> してアプリ一覧を開き直します。</p></details>
+<p>解決できないときは、止まったSTEPと画面を先生に見せてください。</p></section>
+</main></div></body></html>

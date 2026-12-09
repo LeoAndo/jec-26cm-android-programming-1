@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>教員用ガイド A14 IconSketch | Androidプログラミング1</title>
+<link rel="stylesheet" href="../../docs/assets/textbook.css"><script src="../../docs/assets/textbook.js" defer></script></head>
+<body class="plain"><a class="skip" href="#main">本文へ移動</a>
+<header class="topbar"><span class="brand">JEC / Androidプログラミング1</span><a href="../../docs/icon-sketch/index.html">A14の教科書へ戻る</a></header>
+<main id="main"><div class="hero"><p class="eyebrow">ANDROID PROGRAMMING 1 / 教員用</p><h1>A14 ランチャーアイコン</h1>
+<p class="lede">学生が描いた絵をアプリ一覧で見分け、タップして自分のアプリが起動するところまでを扱います。</p></div>
+
+<section><h2>授業前の準備</h2>
+<ul><li><a href="../../docs/icon-sketch/index.html">学生用の教科書</a>を開き、STEP 03から<a href="../../docs/icon-sketch/draw.html">お絵描きページ</a>へ移動できるかを確かめます。配布ZIPは先に展開します。</li>
+<li>授業の基準はAndroid Studio Panda 2、Java / Empty Views Activity、Minimum SDK API 31です。学生は <code>Documents/Android1/A14IconSketch</code> に新しく作成します。パッケージ名は <code>jp.ac.jec.a14iconsketch</code> です。</li>
+<li>指定端末 <strong>jec_26cm_android1_Pixel 9a</strong> でアプリ一覧を開けるようにします。3ボタンの端末は○でホームへ、ジェスチャーの端末は下端から上にスワイプしてホームへ戻ります。続いてホーム画面の中央から上にスワイプします。</li>
+<li>教員用の<a href="../../docs/icon-sketch/downloads/A14IconSketch.zip">完成版の見本</a>は、淡い黄色の背景に猫の絵です。学生自身のプロジェクトで標準アイコンを確認してから、生成したアイコンを上書きします。</li></ul></section>
+
+<section><h2>この単元の教材方針</h2>
+<table><thead><tr><th>教材で扱うこと</th><th>理由・見せ方</th></tr></thead><tbody>
+<tr><td>アプリ一覧のアイコンを入れ替える</td><td>一覧の同じ位置を変更前後で見比べます。ひな形の画面とJavaはそのままです。自分の絵をタップして中央の <code>Hello World!</code> が開くと、同じアプリの入口を変えたことが分かります。</td></tr>
+<tr><td>学生自身が絵を描く</td><td>形は自由です。線を1本引くところから始められます。評価では絵の上手さや細かさを比べず、自分で保存したPNGをアイコンに設定できたかを見ます。</td></tr>
+<tr><td>前景の絵と背景色を分ける</td><td>お絵描きページの市松模様は透明部分の目印です。背景色を変えると、線のまわりからその色が見えます。学生は自分の絵に合わせて色・大きさを決めます。</td></tr>
+<tr><td>生成はImage Asset Studioに任せる</td><td>密度ごとの画像と丸形のリソースはIDEが用意します。マニフェストが参照している <code>ic_launcher</code> を使い、学生がXMLを手入力する手順は設けません。</td></tr>
+</tbody></table></section>
+
+<section><h2>授業の進め方</h2>
+<table><thead><tr><th>STEP</th><th>学生がすること</th><th>確かめるところ</th></tr></thead><tbody>
+<tr><td>00〜02</td><td>新しいプロジェクトを作り、Runしてからアプリ一覧を開く。</td><td>アプリ名と標準の絵を目で確かめる。アイコンが同じアプリが並んでいたら名前を読む。</td></tr>
+<tr><td>03</td><td>絵を描いてPNGを保存する。</td><td>自由線、点、色、太さ、「1つ戻す」を試せる。市松模様の中に絵を描き、自分の保存先を確認する。</td></tr>
+<tr><td>04〜05</td><td>左のAndroid表示で <code>app → res</code> を右クリックして <strong>New → Image Asset</strong> を開く。前景のPNGと背景色を指定する。</td><td>絵を選んだ時点と背景色を変えた時点でプレビューを見比べる。角や先端が切れる場合は前景の <strong>Resize</strong> で調整する。</td></tr>
+<tr><td>06</td><td>再びRunし、一覧で自分の絵を見つけてタップする。</td><td>新しいアイコンから <code>Hello World!</code> が開く。好みによる色や絵柄の違いも学生の作品として扱う。</td></tr>
+</tbody></table></section>
+
+<section><h2>STEP 05の照合用ファイル</h2>
+<p>教員がウィザードの出力先を確かめるときに使います。どちらもImage Asset Studioが生成するファイルです。</p>
+<ul><li><a href="code/05-ic_launcher.xml">丸形などに合わせて描画するアイコンの定義</a>は <code>res/mipmap-anydpi-v26/ic_launcher.xml</code> にあります。前景は <code>@mipmap/ic_launcher_foreground</code>、背景は <code>@color/ic_launcher_background</code> を参照します。</li>
+<li><a href="code/05-ic_launcher_background.xml">見本の背景色</a>は <code>res/values/ic_launcher_background.xml</code> にあります。見本は <code>#FFF1C2</code>。学生が別の色を選ぶと、生成される値も変わります。</li></ul></section>
+
+<section><h2>つまずいた学生への確認</h2>
+<ul><li><strong>PNGを選べない。</strong>お絵描きページで絵を描き「PNGを保存」を押したか確認し、ブラウザのダウンロード履歴から実ファイルを探します。</li>
+<li><strong>背景に絵が入った。</strong> <strong>Foreground Layer</strong> の <strong>Image</strong> に学生のPNGを、<strong>Background Layer</strong> の <strong>Color</strong> に色を設定して、プレビューを見比べます。</li>
+<li><strong>前の絵のまま。</strong> 出力名 <code>ic_launcher</code>、<strong>Finish</strong> まで進んだこと、Runの対象端末とアプリ名を順に確かめます。</li></ul></section>
+</main></body></html>
