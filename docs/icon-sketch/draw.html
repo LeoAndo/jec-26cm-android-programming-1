@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>アイコンの絵を描く</title>
+<style>
+  :root {
+    color-scheme: light;
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+    color: #233443;
+    background: #f5f6f2;
+    line-height: 1.65;
+    accent-color: #235c78;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  main { max-width: 1010px; padding: 26px clamp(16px, 4.2vw, 52px) 48px; margin: auto; }
+  a { color: #205974; }
+  a:focus-visible, button:focus-visible, input:focus-visible {
+    outline: 3px solid #147dae;
+    outline-offset: 4px;
+  }
+  .language-nav, .translation-note {
+    max-width: 1010px; margin: auto; padding: 6px clamp(16px, 4.2vw, 52px);
+    font-size: .9rem; overflow-wrap: anywhere;
+  }
+  .translation-note p { display: inline; margin: 0; }
+  nav a { font-size: .92rem; text-underline-offset: .2em; }
+  h1 { margin: 22px 0 4px; line-height: 1.3; font-size: clamp(1.65rem, 4vw, 2.5rem); }
+  header p { margin: 0; }
+  .editor {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) minmax(242px, .55fr);
+    gap: clamp(18px, 4vw, 42px);
+    align-items: start;
+    margin-top: 24px;
+  }
+  figure { margin: 0; min-width: 0; }
+  canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    touch-action: none;
+    cursor: crosshair;
+    user-select: none;
+    outline: 1px solid #a4afb1;
+    background-color: white;
+    background-image: conic-gradient(#e7eaeb 25%, transparent 0 50%, #e7eaeb 0 75%, transparent 0);
+    background-size: 20px 20px;
+    box-shadow: 0 3px 14px #27394812;
+  }
+  figcaption { margin-top: 11px; font-size: .9rem; color: #475862; }
+  .tools {
+    padding: 22px;
+    background: #fcfcf9;
+    border: 1px solid #cbd3d0;
+    border-radius: 12px;
+  }
+  fieldset { border: none; padding: 0; margin: 0 0 22px; min-width: 0; }
+  legend, .setting label { padding: 0; font-weight: 700; }
+  .palette { display: flex; gap: 7px; flex-wrap: wrap; padding: 9px 2px 4px; }
+  .swatch {
+    width: 30px; height: 30px; border-radius: 50%;
+    border: 1px solid #0004; background: var(--ink); padding: 0;
+  }
+  .swatch[aria-pressed="true"] { box-shadow: 0 0 0 2px #fcfcf9, 0 0 0 4px #364d5b; }
+  .custom { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; font-size: .9rem; }
+  input[type="color"] { background: #fff; border: 1px solid #a8b4b9; padding: 2px; width: 35px; height: 29px; border-radius: 5px; }
+  .setting { display: flex; justify-content: space-between; align-items: baseline; }
+  output { font-size: .9rem; font-variant-numeric: tabular-nums; }
+  input[type="range"] { display: block; width: 100%; margin: 15px 0 24px; }
+  .actions { border-top: 1px solid #d5dcd9; padding-top: 18px; display: grid; gap: 10px; }
+  button { font: inherit; cursor: pointer; }
+  .actions button { min-height: 42px; padding: 7px 12px; border-radius: 7px; font-weight: 650; }
+  #undo { border: 1px solid #aab8bd; color: #29495b; background: transparent; }
+  #save { border: 1px solid #235c78; color: white; background: #235c78; }
+  .actions button:disabled { color: #626d70; border: 1px solid #cbd3d1; background: #eaf0ec; cursor: default; }
+  #status { margin: 11px 0 0; font-size: .88rem; color: #495b62; overflow-wrap: anywhere; }
+  @media (max-width: 660px) {
+    main { padding-top: 16px; }
+    .editor { grid-template-columns: 1fr; margin-top: 16px; }
+    .tools { padding: 16px 20px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="教材"><a href="index.html#step-3">← 演習の手順に戻る</a></nav>
+  <header>
+    <h1>アイコンの絵を描く</h1>
+    <p>マウスやトラックパッドで、枠の中央に大きく描きましょう。クリックだけで点も描けます。</p>
+  </header>
+  <div class="editor">
+    <figure>
+      <canvas id="paper" width="512" height="512" aria-label="絵を描く領域、512×512ピクセル">このページをChromeで開くと絵を描けます。</canvas>
+      <figcaption>市松模様の部分は透明です。アイコンの背景色はAndroid Studioで選びます。</figcaption>
+    </figure>
+    <aside class="tools" aria-label="ペンと保存">
+      <fieldset>
+        <legend>ペンの色</legend>
+        <div class="palette" id="palette">
+          <button type="button" class="swatch" value="#204a65" style="--ink:#204a65" title="濃い青" aria-label="濃い青"></button>
+          <button type="button" class="swatch" value="#cb4944" style="--ink:#cb4944" title="赤" aria-label="赤"></button>
+          <button type="button" class="swatch" value="#e7a720" style="--ink:#e7a720" title="黄" aria-label="黄"></button>
+          <button type="button" class="swatch" value="#298263" style="--ink:#298263" title="緑" aria-label="緑"></button>
+          <button type="button" class="swatch" value="#7a5b9c" style="--ink:#7a5b9c" title="紫" aria-label="紫"></button>
+          <button type="button" class="swatch" value="#ffffff" style="--ink:#ffffff" title="白" aria-label="白"></button>
+        </div>
+        <label class="custom"><input type="color" id="custom-color" value="#204a65"> 自由に色を選ぶ</label>
+      </fieldset>
+      <div class="setting">
+        <label for="width">線の太さ</label>
+        <output id="readout" for="width">22 px</output>
+      </div>
+      <input type="range" id="width" min="2" max="72" step="1" value="22">
+      <div class="actions">
+        <button type="button" id="undo" disabled>1つ戻す</button>
+        <button type="button" id="save" disabled>PNGを保存</button>
+      </div>
+      <p id="status" role="status">描いた絵は <code>my-icon.png</code> として保存できます。</p>
+      <div hidden>
+        <p id="message-drawing">ファイル名は <code>my-icon.png</code> です。</p>
+        <p id="message-undo">最後のひと筆を戻しました。</p>
+        <p id="message-empty">絵を描くとPNGを保存できます。</p>
+        <p id="message-saved"><code>my-icon.png</code> のダウンロードを開始しました。</p>
+      </div>
+    </aside>
+  </div>
+</main>
+<script>
+  const paper = document.getElementById('paper');
+  const context = paper.getContext('2d');
+  const palette = document.getElementById('palette');
+  const color = document.getElementById('custom-color');
+  const width = document.getElementById('width');
+  const readout = document.getElementById('readout');
+  const undo = document.getElementById('undo');
+  const save = document.getElementById('save');
+  const status = document.getElementById('status');
+  const strokes = [];
+  let activePointer = null;
+
+  function showMessage(id) {
+    status.textContent = document.getElementById(id).textContent;
+  }
+
+  function selectColor(value) {
+    color.value = value;
+    for (const button of palette.children) {
+      button.setAttribute('aria-pressed', String(button.value === value));
+    }
+  }
+
+  for (const button of palette.children) {
+    button.addEventListener('click', () => selectColor(button.value));
+  }
+  selectColor(color.value);
+  color.addEventListener('input', () => selectColor(color.value));
+  width.addEventListener('input', () => { readout.value = width.value + ' px'; });
+
+  function pointFrom(event) {
+    const box = paper.getBoundingClientRect();
+    return {
+      x: (event.clientX - box.left) * paper.width / box.width,
+      y: (event.clientY - box.top) * paper.height / box.height
+    };
+  }
+
+  function dot(stroke) {
+    const point = stroke.points[0];
+    context.fillStyle = stroke.color;
+    context.beginPath();
+    context.arc(point.x, point.y, stroke.width / 2, 0, 2 * Math.PI);
+    context.fill();
+  }
+
+  function segment(stroke, from, to) {
+    context.strokeStyle = stroke.color;
+    context.lineWidth = stroke.width;
+    context.lineCap = 'round';
+    context.beginPath();
+    context.moveTo(from.x, from.y);
+    context.lineTo(to.x, to.y);
+    context.stroke();
+  }
+
+  function refreshButtons() {
+    const disabled = strokes.length === 0 || activePointer !== null;
+    undo.disabled = disabled;
+    save.disabled = disabled;
+  }
+
+  function redraw() {
+    context.clearRect(0, 0, paper.width, paper.height);
+    for (const stroke of strokes) {
+      dot(stroke);
+      for (let n = 1; n < stroke.points.length; n++) {
+        segment(stroke, stroke.points[n - 1], stroke.points[n]);
+      }
+    }
+  }
+
+  paper.addEventListener('pointerdown', event => {
+    if (event.button !== 0 || activePointer !== null) return;
+    event.preventDefault();
+    activePointer = event.pointerId;
+    paper.setPointerCapture(activePointer);
+    const stroke = {color: color.value, width: Number(width.value), points: [pointFrom(event)]};
+    strokes.push(stroke);
+    dot(stroke);
+    showMessage('message-drawing');
+    refreshButtons();
+  });
+
+  function addPoint(event) {
+    const stroke = strokes[strokes.length - 1];
+    const from = stroke.points[stroke.points.length - 1];
+    const to = pointFrom(event);
+    if (from.x === to.x && from.y === to.y) return;
+    segment(stroke, from, to);
+    stroke.points.push(to);
+  }
+
+  paper.addEventListener('pointermove', event => {
+    if (event.pointerId === activePointer) addPoint(event);
+  });
+
+  function finishStroke(event) {
+    if (event.pointerId !== activePointer) return;
+    if (event.type === 'pointerup') addPoint(event);
+    activePointer = null;
+    refreshButtons();
+  }
+  paper.addEventListener('pointerup', finishStroke);
+  paper.addEventListener('pointercancel', finishStroke);
+  paper.addEventListener('lostpointercapture', finishStroke);
+
+  undo.addEventListener('click', () => {
+    strokes.pop();
+    redraw();
+    showMessage(strokes.length ? 'message-undo' : 'message-empty');
+    refreshButtons();
+  });
+
+  save.addEventListener('click', () => {
+    if (!strokes.length) return;
+    const link = document.createElement('a');
+    link.download = 'my-icon.png';
+    link.href = paper.toDataURL('image/png');
+    link.click();
+    showMessage('message-saved');
+  });
+</script>
+</body>
+</html>

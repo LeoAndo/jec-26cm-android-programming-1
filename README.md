@@ -30,6 +30,8 @@
 - [完成プロジェクト（A12DialogSample）](docs/dialog-sample/downloads/A12DialogSample.zip)
 - [LocalizationSample：挨拶を日本語と英語で表示しよう](docs/localization-sample/index.html)
 - [完成プロジェクト（A13LocalizationSample）](docs/localization-sample/downloads/A13LocalizationSample.zip)
+- [IconSketch：自分の絵をアプリのアイコンにしよう](docs/icon-sketch/index.html)
+- [完成プロジェクト（A14IconSketch）](docs/icon-sketch/downloads/A14IconSketch.zip)
 - [共通資料：授業を始めるまでの準備（教材の受け取りから最初の実行まで）](docs/common/setup.html)
 - [共通資料：エミュレータの準備とアプリの実行](docs/common/emulator.html)
 - [共通資料：Auto Importの設定](docs/common/auto-import.html)
@@ -52,6 +54,7 @@
 - [教員用：VocabularyBookの授業の進め方・確認項目](teacher/vocabulary-book/index.html)
 - [教員用：DialogSampleの授業の進め方・確認項目](teacher/dialog-sample/index.html)
 - [教員用：LocalizationSampleの授業の進め方・確認項目](teacher/localization-sample/index.html)
+- [教員用：IconSketchの授業の進め方・確認項目](teacher/icon-sketch/index.html)
 - [教員用：中間テスト対策問題集の内容確認と配布](teacher/midterm-practice/index.html)
 
 ### 開き方
@@ -62,13 +65,13 @@
 
 ### 学生への配布
 
-学生には、学校Driveに置いた教材ZIPをGoogle Classroomの「テキスト」で案内します。教員はGitHub ReleasesのAssetsから授業で使う版のZIPを取得し、下記のmaterialsフォルダへ保存します。ファイル名には `android1-student-materials-2026-09-19.zip` のように版の日付が入り、展開してできるフォルダも同じ名前になります。ダウンロードフォルダでどの版か分かり、別の版を同じ場所に展開しても混ざりません。展開後、はじめて授業を受ける学生は [共通資料：授業を始めるまでの準備](docs/common/setup.html) をブラウザで開き、上から順に準備します（同梱の `はじめに.txt` でも、単元一覧より前に案内しています）。日本語以外の言語で読むときは、展開してできたフォルダの `index.html` を開いて言語を選びます。準備が済んだら、授業で使う単元の `docs/hello-android/index.html`、`docs/calc-game/index.html`、`docs/rock-paper-scissors-game/index.html`、`docs/webview-app/index.html`、`docs/bomb-game/index.html`、`docs/screen-transition-sample/index.html`、`docs/bill-splitter/index.html`、`docs/shared-preferences-sample/index.html`、`docs/memo-app/index.html`、`docs/room-sample/index.html`、`docs/vocabulary-book/index.html`、`docs/dialog-sample/index.html`、`docs/localization-sample/index.html` のいずれかをブラウザで開きます。完成プロジェクトは、展開済みの見本として配布物の `samples` フォルダと、各単元の `docs/<単元>/downloads/` のZIPに入っています。ただし、教科書・共通資料・`はじめに.txt`・リリースノートからは案内しません（「授業用教科書の基本方針」10）。
+学生には、学校Driveに置いた教材ZIPをGoogle Classroomの「テキスト」で案内します。教員はGitHub ReleasesのAssetsから授業で使う版のZIPを取得し、下記のmaterialsフォルダへ保存します。ファイル名には `android1-student-materials-2026-09-19.zip` のように版の日付が入り、展開してできるフォルダも同じ名前になります。ダウンロードフォルダでどの版か分かり、別の版を同じ場所に展開しても混ざりません。展開後、はじめて授業を受ける学生は [共通資料：授業を始めるまでの準備](docs/common/setup.html) をブラウザで開き、上から順に準備します（同梱の `はじめに.txt` でも、単元一覧より前に案内しています）。日本語以外の言語で読むときは、展開してできたフォルダの `index.html` を開いて言語を選びます。準備が済んだら、授業で使う単元の `docs/hello-android/index.html`、`docs/calc-game/index.html`、`docs/rock-paper-scissors-game/index.html`、`docs/webview-app/index.html`、`docs/bomb-game/index.html`、`docs/screen-transition-sample/index.html`、`docs/bill-splitter/index.html`、`docs/shared-preferences-sample/index.html`、`docs/memo-app/index.html`、`docs/room-sample/index.html`、`docs/vocabulary-book/index.html`、`docs/dialog-sample/index.html`、`docs/localization-sample/index.html`、`docs/icon-sketch/index.html` のいずれかをブラウザで開きます。完成プロジェクトは、展開済みの見本として配布物の `samples` フォルダと、各単元の `docs/<単元>/downloads/` のZIPに入っています。ただし、教科書・共通資料・`はじめに.txt`・リリースノートからは案内しません（「授業用教科書の基本方針」10）。
 
 学生用ZIPには `docs` 一式と、展開済みの完成プロジェクト（`samples`）、開き方・版情報を収録します。`teacher` フォルダと `Panda2JavaEmptyViewActivity` は収録しません。GitHubが自動で表示する **Source code (zip)** はリポジトリ全体のため、学生用ZIPには使いません。このリポジトリはprivateで運用し、GitHub Releasesは教員用の原本保管とWeb版の生成に使います。学生への配布のためにリポジトリのアクセス権を付与しません。
 
 授業中は教員が指定した版を使います。授業ごとの案内には、教材の版を明記したDriveのZIPと、版が固定されたWeb教科書のURLを使ってください。更新版は別フォルダに展開し、学生自身のAndroid Studioプロジェクトは上書きしません。
 
-各単元で、学生自身が毎回Android Studioからプロジェクトを新規作成します。完成版は動作確認とコード比較の参考資料として使います。作成先は `/Users/ユーザ名/Documents/Android1/プロジェクト名` です。HelloAndroidは `A01HelloAndroid`、CalcGameは `A02CalcGame`、RockPaperScissorsGameは `A03RockPaperScissorsGame`、WebViewAppは `A04WebViewApp`、BombGameは `A05BombGame`、ScreenTransitionSampleは `A06ScreenTransitionSample`、BillSplitterは `A07BillSplitter`、SharedPreferencesSampleは `A08SharedPreferencesSample`、MemoAppは `A09MemoApp`、RoomSampleは `A10RoomSample`、VocabularyBookは `A11VocabularyBook`、DialogSampleは `A12DialogSample`、LocalizationSampleは `A13LocalizationSample` として保存します。
+各単元で、学生自身が毎回Android Studioからプロジェクトを新規作成します。完成版は動作確認とコード比較の参考資料として使います。作成先は `/Users/ユーザ名/Documents/Android1/プロジェクト名` です。HelloAndroidは `A01HelloAndroid`、CalcGameは `A02CalcGame`、RockPaperScissorsGameは `A03RockPaperScissorsGame`、WebViewAppは `A04WebViewApp`、BombGameは `A05BombGame`、ScreenTransitionSampleは `A06ScreenTransitionSample`、BillSplitterは `A07BillSplitter`、SharedPreferencesSampleは `A08SharedPreferencesSample`、MemoAppは `A09MemoApp`、RoomSampleは `A10RoomSample`、VocabularyBookは `A11VocabularyBook`、DialogSampleは `A12DialogSample`、LocalizationSampleは `A13LocalizationSample`、IconSketchは `A14IconSketch` として保存します。
 
 ### 教科書をWebで読む
 
@@ -142,8 +145,9 @@ Web版は、privateリポジトリの正式なGitHub Releasesに保存した教�
 | `A11VocabularyBook` | 完成プロジェクト。配布用ZIPを教科書に同梱し、初回から学生も参照可能。STEP 2の画像 `logoeng.png` もこのZIPから取り出す |
 | `A12DialogSample` | 確認ダイアログとボトムシートを開き、選んだ操作の結果をSnackbarに表示する演習 |
 | `A13LocalizationSample` | 端末の言語に合わせて日本語・英語の挨拶を表示し、タップすると同じTextViewにアプリ名を表示する演習 |
+| `A14IconSketch` | 自分の絵を透明PNGで保存し、アプリ一覧のランチャーアイコンに設定する演習 |
 
-教員用ガイドとステップごとの照合用コードは `teacher/hello-android`、`teacher/calc-game`、`teacher/rock-paper-scissors-game`、`teacher/webview-app`、`teacher/bomb-game`、`teacher/screen-transition-sample`、`teacher/bill-splitter`、`teacher/shared-preferences-sample`、`teacher/memo-app`、`teacher/room-sample`、`teacher/vocabulary-book`、`teacher/dialog-sample`、`teacher/localization-sample` にまとめています。完成版の見本は、配布物の `samples` フォルダに展開済みで入っています（`samples/A01HelloAndroid` / `A02CalcGame` / `A03RockPaperScissorsGame` / `A04WebViewApp` / `A05BombGame` / `A06ScreenTransitionSample` / `A07BillSplitter` / `A08SharedPreferencesSample` / `A09MemoApp` / `A10RoomSample` / `A11VocabularyBook` / `A12DialogSample` / `A13LocalizationSample`）。学生が自分で置き場所を作ったり、ZIPを展開したりする必要はありません。授業で作るプロジェクトは `Documents/Android1/A01HelloAndroid` / `A02CalcGame` / `A03RockPaperScissorsGame` / `A04WebViewApp` / `A05BombGame` / `A06ScreenTransitionSample` / `A07BillSplitter` / `A08SharedPreferencesSample` / `A09MemoApp` / `A10RoomSample` / `A11VocabularyBook` / `A12DialogSample` / `A13LocalizationSample` に置きます。
+教員用ガイドとステップごとの照合用コードは `teacher/hello-android`、`teacher/calc-game`、`teacher/rock-paper-scissors-game`、`teacher/webview-app`、`teacher/bomb-game`、`teacher/screen-transition-sample`、`teacher/bill-splitter`、`teacher/shared-preferences-sample`、`teacher/memo-app`、`teacher/room-sample`、`teacher/vocabulary-book`、`teacher/dialog-sample`、`teacher/localization-sample`、`teacher/icon-sketch` にまとめています。完成版の見本は、配布物の `samples` フォルダに展開済みで入っています（`samples/A01HelloAndroid` / `A02CalcGame` / `A03RockPaperScissorsGame` / `A04WebViewApp` / `A05BombGame` / `A06ScreenTransitionSample` / `A07BillSplitter` / `A08SharedPreferencesSample` / `A09MemoApp` / `A10RoomSample` / `A11VocabularyBook` / `A12DialogSample` / `A13LocalizationSample` / `A14IconSketch`）。学生が自分で置き場所を作ったり、ZIPを展開したりする必要はありません。授業で作るプロジェクトは `Documents/Android1/A01HelloAndroid` / `A02CalcGame` / `A03RockPaperScissorsGame` / `A04WebViewApp` / `A05BombGame` / `A06ScreenTransitionSample` / `A07BillSplitter` / `A08SharedPreferencesSample` / `A09MemoApp` / `A10RoomSample` / `A11VocabularyBook` / `A12DialogSample` / `A13LocalizationSample` / `A14IconSketch` に置きます。
 
 ### 学生の提出APKを確認する（教員用）
 
@@ -217,9 +221,10 @@ python3 scripts/package-hello-android.py --project A10RoomSample --output docs/r
 python3 scripts/package-hello-android.py --project A11VocabularyBook --output docs/vocabulary-book/downloads/A11VocabularyBook.zip
 python3 scripts/package-hello-android.py --project A12DialogSample --output docs/dialog-sample/downloads/A12DialogSample.zip
 python3 scripts/package-hello-android.py --project A13LocalizationSample --output docs/localization-sample/downloads/A13LocalizationSample.zip
+python3 scripts/package-hello-android.py --project A14IconSketch --output docs/icon-sketch/downloads/A14IconSketch.zip
 ```
 
-学生用ZIPを作成するときは、A01〜A13の完成版ZIPを再生成し、HTMLのリンク確認も行います。
+学生用ZIPを作成するときは、A01〜A14の完成版ZIPを再生成し、HTMLのリンク確認も行います。
 
 ```sh
 python3 scripts/package-student-materials.py
