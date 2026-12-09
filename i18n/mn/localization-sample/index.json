@@ -1,0 +1,762 @@
+{
+  "source": "docs/localization-sample/index.html",
+  "language": "mn",
+  "entries": [
+    {
+      "source": "端末の言語に合わせて1つのTextViewに挨拶を表示する、Androidの文字列リソースの実習。",
+      "translation": "Төхөөрөмжийн хэлэнд тохирсон мэндчилгээг нэг TextView дээр харуулж, Android-ийн тэмдэгт мөрийн нөөц ашиглах дадлага хийнэ."
+    },
+    {
+      "source": "A13 LocalizationSample — 挨拶を日本語と英語で表示しよう | Androidプログラミング1",
+      "translation": "A13 LocalizationSample — Мэндчилгээг япон, англи хэлээр харуулъя | Android програмчлал 1"
+    },
+    {
+      "source": "本文へ移動",
+      "translation": "Үндсэн агуулга руу очих"
+    },
+    {
+      "source": "JEC / Androidプログラミング1",
+      "translation": "JEC / Android програмчлал 1"
+    },
+    {
+      "source": "CONTENTS / 学習の順番",
+      "translation": "CONTENTS / Суралцах дараалал"
+    },
+    {
+      "source": "学習ステップ",
+      "translation": "Суралцах алхмууд"
+    },
+    {
+      "source": "00　完成画面を比べる",
+      "translation": "00 Бэлэн аппын дэлгэцүүдийг харьцуулах"
+    },
+    {
+      "source": "01　プロジェクトを作る",
+      "translation": "01　Төсөл үүсгэх"
+    },
+    {
+      "source": "02　日本語の挨拶に名前を付ける",
+      "translation": "02 Япон мэндчилгээнд нэр өгөх"
+    },
+    {
+      "source": "03　英語の訳を用意する",
+      "translation": "03 Англи орчуулгыг бэлтгэх"
+    },
+    {
+      "source": "04　XMLから挨拶を表示する",
+      "translation": "04 Мэндчилгээг XML-ээс харуулах"
+    },
+    {
+      "source": "05　端末言語を切り替える",
+      "translation": "05 Төхөөрөмжийн хэлийг солих"
+    },
+    {
+      "source": "06　同じTextViewをJavaから設定する",
+      "translation": "06 Мөнөөх TextView-г Java-аас тохируулах"
+    },
+    {
+      "source": "07　文言を変えて確かめる",
+      "translation": "07 Бичвэрийг өөрчилж шалгах"
+    },
+    {
+      "source": "0 / 8 ステップ確認済み",
+      "translation": "0 / 8 алхмыг шалгасан"
+    },
+    {
+      "source": "学習の進み具合",
+      "translation": "Суралцах явц"
+    },
+    {
+      "source": "困ったとき",
+      "translation": "Асуудал гарвал"
+    },
+    {
+      "source": "共通：はじめの準備",
+      "translation": "Нийтлэг: Эхний бэлтгэл"
+    },
+    {
+      "source": "共通：エミュレータ",
+      "translation": "Нийтлэг: Эмулятор"
+    },
+    {
+      "source": "共通：Auto Import",
+      "translation": "Нийтлэг: Auto Import"
+    },
+    {
+      "source": "共通：APKの提出",
+      "translation": "Нийтлэг: APK илгээх"
+    },
+    {
+      "source": "共通：開発Tips",
+      "translation": "Нийтлэг: Хөгжүүлэлтийн зөвлөмж"
+    },
+    {
+      "source": "共通：Android Studioのバージョン",
+      "translation": "Нийтлэг: Android Studio-ийн хувилбар"
+    },
+    {
+      "source": "共通：困ったとき",
+      "translation": "Нийтлэг: Асуудал гарвал"
+    },
+    {
+      "source": "挨拶を日本語と<br>英語で表示しよう",
+      "translation": "Мэндчилгээг япон,<br>англи хэлээр харуулъя"
+    },
+    {
+      "source": "同じアプリを開いても、端末の言語が変わると中央の挨拶が変わります。画面を1つ作り、言葉の切り替えをAndroidに任せてみましょう。",
+      "translation": "Нэг л аппыг нээсэн ч төхөөрөмжийн хэл солигдоход дэлгэцийн голын мэндчилгээ өөрчлөгдөнө. Нэг дэлгэц хийж, төхөөрөмжийн хэлэнд тааруулан мэндчилгээг солихыг Android-д даатгая."
+    },
+    {
+      "source": "90分 × 1コマ目安",
+      "translation": "Ойролцоогоор 90 минут × 1 хичээлийн цаг"
+    },
+    {
+      "source": "STEP 00 · 目安 5分",
+      "translation": "STEP 00 · ойролцоогоор 5 минут"
+    },
+    {
+      "source": "完成画面を比べる",
+      "translation": "Бэлэн аппын дэлгэцүүдийг харьцуулах"
+    },
+    {
+      "source": "<strong>ローカライズ</strong>とは、使う人の言語や地域に合わせて表示を用意することです。今回は日本語と英語の挨拶を用意します。端末言語が違っても、文字を表示する部品（<code>TextView</code>）は1つです。",
+      "translation": "<strong>Нутагшуулалт</strong> гэдэг нь хэрэглэгчийн хэл, бүс нутагт тохируулан харуулах агуулгаа бэлтгэхийг хэлнэ. Энэ удаа япон, англи мэндчилгээ бэлтгэнэ. Төхөөрөмжүүдийн хэл өөр байсан ч бичвэр харуулах бүрэлдэхүүн (<code>TextView</code>) ганц байна."
+    },
+    {
+      "source": "日本語に設定した端末の画面中央に「こんにちは、Android」と表示されている",
+      "translation": "Япон хэлээр тохируулсан төхөөрөмжийн дэлгэцийн голд 「こんにちは、Android」 (こんにちは гэдэг нь «Сайн уу» гэсэн үг) харагдана"
+    },
+    {
+      "source": "日本語を選んだ端末。 <a1>拡大して見る</a1>",
+      "translation": "Япон хэл сонгосон төхөөрөмж. <a1>Зургийг томоор нээх</a1>"
+    },
+    {
+      "source": "英語に設定した端末の同じ位置に「Hello, Android」と表示されている",
+      "translation": "Англи хэлээр тохируулсан төхөөрөмжийн дэлгэцийн мөн тэр байрлалд «Hello, Android» харагдана"
+    },
+    {
+      "source": "英語を選んだ端末。 <a1>拡大して見る</a1>",
+      "translation": "Англи хэл сонгосон төхөөрөмж. <a1>Зургийг томоор нээх</a1>"
+    },
+    {
+      "source": "今日のゴール",
+      "translation": "Өнөөдрийн зорилго"
+    },
+    {
+      "source": "日英の訳文を2つのファイルに書く。",
+      "translation": "Мэндчилгээний япон, англи бичвэрийг хоёр тусдаа файлд бичих."
+    },
+    {
+      "source": "XMLで名前を指定し、端末言語に応じた挨拶を表示する。",
+      "translation": "XML-д нэрийг нь зааж, төхөөрөмжийн хэлэнд тохирсон мэндчилгээг харуулах."
+    },
+    {
+      "source": "同じTextViewをJavaから設定して、同じ結果を得る。",
+      "translation": "Мөнөөх TextView-г Java-аас тохируулж, ижил үр дүн гаргах."
+    },
+    {
+      "source": "ここで止まって、確認",
+      "translation": "Энд түр зогсоод шалгана уу"
+    },
+    {
+      "source": "2つの画面で変わるのは中央の挨拶だと確認した。",
+      "translation": "Хоёр дэлгэцийг харьцуулж, ялгаа нь голд гарч буй мэндчилгээ болохыг шалгасан."
+    },
+    {
+      "source": "次へ：プロジェクトを作る →",
+      "translation": "Дараах: төсөл үүсгэх →"
+    },
+    {
+      "source": "STEP 01 · 目安 10分",
+      "translation": "STEP 01 · ойролцоогоор 10 минут"
+    },
+    {
+      "source": "プロジェクトを作る",
+      "translation": "Төсөл үүсгэх"
+    },
+    {
+      "source": "Android Studioで、自分の <code>Documents/Android1</code> に新しいプロジェクトを作ります。",
+      "translation": "Android Studio ашиглан өөрийн <code>Documents/Android1</code> хавтсанд шинэ төсөл үүсгэнэ үү."
+    },
+    {
+      "source": "起動画面で <strong>New Project</strong> をクリックします。すでにプロジェクトを開いている場合は <strong>File → New → New Project</strong> を選びます。",
+      "translation": "Эхлэх дэлгэц дээрх <strong>New Project</strong>-ийг дарна уу. Төсөл аль хэдийн нээлттэй бол <strong>File → New → New Project</strong>-ийг сонгоно уу."
+    },
+    {
+      "source": "<strong>Phone and Tablet → Empty Views Activity → Next</strong> と進みます。XMLで画面を作るため、名前に <strong>Views</strong> があるものを選びます。",
+      "translation": "<strong>Phone and Tablet → Empty Views Activity → Next</strong> дарааллаар үргэлжлүүлнэ үү. Дэлгэцийг XML-ээр үүсгэх тул нэрэндээ <strong>Views</strong> гэсэн үгтэй загварыг сонгоно уу."
+    },
+    {
+      "source": "テンプレート一覧でEmpty Views Activityを選んだ画面",
+      "translation": "Загварын жагсаалтаас Empty Views Activity-г сонгосон дэлгэц"
+    },
+    {
+      "source": "選ぶテンプレートは Empty Views Activity。 <a1>拡大して見る</a1>",
+      "translation": "Сонгох загвар нь Empty Views Activity. <a1>Зургийг томоор нээх</a1>"
+    },
+    {
+      "source": "項目",
+      "translation": "Зүйл"
+    },
+    {
+      "source": "入力・選択する値",
+      "translation": "Оруулах эсвэл сонгох утга"
+    },
+    {
+      "source": "<code>/Users/ユーザ名/Documents/Android1/A13LocalizationSample</code>（「ユーザ名」は自分のMacのもの）",
+      "translation": "<code>/Users/ユーザ名/Documents/Android1/A13LocalizationSample</code> (「ユーザ名」 буюу хэрэглэгчийн нэрийн оронд Mac дээрх өөрийн хэрэглэгчийн нэрийг оруулна уу)"
+    },
+    {
+      "source": "<strong>Finish</strong> を押し、Gradleの同期が終わるまで待ちます。",
+      "translation": "<strong>Finish</strong>-ийг дараад Gradle-ийн синхрончлол дуустал хүлээнэ үү."
+    },
+    {
+      "source": "Android Studio上部で <strong>app</strong> と <strong>jec_26cm_android1_Pixel 9a</strong> を選び、<strong>Run ▶</strong> を押します。最初はひな形の <strong>Hello World!</strong> が出ます。",
+      "translation": "Android Studio-ийн дээд хэсэгт <strong>app</strong> ба <strong>jec_26cm_android1_Pixel 9a</strong>-г сонгоод <strong>Run ▶</strong>-ийг дарна уу. Эхлээд загварын <strong>Hello World!</strong> бичвэр гарна."
+    },
+    {
+      "source": "左のファイル一覧を <strong>Project</strong> 表示にします。以下のファイルはすべて <code>app/src/main</code> の中にあります。",
+      "translation": "Зүүн талын файлын жагсаалтыг <strong>Project</strong> харагдацад шилжүүлнэ үү. Доорх бүх файл <code>app/src/main</code> дотор бий."
+    },
+    {
+      "source": "端末が見つからない場合は<a1>共通資料のエミュレータの準備</a1>を参照してください。",
+      "translation": "Төхөөрөмж олдохгүй бол <a1>нийтлэг зааврын эмулятор бэлтгэх хэсгийг</a1> үзнэ үү."
+    },
+    {
+      "source": "指定の端末で、自分のプロジェクトを起動できた。",
+      "translation": "Заасан төхөөрөмж дээр өөрийн төслийг эхлүүлж чадсан."
+    },
+    {
+      "source": "次へ：日本語の挨拶に名前を付ける →",
+      "translation": "Дараах: Япон мэндчилгээнд нэр өгөх →"
+    },
+    {
+      "source": "STEP 02 · 目安 10分",
+      "translation": "STEP 02 · ойролцоогоор 10 минут"
+    },
+    {
+      "source": "日本語の挨拶に名前を付ける",
+      "translation": "Япон мэндчилгээнд нэр өгөх"
+    },
+    {
+      "source": "画面で使う文言には、Javaの変数と同じように名前を付けられます。ここでは挨拶を <code>hello_android</code> と名付けます。",
+      "translation": "Дэлгэцэд ашиглах бичвэрт Java-ийн хувьсагчийн адил нэр өгч болно. Энд мэндчилгээг <code>hello_android</code> гэж нэрлэнэ."
+    },
+    {
+      "source": "Projectの <code>app/src/main/res/values/strings.xml</code> を開きます。<code>values</code> は、言語の指定がないときにも使える<strong>既定の値</strong>の場所です。",
+      "translation": "Project харагдацад <code>app/src/main/res/values/strings.xml</code>-ийг нээнэ үү. Хэл заагаагүй үед ч ашиглаж болох <strong>өгөгдмөл утгуудыг</strong> <code>values</code> хавтсанд байрлуулдаг."
+    },
+    {
+      "source": "ファイル全体を次の内容にします。<code>&lt;resources&gt;</code> の内側に、アプリ名と挨拶を1件ずつ書きます。",
+      "translation": "Файлын бүх агуулгыг доорх байдлаар бичнэ үү. <code>&lt;resources&gt;</code> тагийн дотор аппын нэр, мэндчилгээг тус бүр нэг удаа бичнэ үү."
+    },
+    {
+      "source": "日本語・既定の <code>res/values/strings.xml</code>",
+      "translation": "Япон хэлний өгөгдмөл утга бүхий <code>res/values/strings.xml</code>"
+    },
+    {
+      "source": "Androidは端末の優先言語に合う訳を探します。使える訳が見つからないときも挨拶を表示できるように、<code>values</code> に既定の文言を用意します。",
+      "translation": "Android төхөөрөмжийн хэлний эрэмбийг харгалзан тохирох орчуулгыг хайдаг. Тохирох орчуулга олдоогүй ч мэндчилгээг харуулахын тулд <code>values</code> дотор өгөгдмөл бичвэрийг бэлтгэнэ үү."
+    },
+    {
+      "source": "<code>name=\"hello_android\"</code> が呼び出し用の名前、タグの間の<strong>こんにちは、Android</strong>が実際に表示される文字です。<code>tools:locale=\"ja\"</code> は既定の文言が日本語だと開発ツールに伝えます。この属性で端末の言語は変わりません。",
+      "translation": "<code>name=\"hello_android\"</code> нь дуудахад ашиглах нэр, харин тагуудын хоорондох <strong>こんにちは、Android</strong> (こんにちは гэдэг нь «Сайн уу» гэсэн үг) нь дэлгэцэд гарах бичвэр юм. <code>tools:locale=\"ja\"</code> нь өгөгдмөл бичвэр япон хэлээр байгааг хөгжүүлэлтийн хэрэгслүүдэд мэдэгдэнэ. Энэ атрибут төхөөрөмжийн хэлийг өөрчлөхгүй."
+    },
+    {
+      "source": "<code>app_name</code> はホーム画面に出るアプリ名です。今回は日英で同じ名前を使うので <code>translatable=\"false\"</code> を付けます。",
+      "translation": "<code>app_name</code> нь нүүр дэлгэцэд харагдах аппын нэр. Энэ удаа япон, англи хоёр хэлэнд ижил нэр ашиглах тул <code>translatable=\"false\"</code> атрибутыг нэмнэ үү."
+    },
+    {
+      "source": "既定のstrings.xmlに、hello_androidの日本語を入力できた。",
+      "translation": "Өгөгдмөл strings.xml-д hello_android-ийн япон бичвэрийг оруулж чадсан."
+    },
+    {
+      "source": "次へ：英語の訳を用意する →",
+      "translation": "Дараах: Англи орчуулгыг бэлтгэх →"
+    },
+    {
+      "source": "STEP 03 · 目安 10分",
+      "translation": "STEP 03 · Ойролцоогоор 10 минут"
+    },
+    {
+      "source": "英語の訳を用意する",
+      "translation": "Англи орчуулгыг бэлтгэх"
+    },
+    {
+      "source": "英語の文は <code>res/values-en/strings.xml</code> に書きます。フォルダ名の <code>-en</code> が、英語用の値という目印です。",
+      "translation": "Англи бичвэрийг <code>res/values-en/strings.xml</code>-д бичнэ үү. Хавтасны нэр дэх <code>-en</code> нь англи хэлний утгууд гэдгийг заана."
+    },
+    {
+      "source": "Finderで <kbd>⌘</kbd> + <kbd>Shift</kbd> + <kbd>G</kbd> を押し、<code>~/Documents/Android1/A13LocalizationSample/app/src/main/res</code> と入力してReturnを押します。別の場所に作った場合は、自分のプロジェクトの <code>app/src/main/res</code> を開きます。",
+      "translation": "Finder дээр <kbd>⌘</kbd> + <kbd>Shift</kbd> + <kbd>G</kbd> товчлуурыг дараад <code>~/Documents/Android1/A13LocalizationSample/app/src/main/res</code> гэж оруулж Return дарна уу. Төслөө өөр газар үүсгэсэн бол өөрийн төслийн <code>app/src/main/res</code> хавтсыг нээнэ үү."
+    },
+    {
+      "source": "<kbd>⌘</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd> でフォルダを作り、名前を半角の <code>values-en</code> にします。<code>values</code> と横に並ぶ位置です。",
+      "translation": "<kbd>⌘</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd> дарж хавтас үүсгээд хагас өргөнтэй тэмдэгтээр <code>values-en</code> гэж нэрлэнэ үү. Энэ нь <code>values</code> хавтастай нэг түвшинд байна."
+    },
+    {
+      "source": "<code>values</code> の中の <code>strings.xml</code> を選び、<kbd>⌘ C</kbd>。今作った <code>values-en</code> を開いて <kbd>⌘ V</kbd> で複製します。",
+      "translation": "<code>values</code> доторх <code>strings.xml</code>-ийг сонгоод <kbd>⌘ C</kbd> дарна уу. Дөнгөж үүсгэсэн <code>values-en</code> хавтсыг нээгээд <kbd>⌘ V</kbd> дарж хуулбарыг нь оруулна уу."
+    },
+    {
+      "source": "Android Studioに戻ります。Project表示で <strong>values-en</strong> 内の <code>strings.xml</code> を開き、<strong>このファイルだけ</strong>を次の内容にします。",
+      "translation": "Android Studio руу буцна уу. Project харагдацад <strong>values-en</strong> доторх <code>strings.xml</code>-ийг нээж, <strong>зөвхөн энэ файлын</strong> агуулгыг доорх байдлаар өөрчилнө үү."
+    },
+    {
+      "source": "英語の <code>res/values-en/strings.xml</code>",
+      "translation": "Англи хэлний <code>res/values-en/strings.xml</code>"
+    },
+    {
+      "source": "フォルダ",
+      "translation": "Хавтас"
+    },
+    {
+      "source": "同じ名前",
+      "translation": "Ижил нэр"
+    },
+    {
+      "source": "表示する文言",
+      "translation": "Харуулах бичвэр"
+    },
+    {
+      "source": "こんにちは、Android",
+      "translation": "こんにちは、Android (こんにちは гэдэг нь «Сайн уу» гэсэн үг)"
+    },
+    {
+      "source": "英語ファイルには翻訳する挨拶だけを書きます。2つの名前がぴったり一致するので、画面のコードには名前を1つ書くだけで済みます。",
+      "translation": "Англи хэлний файлд зөвхөн орчуулах мэндчилгээг бичнэ. Хоёр файл дахь нэр яг ижил тул дэлгэцийн кодод ганцхан нэр заахад хангалттай."
+    },
+    {
+      "source": "valuesとvalues-enに、同じ名前で別の文言を定義できた。",
+      "translation": "values ба values-en хавтаст ижил нэртэй, өөр өөр бичвэр тодорхойлж чадсан."
+    },
+    {
+      "source": "次へ：XMLから挨拶を表示する →",
+      "translation": "Дараах: Мэндчилгээг XML-ээс харуулах →"
+    },
+    {
+      "source": "STEP 04 · 目安 10分",
+      "translation": "STEP 04 · Ойролцоогоор 10 минут"
+    },
+    {
+      "source": "XMLから挨拶を表示する",
+      "translation": "Мэндчилгээг XML-ээс харуулах"
+    },
+    {
+      "source": "画面いっぱいに1つのTextViewを置き、挨拶をその中央に表示します。",
+      "translation": "Дэлгэцийг бүхэлд нь дүүргэх ганц TextView байрлуулаад голд нь мэндчилгээг харуулна."
+    },
+    {
+      "source": "<code>app/src/main/res/layout/activity_main.xml</code> を開き、エディタ右上の <strong>Code</strong> を選びます。",
+      "translation": "<code>app/src/main/res/layout/activity_main.xml</code>-ийг нээж, засварлагчийн баруун дээд булангаас <strong>Code</strong>-ийг сонгоно уу."
+    },
+    {
+      "source": "もとのレイアウトをファイルの先頭から最後まで次のXMLに置き換えます。いちばん外側のタグが <code>TextView</code> になります。",
+      "translation": "Файлын эхнээс төгсгөл хүртэлх хуучин байрлалыг дараах XML-ээр солино уу. Хамгийн гаднах таг нь <code>TextView</code> болно."
+    },
+    {
+      "source": "エディタ右上のCode表示を選ぶアイコン",
+      "translation": "Засварлагчийн баруун дээд талд Code харагдацыг сонгох дүрс"
+    },
+    {
+      "source": "Code表示でXMLを入力します。 <a1>拡大して見る</a1>",
+      "translation": "XML-ийг Code харагдацад оруулна уу. <a1>Зургийг томоор нээх</a1>"
+    },
+    {
+      "source": "<code>res/layout/activity_main.xml</code> 全体",
+      "translation": "<code>res/layout/activity_main.xml</code> файл бүтнээрээ"
+    },
+    {
+      "source": "<code>@string/hello_android</code> は、STEP 02・03の挨拶を名前から参照します。",
+      "translation": "<code>@string/hello_android</code> нь STEP 02, 03-т бэлтгэсэн мэндчилгээг нэрээр нь заана."
+    },
+    {
+      "source": "<code>gravity=\"center\"</code> はTextViewの内側で文字を中央にそろえます。",
+      "translation": "<code>gravity=\"center\"</code> нь TextView доторх бичвэрийг голлуулна."
+    },
+    {
+      "source": "<code>@+id/main</code> はひな形のJavaが画面の端の余白を調整する際に使うIDです。TextViewを画面全体にしたので、このTextViewに同じIDを付けます。",
+      "translation": "<code>@+id/main</code> нь загварын Java код дэлгэцийн захын зайг тохируулахдаа ашигладаг ID юм. TextView дэлгэцийг бүхэлд нь дүүргэж байгаа тул мөн энэ ID-г уг TextView-д өгнө үү."
+    },
+    {
+      "source": "<strong>Run ▶</strong> を押します。端末言語が日本語なら <strong>こんにちは、Android</strong>、英語なら <strong>Hello, Android</strong> が中央に出ます。別の言語が設定されている場合は、次のSTEPで日本語を選んで確かめます。",
+      "translation": "<strong>Run ▶</strong>-ийг дарна уу. Төхөөрөмжийн хэл япон бол голд нь <strong>こんにちは、Android</strong> (こんにちは гэдэг нь «Сайн уу» гэсэн үг), англи бол <strong>Hello, Android</strong> гарна. Өөр хэл тохируулсан бол дараагийн STEP-д япон хэлийг сонгож шалгана уу."
+    },
+    {
+      "source": "TextViewを1つ置き、XMLから挨拶を表示できた。",
+      "translation": "Нэг TextView байрлуулж, XML-ээс мэндчилгээг харуулж чадсан."
+    },
+    {
+      "source": "次へ：端末言語を切り替える →",
+      "translation": "Дараах: Төхөөрөмжийн хэлийг солих →"
+    },
+    {
+      "source": "STEP 05 · 目安 15分",
+      "translation": "STEP 05 · ойролцоогоор 15 минут"
+    },
+    {
+      "source": "端末言語を切り替える",
+      "translation": "Төхөөрөмжийн хэлийг солих"
+    },
+    {
+      "source": "エミュレータの<strong>端末全体の言語</strong>を変えます。設定を変える前に、優先言語を上から順に控えておきましょう。最後にこの順序に戻します。",
+      "translation": "Эмулятор дахь <strong>төхөөрөмжийн системийн хэлийг</strong> өөрчилнө. Тохиргоог өөрчлөхөөс өмнө давуу эрхтэй хэлнүүдийг дээрээс нь эхлэн дарааллаар нь тэмдэглэж авна уу. Төгсгөлд энэ дарааллыг сэргээнэ."
+    },
+    {
+      "source": "① 言語の一覧を開く",
+      "translation": "① Хэлний жагсаалтыг нээх"
+    },
+    {
+      "source": "エミュレータの画面上端から下へ2回スワイプし、歯車をタップして<strong>設定</strong>を開きます。ホームのアプリ一覧から歯車の「設定」を開いても構いません。",
+      "translation": "Эмуляторын дэлгэцийн дээд ирмэгээс доош хоёр удаа шудраад арааны дүрсийг товшиж <strong>設定</strong> (тохиргоо)-г нээнэ үү. Мөн нүүр дэлгэцийн аппуудын жагсаалтаас арааны дүрстэй 「設定」 (тохиргоо)-г нээж болно."
+    },
+    {
+      "source": "下へスクロールし、<strong>システム → 言語と地域</strong>を開きます。英語表示のときは <strong>Settings → System → Language &amp; region</strong> です。",
+      "translation": "Доош гүйлгээд <strong>システム → 言語と地域</strong> (Систем → Хэл ба бүс нутаг)-ийг нээнэ үү. Англи харагдацад энэ нь <strong>Settings → System → Language &amp; region</strong> гэж харагдана."
+    },
+    {
+      "source": "設定の一覧に「システム」が見えている",
+      "translation": "Тохиргооны жагсаалтад 「システム」 (Систем) харагдана"
+    },
+    {
+      "source": "設定の「システム」をタップ。 <a1>拡大して見る</a1>",
+      "translation": "Тохиргоон дахь 「システム」 (Систем)-ийг товшино уу. <a1>Зургийг томоор нээх</a1>"
+    },
+    {
+      "source": "システム画面の「言語と入力」に「言語と地域」がある",
+      "translation": "Системийн дэлгэц дэх 「言語と入力」 (Хэл ба оролт) хэсэгт 「言語と地域」 (Хэл ба бүс нутаг) байна"
+    },
+    {
+      "source": "次に「言語と地域」をタップ。 <a1>拡大して見る</a1>",
+      "translation": "Дараа нь 「言語と地域」 (Хэл ба бүс нутаг)-ийг товшино уу. <a1>Зургийг томоор нээх</a1>"
+    },
+    {
+      "source": "② 英語を1番にする",
+      "translation": "② Англи хэлийг эхэнд тавих"
+    },
+    {
+      "source": "上部の<strong>優先言語</strong>を使います。一覧の1番が現在のシステム言語です。まず日本語を1番にしてアプリの日本語表示を見てから、次の操作で英語にします。英語から始める場合の操作は下の④を見てください。",
+      "translation": "Дээд хэсгийн <strong>優先言語</strong> (давуу эрхтэй хэлнүүд) жагсаалтыг ашиглана. Жагсаалтын эхний хэл нь одоогийн системийн хэл юм. Эхлээд япон хэлийг эхний байранд тавьж, аппын япон бичвэрийг хараад дараах үйлдлээр англи хэл рүү шилжүүлнэ үү. Хэрэв анх англи хэлээр байгаа бол доорх ④-ийг үзнэ үү."
+    },
+    {
+      "source": "優先言語の中に <strong>English (United States)</strong> を探します。英語がまだなければ、<strong>言語を追加</strong>をタップし、候補の <strong>English (United States)</strong> を選びます。候補にない場合は言語一覧で <strong>English</strong> を選び、地域の選択で <strong>United States</strong> を指定します。英語が2番に加わった段階では、表示はまだ日本語です。",
+      "translation": "Давуу эрхтэй хэлнүүдийн жагсаалтаас <strong>English (United States)</strong>-ийг хайна уу. Англи хэл хараахан байхгүй бол <strong>言語を追加</strong> (хэл нэмэх)-г товшоод санал болгосон <strong>English (United States)</strong>-ийг сонгоно уу. Саналд байхгүй бол хэлний жагсаалтаас <strong>English</strong>-ийг, дараа нь бүс нутгийн сонголтоос <strong>United States</strong>-ийг сонгоно уу. Англи хэл хоёрдугаар байранд нэмэгдсэн үед дэлгэц япон хэлээрээ хэвээр байна."
+    },
+    {
+      "source": "英語が2番以降なら、その行の<strong>右端の︙</strong>をタップして<strong>上に移動</strong>を選びます。3番以降から移動する場合は、1番になるまでこの操作を繰り返します。先頭になったときに表示される確認で<strong>変更</strong>をタップします。",
+      "translation": "Англи хэл хоёрдугаар байранд эсвэл түүнээс доор байвал тухайн мөрийн <strong>баруун захын ︙</strong> дүрсийг товшоод <strong>上に移動</strong> (дээш зөөх)-г сонгоно уу. Гурав буюу түүнээс доод байрнаас зөөж байгаа бол эхний байранд ортол үйлдлийг давтана уу. Эхний байранд оруулахад гарч ирэх баталгаажуулалтаас <strong>変更</strong> (өөрчлөх)-г товшино уу."
+    },
+    {
+      "source": "言語と地域の一覧には日本語だけがあり、その下に「言語を追加」ボタンがある",
+      "translation": "Хэл ба бүс нутгийн жагсаалтад зөвхөн япон хэл байгаа бөгөөд доор нь 「言語を追加」 (хэл нэмэх) товч байна"
+    },
+    {
+      "source": "英語がまだ一覧にない場合は「言語を追加」。 <a1>拡大して見る</a1>",
+      "translation": "Жагсаалтад англи хэл хараахан байхгүй бол 「言語を追加」 (хэл нэмэх)-г сонгоно уу. <a1>Зургийг томоор нээх</a1>"
+    },
+    {
+      "source": "言語を追加する画面の候補にEnglish (United States)が表示されている",
+      "translation": "Хэл нэмэх дэлгэцэд санал болгосон сонголтоор English (United States) гарч байна"
+    },
+    {
+      "source": "候補にある English (United States) を選べます。 <a1>拡大して見る</a1>",
+      "translation": "Санал болгосон English (United States)-ийг сонгож болно. <a1>Зургийг томоор нээх</a1>"
+    },
+    {
+      "source": "英語が候補にない場合の画面を見る",
+      "translation": "Санал болгосон хэлнүүдэд англи хэл байхгүй үеийн дэлгэцийг үзэх"
+    },
+    {
+      "source": "すべての言語の一覧にEnglishがある",
+      "translation": "Бүх хэлний жагсаалтад English байна"
+    },
+    {
+      "source": "「すべての言語」をスクロールし、Englishを選びます。 <a1>拡大して見る</a1>",
+      "translation": "「すべての言語」 (бүх хэл) жагсаалтыг гүйлгээд English-ийг сонгоно уу. <a1>Зургийг томоор нээх</a1>"
+    },
+    {
+      "source": "地域の選択でUnited Statesが表示されている",
+      "translation": "Бүс нутгийн сонголтод United States харагдана"
+    },
+    {
+      "source": "地域は United States。優先言語の一覧に戻り、英語が加わります。 <a1>拡大して見る</a1>",
+      "translation": "Бүс нутагт United States-ийг сонгоно уу. Давуу эрхтэй хэлнүүдийн жагсаалт руу буцахад англи хэл нэмэгдсэн байна. <a1>Зургийг томоор нээх</a1>"
+    },
+    {
+      "source": "優先言語の1番が日本語、2番がEnglish。各言語の行の右端に編集メニューがある",
+      "translation": "Давуу эрхтэй хэлнүүдийн эхэнд 「日本語」 (япон хэл), хоёрдугаарт English байна. Хэл бүрийн мөрийн баруун захад засах цэс бий"
+    },
+    {
+      "source": "2番のEnglishの右端にあるメニューを開きます。 <a1>拡大して見る</a1>",
+      "translation": "Хоёрдугаар байранд буй English мөрийн баруун захын цэсийг нээнэ үү. <a1>Зургийг томоор нээх</a1>"
+    },
+    {
+      "source": "英語の行のメニューが開き、「上に移動」「削除」の選択肢が表示された",
+      "translation": "Англи хэлний мөрийн цэс нээгдэж, 「上に移動」 (дээш зөөх), 「削除」 (устгах) сонголтууд гарсан байна"
+    },
+    {
+      "source": "「上に移動」を選びます。 <a1>拡大して見る</a1>",
+      "translation": "「上に移動」 (дээш зөөх)-г сонгоно уу. <a1>Зургийг томоор нээх</a1>"
+    },
+    {
+      "source": "システムの言語をEnglishに変更するか確認するダイアログ",
+      "translation": "Системийн хэлийг English болгох эсэхийг баталгаажуулах харилцах цонх"
+    },
+    {
+      "source": "言語名を確認して「変更」。 <a1>拡大して見る</a1>",
+      "translation": "Хэлний нэрийг шалгаад 「変更」 (өөрчлөх)-г сонгоно уу. <a1>Зургийг томоор нээх</a1>"
+    },
+    {
+      "source": "英語になった設定でEnglishが1番、日本語が2番の言語一覧",
+      "translation": "Англи хэл рүү шилжсэн тохиргооны хэлний жагсаалтад English нэгдүгээрт, 「日本語」 (япон хэл) хоёрдугаарт байна"
+    },
+    {
+      "source": "Englishに「System language」が付きました。 <a1>拡大して見る</a1>",
+      "translation": "English мөрөнд «System language» гэсэн тэмдэглэгээ гарч ирлээ. <a1>Зургийг томоор нээх</a1>"
+    },
+    {
+      "source": "③ アプリに戻って英語を見る",
+      "translation": "③ Апп руу буцаж англи бичвэрийг харах"
+    },
+    {
+      "source": "Android Studioの <strong>Run ▶</strong> を押して自分のアプリを開き直します。XMLやJavaを変えていないのに、中央の挨拶が <strong>Hello, Android</strong> になったことを確かめましょう。",
+      "translation": "Android Studio-ийн <strong>Run ▶</strong>-ийг дарж өөрийн аппыг дахин нээнэ үү. XML ба Java-г өөрчлөөгүй байхад голын мэндчилгээ <strong>Hello, Android</strong> болсон эсэхийг шалгана уу."
+    },
+    {
+      "source": "④ 日本語に戻す",
+      "translation": "④ Япон хэл рүү буцаах"
+    },
+    {
+      "source": "<strong>Settings → System → Language &amp; region</strong> を開きます。<strong>Preferred Languages</strong> で <strong>日本語 (日本)</strong> の行の右端の <strong>︙</strong> を開き、<strong>Move up</strong> をタップします。3番以降から戻す場合は、日本語が1番になるまで繰り返します。日本語が1番になるときの確認で <strong>Change</strong> を選びます。日本語が一覧にないときは <strong>Add a language</strong> から日本語を追加してください。日本語に戻ったら、アプリを開き直して中央の<strong>こんにちは、Android</strong>を確認します。",
+      "translation": "<strong>Settings → System → Language &amp; region</strong>-ийг нээнэ үү. <strong>Preferred Languages</strong> жагсаалтаас <strong>日本語 (日本)</strong> (япон хэл, Япон) мөрийн баруун захын <strong>︙</strong> цэсийг нээгээд <strong>Move up</strong>-ийг товшино уу. Гурав буюу түүнээс доод байрнаас буцаах бол япон хэл эхний байранд ортол давтана уу. Эхний байранд оруулахад гарч ирэх баталгаажуулалтаас <strong>Change</strong>-ийг сонгоно уу. Япон хэл жагсаалтад байхгүй бол <strong>Add a language</strong>-аас нэмнэ үү. Япон хэл рүү буцсаны дараа аппыг дахин нээж, голд нь <strong>こんにちは、Android</strong> (こんにちは гэдэг нь «Сайн уу» гэсэн үг) байгааг шалгана уу."
+    },
+    {
+      "source": "日本語の行のメニューに英語でMove upとRemoveが表示されている",
+      "translation": "Япон хэлний мөрийн цэсэнд Move up, Remove гэсэн англи сонголтууд харагдана"
+    },
+    {
+      "source": "日本語の行の右端を開き、Move up。 <a1>拡大して見る</a1>",
+      "translation": "Япон хэлний мөрийн баруун захын цэсийг нээгээд Move up-ийг сонгоно уу. <a1>Зургийг томоор нээх</a1>"
+    },
+    {
+      "source": "日本語に戻すかの英語のダイアログ。CancelとChangeがある",
+      "translation": "Япон хэл рүү буцаах эсэхийг асуусан англи харилцах цонх. Cancel ба Change гэсэн товчтой"
+    },
+    {
+      "source": "日本語に切り替える確認で Change。 <a1>拡大して見る</a1>",
+      "translation": "Япон хэл рүү шилжүүлэхийг баталгаажуулахдаа Change-ийг сонгоно уу. <a1>Зургийг томоор нээх</a1>"
+    },
+    {
+      "source": "端末言語を変えると同じ位置の挨拶が切り替わった。",
+      "translation": "Төхөөрөмжийн хэлийг солиход ижил байрлал дахь мэндчилгээ солигдсон."
+    },
+    {
+      "source": "次へ：同じTextViewをJavaから設定する →",
+      "translation": "Дараах: Мөнөөх TextView-г Java-аас тохируулах →"
+    },
+    {
+      "source": "STEP 06 · 目安 20分",
+      "translation": "STEP 06 · ойролцоогоор 20 минут"
+    },
+    {
+      "source": "同じTextViewをJavaから設定する",
+      "translation": "Мөнөөх TextView-г Java-аас тохируулах"
+    },
+    {
+      "source": "STEP 04ではXMLを読んだ時点で挨拶が入りました。今度はJavaで文字列を受け取り、<strong>同じTextView</strong>へ渡してみましょう。日英の2つの <code>strings.xml</code> はそのまま使います。",
+      "translation": "STEP 04-т XML-ийг уншихад мэндчилгээ тохируулагдсан. Одоо Java дээр тэмдэгт мөрийг аваад <strong>мөнөөх TextView-д</strong> дамжуулъя. Япон, англи хэлний хоёр <code>strings.xml</code> файлыг хэвээр нь ашиглана."
+    },
+    {
+      "source": "① XMLの参照を1行外す",
+      "translation": "① XML дэх тэмдэгт мөрийн нөөцийг заасан нэг мөрийг хасах"
+    },
+    {
+      "source": "<code>activity_main.xml</code> から <code>android:text=\"@string/hello_android\"</code> の1行を削除します。<code>android:id=\"@+id/main\"</code> と文字の位置・大きさの指定は残します。この段階でRunすると、挨拶を渡す箇所がまだないため文字は空です。",
+      "translation": "<code>activity_main.xml</code> файлаас <code>android:text=\"@string/hello_android\"</code> гэсэн нэг мөрийг устгана уу. <code>android:id=\"@+id/main\"</code> болон бичвэрийн байрлал, хэмжээний тохиргоог хэвээр үлдээнэ үү. Энэ үед Run хийвэл мэндчилгээг дамжуулах хэсгийг хараахан нэмээгүй тул бичвэр хоосон байна."
+    },
+    {
+      "source": "変更後の <code>activity_main.xml</code> を確認する",
+      "translation": "Өөрчилсний дараах <code>activity_main.xml</code>-ийг шалгах"
+    },
+    {
+      "source": "② Javaから同じ名前を参照する",
+      "translation": "② Java-аас ижил нэрээр хандах"
+    },
+    {
+      "source": "<code>app/src/main/java/jp/ac/jec/a13localizationsample/MainActivity.java</code> を開きます。<code>import android.os.Bundle;</code> の次に <code>import android.widget.TextView;</code> を加えます。",
+      "translation": "<code>app/src/main/java/jp/ac/jec/a13localizationsample/MainActivity.java</code>-г нээнэ үү. <code>import android.os.Bundle;</code>-ийн дараа <code>import android.widget.TextView;</code> мөрийг нэмнэ үү."
+    },
+    {
+      "source": "<code>setContentView(R.layout.activity_main);</code> のすぐ後に、下のコードの <code>var txtHello</code> と <code>txtHello.setText</code> の2行を加えます。レイアウトを読み込んだ後なら <code>R.id.main</code> でそのTextViewを取り出せます。",
+      "translation": "<code>setContentView(R.layout.activity_main);</code>-ийн яг дараа доорх кодын <code>var txtHello</code> ба <code>txtHello.setText</code> гэсэн хоёр мөрийг нэмнэ үү. Байрлалыг уншсаны дараа тус TextView-г <code>R.id.main</code> ашиглан авч болно."
+    },
+    {
+      "source": "その次の <code>ViewCompat.setOnApplyWindowInsetsListener</code> の最初の引数を <code>findViewById(R.id.main)</code> から <code>txtHello</code> に書き換えます。画面端の余白の設定にも、今取り出した同じ部品を使います。",
+      "translation": "Дараагийн <code>ViewCompat.setOnApplyWindowInsetsListener</code>-ийн эхний аргумент болох <code>findViewById(R.id.main)</code>-ийг <code>txtHello</code> болгон өөрчилнө үү. Дэлгэцийн захын зайг тохируулахад ч сая авсан мөнөөх бүрэлдэхүүнийг ашиглана."
+    },
+    {
+      "source": "書き換え後の <code>MainActivity.java</code> 全体",
+      "translation": "Өөрчилсний дараах <code>MainActivity.java</code> бүтнээрээ"
+    },
+    {
+      "source": "<code>R.string.hello_android</code> は挨拶のIDです。<code>getString(...)</code> が端末言語に合う文言を取り出し、<code>setText(...)</code> がその文字を <code>txtHello</code> に表示します。言語を調べる <code>if</code> を自分で書く必要はありません。",
+      "translation": "<code>R.string.hello_android</code> нь мэндчилгээний ID. <code>getString(...)</code> төхөөрөмжийн хэлэнд тохирох бичвэрийг авч, <code>setText(...)</code> уг бичвэрийг <code>txtHello</code> дээр харуулна. Хэлийг шалгах <code>if</code> нөхцөлийг өөрөө бичих шаардлагагүй."
+    },
+    {
+      "source": "③ 表示を確かめる",
+      "translation": "③ Дэлгэцийн бичвэрийг шалгах"
+    },
+    {
+      "source": "<strong>Run ▶</strong> を押し、STEP 05の操作で日本語・英語を切り替えます。どちらでもSTEP 00の写真と同じ位置・同じ文字になれば成功です。",
+      "translation": "<strong>Run ▶</strong>-ийг дарж, STEP 05-ын дагуу япон, англи хэлний хооронд шилжинэ үү. Аль алинд нь STEP 00-ийн зурган дээрхтэй ижил байрлалд ижил бичвэр харагдвал амжилттай."
+    },
+    {
+      "source": "Javaから文字列を設定した日本語画面。中央にこんにちは、Android",
+      "translation": "Тэмдэгт мөрийг Java-аас тохируулсан япон дэлгэц. Голд нь こんにちは、Android (こんにちは гэдэг нь «Сайн уу» гэсэн үг) байна"
+    },
+    {
+      "source": "Javaで設定し、日本語で実行した結果。 <a1>拡大して見る</a1>",
+      "translation": "Java-аас тохируулж, япон хэлээр ажиллуулсан үр дүн. <a1>Зургийг томоор нээх</a1>"
+    },
+    {
+      "source": "同じJavaのコードで英語表示に切り替えた画面。中央にHello, Android",
+      "translation": "Ижил Java кодтой аппыг англи хэл рүү шилжүүлсэн дэлгэц. Голд нь Hello, Android байна"
+    },
+    {
+      "source": "同じJavaのコードを英語で実行した結果。 <a1>拡大して見る</a1>",
+      "translation": "Ижил Java кодыг англи хэлээр ажиллуулсан үр дүн. <a1>Зургийг томоор нээх</a1>"
+    },
+    {
+      "source": "XMLで表示する形に戻すとき",
+      "translation": "XML-ээс харуулах хувилбар руу буцахад"
+    },
+    {
+      "source": "<code>activity_main.xml</code> はSTEP 04の内容に戻し、<code>android:text=\"@string/hello_android\"</code> を復元します。Javaは次のひな形の内容に戻します。もう一度Runし、端末言語の挨拶が出ることを確認します。",
+      "translation": "<code>activity_main.xml</code>-ийг STEP 04-т байсан байдалд оруулж, <code>android:text=\"@string/hello_android\"</code>-ийг сэргээнэ үү. Java кодыг доорх загварын агуулгад буцаана уу. Дахин Run хийж төхөөрөмжийн хэлэнд тохирсон мэндчилгээ гарч буйг шалгана уу."
+    },
+    {
+      "source": "XMLで表示するときの <code>MainActivity.java</code>",
+      "translation": "XML-ээс харуулах үед ашиглах <code>MainActivity.java</code>"
+    },
+    {
+      "source": "同じTextViewとリソースを使い、Javaからも日英の挨拶を表示できた。",
+      "translation": "Ижил TextView болон нөөцүүдийг ашиглан Java-аас ч япон, англи мэндчилгээг харуулж чадсан."
+    },
+    {
+      "source": "次へ：文言を変えて確かめる →",
+      "translation": "Дараах: Бичвэрийг өөрчилж шалгах →"
+    },
+    {
+      "source": "STEP 07 · 目安 10分",
+      "translation": "STEP 07 · ойролцоогоор 10 минут"
+    },
+    {
+      "source": "文言を変えて確かめる",
+      "translation": "Бичвэрийг өөрчилж шалгах"
+    },
+    {
+      "source": "英語の訳を1件だけ変えます。最初に、日本語の画面も変わるか予想してください。",
+      "translation": "Англи орчуулгын ганц бичвэрийг өөрчилье. Эхлээд япон дэлгэц бас өөрчлөгдөх эсэхийг таамаглана уу."
+    },
+    {
+      "source": "<code>res/values-en/strings.xml</code> を開き、<code>hello_android</code> の値を <code>Good morning, Android</code> に変えます。<code>name</code> はそのままにします。",
+      "translation": "<code>res/values-en/strings.xml</code>-ийг нээж, <code>hello_android</code>-ийн утгыг <code>Good morning, Android</code> болгон өөрчилнө үү. <code>name</code>-ийг хэвээр үлдээнэ үү."
+    },
+    {
+      "source": "端末言語を英語にして <strong>Run ▶</strong>。中央に <strong>Good morning, Android</strong> と表示されます。",
+      "translation": "Төхөөрөмжийн хэлийг англи болгоод <strong>Run ▶</strong>-ийг дарна уу. Голд нь <strong>Good morning, Android</strong> гарна."
+    },
+    {
+      "source": "STEP 05の手順で日本語を最優先にし、アプリに戻ります。<strong>こんにちは、Android</strong> のままなら、Androidが言語に応じて別々のファイルを選んだことを確認できました。",
+      "translation": "STEP 05-ын дагуу япон хэлийг нэгдүгээр байранд тавиад апп руу буцна уу. <strong>こんにちは、Android</strong> (こんにちは гэдэг нь «Сайн уу» гэсэн үг) хэвээр байвал Android хэлнээс шалтгаалан өөр өөр файл сонгосныг шалгаж чадлаа."
+    },
+    {
+      "source": "英語の値を <code>Hello, Android</code> に戻し、端末の言語も授業開始時に控えた順序に戻します。<strong>Run ▶</strong> で修正を反映します。",
+      "translation": "Англи утгыг <code>Hello, Android</code> болгож буцаагаад төхөөрөмжийн хэлнүүдийг ч хичээлийн эхэнд тэмдэглэсэн дараалалд нь оруулна уу. Өөрчлөлтийг тусгахын тулд <strong>Run ▶</strong>-ийг дарна уу."
+    },
+    {
+      "source": "完成チェック",
+      "translation": "Эцсийн шалгалт"
+    },
+    {
+      "source": "画面にはTextViewが1つあり、中央に挨拶が出る。",
+      "translation": "Дэлгэцэд нэг TextView байгаа бөгөөд голд нь мэндчилгээ гарна."
+    },
+    {
+      "source": "XMLでもJavaでも参照する名前は <code>hello_android</code> である。",
+      "translation": "XML болон Java хоёул <code>hello_android</code> гэсэн нэрээр хандана."
+    },
+    {
+      "source": "日本語の値は <code>values</code>、英語の値は <code>values-en</code> で見つけられる。",
+      "translation": "Япон утгыг <code>values</code>, англи утгыг <code>values-en</code> хавтсаас олж болно."
+    },
+    {
+      "source": "一方の訳だけを書き換え、表示の違いを確かめて元に戻せた。",
+      "translation": "Зөвхөн нэг хэлний орчуулгыг өөрчилж, дэлгэц дэх ялгааг шалгаад хуучин утгыг нь сэргээж чадсан."
+    },
+    {
+      "source": "見えていること",
+      "translation": "Ажиглагдсан зүйл"
+    },
+    {
+      "source": "確認する場所",
+      "translation": "Шалгах газар"
+    },
+    {
+      "source": "英語にしても日本語が出る",
+      "translation": "Англи хэлээр тохируулсан ч япон бичвэр гарч байна"
+    },
+    {
+      "source": "最優先の端末言語が英語か確認します。Project表示で <code>app/src/main/res/values-en/strings.xml</code> を開き、ハイフンと <code>hello_android</code> の綴りを確かめ、Runします。",
+      "translation": "Төхөөрөмжийн хэлний жагсаалтад англи хэл эхэнд байгаа эсэхийг шалгана уу. Project харагдацад <code>app/src/main/res/values-en/strings.xml</code>-ийг нээж, хавтасны нэр дэх богино зураас (-) болон <code>hello_android</code> нэрийн бичлэгийг шалгаад Run хийнэ үү."
+    },
+    {
+      "source": "英語のファイルを作ったら、日本語まで変わった",
+      "translation": "Англи хэлний файл үүсгэхэд япон бичвэр хүртэл өөрчлөгдсөн"
+    },
+    {
+      "source": "<code>values</code> と <code>values-en</code> を1つずつ開き、STEP 02・03の表と照合します。フォルダ名が同じタブを2回見ていないか、ファイルのパスを確かめます。",
+      "translation": "<code>values</code> болон <code>values-en</code> хавтас тус бүрийг нээж, STEP 02, 03-ын хүснэгттэй тулгана уу. Файлын замыг шалгаж, ижил хавтасны нэртэй табыг хоёр удаа хараагүй гэдгээ нягтална уу."
+    },
+    {
+      "source": "<code>@string/hello_android</code> が赤い",
+      "translation": "<code>@string/hello_android</code> улаанаар харагдаж байна"
+    },
+    {
+      "source": "既定の <code>values/strings.xml</code> に同じ <code>name</code> があるか、<code>&lt;resources&gt;</code> の中に書いたかを確認します。",
+      "translation": "Өгөгдмөл <code>values/strings.xml</code> файлд ижил <code>name</code> байгаа эсэх, түүнийг <code>&lt;resources&gt;</code> тагийн дотор бичсэн эсэхээ шалгана уу."
+    },
+    {
+      "source": "Javaに書き換えたら <code>TextView</code> が赤い／画面が空になる",
+      "translation": "Java руу шилжүүлсний дараа <code>TextView</code> улаанаар харагдах эсвэл дэлгэц хоосон болох"
+    },
+    {
+      "source": "STEP 06のJavaの全体と比べ、<code>import android.widget.TextView;</code>、<code>setContentView</code> の後の <code>setText</code>、XMLの <code>id</code> を確認します。",
+      "translation": "STEP 06 дэх Java кодтой бүтнээр нь харьцуулж, <code>import android.widget.TextView;</code>, <code>setContentView</code>-ийн дараах <code>setText</code> болон XML дэх <code>id</code>-г шалгана уу."
+    },
+    {
+      "source": "英語の設定画面から戻れない",
+      "translation": "Англи хэлээр харагдаж буй тохиргооны дэлгэцээс япон хэл рүү буцаж чадахгүй байна"
+    },
+    {
+      "source": "STEP 05の「日本語に戻す」を開き、<strong>System</strong> から端末の言語一覧に戻ります。",
+      "translation": "STEP 05-ын «Япон хэл рүү буцаах» хэсгийг нээгээд <strong>System</strong>-ээс төхөөрөмжийн хэлний жагсаалт руу буцна уу."
+    },
+    {
+      "source": "解決できないときは、開いているファイル名・端末の画面・止まったSTEPを先生に見せてください。",
+      "translation": "Шийдэж чадахгүй бол нээлттэй файлын нэр, төхөөрөмжийн дэлгэц болон аль STEP дээр зогссоноо багшдаа үзүүлнэ үү."
+    },
+    {
+      "source": "公式資料",
+      "translation": "Албан ёсны баримт бичиг"
+    },
+    {
+      "source": "Android Developers：アプリをローカライズする",
+      "translation": "Android Developers: Аппыг нутагшуулах"
+    },
+    {
+      "source": "Android Developers：文字列リソース",
+      "translation": "Android Developers: Тэмдэгт мөрийн нөөц"
+    }
+  ]
+}

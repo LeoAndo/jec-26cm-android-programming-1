@@ -1,0 +1,662 @@
+{
+  "source": "docs/dialog-sample/index.html",
+  "language": "zh-Hans",
+  "entries": [
+    {
+      "source": "A12DialogSampleで保存の確認と色選びを作ります。JavaとXMLを入力し、ダイアログとSnackbarの動きを実際の画面で確かめる授業用教科書です。",
+      "translation": "在 A12DialogSample 中制作保存确认和颜色选择功能。本教材将带你输入 Java 和 XML，再在实际界面上检查对话框和 Snackbar 的行为。"
+    },
+    {
+      "source": "ダイアログで選んだ結果を表示しよう | Androidプログラミング1",
+      "translation": "显示在对话框中选择的结果 | Android 编程 1"
+    },
+    {
+      "source": "本文へ移動",
+      "translation": "跳转到正文"
+    },
+    {
+      "source": "JEC / Androidプログラミング1",
+      "translation": "JEC / Android编程1"
+    },
+    {
+      "source": "CONTENTS / 学習の順番",
+      "translation": "CONTENTS / 学习顺序"
+    },
+    {
+      "source": "学習ステップ",
+      "translation": "学习步骤"
+    },
+    {
+      "source": "00　今日のゴール",
+      "translation": "00　今天的目标"
+    },
+    {
+      "source": "01　プロジェクトを作って実行する",
+      "translation": "01　创建并运行项目"
+    },
+    {
+      "source": "02　メイン画面に2つのボタンを置く",
+      "translation": "02　在主界面上放置两个按钮"
+    },
+    {
+      "source": "03　保存を確認するダイアログを作る",
+      "translation": "03　制作确认保存的对话框"
+    },
+    {
+      "source": "04　ボトムシートの中身を作る",
+      "translation": "04　制作底部面板的内容"
+    },
+    {
+      "source": "05　色を選んで結果を表示する",
+      "translation": "05　选择颜色并显示结果"
+    },
+    {
+      "source": "06　選んだときと閉じたときを比べる",
+      "translation": "06　比较选中选项与直接关闭的结果"
+    },
+    {
+      "source": "0 / 7 ステップ確認済み",
+      "translation": "已确认 0 / 7 个步骤"
+    },
+    {
+      "source": "学習の進み具合",
+      "translation": "学习进度"
+    },
+    {
+      "source": "自分用のチェックです。",
+      "translation": "用于自己检查。"
+    },
+    {
+      "source": "困ったとき",
+      "translation": "遇到问题时"
+    },
+    {
+      "source": "共通：はじめの準備",
+      "translation": "通用：初始准备"
+    },
+    {
+      "source": "共通：エミュレータ",
+      "translation": "通用：模拟器"
+    },
+    {
+      "source": "共通：Auto Import",
+      "translation": "通用：Auto Import"
+    },
+    {
+      "source": "共通：Logcat",
+      "translation": "通用：Logcat"
+    },
+    {
+      "source": "共通：APKの提出",
+      "translation": "通用：提交APK"
+    },
+    {
+      "source": "共通：開発Tips",
+      "translation": "通用：开发技巧"
+    },
+    {
+      "source": "共通：Android Studioのバージョン",
+      "translation": "通用：Android Studio版本"
+    },
+    {
+      "source": "共通：困ったとき",
+      "translation": "通用：遇到问题时"
+    },
+    {
+      "source": "ダイアログで<br>選んだ結果を表示しよう",
+      "translation": "显示在对话框中<br>选择的结果"
+    },
+    {
+      "source": "メモの保存を確認するときは、中央に質問を。色を選ぶときは、画面の下に選択肢を。2つのダイアログを作り、押した結果を元の画面で確かめます。",
+      "translation": "确认是否保存备忘录时，在屏幕中央显示问题。选择颜色时，在屏幕底部显示选项。制作这两种对话框，再回到原来的界面查看按下按钮的结果。"
+    },
+    {
+      "source": "A11の次の単元",
+      "translation": "A11 之后的单元"
+    },
+    {
+      "source": "90分 × 2コマ目安",
+      "translation": "参考时间：90分钟 × 2课时"
+    },
+    {
+      "source": "STEP 00 · 目安 5分",
+      "translation": "STEP 00 · 参考时间5分钟"
+    },
+    {
+      "source": "今日のゴール",
+      "translation": "今天的目标"
+    },
+    {
+      "source": "メモの画面に「保存」と「色の選択」という2つの操作を用意します。「保存してよいですか？」と確かめたいときは、画面の中央に質問を出します。色を選んでほしいときは、画面の下から選択肢を出します。",
+      "translation": "在备忘录界面上提供保存和选择颜色两种操作。需要确认是否保存时，在屏幕中央提问。需要用户选择颜色时，从屏幕底部显示选项。"
+    },
+    {
+      "source": "どちらも、いまの画面の上に一時的に開く小さな画面です。下の2枚の画像で、選べる項目と、元の画面がどこに見えているかを比べてみましょう。",
+      "translation": "两者都是临时出现在当前界面上的小界面。对比下面两张图，看看有哪些选项，以及哪些地方还能看到原来的界面。"
+    },
+    {
+      "source": "暗くなったメイン画面の中央に「メモを保存しますか？」と「キャンセル」「保存」が表示されている",
+      "translation": "主界面变暗，中央显示「メモを保存しますか？」（要保存备忘录吗？），下方有「キャンセル」（取消）和「保存」（保存）"
+    },
+    {
+      "source": "確認ダイアログが開いたところ。どちらのボタンを押すかで結果が変わります。 <a1>画像を大きく開く</a1>",
+      "translation": "确认对话框已打开。按下不同的按钮，结果也不同。<a1>查看大图</a1>"
+    },
+    {
+      "source": "画面下のシート。上端中央の短い横棒、その下に「メモの色」「青」「オレンジ」の順で並ぶ",
+      "translation": "屏幕底部的面板。顶边中央有一条短横线，下面依次是「メモの色」（备忘录颜色）、「青」（蓝色）和「オレンジ」（橙色）"
+    },
+    {
+      "source": "ボトムシートを開いたところ。短い横棒に指を置いて下へ動かすと閉じられます。 <a1>画像を大きく開く</a1>",
+      "translation": "底部面板已打开。把手指放在短横线上向下拖动，即可关闭。<a1>查看大图</a1>"
+    },
+    {
+      "source": "この演習で作る動き",
+      "translation": "本练习要实现的操作"
+    },
+    {
+      "source": "「保存」と「キャンセル」の結果を画面下に短く表示する。",
+      "translation": "在屏幕底部短暂显示选择「保存」（保存）或「キャンセル」（取消）的结果。"
+    },
+    {
+      "source": "「青」か「オレンジ」を押すとシートを閉じ、元の画面で選んだ色を知らせる。",
+      "translation": "点击「青」（蓝色）或「オレンジ」（橙色）后，关闭面板，在原来的界面上显示选中的颜色。"
+    },
+    {
+      "source": "色を選ばずに、シートのハンドルを下にドラッグして元の画面に戻る。",
+      "translation": "不选颜色，向下拖动面板的拖动手柄，返回原来的界面。"
+    },
+    {
+      "source": "演習で扱うのは、何を選んだかを知らせるところまでです。「保存」を選ぶと選択の結果が表示されます。",
+      "translation": "本练习做到提示所选操作为止。选择「保存」（保存）后，界面会显示选择结果。"
+    },
+    {
+      "source": "ここで止まって、確認",
+      "translation": "先停下来，检查一下"
+    },
+    {
+      "source": "確認には画面中央のダイアログ、色の選択には画面下のシートを使うことが分かった。",
+      "translation": "已了解确认操作使用屏幕中央的对话框，选择颜色使用屏幕底部的面板。"
+    },
+    {
+      "source": "次へ：プロジェクトを作って実行する →",
+      "translation": "下一步：创建并运行项目 →"
+    },
+    {
+      "source": "STEP 01 · 目安 15分",
+      "translation": "STEP 01 · 参考时间15分钟"
+    },
+    {
+      "source": "プロジェクトを作って実行する",
+      "translation": "创建并运行项目"
+    },
+    {
+      "source": "Android Studio Panda 2 | 2025.3.2 を開きます。以前のアプリと同じ場所に、新しいプロジェクトを作ります。",
+      "translation": "打开 Android Studio Panda 2 | 2025.3.2。在之前应用所在的位置创建新项目。"
+    },
+    {
+      "source": "起動画面の <strong>New Project</strong> を押します。プロジェクトを開いている場合は <strong>File → New → New Project</strong> を選びます。",
+      "translation": "在启动界面点击 <strong>New Project</strong>。如果已打开一个项目，选择 <strong>File → New → New Project</strong>。"
+    },
+    {
+      "source": "<strong>Phone and Tablet → Empty Views Activity → Next</strong> と進みます。名前に「Views」があるテンプレートを選ぶと、JavaとXMLで画面を作れます。",
+      "translation": "依次选择 <strong>Phone and Tablet → Empty Views Activity → Next</strong>。选择名称中带有 Views 的模板，就能用 Java 和 XML 制作界面。"
+    },
+    {
+      "source": "次の表の値を指定して <strong>Finish</strong> を押します。",
+      "translation": "按下表填写或选择各项，然后点击 <strong>Finish</strong>。"
+    },
+    {
+      "source": "テンプレート一覧でEmpty Views Activityを選んだ画面",
+      "translation": "模板列表中选中了 Empty Views Activity 的界面"
+    },
+    {
+      "source": "XMLで画面を作れる「Empty Views Activity」を選びます。 <a1>画像を大きく開く</a1>",
+      "translation": "选择可以用 XML 制作界面的 Empty Views Activity。<a1>查看大图</a1>"
+    },
+    {
+      "source": "設定",
+      "translation": "设置"
+    },
+    {
+      "source": "入力・選択する値",
+      "translation": "要输入或选择的值"
+    },
+    {
+      "source": "<code>/Users/ユーザ名/Documents/Android1/A12DialogSample</code>（ユーザ名は自分のMacのもの）",
+      "translation": "<code>/Users/ユーザ名/Documents/Android1/A12DialogSample</code>（把「ユーザ名」（用户名）换成自己 Mac 上的用户名）"
+    },
+    {
+      "source": "Gradleの同期が終わったら、上部の端末欄で <strong>jec_26cm_android1_Pixel 9a</strong> を選びます。",
+      "translation": "Gradle 同步完成后，在顶部的设备栏选择 <strong>jec_26cm_android1_Pixel 9a</strong>。"
+    },
+    {
+      "source": "緑の三角形 <strong>Run</strong> を押し、端末に「Hello World!」が表示されることを確認します。",
+      "translation": "点击绿色三角形 <strong>Run</strong>，确认设备上出现 “Hello World!”。"
+    },
+    {
+      "source": "端末が選べない場合は<a1>共通資料のエミュレータの設定</a1>で、授業用の端末を用意できます。",
+      "translation": "如果无法选择设备，可以按照<a1>通用资料中模拟器的设置说明</a1>准备课堂用的设备。"
+    },
+    {
+      "source": "自分のA12DialogSampleを起動し、「Hello World!」が表示された。",
+      "translation": "已启动自己的 A12DialogSample，看到 “Hello World!”。"
+    },
+    {
+      "source": "次へ：メイン画面に2つのボタンを置く →",
+      "translation": "下一步：在主界面上放置两个按钮 →"
+    },
+    {
+      "source": "STEP 02 · 目安 25分",
+      "translation": "STEP 02 · 参考时间 25 分钟"
+    },
+    {
+      "source": "メイン画面に2つのボタンを置く",
+      "translation": "在主界面上放置两个按钮"
+    },
+    {
+      "source": "「メモの操作」という見出しの下に、保存の確認と色選びを開くボタンを並べます。",
+      "translation": "在标题「メモの操作」（备忘录操作）下依次放置两个按钮，分别用来打开保存确认对话框和颜色选择面板。"
+    },
+    {
+      "source": "左の <strong>app → res → layout</strong> で <code>activity_main.xml</code> を開きます。",
+      "translation": "在左侧的 <strong>app → res → layout</strong> 中打开 <code>activity_main.xml</code>。"
+    },
+    {
+      "source": "レイアウトエディタを <strong>Code</strong> 表示にして、中身を次のXMLに置き換えます。<code>android:id=\"@+id/main\"</code> は、ひな形のJavaが画面の余白を調整するときに使います。",
+      "translation": "将布局编辑器切换到 <strong>Code</strong> 视图，用下面的 XML 替换全部内容。模板中的 Java 代码会用 <code>android:id=\"@+id/main\"</code> 调整屏幕边缘的间距。"
+    },
+    {
+      "source": "エディタ右上のCode表示のアイコン",
+      "translation": "编辑器右上角的 Code 视图图标"
+    },
+    {
+      "source": "画面をXMLで入力するには、エディタ右上で「Code」を選びます。 <a1>画像を大きく開く</a1>",
+      "translation": "要用 XML 编写界面，在编辑器右上角选择 Code。<a1>查看大图</a1>"
+    },
+    {
+      "source": "activity_main.xml · 全体を置き換え",
+      "translation": "activity_main.xml · 替换全部内容"
+    },
+    {
+      "source": "<code>orientation=\"vertical\"</code> が上から下への並びを決めます。ボタンの <code>android:id</code> はJavaからボタンを探す名前です。ボタンに表示する日本語は <code>android:text</code> に直接書きます。",
+      "translation": "<code>orientation=\"vertical\"</code> 决定控件从上到下排列。按钮的 <code>android:id</code> 是 Java 查找该按钮时使用的名称。在 <code>android:text</code> 中直接写要显示在按钮上的日语。"
+    },
+    {
+      "source": "もう一度 <strong>Run</strong> を押しましょう。ボタンを押したときの動きは、次のSTEPから追加します。",
+      "translation": "再次点击 <strong>Run</strong>。从下一个 STEP 开始添加点击按钮时的处理。"
+    },
+    {
+      "source": "メモの操作の下に「メモの保存を確認」と「メモの色を選ぶ」の2つのボタンが並ぶ",
+      "translation": "「メモの操作」（备忘录操作）下方依次显示「メモの保存を確認」（确认保存备忘录）和「メモの色を選ぶ」（选择备忘录颜色）两个按钮"
+    },
+    {
+      "source": "操作を始める画面。上のボタンで保存の確認、下のボタンで色の選択を開きます。 <a1>画像を大きく開く</a1>",
+      "translation": "开始操作的界面。上面的按钮打开保存确认对话框，下面的按钮打开颜色选择面板。<a1>查看大图</a1>"
+    },
+    {
+      "source": "「メモの操作」と2つのボタンが上から順に表示された。",
+      "translation": "已看到「メモの操作」（备忘录操作）和两个按钮从上到下依次显示。"
+    },
+    {
+      "source": "次へ：保存を確認するダイアログを作る →",
+      "translation": "下一步：制作确认保存的对话框 →"
+    },
+    {
+      "source": "STEP 03 · 目安 35分",
+      "translation": "STEP 03 · 参考时间 35 分钟"
+    },
+    {
+      "source": "保存を確認するダイアログを作る",
+      "translation": "制作确认保存的对话框"
+    },
+    {
+      "source": "上のボタンに、質問と2つの返事を持つダイアログをつなぎます。",
+      "translation": "让上面的按钮打开一个对话框，其中有一个问题和两个回答选项。"
+    },
+    {
+      "source": "<strong>app → java → jp.ac.jec.a12dialogsample</strong> の <code>MainActivity.java</code> を開きます。",
+      "translation": "打开 <strong>app → java → jp.ac.jec.a12dialogsample</strong> 下的 <code>MainActivity.java</code>。"
+    },
+    {
+      "source": "ファイル先頭の既存の <code>import</code> の続きに、次の2行を追加します。1行目は質問のダイアログ、2行目は選んだ結果を知らせる部品です。",
+      "translation": "在文件开头已有的 <code>import</code> 后添加下面两行。第一行导入提问用的对话框，第二行导入提示选择结果的控件。"
+    },
+    {
+      "source": "MainActivity.java · importの末尾に追加",
+      "translation": "MainActivity.java · 添加在 import 末尾"
+    },
+    {
+      "source": "<code>onCreate</code> を見つけます。ひな形の <code>ViewCompat.setOnApplyWindowInsetsListener</code> が終わる <code>});</code> の次の行から、以下のコードを入力します。<code>onCreate</code> の最後の <code>}</code> の手前です。",
+      "translation": "找到 <code>onCreate</code>。从模板中 <code>ViewCompat.setOnApplyWindowInsetsListener</code> 结束的 <code>});</code> 的下一行开始，输入下面的代码。位置在 <code>onCreate</code> 最后的 <code>}</code> 之前。"
+    },
+    {
+      "source": "MainActivity.java · onCreateの中に追加",
+      "translation": "MainActivity.java · 添加在 onCreate 内"
+    },
+    {
+      "source": "<code>setTitle</code> が質問、<code>setPositiveButton</code> と <code>setNegativeButton</code> が返事を設定します。最後の <code>.show()</code> で質問が開きます。引数の <code>v</code> は最初に押したメイン画面のボタンです。<code>Snackbar.make(v, 文言, 表示時間).show()</code> と書くと、その画面の下に結果がしばらく表示されます。",
+      "translation": "用 <code>setTitle</code> 设置问题，用 <code>setPositiveButton</code> 和 <code>setNegativeButton</code> 设置两个回答。最后的 <code>.show()</code> 会显示问题。参数 <code>v</code> 是最初在主界面上点击的那个按钮。写下 <code>Snackbar.make(v, 文言, 表示時間).show()</code>，就能在该界面底部短暂显示结果。"
+    },
+    {
+      "source": "<strong>Run</strong> して「メモの保存を確認」を押します。画面中央の質問と2つのボタンを見つけましょう。",
+      "translation": "点击 <strong>Run</strong>，再点击「メモの保存を確認」（确认保存备忘录）。找到屏幕中央的问题和两个按钮。"
+    },
+    {
+      "source": "「保存」を押します。質問が閉じたらすぐ、元の画面の下を見ます。",
+      "translation": "点击「保存」（保存）。问题一关闭，马上看原来界面的底部。"
+    },
+    {
+      "source": "同じ質問をもう一度開き、今度は「キャンセル」を押します。「キャンセルしました」と出ることを確認します。",
+      "translation": "再次打开同一个问题，这次点击「キャンセル」（取消）。确认出现「キャンセルしました」（已取消）。"
+    },
+    {
+      "source": "メイン画面の下に「保存」を選びましたと表示されている",
+      "translation": "主界面底部显示“「保存」を選びました”（已选择保存）"
+    },
+    {
+      "source": "「保存」を押した直後。画面下の短いメッセージをSnackbarと呼びます。 <a1>画像を大きく開く</a1>",
+      "translation": "刚点击「保存」（保存）时的界面。屏幕底部的短消息称为 Snackbar。<a1>查看大图</a1>"
+    },
+    {
+      "source": "確認ダイアログが閉じ、メイン画面の下にキャンセルしましたと表示されている",
+      "translation": "确认对话框关闭后，主界面底部显示「キャンセルしました」（已取消）"
+    },
+    {
+      "source": "「キャンセル」を押した直後。このボタンにもクリック処理があります。 <a1>画像を大きく開く</a1>",
+      "translation": "刚点击「キャンセル」（取消）时的界面。这个按钮也有点击处理。<a1>查看大图</a1>"
+    },
+    {
+      "source": "「保存」と「キャンセル」のどちらを選んだかを、2種類のSnackbarで確かめた。",
+      "translation": "已通过两种 Snackbar 消息确认选中的是「保存」（保存）还是「キャンセル」（取消）。"
+    },
+    {
+      "source": "次へ：ボトムシートの中身を作る →",
+      "translation": "下一步：制作底部面板的内容 →"
+    },
+    {
+      "source": "STEP 04 · 目安 25分",
+      "translation": "STEP 04 · 参考时间25分钟"
+    },
+    {
+      "source": "ボトムシートの中身を作る",
+      "translation": "制作底部面板的内容"
+    },
+    {
+      "source": "下のボタンから開くシートは、メイン画面とは別のレイアウトです。シートには、上からドラッグハンドル、見出し、色を選ぶ2つのボタンを置きます。",
+      "translation": "下面的按钮打开的面板使用与主界面不同的布局。在面板中从上到下放置拖动手柄、标题和两个选择颜色的按钮。"
+    },
+    {
+      "source": "<strong>app → res → layout</strong> を右クリックし、<strong>New → Layout Resource File</strong> を選びます。",
+      "translation": "右键点击 <strong>app → res → layout</strong>，选择 <strong>New → Layout Resource File</strong>。"
+    },
+    {
+      "source": "<strong>File name</strong> に <code>sheet_color</code>、<strong>Root element</strong> に <code>LinearLayout</code> と入力して <strong>OK</strong> を押します。",
+      "translation": "在 <strong>File name</strong> 中输入 <code>sheet_color</code>，在 <strong>Root element</strong> 中输入 <code>LinearLayout</code>，然后点击 <strong>OK</strong>。"
+    },
+    {
+      "source": "<code>sheet_color.xml</code> を <strong>Code</strong> 表示に切り替え、全体を次の内容にします。",
+      "translation": "将 <code>sheet_color.xml</code> 切换到 <strong>Code</strong> 视图，用下面的内容替换整个文件。"
+    },
+    {
+      "source": "sheet_color.xml · 新しいファイルの全体",
+      "translation": "sheet_color.xml · 新文件的全部内容"
+    },
+    {
+      "source": "一番外側の高さを <code>wrap_content</code> にすると、中身が収まる高さになります。<code>BottomSheetDragHandleView</code> はシートを動かせることを示す横棒です。最初の子要素に置き、<code>layout_gravity=\"center_horizontal\"</code> で上端中央に寄せます。",
+      "translation": "将最外层的高度设为 <code>wrap_content</code>，高度就会随内容调整。<code>BottomSheetDragHandleView</code> 是一条横线，提示用户可以拖动面板。把它放在第一个子元素的位置，再用 <code>layout_gravity=\"center_horizontal\"</code> 让它在顶边居中。"
+    },
+    {
+      "source": "この時点ではファイルを作ったところです。次のSTEPでJavaからこのレイアウトを開きます。",
+      "translation": "到这里已经创建好了文件。下一个 STEP 将从 Java 打开这个布局。"
+    },
+    {
+      "source": "layoutフォルダに2つのXMLがあり、sheet_color.xmlにはハンドルと2つの色のボタンがある。",
+      "translation": "layout 文件夹里有两个 XML 文件，sheet_color.xml 中有一个拖动手柄和两个颜色按钮。"
+    },
+    {
+      "source": "次へ：色を選んで結果を表示する →",
+      "translation": "下一步：选择颜色并显示结果 →"
+    },
+    {
+      "source": "STEP 05 · 目安 35分",
+      "translation": "STEP 05 · 参考时间 35 分钟"
+    },
+    {
+      "source": "色を選んで結果を表示する",
+      "translation": "选择颜色并显示结果"
+    },
+    {
+      "source": "「メモの色を選ぶ」を押したときだけ下からシートを開きます。ボタンを押すたびに同じシートを開けるように、<code>onCreate</code> で先に準備します。",
+      "translation": "只在点击「メモの色を選ぶ」（选择备忘录颜色）时从底部打开面板。在 <code>onCreate</code> 中提前准备好，这样每次点击按钮都能打开同一个面板。"
+    },
+    {
+      "source": "<code>MainActivity.java</code> の <code>import</code> に、次の行を追加します。",
+      "translation": "在 <code>MainActivity.java</code> 的 <code>import</code> 部分添加下面这一行。"
+    },
+    {
+      "source": "MainActivity.java · importに追加",
+      "translation": "MainActivity.java · 添加到 import 部分"
+    },
+    {
+      "source": "<code>onCreate</code> に戻り、STEP 03で書いた確認ダイアログの <code>.show());</code> の下に次のコードを追加します。",
+      "translation": "回到 <code>onCreate</code>，在 STEP 03 编写的确认对话框代码的 <code>.show());</code> 下方添加下面的代码。"
+    },
+    {
+      "source": "MainActivity.java · 確認ダイアログの処理の下に追加",
+      "translation": "MainActivity.java · 添加在确认对话框的处理代码下方"
+    },
+    {
+      "source": "<code>sheet.setContentView</code> に渡すのは <code>R.layout.sheet_color</code> です。青とオレンジはシートの中にあるので、<code>sheet.requireViewById</code> で探します。メイン画面の「メモの色を選ぶ」はSTEP 03で先に取得した <code>btnChooseColor</code> です。",
+      "translation": "传给 <code>sheet.setContentView</code> 的是 <code>R.layout.sheet_color</code>。「青」（蓝色）和「オレンジ」（橙色）按钮都在面板内，所以要用 <code>sheet.requireViewById</code> 查找它们。主界面上的「メモの色を選ぶ」（选择备忘录颜色）就是在 STEP 03 中已获取的 <code>btnChooseColor</code>。"
+    },
+    {
+      "source": "色を押すと、まず <code>sheet.dismiss()</code> がシートを閉じます。続いてメイン画面の <code>btnChooseColor</code> を <code>Snackbar.make</code> の第1引数に渡すので、結果はシートを閉じたあとも読めます。",
+      "translation": "点击颜色时，先由 <code>sheet.dismiss()</code> 关闭面板。接着把主界面的 <code>btnChooseColor</code> 作为第一个参数传给 <code>Snackbar.make</code>，这样关闭面板后仍能看到结果。"
+    },
+    {
+      "source": "<strong>Run</strong> を押し、「メモの色を選ぶ」を押します。上端中央の横棒と、青・オレンジの位置を確認しましょう。",
+      "translation": "点击 <strong>Run</strong>，再点击「メモの色を選ぶ」（选择备忘录颜色）。确认顶边中央的横线以及「青」（蓝色）和「オレンジ」（橙色）按钮的位置。"
+    },
+    {
+      "source": "「青」を押してシートが閉じたら、画面下のメッセージを見ます。",
+      "translation": "点击「青」（蓝色），面板关闭后查看屏幕底部的消息。"
+    },
+    {
+      "source": "シートを開き直し、「オレンジ」を押して見比べます。Snackbarが消えたら、同じ操作で何度でも表示できます。",
+      "translation": "重新打开面板，点击「オレンジ」（橙色）并比较结果。Snackbar 消失后，重复同样的操作就能再次显示，次数不限。"
+    },
+    {
+      "source": "シートが閉じたあと、メイン画面の下に青を選びましたと表示されている",
+      "translation": "面板关闭后，主界面底部显示「青を選びました」（已选择蓝色）"
+    },
+    {
+      "source": "「青」を押すと、元の画面に「青を選びました」と出ます。 <a1>画像を大きく開く</a1>",
+      "translation": "点击「青」（蓝色）后，原来的界面上会出现「青を選びました」（已选择蓝色）。<a1>查看大图</a1>"
+    },
+    {
+      "source": "シートが閉じたあと、メイン画面の下にオレンジを選びましたと表示されている",
+      "translation": "面板关闭后，主界面底部显示「オレンジを選びました」（已选择橙色）"
+    },
+    {
+      "source": "「オレンジ」を押したときは、選んだ色の名前も変わります。 <a1>画像を大きく開く</a1>",
+      "translation": "点击「オレンジ」（橙色）后，消息中显示的颜色名称也会改变。<a1>查看大图</a1>"
+    },
+    {
+      "source": "色を選ぶたびにシートが閉じ、選んだ色が元の画面に表示された。",
+      "translation": "已确认每次选择颜色后面板都会关闭，并在原来的界面上显示所选的颜色。"
+    },
+    {
+      "source": "次へ：選んだときと閉じたときを比べる →",
+      "translation": "下一步：比较选中选项与直接关闭的结果 →"
+    },
+    {
+      "source": "STEP 06 · 目安 20分",
+      "translation": "STEP 06 · 参考时间20分钟"
+    },
+    {
+      "source": "選んだときと閉じたときを比べる",
+      "translation": "比较选中选项与直接关闭的结果"
+    },
+    {
+      "source": "選択用のボタンと、選ばずに元に戻る操作を試します。操作前に前のSnackbarが消えるのを待つと、違いが分かります。",
+      "translation": "试试点击选项按钮，再试试不做选择就返回。每次操作前等上一个 Snackbar 消失，便能看清两者的区别。"
+    },
+    {
+      "source": "開いた画面",
+      "translation": "打开的界面"
+    },
+    {
+      "source": "操作",
+      "translation": "操作"
+    },
+    {
+      "source": "閉じた直後に見る場所",
+      "translation": "关闭后立即查看的位置"
+    },
+    {
+      "source": "保存の確認",
+      "translation": "保存确认"
+    },
+    {
+      "source": "「保存」／「キャンセル」を押す",
+      "translation": "点击「保存」（保存）或「キャンセル」（取消）"
+    },
+    {
+      "source": "画面下に押したボタンの結果が出る。",
+      "translation": "屏幕底部显示所点击按钮的结果。"
+    },
+    {
+      "source": "Androidの「戻る」を操作する",
+      "translation": "使用 Android 的「戻る」（返回）操作"
+    },
+    {
+      "source": "元の画面に戻る。新しいSnackbarは出ない。",
+      "translation": "返回原来的界面，不会出现新的 Snackbar。"
+    },
+    {
+      "source": "色のシート",
+      "translation": "颜色选择面板"
+    },
+    {
+      "source": "「青」／「オレンジ」を押す",
+      "translation": "点击「青」（蓝色）或「オレンジ」（橙色）"
+    },
+    {
+      "source": "画面下に選んだ色が出る。",
+      "translation": "屏幕底部显示所选的颜色。"
+    },
+    {
+      "source": "上端中央の横棒から、下に向かってドラッグして指を離す",
+      "translation": "从顶边中央的横线开始向下拖动，然后松开手指"
+    },
+    {
+      "source": "シートが閉じる。色の結果は出ない。",
+      "translation": "面板关闭，不显示颜色选择结果。"
+    },
+    {
+      "source": "もう一度開き、シートの外の暗い部分を押すか「戻る」を操作する",
+      "translation": "再次打开面板，点击面板外的暗色区域或使用「戻る」（返回）操作"
+    },
+    {
+      "source": "色を選ばず、元の2つのボタンに戻れる。",
+      "translation": "无需选择颜色，就能回到有两个按钮的原界面。"
+    },
+    {
+      "source": "コードを見て確かめよう",
+      "translation": "查看代码，检查原因"
+    },
+    {
+      "source": "「キャンセル」を押すとメッセージが出て、「戻る」では出ないのはなぜでしょう。STEP 03のどこに <code>Snackbar.make</code> が書かれているか探します。",
+      "translation": "为什么点击「キャンセル」（取消）会显示消息，使用「戻る」（返回）却不会？在 STEP 03 中找一找 <code>Snackbar.make</code> 写在哪里。"
+    },
+    {
+      "source": "確認する",
+      "translation": "查看解释"
+    },
+    {
+      "source": "「キャンセル」は <code>setNegativeButton</code> に登録した処理を実行します。「戻る」で閉じるときは、そのボタンを押していないので処理を通りません。",
+      "translation": "点击「キャンセル」（取消）会执行注册到 <code>setNegativeButton</code> 的处理。使用「戻る」（返回）关闭时没有点击该按钮，所以不会执行这个处理。"
+    },
+    {
+      "source": "MainActivity.javaの全体を照合する",
+      "translation": "对照完整的 MainActivity.java"
+    },
+    {
+      "source": "MainActivity.java · ここまでの全体",
+      "translation": "MainActivity.java · 到此为止的全部内容"
+    },
+    {
+      "source": "Finderの「書類 → Android1」で <code>A12DialogSample</code> を確認します。次に編集するときは、このフォルダをAndroid Studioで開きます。",
+      "translation": "在 Finder 的「書類 → Android1」（文稿 → Android1）中找到 <code>A12DialogSample</code>。下次编辑时，在 Android Studio 中打开这个文件夹。"
+    },
+    {
+      "source": "4つのボタンで対応する結果を読み、ハンドルで閉じると結果が出ないことを確認した。",
+      "translation": "已查看四个按钮各自对应的结果，确认用拖动手柄关闭时不会显示结果。"
+    },
+    {
+      "source": "画面やコードの様子",
+      "translation": "界面或代码的情况"
+    },
+    {
+      "source": "最初に確かめること",
+      "translation": "首先检查什么"
+    },
+    {
+      "source": "最初のRunでレイアウトXMLが見つからない",
+      "translation": "第一次 Run 时找不到布局 XML"
+    },
+    {
+      "source": "プロジェクト名とテンプレートを確認します。Empty Views Activityで作ると <code>app/src/main/res/layout/activity_main.xml</code> が用意されます。",
+      "translation": "检查项目名称和模板。使用 Empty Views Activity 创建项目时，会生成 <code>app/src/main/res/layout/activity_main.xml</code>。"
+    },
+    {
+      "source": "XMLの日本語に黄色い下線が付く",
+      "translation": "XML 中的日语下方出现黄色下划线"
+    },
+    {
+      "source": "画面の文言を直接書いたことを知らせる警告です。この演習はそのままRunできます。ビルドに失敗したら、Buildの赤いエラーから確認します。",
+      "translation": "这条警告提示你直接写入了界面文字。本练习可以按现状 Run。如果构建失败，先检查 Build 中的红色错误。"
+    },
+    {
+      "source": "MaterialAlertDialogBuilderやSnackbarが赤くなる",
+      "translation": "MaterialAlertDialogBuilder 或 Snackbar 显示为红色"
+    },
+    {
+      "source": "STEP 03のimportをファイル先頭に入れたか確認します。ボトムシートのimportはSTEP 05にあります。",
+      "translation": "确认 STEP 03 的 import 已写在文件开头。底部面板的 import 在 STEP 05。"
+    },
+    {
+      "source": "保存ボタンを押しても何も起きない",
+      "translation": "点击保存按钮后没有反应"
+    },
+    {
+      "source": "STEP 03の処理が <code>onCreate</code> の中にあり、最後が <code>.show());</code> かを見ます。「メモの保存を確認」が <code>btnConfirm</code> であることも確認します。",
+      "translation": "检查 STEP 03 的处理是否在 <code>onCreate</code> 内，并且末尾是 <code>.show());</code>。还要确认「メモの保存を確認」（确认保存备忘录）对应 <code>btnConfirm</code>。"
+    },
+    {
+      "source": "色のボタンを追加したらエラーが出た",
+      "translation": "添加颜色按钮后出现错误"
+    },
+    {
+      "source": "<code>sheet_color.xml</code> のファイル名と <code>btnBlue</code>、<code>btnOrange</code> の大文字・小文字を見比べます。<code>sheet.setContentView</code> を、シートの中のボタンを探す行より先に実行します。",
+      "translation": "核对文件名 <code>sheet_color.xml</code> 以及 <code>btnBlue</code>、<code>btnOrange</code> 的大小写。在查找面板中按钮的代码行之前执行 <code>sheet.setContentView</code>。"
+    },
+    {
+      "source": "色を押すとシートは閉じるのに結果を読めない",
+      "translation": "点击颜色后面板关闭了，却看不到结果"
+    },
+    {
+      "source": "シートを開き直してもう一度色を選びます。<code>Snackbar.LENGTH_SHORT</code> は短く表示します。<code>Snackbar.make</code> の最初の引数がメイン画面の <code>btnChooseColor</code> か確かめます。",
+      "translation": "重新打开面板，再次选择颜色。<code>Snackbar.LENGTH_SHORT</code> 只短暂显示消息。确认 <code>Snackbar.make</code> 的第一个参数是主界面的 <code>btnChooseColor</code>。"
+    },
+    {
+      "source": "解決しないときは、STEP番号、編集したファイル、最初の赤い行または押した順番と画面を先生に伝えましょう。",
+      "translation": "如果还没解决，请告诉老师 STEP 编号和编辑的文件，并指出第一行红色错误，或说明点击的顺序并出示当时的屏幕。"
+    },
+    {
+      "source": "Androidプログラミング1 · A12DialogSample",
+      "translation": "Android 编程 1 · A12DialogSample"
+    }
+  ]
+}

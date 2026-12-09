@@ -144,3 +144,6 @@
 | 中間テスト対策 | Midterm practice |
 | 主キー | primary key |
 | データの永続化 | data persistence |
+| ボトムシート | bottom sheet |
+| ドラッグハンドル | drag handle |
+| ローカライズ | localization |

@@ -1,0 +1,762 @@
+{
+  "source": "docs/localization-sample/index.html",
+  "language": "en",
+  "entries": [
+    {
+      "source": "端末の言語に合わせて1つのTextViewに挨拶を表示する、Androidの文字列リソースの実習。",
+      "translation": "Practice using Android string resources to show a greeting in one TextView in the device's language."
+    },
+    {
+      "source": "A13 LocalizationSample — 挨拶を日本語と英語で表示しよう | Androidプログラミング1",
+      "translation": "A13 LocalizationSample — Show a greeting in Japanese and English | Android Programming 1"
+    },
+    {
+      "source": "本文へ移動",
+      "translation": "Skip to main content"
+    },
+    {
+      "source": "JEC / Androidプログラミング1",
+      "translation": "JEC / Android Programming 1"
+    },
+    {
+      "source": "CONTENTS / 学習の順番",
+      "translation": "CONTENTS / Order of learning"
+    },
+    {
+      "source": "学習ステップ",
+      "translation": "Learning steps"
+    },
+    {
+      "source": "00　完成画面を比べる",
+      "translation": "00　Compare the finished screens"
+    },
+    {
+      "source": "01　プロジェクトを作る",
+      "translation": "01 Create the project"
+    },
+    {
+      "source": "02　日本語の挨拶に名前を付ける",
+      "translation": "02　Name the Japanese greeting"
+    },
+    {
+      "source": "03　英語の訳を用意する",
+      "translation": "03　Prepare the English translation"
+    },
+    {
+      "source": "04　XMLから挨拶を表示する",
+      "translation": "04　Show the greeting from XML"
+    },
+    {
+      "source": "05　端末言語を切り替える",
+      "translation": "05　Change the device language"
+    },
+    {
+      "source": "06　同じTextViewをJavaから設定する",
+      "translation": "06　Set the text on the same TextView from Java"
+    },
+    {
+      "source": "07　文言を変えて確かめる",
+      "translation": "07　Change the text and check the result"
+    },
+    {
+      "source": "0 / 8 ステップ確認済み",
+      "translation": "0 / 8 steps checked"
+    },
+    {
+      "source": "学習の進み具合",
+      "translation": "Learning progress"
+    },
+    {
+      "source": "困ったとき",
+      "translation": "If you get stuck"
+    },
+    {
+      "source": "共通：はじめの準備",
+      "translation": "Shared: First-time setup"
+    },
+    {
+      "source": "共通：エミュレータ",
+      "translation": "Shared: Emulator"
+    },
+    {
+      "source": "共通：Auto Import",
+      "translation": "Shared: Auto Import"
+    },
+    {
+      "source": "共通：APKの提出",
+      "translation": "Shared: Submitting an APK"
+    },
+    {
+      "source": "共通：開発Tips",
+      "translation": "Shared: Development tips"
+    },
+    {
+      "source": "共通：Android Studioのバージョン",
+      "translation": "Shared: Android Studio versions"
+    },
+    {
+      "source": "共通：困ったとき",
+      "translation": "Shared: Troubleshooting"
+    },
+    {
+      "source": "挨拶を日本語と<br>英語で表示しよう",
+      "translation": "Show a greeting in Japanese<br>and English"
+    },
+    {
+      "source": "同じアプリを開いても、端末の言語が変わると中央の挨拶が変わります。画面を1つ作り、言葉の切り替えをAndroidに任せてみましょう。",
+      "translation": "Open the same app with a different device language and the greeting in the center changes. Build one screen and let Android switch the text for you."
+    },
+    {
+      "source": "90分 × 1コマ目安",
+      "translation": "About one 90-minute class period"
+    },
+    {
+      "source": "STEP 00 · 目安 5分",
+      "translation": "STEP 00 · about 5 min"
+    },
+    {
+      "source": "完成画面を比べる",
+      "translation": "Compare the finished screens"
+    },
+    {
+      "source": "<strong>ローカライズ</strong>とは、使う人の言語や地域に合わせて表示を用意することです。今回は日本語と英語の挨拶を用意します。端末言語が違っても、文字を表示する部品（<code>TextView</code>）は1つです。",
+      "translation": "<strong>Localization</strong> means preparing what people see for their language or region. Here you will provide greetings in Japanese and English. The component that displays the text (<code>TextView</code>) stays the same in both languages."
+    },
+    {
+      "source": "日本語に設定した端末の画面中央に「こんにちは、Android」と表示されている",
+      "translation": "A device set to Japanese shows 「こんにちは、Android」 (こんにちは means \"Hello\") in the center of the screen"
+    },
+    {
+      "source": "日本語を選んだ端末。 <a1>拡大して見る</a1>",
+      "translation": "The device with Japanese selected. <a1>Open the full-size image</a1>"
+    },
+    {
+      "source": "英語に設定した端末の同じ位置に「Hello, Android」と表示されている",
+      "translation": "A device set to English shows \"Hello, Android\" in the same position"
+    },
+    {
+      "source": "英語を選んだ端末。 <a1>拡大して見る</a1>",
+      "translation": "The device with English selected. <a1>Open the full-size image</a1>"
+    },
+    {
+      "source": "今日のゴール",
+      "translation": "Today's goal"
+    },
+    {
+      "source": "日英の訳文を2つのファイルに書く。",
+      "translation": "Write the Japanese and English strings in two files."
+    },
+    {
+      "source": "XMLで名前を指定し、端末言語に応じた挨拶を表示する。",
+      "translation": "Refer to the string by name in XML to show the greeting for the device language."
+    },
+    {
+      "source": "同じTextViewをJavaから設定して、同じ結果を得る。",
+      "translation": "Set the text on the same TextView from Java to get the same result."
+    },
+    {
+      "source": "ここで止まって、確認",
+      "translation": "Stop here and check"
+    },
+    {
+      "source": "2つの画面で変わるのは中央の挨拶だと確認した。",
+      "translation": "I compared the two screens and saw that the greeting in the center changes."
+    },
+    {
+      "source": "次へ：プロジェクトを作る →",
+      "translation": "Next: Create the project →"
+    },
+    {
+      "source": "STEP 01 · 目安 10分",
+      "translation": "STEP 01 · About 10 min"
+    },
+    {
+      "source": "プロジェクトを作る",
+      "translation": "Create the project"
+    },
+    {
+      "source": "Android Studioで、自分の <code>Documents/Android1</code> に新しいプロジェクトを作ります。",
+      "translation": "In Android Studio, create a new project in your own <code>Documents/Android1</code> folder."
+    },
+    {
+      "source": "起動画面で <strong>New Project</strong> をクリックします。すでにプロジェクトを開いている場合は <strong>File → New → New Project</strong> を選びます。",
+      "translation": "On the welcome screen, click <strong>New Project</strong>. If you already have a project open, select <strong>File → New → New Project</strong>."
+    },
+    {
+      "source": "<strong>Phone and Tablet → Empty Views Activity → Next</strong> と進みます。XMLで画面を作るため、名前に <strong>Views</strong> があるものを選びます。",
+      "translation": "Select <strong>Phone and Tablet → Empty Views Activity → Next</strong>. Choose the template with <strong>Views</strong> in its name because you will build the screen in XML."
+    },
+    {
+      "source": "テンプレート一覧でEmpty Views Activityを選んだ画面",
+      "translation": "Empty Views Activity selected in the template list"
+    },
+    {
+      "source": "選ぶテンプレートは Empty Views Activity。 <a1>拡大して見る</a1>",
+      "translation": "Select the Empty Views Activity template. <a1>Open the full-size image</a1>"
+    },
+    {
+      "source": "項目",
+      "translation": "Item"
+    },
+    {
+      "source": "入力・選択する値",
+      "translation": "Values to enter or select"
+    },
+    {
+      "source": "<code>/Users/ユーザ名/Documents/Android1/A13LocalizationSample</code>（「ユーザ名」は自分のMacのもの）",
+      "translation": "<code>/Users/ユーザ名/Documents/Android1/A13LocalizationSample</code> (replace ユーザ名 with your Mac user name)"
+    },
+    {
+      "source": "<strong>Finish</strong> を押し、Gradleの同期が終わるまで待ちます。",
+      "translation": "Click <strong>Finish</strong> and wait for Gradle to finish syncing."
+    },
+    {
+      "source": "Android Studio上部で <strong>app</strong> と <strong>jec_26cm_android1_Pixel 9a</strong> を選び、<strong>Run ▶</strong> を押します。最初はひな形の <strong>Hello World!</strong> が出ます。",
+      "translation": "At the top of Android Studio, select <strong>app</strong> and <strong>jec_26cm_android1_Pixel 9a</strong>, then click <strong>Run ▶</strong>. The template initially shows <strong>Hello World!</strong>."
+    },
+    {
+      "source": "左のファイル一覧を <strong>Project</strong> 表示にします。以下のファイルはすべて <code>app/src/main</code> の中にあります。",
+      "translation": "Set the file list on the left to <strong>Project</strong> view. All the files below are inside <code>app/src/main</code>."
+    },
+    {
+      "source": "端末が見つからない場合は<a1>共通資料のエミュレータの準備</a1>を参照してください。",
+      "translation": "If you cannot find the device, see the <a1>shared guide to setting up the emulator</a1>."
+    },
+    {
+      "source": "指定の端末で、自分のプロジェクトを起動できた。",
+      "translation": "I launched my own project on the specified device."
+    },
+    {
+      "source": "次へ：日本語の挨拶に名前を付ける →",
+      "translation": "Next: Name the Japanese greeting →"
+    },
+    {
+      "source": "STEP 02 · 目安 10分",
+      "translation": "STEP 02 · about 10 min"
+    },
+    {
+      "source": "日本語の挨拶に名前を付ける",
+      "translation": "Name the Japanese greeting"
+    },
+    {
+      "source": "画面で使う文言には、Javaの変数と同じように名前を付けられます。ここでは挨拶を <code>hello_android</code> と名付けます。",
+      "translation": "You can give text on a screen a name, just as you name a variable in Java. Here, name the greeting <code>hello_android</code>."
+    },
+    {
+      "source": "Projectの <code>app/src/main/res/values/strings.xml</code> を開きます。<code>values</code> は、言語の指定がないときにも使える<strong>既定の値</strong>の場所です。",
+      "translation": "In Project view, open <code>app/src/main/res/values/strings.xml</code>. The <code>values</code> folder holds the <strong>default values</strong> (既定の値, きていのあたい) that Android can use even when no language is specified."
+    },
+    {
+      "source": "ファイル全体を次の内容にします。<code>&lt;resources&gt;</code> の内側に、アプリ名と挨拶を1件ずつ書きます。",
+      "translation": "Replace the entire file with the following. Inside <code>&lt;resources&gt;</code>, enter one string for the app name and one for the greeting."
+    },
+    {
+      "source": "日本語・既定の <code>res/values/strings.xml</code>",
+      "translation": "Japanese (default): <code>res/values/strings.xml</code>"
+    },
+    {
+      "source": "Androidは端末の優先言語に合う訳を探します。使える訳が見つからないときも挨拶を表示できるように、<code>values</code> に既定の文言を用意します。",
+      "translation": "Android looks for a translation that matches the device's preferred languages. Provide default text in <code>values</code> so the greeting can still appear if Android cannot find a suitable translation."
+    },
+    {
+      "source": "<code>name=\"hello_android\"</code> が呼び出し用の名前、タグの間の<strong>こんにちは、Android</strong>が実際に表示される文字です。<code>tools:locale=\"ja\"</code> は既定の文言が日本語だと開発ツールに伝えます。この属性で端末の言語は変わりません。",
+      "translation": "<code>name=\"hello_android\"</code> is the name used to look up the greeting. The text between the tags, <strong>こんにちは、Android</strong> (こんにちは means \"Hello\"), is what appears on the screen. <code>tools:locale=\"ja\"</code> tells the development tools that the default text is Japanese. This attribute does not change the device language."
+    },
+    {
+      "source": "<code>app_name</code> はホーム画面に出るアプリ名です。今回は日英で同じ名前を使うので <code>translatable=\"false\"</code> を付けます。",
+      "translation": "<code>app_name</code> is the app name on the home screen. Add <code>translatable=\"false\"</code> because you will use the same name in Japanese and English."
+    },
+    {
+      "source": "既定のstrings.xmlに、hello_androidの日本語を入力できた。",
+      "translation": "I entered the Japanese text for hello_android in the default strings.xml."
+    },
+    {
+      "source": "次へ：英語の訳を用意する →",
+      "translation": "Next: Prepare the English translation →"
+    },
+    {
+      "source": "STEP 03 · 目安 10分",
+      "translation": "STEP 03 · About 10 min"
+    },
+    {
+      "source": "英語の訳を用意する",
+      "translation": "Prepare the English translation"
+    },
+    {
+      "source": "英語の文は <code>res/values-en/strings.xml</code> に書きます。フォルダ名の <code>-en</code> が、英語用の値という目印です。",
+      "translation": "Enter the English text in <code>res/values-en/strings.xml</code>. The <code>-en</code> in the folder name marks the values as English."
+    },
+    {
+      "source": "Finderで <kbd>⌘</kbd> + <kbd>Shift</kbd> + <kbd>G</kbd> を押し、<code>~/Documents/Android1/A13LocalizationSample/app/src/main/res</code> と入力してReturnを押します。別の場所に作った場合は、自分のプロジェクトの <code>app/src/main/res</code> を開きます。",
+      "translation": "In Finder, press <kbd>⌘</kbd> + <kbd>Shift</kbd> + <kbd>G</kbd>, type <code>~/Documents/Android1/A13LocalizationSample/app/src/main/res</code> and press Return. If you created the project somewhere else, open <code>app/src/main/res</code> in your own project."
+    },
+    {
+      "source": "<kbd>⌘</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd> でフォルダを作り、名前を半角の <code>values-en</code> にします。<code>values</code> と横に並ぶ位置です。",
+      "translation": "Press <kbd>⌘</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd> to create a folder. Name it <code>values-en</code> using half-width characters. It belongs at the same level as <code>values</code>."
+    },
+    {
+      "source": "<code>values</code> の中の <code>strings.xml</code> を選び、<kbd>⌘ C</kbd>。今作った <code>values-en</code> を開いて <kbd>⌘ V</kbd> で複製します。",
+      "translation": "Select <code>strings.xml</code> inside <code>values</code> and press <kbd>⌘ C</kbd>. Open the new <code>values-en</code> folder and press <kbd>⌘ V</kbd> to copy the file there."
+    },
+    {
+      "source": "Android Studioに戻ります。Project表示で <strong>values-en</strong> 内の <code>strings.xml</code> を開き、<strong>このファイルだけ</strong>を次の内容にします。",
+      "translation": "Go back to Android Studio. In Project view open <code>strings.xml</code> inside <strong>values-en</strong>. Replace the contents of <strong>this file only</strong> with the following."
+    },
+    {
+      "source": "英語の <code>res/values-en/strings.xml</code>",
+      "translation": "English: <code>res/values-en/strings.xml</code>"
+    },
+    {
+      "source": "フォルダ",
+      "translation": "Folder"
+    },
+    {
+      "source": "同じ名前",
+      "translation": "Shared name"
+    },
+    {
+      "source": "表示する文言",
+      "translation": "Text to display"
+    },
+    {
+      "source": "こんにちは、Android",
+      "translation": "こんにちは、Android (こんにちは means \"Hello\")"
+    },
+    {
+      "source": "英語ファイルには翻訳する挨拶だけを書きます。2つの名前がぴったり一致するので、画面のコードには名前を1つ書くだけで済みます。",
+      "translation": "In the English file, include only the greeting you are translating. Since the names match exactly, the code for the screen only needs one name."
+    },
+    {
+      "source": "valuesとvalues-enに、同じ名前で別の文言を定義できた。",
+      "translation": "I defined different strings under the same name in values and values-en."
+    },
+    {
+      "source": "次へ：XMLから挨拶を表示する →",
+      "translation": "Next: Show the greeting from XML →"
+    },
+    {
+      "source": "STEP 04 · 目安 10分",
+      "translation": "STEP 04 · About 10 min"
+    },
+    {
+      "source": "XMLから挨拶を表示する",
+      "translation": "Show the greeting from XML"
+    },
+    {
+      "source": "画面いっぱいに1つのTextViewを置き、挨拶をその中央に表示します。",
+      "translation": "Place one TextView across the entire screen and display the greeting at its center."
+    },
+    {
+      "source": "<code>app/src/main/res/layout/activity_main.xml</code> を開き、エディタ右上の <strong>Code</strong> を選びます。",
+      "translation": "Open <code>app/src/main/res/layout/activity_main.xml</code> and select <strong>Code</strong> at the upper right of the editor."
+    },
+    {
+      "source": "もとのレイアウトをファイルの先頭から最後まで次のXMLに置き換えます。いちばん外側のタグが <code>TextView</code> になります。",
+      "translation": "Replace the original layout from beginning to end with the XML below. The outermost tag is now <code>TextView</code>."
+    },
+    {
+      "source": "エディタ右上のCode表示を選ぶアイコン",
+      "translation": "The Code view icon at the upper right of the editor"
+    },
+    {
+      "source": "Code表示でXMLを入力します。 <a1>拡大して見る</a1>",
+      "translation": "Enter the XML in Code view. <a1>Open the full-size image</a1>"
+    },
+    {
+      "source": "<code>res/layout/activity_main.xml</code> 全体",
+      "translation": "Entire <code>res/layout/activity_main.xml</code> file"
+    },
+    {
+      "source": "<code>@string/hello_android</code> は、STEP 02・03の挨拶を名前から参照します。",
+      "translation": "<code>@string/hello_android</code> refers by name to the greeting you defined in STEPs 02 and 03."
+    },
+    {
+      "source": "<code>gravity=\"center\"</code> はTextViewの内側で文字を中央にそろえます。",
+      "translation": "<code>gravity=\"center\"</code> centers the text inside the TextView."
+    },
+    {
+      "source": "<code>@+id/main</code> はひな形のJavaが画面の端の余白を調整する際に使うIDです。TextViewを画面全体にしたので、このTextViewに同じIDを付けます。",
+      "translation": "<code>@+id/main</code> is the ID the Java template uses to adjust the spacing at the screen edges. Give the TextView this same ID because it now fills the screen."
+    },
+    {
+      "source": "<strong>Run ▶</strong> を押します。端末言語が日本語なら <strong>こんにちは、Android</strong>、英語なら <strong>Hello, Android</strong> が中央に出ます。別の言語が設定されている場合は、次のSTEPで日本語を選んで確かめます。",
+      "translation": "Click <strong>Run ▶</strong>. In Japanese, <strong>こんにちは、Android</strong> (こんにちは means \"Hello\") appears in the center. In English, <strong>Hello, Android</strong> appears there. If your device uses another language, select Japanese in the next step to check."
+    },
+    {
+      "source": "TextViewを1つ置き、XMLから挨拶を表示できた。",
+      "translation": "I placed one TextView and displayed the greeting from XML."
+    },
+    {
+      "source": "次へ：端末言語を切り替える →",
+      "translation": "Next: Change the device language →"
+    },
+    {
+      "source": "STEP 05 · 目安 15分",
+      "translation": "STEP 05 · About 15 min"
+    },
+    {
+      "source": "端末言語を切り替える",
+      "translation": "Change the device language"
+    },
+    {
+      "source": "エミュレータの<strong>端末全体の言語</strong>を変えます。設定を変える前に、優先言語を上から順に控えておきましょう。最後にこの順序に戻します。",
+      "translation": "Change the <strong>language of the entire device</strong> on the emulator. Before changing the settings, write down the preferred languages in order from top to bottom. You will restore this order at the end."
+    },
+    {
+      "source": "① 言語の一覧を開く",
+      "translation": "① Open the list of languages"
+    },
+    {
+      "source": "エミュレータの画面上端から下へ2回スワイプし、歯車をタップして<strong>設定</strong>を開きます。ホームのアプリ一覧から歯車の「設定」を開いても構いません。",
+      "translation": "Swipe down twice from the top edge of the emulator screen and tap the gear to open <strong>設定</strong> (Settings). You can also open the 「設定」 (Settings) gear from the app list on the home screen."
+    },
+    {
+      "source": "下へスクロールし、<strong>システム → 言語と地域</strong>を開きます。英語表示のときは <strong>Settings → System → Language &amp; region</strong> です。",
+      "translation": "Scroll down and open <strong>システム → 言語と地域</strong> (System → Language &amp; region). In English the path is <strong>Settings → System → Language &amp; region</strong>."
+    },
+    {
+      "source": "設定の一覧に「システム」が見えている",
+      "translation": "「システム」 (System) is visible in the Settings list"
+    },
+    {
+      "source": "設定の「システム」をタップ。 <a1>拡大して見る</a1>",
+      "translation": "In Settings, tap 「システム」 (System). <a1>Open the full-size image</a1>"
+    },
+    {
+      "source": "システム画面の「言語と入力」に「言語と地域」がある",
+      "translation": "On the System screen, 「言語と地域」 (Language &amp; region) appears under 「言語と入力」 (Languages and input)"
+    },
+    {
+      "source": "次に「言語と地域」をタップ。 <a1>拡大して見る</a1>",
+      "translation": "Next, tap 「言語と地域」 (Language &amp; region). <a1>Open the full-size image</a1>"
+    },
+    {
+      "source": "② 英語を1番にする",
+      "translation": "② Move English to the top"
+    },
+    {
+      "source": "上部の<strong>優先言語</strong>を使います。一覧の1番が現在のシステム言語です。まず日本語を1番にしてアプリの日本語表示を見てから、次の操作で英語にします。英語から始める場合の操作は下の④を見てください。",
+      "translation": "Use <strong>優先言語</strong> (Preferred Languages) at the top. The first language in the list is the current system language. First put Japanese at the top and look at the app in Japanese. Then follow the steps below to switch to English. If you start in English, see ④ below."
+    },
+    {
+      "source": "優先言語の中に <strong>English (United States)</strong> を探します。英語がまだなければ、<strong>言語を追加</strong>をタップし、候補の <strong>English (United States)</strong> を選びます。候補にない場合は言語一覧で <strong>English</strong> を選び、地域の選択で <strong>United States</strong> を指定します。英語が2番に加わった段階では、表示はまだ日本語です。",
+      "translation": "Look for <strong>English (United States)</strong> in the preferred languages. If English is missing, tap <strong>言語を追加</strong> (Add a language) and select <strong>English (United States)</strong> from the suggestions. If it is not suggested, select <strong>English</strong> in the language list, then <strong>United States</strong> for the region. When English is added in second place, the screen is still in Japanese."
+    },
+    {
+      "source": "英語が2番以降なら、その行の<strong>右端の︙</strong>をタップして<strong>上に移動</strong>を選びます。3番以降から移動する場合は、1番になるまでこの操作を繰り返します。先頭になったときに表示される確認で<strong>変更</strong>をタップします。",
+      "translation": "If English is second or lower, tap the <strong>︙ at the right end</strong> of its row and select <strong>上に移動</strong> (Move up). If it starts in third place or lower, repeat until it reaches the top. When asked to confirm the switch, tap <strong>変更</strong> (Change)."
+    },
+    {
+      "source": "言語と地域の一覧には日本語だけがあり、その下に「言語を追加」ボタンがある",
+      "translation": "The Language &amp; region list contains only Japanese, with a 「言語を追加」 (Add a language) button below"
+    },
+    {
+      "source": "英語がまだ一覧にない場合は「言語を追加」。 <a1>拡大して見る</a1>",
+      "translation": "If English is missing, tap 「言語を追加」 (Add a language). <a1>Open the full-size image</a1>"
+    },
+    {
+      "source": "言語を追加する画面の候補にEnglish (United States)が表示されている",
+      "translation": "English (United States) appears in the suggestions on the Add a language screen"
+    },
+    {
+      "source": "候補にある English (United States) を選べます。 <a1>拡大して見る</a1>",
+      "translation": "You can select English (United States) from the suggestions. <a1>Open the full-size image</a1>"
+    },
+    {
+      "source": "英語が候補にない場合の画面を見る",
+      "translation": "See what to do if English is not suggested"
+    },
+    {
+      "source": "すべての言語の一覧にEnglishがある",
+      "translation": "English appears in the full list of languages"
+    },
+    {
+      "source": "「すべての言語」をスクロールし、Englishを選びます。 <a1>拡大して見る</a1>",
+      "translation": "Scroll through 「すべての言語」 (All languages) and select English. <a1>Open the full-size image</a1>"
+    },
+    {
+      "source": "地域の選択でUnited Statesが表示されている",
+      "translation": "United States appears on the region selection screen"
+    },
+    {
+      "source": "地域は United States。優先言語の一覧に戻り、英語が加わります。 <a1>拡大して見る</a1>",
+      "translation": "Select United States for the region. You return to the preferred languages list with English added. <a1>Open the full-size image</a1>"
+    },
+    {
+      "source": "優先言語の1番が日本語、2番がEnglish。各言語の行の右端に編集メニューがある",
+      "translation": "「日本語」 (Japanese) is first and English is second in the preferred languages. Each language row has an edit menu at the far right"
+    },
+    {
+      "source": "2番のEnglishの右端にあるメニューを開きます。 <a1>拡大して見る</a1>",
+      "translation": "Open the menu at the right of the second row, English. <a1>Open the full-size image</a1>"
+    },
+    {
+      "source": "英語の行のメニューが開き、「上に移動」「削除」の選択肢が表示された",
+      "translation": "The English row's menu shows 「上に移動」 (Move up) and 「削除」 (Remove)"
+    },
+    {
+      "source": "「上に移動」を選びます。 <a1>拡大して見る</a1>",
+      "translation": "Select 「上に移動」 (Move up). <a1>Open the full-size image</a1>"
+    },
+    {
+      "source": "システムの言語をEnglishに変更するか確認するダイアログ",
+      "translation": "A dialog asks whether to change the system language to English"
+    },
+    {
+      "source": "言語名を確認して「変更」。 <a1>拡大して見る</a1>",
+      "translation": "Check the language name and tap 「変更」 (Change). <a1>Open the full-size image</a1>"
+    },
+    {
+      "source": "英語になった設定でEnglishが1番、日本語が2番の言語一覧",
+      "translation": "Settings is now in English. English is first and 「日本語」 (Japanese) is second in the language list"
+    },
+    {
+      "source": "Englishに「System language」が付きました。 <a1>拡大して見る</a1>",
+      "translation": "English now has the label \"System language\". <a1>Open the full-size image</a1>"
+    },
+    {
+      "source": "③ アプリに戻って英語を見る",
+      "translation": "③ Return to the app and check the English greeting"
+    },
+    {
+      "source": "Android Studioの <strong>Run ▶</strong> を押して自分のアプリを開き直します。XMLやJavaを変えていないのに、中央の挨拶が <strong>Hello, Android</strong> になったことを確かめましょう。",
+      "translation": "Click <strong>Run ▶</strong> in Android Studio to reopen your app. Check that the greeting in the center has changed to <strong>Hello, Android</strong> even though you have not changed the XML or Java."
+    },
+    {
+      "source": "④ 日本語に戻す",
+      "translation": "④ Switch back to Japanese"
+    },
+    {
+      "source": "<strong>Settings → System → Language &amp; region</strong> を開きます。<strong>Preferred Languages</strong> で <strong>日本語 (日本)</strong> の行の右端の <strong>︙</strong> を開き、<strong>Move up</strong> をタップします。3番以降から戻す場合は、日本語が1番になるまで繰り返します。日本語が1番になるときの確認で <strong>Change</strong> を選びます。日本語が一覧にないときは <strong>Add a language</strong> から日本語を追加してください。日本語に戻ったら、アプリを開き直して中央の<strong>こんにちは、Android</strong>を確認します。",
+      "translation": "Open <strong>Settings → System → Language &amp; region</strong>. Under <strong>Preferred Languages</strong>, open <strong>︙</strong> at the far right of the <strong>日本語 (日本)</strong> (Japanese, Japan) row and tap <strong>Move up</strong>. If Japanese starts in third place or lower, repeat until it reaches the top. Select <strong>Change</strong> when asked to switch to Japanese. If Japanese is missing from the list, add it using <strong>Add a language</strong>. Once the device is back in Japanese, reopen the app and check for <strong>こんにちは、Android</strong> (こんにちは means \"Hello\") in the center."
+    },
+    {
+      "source": "日本語の行のメニューに英語でMove upとRemoveが表示されている",
+      "translation": "The menu for the Japanese row shows Move up and Remove in English"
+    },
+    {
+      "source": "日本語の行の右端を開き、Move up。 <a1>拡大して見る</a1>",
+      "translation": "Open the menu at the right of the Japanese row and select Move up. <a1>Open the full-size image</a1>"
+    },
+    {
+      "source": "日本語に戻すかの英語のダイアログ。CancelとChangeがある",
+      "translation": "An English dialog asks whether to switch back to Japanese and offers Cancel and Change"
+    },
+    {
+      "source": "日本語に切り替える確認で Change。 <a1>拡大して見る</a1>",
+      "translation": "Select Change to confirm switching to Japanese. <a1>Open the full-size image</a1>"
+    },
+    {
+      "source": "端末言語を変えると同じ位置の挨拶が切り替わった。",
+      "translation": "I changed the device language and saw the greeting switch in the same position."
+    },
+    {
+      "source": "次へ：同じTextViewをJavaから設定する →",
+      "translation": "Next: Set the text on the same TextView from Java →"
+    },
+    {
+      "source": "STEP 06 · 目安 20分",
+      "translation": "STEP 06 · About 20 min"
+    },
+    {
+      "source": "同じTextViewをJavaから設定する",
+      "translation": "Set the text on the same TextView from Java"
+    },
+    {
+      "source": "STEP 04ではXMLを読んだ時点で挨拶が入りました。今度はJavaで文字列を受け取り、<strong>同じTextView</strong>へ渡してみましょう。日英の2つの <code>strings.xml</code> はそのまま使います。",
+      "translation": "In STEP 04, the greeting appeared when Android read the XML. Now get the string in Java and pass it to the <strong>same TextView</strong>. Keep using the same Japanese and English <code>strings.xml</code> files."
+    },
+    {
+      "source": "① XMLの参照を1行外す",
+      "translation": "① Remove the XML reference line"
+    },
+    {
+      "source": "<code>activity_main.xml</code> から <code>android:text=\"@string/hello_android\"</code> の1行を削除します。<code>android:id=\"@+id/main\"</code> と文字の位置・大きさの指定は残します。この段階でRunすると、挨拶を渡す箇所がまだないため文字は空です。",
+      "translation": "Remove the line <code>android:text=\"@string/hello_android\"</code> from <code>activity_main.xml</code>. Keep <code>android:id=\"@+id/main\"</code> and the settings for text position and size. If you run the app now, the text is blank because nothing is supplying the greeting yet."
+    },
+    {
+      "source": "変更後の <code>activity_main.xml</code> を確認する",
+      "translation": "Check <code>activity_main.xml</code> after the change"
+    },
+    {
+      "source": "② Javaから同じ名前を参照する",
+      "translation": "② Refer to the same name from Java"
+    },
+    {
+      "source": "<code>app/src/main/java/jp/ac/jec/a13localizationsample/MainActivity.java</code> を開きます。<code>import android.os.Bundle;</code> の次に <code>import android.widget.TextView;</code> を加えます。",
+      "translation": "Open <code>app/src/main/java/jp/ac/jec/a13localizationsample/MainActivity.java</code>. After <code>import android.os.Bundle;</code>, add <code>import android.widget.TextView;</code>."
+    },
+    {
+      "source": "<code>setContentView(R.layout.activity_main);</code> のすぐ後に、下のコードの <code>var txtHello</code> と <code>txtHello.setText</code> の2行を加えます。レイアウトを読み込んだ後なら <code>R.id.main</code> でそのTextViewを取り出せます。",
+      "translation": "Immediately after <code>setContentView(R.layout.activity_main);</code>, add the two lines beginning with <code>var txtHello</code> and <code>txtHello.setText</code> shown below. Once the layout has loaded, you can find that TextView using <code>R.id.main</code>."
+    },
+    {
+      "source": "その次の <code>ViewCompat.setOnApplyWindowInsetsListener</code> の最初の引数を <code>findViewById(R.id.main)</code> から <code>txtHello</code> に書き換えます。画面端の余白の設定にも、今取り出した同じ部品を使います。",
+      "translation": "In the following call to <code>ViewCompat.setOnApplyWindowInsetsListener</code>, change the first argument from <code>findViewById(R.id.main)</code> to <code>txtHello</code>. This uses the same component you just found to set the spacing along the screen edges."
+    },
+    {
+      "source": "書き換え後の <code>MainActivity.java</code> 全体",
+      "translation": "Entire <code>MainActivity.java</code> file after the change"
+    },
+    {
+      "source": "<code>R.string.hello_android</code> は挨拶のIDです。<code>getString(...)</code> が端末言語に合う文言を取り出し、<code>setText(...)</code> がその文字を <code>txtHello</code> に表示します。言語を調べる <code>if</code> を自分で書く必要はありません。",
+      "translation": "<code>R.string.hello_android</code> is the greeting's ID. <code>getString(...)</code> retrieves the text for the device language, and <code>setText(...)</code> displays it in <code>txtHello</code>. You do not need to write an <code>if</code> statement to check the language yourself."
+    },
+    {
+      "source": "③ 表示を確かめる",
+      "translation": "③ Check the result on screen"
+    },
+    {
+      "source": "<strong>Run ▶</strong> を押し、STEP 05の操作で日本語・英語を切り替えます。どちらでもSTEP 00の写真と同じ位置・同じ文字になれば成功です。",
+      "translation": "Click <strong>Run ▶</strong> and follow STEP 05 to switch between Japanese and English. If the text and its position match the photos in STEP 00 in both languages, it worked."
+    },
+    {
+      "source": "Javaから文字列を設定した日本語画面。中央にこんにちは、Android",
+      "translation": "The string set from Java appears in Japanese, with 「こんにちは、Android」 (こんにちは means \"Hello\") in the center"
+    },
+    {
+      "source": "Javaで設定し、日本語で実行した結果。 <a1>拡大して見る</a1>",
+      "translation": "The result with the text set in Java and the app running in Japanese. <a1>Open the full-size image</a1>"
+    },
+    {
+      "source": "同じJavaのコードで英語表示に切り替えた画面。中央にHello, Android",
+      "translation": "The same Java code with the screen switched to English, showing Hello, Android in the center"
+    },
+    {
+      "source": "同じJavaのコードを英語で実行した結果。 <a1>拡大して見る</a1>",
+      "translation": "The result of running the same Java code in English. <a1>Open the full-size image</a1>"
+    },
+    {
+      "source": "XMLで表示する形に戻すとき",
+      "translation": "To display the text from XML again"
+    },
+    {
+      "source": "<code>activity_main.xml</code> はSTEP 04の内容に戻し、<code>android:text=\"@string/hello_android\"</code> を復元します。Javaは次のひな形の内容に戻します。もう一度Runし、端末言語の挨拶が出ることを確認します。",
+      "translation": "Restore the contents of <code>activity_main.xml</code> from STEP 04, including <code>android:text=\"@string/hello_android\"</code>. Restore the Java template below. Run the app again and check that the greeting appears in the device language."
+    },
+    {
+      "source": "XMLで表示するときの <code>MainActivity.java</code>",
+      "translation": "<code>MainActivity.java</code> when setting the text in XML"
+    },
+    {
+      "source": "同じTextViewとリソースを使い、Javaからも日英の挨拶を表示できた。",
+      "translation": "I used the same TextView and string resource to display the Japanese and English greetings from Java as well."
+    },
+    {
+      "source": "次へ：文言を変えて確かめる →",
+      "translation": "Next: Change the text and check the result →"
+    },
+    {
+      "source": "STEP 07 · 目安 10分",
+      "translation": "STEP 07 · About 10 min"
+    },
+    {
+      "source": "文言を変えて確かめる",
+      "translation": "Change the text and check the result"
+    },
+    {
+      "source": "英語の訳を1件だけ変えます。最初に、日本語の画面も変わるか予想してください。",
+      "translation": "You will change only the English translation. First predict whether the Japanese screen will change too."
+    },
+    {
+      "source": "<code>res/values-en/strings.xml</code> を開き、<code>hello_android</code> の値を <code>Good morning, Android</code> に変えます。<code>name</code> はそのままにします。",
+      "translation": "Open <code>res/values-en/strings.xml</code> and change the value of <code>hello_android</code> to <code>Good morning, Android</code>. Keep the <code>name</code> unchanged."
+    },
+    {
+      "source": "端末言語を英語にして <strong>Run ▶</strong>。中央に <strong>Good morning, Android</strong> と表示されます。",
+      "translation": "Set the device language to English and click <strong>Run ▶</strong>. <strong>Good morning, Android</strong> appears in the center."
+    },
+    {
+      "source": "STEP 05の手順で日本語を最優先にし、アプリに戻ります。<strong>こんにちは、Android</strong> のままなら、Androidが言語に応じて別々のファイルを選んだことを確認できました。",
+      "translation": "Follow STEP 05 to put Japanese first, then return to the app. If it still shows <strong>こんにちは、Android</strong> (こんにちは means \"Hello\"), you have confirmed that Android chose a different file for each language."
+    },
+    {
+      "source": "英語の値を <code>Hello, Android</code> に戻し、端末の言語も授業開始時に控えた順序に戻します。<strong>Run ▶</strong> で修正を反映します。",
+      "translation": "Restore the English value to <code>Hello, Android</code> and put the device languages back in the order you noted at the start of class. Click <strong>Run ▶</strong> to apply the changes."
+    },
+    {
+      "source": "完成チェック",
+      "translation": "Final check"
+    },
+    {
+      "source": "画面にはTextViewが1つあり、中央に挨拶が出る。",
+      "translation": "The screen contains one TextView with the greeting in the center."
+    },
+    {
+      "source": "XMLでもJavaでも参照する名前は <code>hello_android</code> である。",
+      "translation": "In both XML and Java, the resource name is <code>hello_android</code>."
+    },
+    {
+      "source": "日本語の値は <code>values</code>、英語の値は <code>values-en</code> で見つけられる。",
+      "translation": "The Japanese value is in <code>values</code> and the English value is in <code>values-en</code>."
+    },
+    {
+      "source": "一方の訳だけを書き換え、表示の違いを確かめて元に戻せた。",
+      "translation": "I changed just one translation, checked how the displayed text differed and restored it."
+    },
+    {
+      "source": "見えていること",
+      "translation": "What you see"
+    },
+    {
+      "source": "確認する場所",
+      "translation": "Where to check"
+    },
+    {
+      "source": "英語にしても日本語が出る",
+      "translation": "Japanese still appears after you switch to English"
+    },
+    {
+      "source": "最優先の端末言語が英語か確認します。Project表示で <code>app/src/main/res/values-en/strings.xml</code> を開き、ハイフンと <code>hello_android</code> の綴りを確かめ、Runします。",
+      "translation": "Check that English is first in the device's preferred languages. In Project view open <code>app/src/main/res/values-en/strings.xml</code>, check the hyphen and the spelling of <code>hello_android</code>, then run the app."
+    },
+    {
+      "source": "英語のファイルを作ったら、日本語まで変わった",
+      "translation": "The Japanese text changed too after you created the English file"
+    },
+    {
+      "source": "<code>values</code> と <code>values-en</code> を1つずつ開き、STEP 02・03の表と照合します。フォルダ名が同じタブを2回見ていないか、ファイルのパスを確かめます。",
+      "translation": "Open <code>values</code> and <code>values-en</code> in turn and compare them with the table for STEPs 02 and 03. Check the file paths to make sure you have not looked twice at a tab for the same folder."
+    },
+    {
+      "source": "<code>@string/hello_android</code> が赤い",
+      "translation": "<code>@string/hello_android</code> appears in red"
+    },
+    {
+      "source": "既定の <code>values/strings.xml</code> に同じ <code>name</code> があるか、<code>&lt;resources&gt;</code> の中に書いたかを確認します。",
+      "translation": "Check that the default <code>values/strings.xml</code> contains the same <code>name</code> and that you entered it inside <code>&lt;resources&gt;</code>."
+    },
+    {
+      "source": "Javaに書き換えたら <code>TextView</code> が赤い／画面が空になる",
+      "translation": "After switching to Java, <code>TextView</code> appears in red or the screen is blank"
+    },
+    {
+      "source": "STEP 06のJavaの全体と比べ、<code>import android.widget.TextView;</code>、<code>setContentView</code> の後の <code>setText</code>、XMLの <code>id</code> を確認します。",
+      "translation": "Compare your code with the entire Java file in STEP 06. Check <code>import android.widget.TextView;</code>, the <code>setText</code> call after <code>setContentView</code>, and the <code>id</code> in the XML."
+    },
+    {
+      "source": "英語の設定画面から戻れない",
+      "translation": "You cannot find your way back from Settings in English"
+    },
+    {
+      "source": "STEP 05の「日本語に戻す」を開き、<strong>System</strong> から端末の言語一覧に戻ります。",
+      "translation": "Open \"Switch back to Japanese\" in STEP 05 and use <strong>System</strong> to return to the device language list."
+    },
+    {
+      "source": "解決できないときは、開いているファイル名・端末の画面・止まったSTEPを先生に見せてください。",
+      "translation": "If you are still stuck, show your teacher the name of the open file, the device screen and the STEP where you got stuck."
+    },
+    {
+      "source": "公式資料",
+      "translation": "Official documentation"
+    },
+    {
+      "source": "Android Developers：アプリをローカライズする",
+      "translation": "Android Developers: Localize your app"
+    },
+    {
+      "source": "Android Developers：文字列リソース",
+      "translation": "Android Developers: String resources"
+    }
+  ]
+}
