@@ -40,7 +40,7 @@ public class MainActivity extends AppCompatActivity {
                 Snackbar.make(v, "タイトルを入力してください", Snackbar.LENGTH_SHORT).show();
                 return;
             }
-            // idが空なら新規追加、入っていればそのidのデータを書き換える.
+            // 指定したidの行があれば書き換える。なければ追加する（idが0なら自動採番）。
             var item = new Item(title);
             var idStr = edtId.getText().toString();
             if (!idStr.isEmpty()) {

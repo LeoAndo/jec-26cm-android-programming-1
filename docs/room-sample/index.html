@@ -24,7 +24,7 @@
 
 <section id="step-0" aria-labelledby="title-0">
 <p class="step-meta">STEP 00 · 目安 5分</p><h2 id="title-0">今日のゴール</h2>
-<p>データを1件ずつ保存して、一覧に表示するアプリを作ります。保存したデータには <strong>id</strong> という番号が自動で付きます。その番号を指定すると、あとから<strong>書き換え</strong>たり<strong>削除</strong>したりできます。</p>
+<p>データを1件ずつ保存して、一覧に表示するアプリを作ります。番号を入力せずに保存すると、<strong>id</strong> という番号が自動で付きます。その番号を指定すると、あとから<strong>書き換え</strong>たり<strong>削除</strong>したりできます。</p>
 <div class="phones">
 <figure><a href="images/app-initial.png"><img src="images/app-initial.png" width="1080" height="2424" loading="lazy" alt="id入力欄、タイトル入力欄、保存と削除のボタン、保存されているデータの見出しが並んだ画面。一覧は空"></a><figcaption>起動したところ。まだデータはありません。 <a href="images/app-initial.png">画像を大きく開く</a></figcaption></figure>
 <figure><a href="images/app-saved.png"><img src="images/app-saved.png" width="1080" height="2424" loading="lazy" alt="保存されているデータに、internalId=1 title=CAR、internalId=2 title=BIKE、internalId=3 title=TRAINの3行が表示されている画面"></a><figcaption>3件保存したところ。idが1・2・3と自動で増えます。 <a href="images/app-saved.png">画像を大きく開く</a></figcaption></figure>
@@ -305,8 +305,8 @@ public class Item {
 }</code></pre>
 <table><thead><tr><th>書いたもの</th><th>意味</th></tr></thead><tbody>
 <tr><td><code>@Entity</code></td><td>このクラスが<strong>表1つ分</strong>であるという印。クラス名 <code>Item</code> がそのまま表の名前になる</td></tr>
-<tr><td><code>@PrimaryKey(autoGenerate = true)</code></td><td>この項目が<strong>行を見分ける番号</strong>。<code>autoGenerate = true</code> で、保存するたびに1・2・3…と自動で増える</td></tr>
-<tr><td><code>internalId</code></td><td>自動で付く番号。画面の <code>edt_id</code> に入れるのはこの番号</td></tr>
+<tr><td><code>@PrimaryKey(autoGenerate = true)</code></td><td>この項目が<strong>行を見分ける番号</strong>。<code>autoGenerate = true</code> で、idを指定せずに追加すると新しい番号が付く</td></tr>
+<tr><td><code>internalId</code></td><td>各行の番号。画面の <code>edt_id</code> に入れるのはこの番号</td></tr>
 <tr><td><code>title</code></td><td>保存したい文字。表の項目はこの2つだけ</td></tr>
 </tbody></table>
 <div class="note"><p class="box-title"><code>@NonNull</code> はここだけ書きます</p><p>この授業では <code>@NonNull</code> を自分で書きません。ただし <code>@Entity</code> のフィールドに付けた <code>@NonNull</code> は、Javaの注意書きではなく<strong>「この列は空にできない」という表の決まりそのもの</strong>です。外すと表の形が変わってしまうので、ここだけは書きます。</p></div>
@@ -372,7 +372,7 @@ public interface ItemDao {
 <tr><td><code>@Delete</code></td><td>渡した1件を消す</td></tr>
 </tbody></table>
 <div class="note"><p class="box-title">中身（処理）を書かなくてよい理由</p><p>メソッドに <code>{ }</code> がありません。<strong>ビルドするときにRoomが自動で中身を作ります。</strong>STEP 02で追加した <code>room-compiler</code> がその仕事をしています。私たちが書くのは「何をしたいか」だけです。</p></div>
-<div class="note"><p class="box-title">なぜ <code>@Upsert</code> だけなのか</p><p>Roomには <code>@Insert</code>（追加）と <code>@Update</code>（書き換え）もあります。この授業では、2つを使い分ける判断を増やさないために <code>@Upsert</code> 1つにまとめています。idが空なら追加、idを入れたら書き換え、という<strong>画面の動きがそのままメソッド1つに対応</strong>します。</p></div>
+<div class="note"><p class="box-title">なぜ <code>@Upsert</code> だけなのか</p><p>Roomには <code>@Insert</code>（追加）と <code>@Update</code>（書き換え）もあります。この授業では、2つを使い分ける判断を増やさないために <code>@Upsert</code> 1つにまとめています。タイトルを入力して保存すると、id欄が空（または0）なら、新しい番号が付いて1行増えます。正のidを指定した場合は、<strong>同じidの行があればタイトルを書き換え、なければそのidで1行追加</strong>します。</p></div>
 <div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-5"><span>ItemDaoをInterfaceで作り、どのメソッドにも中身の <code>{ }</code> がないことを確認した。</span></label><p>できたらチェックします。困ったときはSTEP番号と画面を先生に見せましょう。</p></div>
 <div class="next"><a href="#step-6">次へ：データベース本体を作る →</a></div></section>
 
@@ -469,7 +469,7 @@ public class MainActivity extends AppCompatActivity {
                 Snackbar.make(v, &quot;タイトルを入力してください&quot;, Snackbar.LENGTH_SHORT).show();
                 return;
             }
-            // idが空なら新規追加、入っていればそのidのデータを書き換える.
+            // 指定したidの行があれば書き換える。なければ追加する（idが0なら自動採番）。
             var item = new Item(title);
             var idStr = edtId.getText().toString();
             if (!idStr.isEmpty()) {
