@@ -32,7 +32,7 @@
 <nav aria-label="学習ステップ"><ol>
 <li><a href="#step-0">00　1件のロボットの変化を見る</a></li>
 <li><a href="#step-1">01　プロジェクトを作って起動する</a></li>
-<li><a href="#step-2">02　一覧とカードのライブラリを追加する</a></li>
+<li><a href="#step-2">02　一覧とカードに使う部品を確かめる</a></li>
 <li><a href="#step-3">03　ロボット1件分の行を作る</a></li>
 <li><a href="#step-4">04　3つのボタンと一覧を配置する</a></li>
 <li><a href="#step-5">05　ロボット1件を表す Item を作る</a></li>
@@ -76,7 +76,7 @@
 <tr><td>Minimum SDK</td><td><strong>API 31（Android 12.0）</strong></td></tr>
 <tr><td>Build configuration language</td><td><strong>Kotlin DSL（build.gradle.kts）</strong>。ビルド設定を書く形式です。</td></tr>
 </tbody></table>
-<figure><a href="../hello-android/images/project-settings.png"><img src="../hello-android/images/project-settings.png" width="1794" height="1352" loading="lazy" alt="A01の設定画面を使った入力欄の例。上から名前、パッケージ、保存先、言語、Minimum SDK、ビルド設定の順に並ぶ"></a><figcaption>入力欄の位置を示すA01の実写です。A15の名前は <code>A15RecyclerViewSample</code>、パッケージは <code>jp.ac.jec.a15recyclerviewsample</code>、保存先は自分の書類の <code>Android1/A15RecyclerViewSample</code> です。</figcaption></figure>
+<figure><a href="images/panda2-project-settings.png"><img src="images/panda2-project-settings.png" width="1690" height="1275" loading="lazy" alt="Panda 2でA15RecyclerViewSample、jp.ac.jec.a15recyclerviewsample、Java、API 31、Kotlin DSLを設定した画面"></a><figcaption>A15の設定画面です。保存先は自分の <code>Documents/Android1/A15RecyclerViewSample</code> にします。画像ではMacのユーザ名を伏せています。</figcaption></figure>
 <ol start="4"><li><strong>Finish</strong> を押し、Gradle Sync（ビルド設定を読み込み、必要な部品をそろえる処理）の進行表示が消えるまで待ちます。</li>
 <li><strong>View → Tool Windows → Project</strong> で左のファイル一覧を開き、一覧上部の表示を <strong>Project</strong> にします。これから開くパスは <code>A15RecyclerViewSample</code> の直下から示します。</li>
 <li><code>app/src/main/java/jp/ac/jec/a15recyclerviewsample/MainActivity.java</code> を開き、先頭に <code>package jp.ac.jec.a15recyclerviewsample;</code> があることを確認します。左の一覧ではフォルダが <code>jp.ac.jec.a15recyclerviewsample</code> とまとめて表示されることもあります。</li>
@@ -84,11 +84,14 @@
 <figure class="phone"><a href="../hello-android/images/app-starter.png"><img src="../hello-android/images/app-starter.png" width="1080" height="2424" loading="lazy" alt="ひな形を実行すると中央にHello World!と表示される"></a><figcaption>同じひな形を使った実行例。XMLを書く前は <strong>Hello World!</strong> が目印です。</figcaption></figure>
 <p>端末欄に指定の名前がないときは、<a href="../common/emulator.html?from=recycler-view-sample">エミュレータの準備手順</a>で端末を用意します。</p>
 <div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-1"><span>自分のA15のMainActivity.javaを開き、ひな形を起動できた。</span></label></div>
-<div class="next"><a href="#step-2">次へ：一覧とカードのライブラリを追加する →</a></div></section>
+<div class="next"><a href="#step-2">次へ：一覧とカードに使う部品を確かめる →</a></div></section>
 
 <section id="step-2" aria-labelledby="title-2">
-<p class="step-meta">STEP 02</p><h2 id="title-2">一覧とカードのライブラリを追加する</h2>
-<p><strong>RecyclerView</strong> は行を並べる一覧、<strong>CardView</strong> は1件分の行を囲むカードです。AndroidXのこの2つの部品を使えるように、順に2ファイルを編集します。</p>
+<p class="step-meta">STEP 02</p><h2 id="title-2">一覧とカードに使う部品を確かめる</h2>
+<p><strong>RecyclerView</strong> は複数の行を並べる部品、<strong>CardView</strong> は1件分の行を囲むカードです。授業の <strong>Android Studio Panda 2 / Empty Views Activity（Java）</strong> の初期設定では、最初から入っているMaterialライブラリが、この2つを一緒に読み込みます。</p>
+<p><strong>STEP 01でひな形を起動できたら、Gradleファイルは編集せず、そのままSTEP 03へ進みます。</strong> 次のSTEPでカード1枚をプレビューし、STEP 04で一覧を含む画面をRunして確かめます。</p>
+<details id="gradle-help"><summary>XMLの部品が見つからないときだけ：依存関係を追加してSyncする</summary>
+<p>まず、XMLのタグ名をSTEP 03・04の例と照合し、<strong>File → Sync Project with Gradle Files</strong> で同期します。同期が成功しても <code>androidx.cardview.widget.CardView</code> や <code>androidx.recyclerview.widget.RecyclerView</code> が見つからない環境では、次の順に2つを明示的に指定します。すでに同じ名前の行があれば重ねて書かず、その行を確かめます。</p>
 <h3>使う名前とバージョンを登録する</h3>
 <p class="file">開くファイル：gradle/libs.versions.toml</p>
 <ol><li>左の <strong>Project</strong> 一覧で <strong>gradle → libs.versions.toml</strong> をダブルクリックします。</li>
@@ -178,17 +181,22 @@ dependencies {
     androidTestImplementation(libs.espresso.core)
 }</code></pre></details>
 <ol start="3"><li>エディタ上部の <strong>Sync Now</strong> をクリックします。表示がないときはメニューの <strong>File → Sync Project with Gradle Files</strong> を選びます。</li><li>同期の進行表示が消え、赤いエラーがなくなるまで待ちます。<code>libs.recyclerview</code> や <code>libs.cardview</code> に赤線が残るときは、TOMLの見出しと名前を確認して、もう一度同期します。</li></ol>
-<div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-2"><span>2つの依存関係をapp側に追加し、Syncが完了した。</span></label></div>
+</details>
+<div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-2"><span>一覧を並べる部品と、1行を囲む部品の名前を確認した。</span></label></div>
 <div class="next"><a href="#step-3">次へ：ロボット1件分の行を作る →</a></div></section>
 
 <section id="step-3" aria-labelledby="title-3">
 <p class="step-meta">STEP 03</p><h2 id="title-3">ロボット1件分の行を作る</h2>
 <p>一覧に10件あっても、行のレイアウトは1ファイルです。カードの中の文字を入れ替えて使えるように、まず1件分の <code>list_item.xml</code> を作ります。</p>
 <p class="file">新しく作るファイル：app/src/main/res/layout/list_item.xml</p>
-<ol><li>左の <strong>Project</strong> 一覧で <strong>app → src → main → res → layout</strong> を開きます。すでにある <code>activity_main.xml</code> が目印です。</li>
-<li><strong>layout</strong> フォルダを右クリックし、<strong>New → Layout Resource File</strong> を選びます。</li>
-<li><strong>File name</strong> に <code>list_item</code>、<strong>Root element</strong> に <code>androidx.cardview.widget.CardView</code> を入力し、<strong>OK</strong> をクリックします。<code>layout</code> の中に <code>list_item.xml</code> が増えます。</li>
-<li><code>list_item.xml</code> のタブを開き、右上の <strong>Code</strong>（横線のアイコン）を選ぶとXMLの文字が表示されます。</li></ol>
+<ol><li>左の <strong>Project</strong> 一覧で <strong>app → src → main → res → layout</strong> を開きます。すでにある <code>activity_main.xml</code> が目印です。<strong>layout フォルダ</strong>をクリックして選び、Projectの上部にある <strong>＋</strong> をクリックします。</li></ol>
+<figure><a href="images/panda2-project-add.png"><img src="images/panda2-project-add.png" width="627" height="84" loading="lazy" alt="左側のProjectウィンドウの上部。Project表示の右に新規作成のプラスボタンがある"></a><figcaption>ファイルの作成先は、先に選んだフォルダです。<strong>layout</strong> を選んでから <strong>＋</strong> を押します。</figcaption></figure>
+<ol start="2"><li>開いたメニューで <strong>Layout Resource File</strong> を選びます。</li></ol>
+<figure><a href="images/panda2-new-layout-menu.png"><img src="images/panda2-new-layout-menu.png" width="430" height="96" loading="lazy" alt="新規作成メニューのLayout Resource Fileと、その下のSample Data Directory"></a><figcaption>オレンジ色のXMLアイコンが付いた <strong>Layout Resource File</strong> をクリックします。</figcaption></figure>
+<ol start="3"><li><strong>File name</strong> に <code>list_item</code>、<strong>Root element</strong> に <code>androidx.cardview.widget.CardView</code> を入力し、<strong>OK</strong> をクリックします。<code>layout</code> の中に <code>list_item.xml</code> が増えます。</li>
+</ol>
+<figure><a href="images/panda2-layout-files.png"><img src="images/panda2-layout-files.png" width="576" height="247" loading="lazy" alt="Project表示のresの下でlayoutを開くと、activity_main.xmlのすぐ下にlist_item.xmlがある"></a><figcaption>作成後の <code>res/layout</code> フォルダ。今回開くのは、1行分の <code>list_item.xml</code> です。</figcaption></figure>
+<ol start="4"><li><code>list_item.xml</code> のタブを開き、右上の <strong>Code</strong>（横線のアイコン）を選ぶとXMLの文字が表示されます。</li></ol>
 <figure><a href="../hello-android/images/editor-code-view.png"><img src="../hello-android/images/editor-code-view.png" width="173" height="61" loading="lazy" alt="XMLエディタの表示切り替え。横に並んだ3つのアイコンの左端が選択されている"></a><figcaption>エディタ右上の実写。左端が <strong>Code</strong>、その右隣がXMLとプレビューを同時に開く <strong>Split</strong> です。</figcaption></figure>
 <p>次が <code>list_item.xml</code> の全体です。ひな形をこの内容に書き替えます。外側が1枚の <code>CardView</code>、内側が名前を表示する <code>TextView</code> です。<code>@+id/title</code> は、あとでJavaからこの文字の部品を見つける目印です。</p>
 <pre id="code-list-item"><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
@@ -210,7 +218,7 @@ dependencies {
         tools:text=&quot;ロボット1号&quot; /&gt;
 &lt;/androidx.cardview.widget.CardView&gt;</code></pre>
 <p>入力したら、右上の <strong>Split</strong> をクリックします。左のXMLと右のプレビューを見比べてください。A15では1枚のカードに「ロボット1号」と表示されます。<code>tools:text</code> に指定した、編集時だけの見本文字です。</p>
-<figure><a href="../common/images/layout-split-restored.png"><img src="../common/images/layout-split-restored.png" width="1440" height="1003" loading="lazy" alt="別のレイアウトのSplit表示。左にXML、右にHello, Androidのプレビューが並んでいる"></a><figcaption>Splitの配置が分かる別例の実写です。A15では <code>list_item.xml</code> を開き、右側でカードの「ロボット1号」を確認します。</figcaption></figure>
+<figure><a href="images/panda2-row-split.png"><img src="images/panda2-row-split.png" width="1517" height="728" loading="lazy" alt="A15のlist_item.xmlのSplit表示。左のTextViewにtools:textで指定したロボット1号が、右の白いカードに1行表示されている"></a><figcaption>左の <code>tools:text="ロボット1号"</code> が右のカードに表示されます。次のSTEP 04で画面を作ってRunすると、一覧は0件です。STEP 07でボタンの処理を書いたあと、「追加」を押すと最初の1件が現れます。</figcaption></figure>
 <div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-3"><span>layoutフォルダにlist_item.xmlがあり、そのプレビューに1件分の名前が出た。</span></label></div>
 <div class="next"><a href="#step-4">次へ：3つのボタンと一覧を配置する →</a></div></section>
 
@@ -275,7 +283,7 @@ dependencies {
 <p>ロボット1号には、更新しても変わらない番号 <code>1</code> と、画面に出すタイトル <code>ロボット1号</code> があります。この2つをひとまとめにするJavaのクラスが <code>Item</code> です。</p>
 <h3>MainActivity と同じ場所に Item.java を作る</h3>
 <p>左側のファイル一覧を <strong>Project</strong> 表示にします。<code>app → src → main → java</code> を開き、<code>MainActivity</code> が入っている <code>jp.ac.jec.a15recyclerviewsample</code> を右クリックして <strong>New → Java Class</strong> を選びます。</p>
-<figure><a href="../room-sample/images/new-java-class-menu.png"><img src="../room-sample/images/new-java-class-menu.png" width="1538" height="822" loading="lazy" alt="MainActivityの親パッケージを選び、Newの右にJava Classを表示したAndroid Studioのメニュー"></a><figcaption>既存単元で撮影したメニュー。画像の <code>jp.ac.jec.a10roomsample</code> にあたる場所は、今回は <code>jp.ac.jec.a15recyclerviewsample</code> です。 <a href="../room-sample/images/new-java-class-menu.png">拡大して見る</a></figcaption></figure>
+<figure><a href="images/new-java-class-action.png"><img src="images/new-java-class-action.png" width="936" height="72" loading="lazy" alt="パッケージを右クリックしたメニュー。左でNew、右でJava Classが選ばれている"></a><figcaption><strong>New</strong> にポインタを合わせると、右側のメニューに <strong>Java Class</strong> が出ます。</figcaption></figure>
 <p>名前欄に <code>Item</code> と入力し、下の <strong>Class</strong> を選んで <kbd>return</kbd> を押します。作成された <code>Item.java</code> の先頭に <code>package jp.ac.jec.a15recyclerviewsample;</code> があることを確認します。</p>
 <figure><a href="../room-sample/images/new-class-item.png"><img src="../room-sample/images/new-class-item.png" width="746" height="428" loading="lazy" alt="New Java Classの名前欄にItemが入り、種類の一覧でClassを選択した画面"></a><figcaption>この入力はA15でも同じです。名前は <code>Item</code>、種類は <strong>Class</strong> です。 <a href="../room-sample/images/new-class-item.png">拡大して見る</a></figcaption></figure>
 <h3>番号とタイトルを入れ、読み出せるようにする</h3>
@@ -283,7 +291,7 @@ dependencies {
 <div class="code-head">Item.java のフィールド</div>
 <pre><code>private final int id;
 private final String title;</code></pre>
-<ol><li>2行の下、クラス最後の <code>}</code> の手前をクリックし、上のメニューで <strong>Code → Generate → Constructor</strong> を選びます。<code>id</code> と <code>title</code> の両方を選んで <strong>OK</strong> を押します。これで <code>new Item(1, "ロボット1号")</code> のように値を渡せます。</li><li>できたコンストラクタの閉じかっこの次の行をクリックし、<strong>Code → Generate → Getter</strong> を選びます。両方のフィールドを選んで確定すると、<code>getId()</code> と <code>getTitle()</code> ができます。</li></ol>
+<ol><li>2行の下、クラス最後の <code>}</code> の手前をクリックし、<kbd>⌘</kbd> + <kbd>N</kbd>（command + N）を押し、<strong>Generate</strong> メニューの <strong>Constructor</strong> を選びます。<code>id</code> と <code>title</code> の両方を選んで <strong>OK</strong> を押します。これで <code>new Item(1, "ロボット1号")</code> のように値を渡せます。</li><li>できたコンストラクタの閉じかっこの次の行をクリックし、もう一度 <kbd>⌘</kbd> + <kbd>N</kbd> を押し、<strong>Getter</strong> を選びます。両方のフィールドを選んで確定すると、<code>getId()</code> と <code>getTitle()</code> ができます。</li></ol>
 <details><summary>生成した3つを確認する・うまく生成できないときは手入力する</summary><div class="code-head">Item.java のコンストラクタとゲッター</div>
 <pre><code>public Item(int id, String title) {
     this.id = id;
@@ -298,7 +306,13 @@ public String getTitle() {
     return title;
 }</code></pre></details>
 <h3>2件の中身を比べるメソッドをそろえる</h3>
-<p>最後のゲッターの下で <strong>Code → Generate → equals() and hashCode()</strong> を選びます。テンプレートは初期設定で先へ進み、<code>equals</code> に使う項目と <code>hashCode</code> に使う項目の両方で <code>id</code>・<code>title</code> を選び、最後に <strong>Finish</strong> を押します。</p>
+<ol><li><code>Item.java</code> のエディタで、最後のゲッター <code>getTitle()</code> を閉じる <code>}</code> と、クラスを閉じる最後の <code>}</code> の間に空行を作り、そこにカーソルを置きます。</li><li><kbd>⌘</kbd> + <kbd>N</kbd>（command + N）を押します。<strong>Generate</strong> の一覧から <strong>equals() and hashCode()</strong> を選び、<kbd>return</kbd> を押します。<strong>New</strong> が開いた場合は <kbd>esc</kbd> で閉じて、Javaの本文をクリックしてから押し直します。</li></ol>
+<figure><a href="images/panda2-generate-equals.png"><img src="images/panda2-generate-equals.png" width="436" height="608" loading="lazy" alt="⌘Nで開いたGenerateメニューで、Getterのすぐ下のequals() and hashCode()が青く選択されている"></a><figcaption><code>Item.java</code> で開いた <strong>Generate</strong> メニュー。<strong>Getter</strong> のすぐ下が、今回選ぶ項目です。</figcaption></figure>
+<ol start="3"><li>最初の画面で <code>java.util.Objects</code> を使うテンプレートと <strong>getClass() comparison expression</strong> を確認します。<strong>Use getters when available</strong> はチェックを外した状態で、<strong>Next</strong> を押します。</li></ol>
+<figure><a href="images/panda2-equals-template.png"><img src="images/panda2-equals-template.png" width="852" height="530" loading="lazy" alt="Generate equals() and hashCode()の最初の画面。getClass() comparison expressionが選択され、右下にNextがある"></a><figcaption>この設定なら、下のコードと同じように <code>getClass()</code> でクラスを比べます。</figcaption></figure>
+<ol start="4"><li><strong>Choose fields to be included in equals()</strong> で <code>id: int</code> と <code>title: String</code> の両方にチェックを入れ、<strong>Next</strong> を押します。</li></ol>
+<figure><a href="images/panda2-equals-fields.png"><img src="images/panda2-equals-fields.png" width="852" height="530" loading="lazy" alt="equals()で比較する項目を選ぶ画面。id: intとtitle: Stringにチェックが入っている"></a><figcaption>青いチェックが2つあれば、番号とタイトルの両方を比較できます。</figcaption></figure>
+<ol start="5"><li>続く <code>hashCode()</code> の画面でも <code>id</code> と <code>title</code> の両方を選びます。最後に <strong>Finish</strong> を押し、<code>Item.java</code> に <code>equals</code> と <code>hashCode</code> の2つができたことを確認します。</li></ol>
 <p>生成される形は設定によって変わります。生成された2メソッドを次と見比べてそろえます。手入力する場合も同じ場所です。<code>equals</code> はIDとタイトルが両方等しいときに <code>true</code> を返します。<code>hashCode</code> も同じ2項目から数値を求めます。</p>
 <div class="code-head">Item.java の equals と hashCode</div>
 <pre><code>@Override
@@ -354,7 +368,8 @@ public class Item {
 <p><code>list_item.xml</code> はカードの形、<code>Item</code> はそのカードに入れたいデータです。2つをつなぐ <code>MyListAdapter</code> に、「どんな行を作るか」「そこに何を表示するか」「前とどこが違うか」を書きます。</p>
 <h3>Java Class を1つ作る</h3>
 <p><code>app/src/main/java</code> にある <code>jp.ac.jec.a15recyclerviewsample</code> を右クリックし、<strong>New → Java Class</strong> を選びます。今回は名前に <code>MyListAdapter</code> と入力し、<strong>Class</strong> を選んで <kbd>return</kbd> を押します。</p>
-<figure><a href="../room-sample/images/new-class-appdatabase.png"><img src="../room-sample/images/new-class-appdatabase.png" width="686" height="410" loading="lazy" alt="クラス作成ダイアログの名前欄と青く選択されたClass欄"></a><figcaption>名前欄と種類の位置を示す実際の画面。写真の名前は <code>AppDatabase</code> です。A15ではここに <strong>MyListAdapter</strong> と入力します。 <a href="../room-sample/images/new-class-appdatabase.png">拡大して見る</a></figcaption></figure>
+<figure><a href="images/panda2-new-java-class.png"><img src="images/panda2-new-java-class.png" width="686" height="406" loading="lazy" alt="A15で開いたNew Java Class。上にName欄、すぐ下に選択済みのClassがある"></a><figcaption>入力前の画面です。上の <strong>Name</strong> に <code>MyListAdapter</code> と入力します。下の <strong>Class</strong> は選んだままでかまいません。</figcaption></figure>
+<figure><a href="images/panda2-adapter-created.png"><img src="images/panda2-adapter-created.png" width="716" height="253" loading="lazy" alt="JavaエディタにA15のpackage宣言とpublic class MyListAdapterのひな形が表示されている"></a><figcaption>ファイルが開いたら、先頭のパッケージ名が <code>jp.ac.jec.a15recyclerviewsample</code>、クラス名が <code>MyListAdapter</code> になっていることを確認します。</figcaption></figure>
 <p>作成された <code>MyListAdapter.java</code> の <code>public class MyListAdapter {</code> の1行を次の宣言にします。<code>ListAdapter</code> のimport先は <strong>androidx.recyclerview.widget.ListAdapter</strong> です。<code>&lt; &gt;</code> の中に、表示するデータの型 <code>Item</code> と、これから同じファイルの中に作る行の部品の型 <code>MyListAdapter.VH</code> を指定します。</p>
 <div class="code-head">MyListAdapter.java のクラス宣言</div>
 <pre><code>public class MyListAdapter extends ListAdapter&lt;Item, MyListAdapter.VH&gt; {</code></pre>
@@ -423,7 +438,7 @@ public void onBindViewHolder(@NonNull VH holder, int position) {
 }</code></pre>
 <p><code>onCreateViewHolder</code> は、新しい行の入れ物が必要なときに <code>list_item.xml</code> を読み込み、カードを <code>VH</code> に渡します。<code>onBindViewHolder</code> は、その行に表示する位置の <code>Item</code> を取り出してタイトルを入れます。このように、データの値を画面の部品に割り当てることを <strong>bind（バインド）</strong> と呼びます。カードを別の位置で再利用したときも、現在のタイトルを表示できます。</p>
 <details><summary>メソッドの候補が出ないとき</summary><p>比較の2つを作るときは <code>DIFF_CALLBACK</code> の中、行の2つを作るときは <code>MyListAdapter</code> の直下にカーソルを置きます。<code>ListAdapter</code> のimport先と <code>MyListAdapter.VH</code> の綴りも確認しましょう。生成できない場合は、上の例から各メソッドの戻り値、名前、引数の型と名前、そして中身を該当の場所に入力できます。IDEが自動で付けた印はそのままにします。</p></details>
-<p>型名に赤い下線が残ったら、<kbd>option</kbd> + <kbd>return</kbd> → <strong>Import class</strong> で下の全体のimport欄と同じものを選びます。たとえば <code>DiffUtil</code> と <code>RecyclerView</code> は <code>androidx.recyclerview.widget</code>、<code>Snackbar</code> は <code>com.google.android.material.snackbar</code> にあります。候補が出なければ、該当する型のimport文を <code>package</code> 行とクラス宣言の間に書きます。<code>androidx.recyclerview</code> が見つからないときはSTEP 02の依存関係とSyncを確認します。</p>
+<p>型名に赤い下線が残ったら、<kbd>option</kbd> + <kbd>return</kbd> → <strong>Import class</strong> で下の全体のimport欄と同じものを選びます。たとえば <code>DiffUtil</code> と <code>RecyclerView</code> は <code>androidx.recyclerview.widget</code>、<code>Snackbar</code> は <code>com.google.android.material.snackbar</code> にあります。候補が出なければ、該当する型のimport文を <code>package</code> 行とクラス宣言の間に書きます。<code>androidx.recyclerview</code> が見つからないときは<a href="#gradle-help">STEP 02の「XMLの部品が見つからないときだけ」</a>を開き、同期を確認します。</p>
 <details><summary>MyListAdapter.java の全体で入力位置とimportを確認する</summary>
 <pre id="code-adapter"><code>package jp.ac.jec.a15recyclerviewsample;
 
@@ -685,7 +700,7 @@ public class MainActivity extends AppCompatActivity {
 <div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-9"><span>1号を例に、作業用リストを変える場所・前後を比べる場所・行の文字を設定する場所を指せる。</span></label></div></section>
 <section id="help"><h2>困ったとき</h2>
 <table><thead><tr><th>見えていること</th><th>確かめる場所</th></tr></thead><tbody>
-<tr><td>XMLのCardViewやRecyclerViewが赤い</td><td>STEP 02で追加した2組の名前と <code>app/build.gradle.kts</code> の2行を照合し、Gradleの同期結果を見ます。</td></tr>
+<tr><td>XMLのCardViewやRecyclerViewが赤い</td><td>STEP 03・04のXMLのタグ名を確かめます。タグ名が合っていれば<a href="#gradle-help">STEP 02の補足</a>を開き、まずGradleを同期します。</td></tr>
 <tr><td>プレビューには行があるのに、Runすると空</td><td>起動時は0件です。STEP 07まで書いてから「追加」を1回押します。増えなければ <code>setAdapter</code>、<code>setLayoutManager</code>、追加処理の <code>submitList</code> を順に確かめます。</td></tr>
 <tr><td>ListAdapterやItemのエラーでRunできない</td><td>STEP 05・06のファイルの先頭を照合します。<code>Item</code> と <code>MyListAdapter</code> は <code>MainActivity</code> と同じパッケージ、<code>ListAdapter</code> は <code>androidx.recyclerview.widget</code> のクラスです。</td></tr>
 <tr><td>更新したはずの文字が変わらない</td><td>最初の1件を初めて更新したときの画面で比べます。<code>items.set</code> に同じIDの新しい <code>Item</code> を渡し、その後でリストのコピーを渡したかSTEP 07と照合します。</td></tr>

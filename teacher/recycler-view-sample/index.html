@@ -12,6 +12,7 @@
 <li>指定端末は <strong>jec_26cm_android1_Pixel 9a</strong> です。教員が事前に実演を準備するときは<a href="../../docs/recycler-view-sample/downloads/A15RecyclerViewSample.zip">完成プロジェクトのZIP</a>も使えます。1号から見せるにはアプリを停止して起動し直します。</li></ul></section>
 <section><h2>この単元の教材方針</h2>
 <table><thead><tr><th>扱うこと</th><th>狙いと授業中の見せ方</th></tr></thead><tbody>
+<tr><td>Panda 2の標準設定で実習を始める</td><td>授業用のEmpty Views Activity（Java）はMaterial 1.14.0経由でRecyclerView 1.2.1とCardView 1.0.0を利用できます。この構成でA15のJava・XMLをビルドできます。教員用の照合例ではRecyclerView 1.4.0とCardView 1.0.0を明示しています。標準環境の学生はGradleを編集せずSTEP 03へ進みます。</td></tr>
 <tr><td>Javaの一覧と画面の行を結ぶ</td><td>A09〜A11は保存や画面間のデータ共有が主題で、一覧はTextViewで表示しています。A15では行を1件ずつ作って、追加・更新・削除がどの行に届くかを観察します。データはActivityが動いている間のメモリ上に持ちます。</td></tr>
 <tr><td>タップは行のクリック処理の中で完結</td><td>前期Javaではinterfaceを未習です。学生が新しいリスナーの型を宣言する手順は設けず、<code>VH</code> の <code>itemView.setOnClickListener</code> の中で押した行を確かめ、Snackbarを出します。行タップは、更新・削除の対象を指定する操作とは独立しています。</td></tr>
 <tr><td>比較には位置と異なるIDを使う</td><td>最初は1号1件だけで試します。1号を消して2号を追加すれば「IDは2、位置は0」を示せます。複数件の更新・削除は <code>ThreadLocalRandom</code> が位置を選ぶので、特定の行になることを達成条件にしません。</td></tr>
@@ -22,10 +23,10 @@
 <p>ファイル名の先頭は学生用教科書のSTEPです。学生と同じ操作を進め、次の段階に移る前に該当するファイルを照合できます。</p>
 <table><thead><tr><th>STEP</th><th>照合するファイル</th><th>その時点の目印</th></tr></thead><tbody>
 <tr><td>00〜01</td><td><a href="code/01-MainActivity.java">MainActivity.java</a>、<a href="code/01-activity_main.xml">activity_main.xml</a></td><td>ひな形の中央にHello World!が表示される。余白の処理は最後まで使う。</td></tr>
-<tr><td>02</td><td><a href="code/02-libs.versions.toml">libs.versions.toml</a>、<a href="code/02-build.gradle.kts">app/build.gradle.kts</a></td><td>既存の設定はそのまま、RecyclerView 1.4.0とCardView 1.0.0の2つを登録してSyncする。</td></tr>
+<tr><td>02</td><td><a href="code/02-libs.versions.toml">libs.versions.toml</a>、<a href="code/02-build.gradle.kts">app/build.gradle.kts</a></td><td>Panda 2では追加操作なし。左の2ファイルは、部品を解決できない環境で依存を明示するときの照合用。</td></tr>
 <tr><td>03</td><td><a href="code/03-list_item.xml">list_item.xml</a></td><td>1行のプレビューで、カードのTextViewに見本の文字が入る。</td></tr>
 <tr><td>04</td><td><a href="code/04-activity_main.xml">activity_main.xml</a></td><td>画面全体のプレビューには行が並び、Runした画面はボタン3つと空の一覧になる。</td></tr>
-<tr><td>05</td><td><a href="code/05-Item.java">Item.java</a></td><td>idとtitleの両方を使うequalsがあり、2つの値は作ったあとで変わらない。</td></tr>
+<tr><td>05</td><td><a href="code/05-Item.java">Item.java</a></td><td>Item.javaの本文で ⌘N を押し、Generateからequals() and hashCode()を選ぶ。両方のメソッドでidとtitleを使う。</td></tr>
 <tr><td>06</td><td><a href="code/06-MyListAdapter.java">MyListAdapter.java</a></td><td>行はlist_item.xmlから作り、bindで文字を入れる。クリック時点の位置からItemを読み直す。</td></tr>
 <tr><td>07</td><td><a href="code/07-MainActivity.java">MainActivity.java</a></td><td>3つのボタンのクリック処理の中で、add・set・removeの後にそれぞれリストのコピーを渡す。</td></tr>
 <tr><td>08〜09</td><td><a href="../../docs/recycler-view-sample/index.html#step-8">実写と操作</a>、<a href="../../docs/recycler-view-sample/index.html#step-9">データの流れの図</a></td><td>次の完成チェックを1号で試し、更新前後のItemを図でたどる。</td></tr>
@@ -38,7 +39,7 @@
 <li>続けて3回追加します。上から2号、3号、4号となります。複数件で1回削除すれば、いずれか1行が消え、残ったロボットは同じIDを持ち続けます。</li></ol>
 <p><strong>理解を確かめる問い</strong>　1号を初めて更新したとき、何を比べて同じ行と分かり、なぜ文字を書き直すのでしょうか。回答例は「IDを比べるとどちらも1。前回のItemと今回のItemはタイトルが違うので、アダプターが新しいタイトルをTextViewに設定する」です。</p></section>
 <section><h2>学生が止まったとき</h2>
-<ul><li><strong>CardViewやRecyclerViewを解決できない。</strong>プロジェクト直下とapp直下のビルド設定を区別し、STEP 02の2ファイルの追加行とSyncの結果を確認します。</li>
+<ul><li><strong>CardViewやRecyclerViewを解決できない。</strong>XMLの完全修飾クラス名を照合し、Syncの結果を確認します。ひな形で解決できない場合のみ、STEP 02の補足で2ファイルの追加行を照合します。</li>
 <li><strong>生成候補にメソッドが出ない。</strong>クラス名とimport先、カーソルが比較用の無名クラス内かMyListAdapter直下かを順番に確認します。IDEや設定によって生成結果が違う場合は、同じSTEPにあるメソッド本体と全体コードを使います。</li>
 <li><strong>3つのボタンがあるのに、追加しても行が出ない。</strong>STEP 07を終えたかを確かめ、<code>setAdapter</code>、<code>setLayoutManager</code>、<code>items.add</code>、<code>submitList</code> の順で照合します。</li>
 <li><strong>更新を押したのに同じ表示。</strong>1号を最初に更新するときと、更新済みの同じ1号を再度更新するときのタイトルを分けて確認します。</li></ul></section>
