@@ -303,6 +303,12 @@ class LocalizeTest(unittest.TestCase):
         self.assertIn('See <a href="../../unit/images/a.png?v=1#top">this figure</a>.', translated)
         self.assertIn('別の図は<a href="../../unit/images/b.png">こちら</a>。', translated)
 
+    def test_localized_video_uses_shared_movie_and_poster(self):
+        video = '<video controls playsinline src="media/robot.mp4" poster="images/empty.png"></video>'
+        translated = self.render(video, {})
+        self.assertIn('src="../../unit/media/robot.mp4"', translated)
+        self.assertIn('poster="../../unit/images/empty.png"', translated)
+
     def test_page_links_external_links_and_fragments_are_kept(self):
         html = (
             '<p>先に<a href="../common/setup.html?from=unit">準備</a>、<a href="#step-1">次へ</a>、'

@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ロボット一覧をJavaで作り、1件の追加・更新・削除をAndroidの画面とデータの両方からたどる実習。">
+<title>A15 RecyclerViewSample — ロボット一覧を作ろう | Androidプログラミング1</title>
+<link rel="stylesheet" href="../assets/textbook.css"><script src="../assets/textbook.js" defer></script>
+<style>
+.robot-demo { display: grid; grid-template-columns: minmax(140px, 220px) minmax(0, 1fr); gap: 16px 28px; align-items: start; }
+.robot-demo video { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+.textbook .robot-demo figcaption { font-size: 1rem; color: var(--ink); margin: 0; }
+.robot-demo ol { padding-inline-start: 1.6em; }
+.robot-flow { max-width: 42rem; padding: 0; list-style: none; }
+.robot-flow li { margin: 0; }
+.robot-flow li + li::before { content: "↓"; display: block; padding-left: 1.25rem; color: var(--blue); font-weight: 700; }
+.robot-flow div { background: #f1f5ff; border-left: 4px solid #385cab; padding: .7rem 1rem; }
+.robot-flow li:last-child div { background: #eaf5ef; border-left-color: #317651; }
+.robot-flow p { margin: .3rem 0 0; }
+.preview-rows { max-width: 28rem; }
+.preview-rows ul { list-style: none; padding: .5rem; margin: .4rem 0; background: #f2f4f7; }
+.preview-rows li { background: white; border: 1px solid #d4dce8; margin: .3rem; padding: .2rem .7rem; }
+.item-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.item-pair div { border: 1px solid #c9d3e2; border-radius: .5rem; padding: .8rem 1rem; }
+.item-pair p { margin: .3rem 0 0; }
+@media (max-width: 540px) {
+  .robot-demo, .item-pair { grid-template-columns: 1fr; }
+  .robot-demo video { width: min(200px, 100%); }
+}
+</style></head>
+<body class="textbook" data-progress-key="jec-android1-recyclerviewsample-v1">
+<a class="skip" href="#main">本文へ移動</a>
+<header class="topbar"><span class="brand">JEC / Androidプログラミング1</span><a href="../icon-sketch/index.html">A14 IconSketch</a></header>
+<div class="shell"><aside class="sidebar"><div class="sidebar-inner"><p class="eyebrow">CONTENTS / 学習の順番</p>
+<nav aria-label="学習ステップ"><ol>
+<li><a href="#step-0">00　1件のロボットの変化を見る</a></li>
+<li><a href="#step-1">01　プロジェクトを作って起動する</a></li>
+<li><a href="#step-2">02　一覧とカードに使う部品を確かめる</a></li>
+<li><a href="#step-3">03　ロボット1件分の行を作る</a></li>
+<li><a href="#step-4">04　3つのボタンと一覧を配置する</a></li>
+<li><a href="#step-5">05　ロボット1件を表す Item を作る</a></li>
+<li><a href="#step-6">06　行を作って表示する MyListAdapter を作る</a></li>
+<li><a href="#step-7">07　3つのボタンを一覧につなぐ</a></li>
+<li><a href="#step-8">08　端末で追加・更新・削除を試す</a></li>
+<li><a href="#step-9">09　更新ボタンから1行の表示までをたどる</a></li>
+</ol></nav>
+<div class="progress"><span data-progress-label>0 / 10 ステップ確認済み</span><progress value="0" max="10" aria-label="学習の進み具合"></progress></div>
+<div class="resources"><a href="#help">困ったとき</a><a href="../hello-android/index.html">A01：HelloAndroid</a><a href="../calc-game/index.html">A02：CalcGame</a><a href="../rock-paper-scissors-game/index.html">A03：RockPaperScissorsGame</a><a href="../webview-app/index.html">A04：WebViewApp</a><a href="../bomb-game/index.html">A05：BombGame</a><a href="../screen-transition-sample/index.html">A06：ScreenTransitionSample</a><a href="../bill-splitter/index.html">A07：BillSplitter</a><a href="../shared-preferences-sample/index.html">A08：SharedPreferencesSample</a><a href="../memo-app/index.html">A09：MemoApp</a><a href="../room-sample/index.html">A10：RoomSample</a><a href="../vocabulary-book/index.html">A11：VocabularyBook</a><a href="../dialog-sample/index.html">A12：DialogSample</a><a href="../localization-sample/index.html">A13：LocalizationSample</a><a href="../icon-sketch/index.html">A14：IconSketch</a><span aria-current="page">A15：RecyclerViewSample</span><a href="../common/setup.html?from=recycler-view-sample">共通：はじめの準備</a><a href="../common/emulator.html?from=recycler-view-sample">共通：エミュレータ</a><a href="../common/auto-import.html?from=recycler-view-sample">共通：Auto Import</a><a href="../common/apk.html?from=recycler-view-sample">共通：APKの提出</a><a href="../common/dev-tips.html?from=recycler-view-sample">共通：開発Tips</a><a href="../common/other-versions.html?from=recycler-view-sample">共通：Android Studioのバージョン</a><a href="../common/help.html?from=recycler-view-sample">共通：困ったとき</a></div>
+</div></aside><main id="main"><div class="hero"><span class="unit">15</span><p class="eyebrow">RECYCLER VIEW SAMPLE</p>
+<h1>ロボット一覧を作ろう</h1><p class="lede">「追加」を押すとロボットが1行現れ、「更新」を押すと同じロボットの名前が変わります。Javaで1件のデータを変えて、画面のどこに届くかを追ってみましょう。</p></div>
+<section id="step-0" aria-labelledby="title-0"><p class="step-meta">STEP 00</p><h2 id="title-0">1件のロボットの変化を見る</h2>
+<p>まずは下の動画を再生し、3つのボタンのすぐ下を見てください。ここが <strong>RecyclerView</strong>、ロボットを1行ずつ並べる場所です。</p>
+<figure class="robot-demo">
+<video width="540" height="1212" controls playsinline preload="metadata" poster="images/01-empty.png" src="media/robot-operations.mp4" aria-label="ロボットを1件追加し、更新して削除する操作の実録"></video>
+<figcaption><strong>完成したアプリの操作順</strong><ol>
+<li>起動すると、一覧は空です。</li>
+<li>「追加」を1回押すと、「ロボット1号」が現れます。</li>
+<li>「更新」を押すと、その1行が「更新しました ロボット1号」に変わります。</li>
+<li>「削除」を押すと、一覧が空に戻ります。</li>
+</ol><p>指定エミュレータでの実録・約11秒・音声なし。再生ボタンで開始し、途中で一時停止できます。</p></figcaption>
+</figure>
+<div class="goal"><p class="box-title">今日のゴール</p><p>ボタンを押して変えるのは、Javaが持つロボットの一覧です。1件分のデータ、1行分のレイアウト、両者を結ぶアダプターを順に作り、どの行が増えたか、どの行の文字が変わったかを画面で確かめます。</p></div>
+<div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-0"><span>「追加」では行が増え、「更新」では同じ1行の文字が変わることを見分けた。</span></label></div>
+<div class="next"><a href="#step-1">次へ：プロジェクトを作って起動する →</a></div></section>
+
+<section id="step-1" aria-labelledby="title-1">
+<p class="step-meta">STEP 01</p><h2 id="title-1">プロジェクトを作って起動する</h2>
+<p>これから作るのは、Javaでボタンの動きを書き、XMLで画面を組み立てるアプリです。まずは、Android Studioが用意した画面を自分のエミュレータで起動します。</p>
+<ol><li>Android Studioを開き、起動画面の <strong>New Project</strong> をクリックします。すでに別のプロジェクトが開いているときは <strong>File → New → New Project</strong> を選びます。</li></ol>
+<figure><a href="../hello-android/images/new-project.png"><img src="../hello-android/images/new-project.png" width="1614" height="662" loading="lazy" alt="Android Studioの起動画面。上部のNew Projectボタンに赤い枠がある"></a><figcaption>起動画面の実写。赤枠の <strong>New Project</strong> から始めます。</figcaption></figure>
+<ol start="2"><li>左で <strong>Phone and Tablet</strong> を選び、中央の一覧で <strong>Empty Views Activity</strong> を選んで <strong>Next</strong> をクリックします。名前に <strong>Views</strong> が入ったひな形を選ぶと、画面を作るXMLが用意されます。</li></ol>
+<figure><a href="../hello-android/images/empty-views-activity.png"><img src="../hello-android/images/empty-views-activity.png" width="1792" height="1350" loading="lazy" alt="テンプレート選択画面の中央でEmpty Views Activityが選択され、右下のNextが有効になっている"></a><figcaption>テンプレートの選択画面。中央の <strong>Empty Views Activity</strong> が青く選択されています。</figcaption></figure>
+<ol start="3"><li>次の表のとおりに設定します。保存先の <code>ユーザ名</code> は自分のMacのユーザ名に置き換えます。「書類」の中に <code>Android1</code> フォルダがまだなければ、Finderで作成します。</li></ol>
+<table><thead><tr><th>画面の項目</th><th>A15で入力・選択する値</th></tr></thead><tbody>
+<tr><td>Name</td><td><code>A15RecyclerViewSample</code></td></tr>
+<tr><td>Package name</td><td><code>jp.ac.jec.a15recyclerviewsample</code>（すべて小文字）</td></tr>
+<tr><td>Save location</td><td><code>/Users/ユーザ名/Documents/Android1/A15RecyclerViewSample</code></td></tr>
+<tr><td>Language</td><td><strong>Java</strong></td></tr>
+<tr><td>Minimum SDK</td><td><strong>API 31（Android 12.0）</strong></td></tr>
+<tr><td>Build configuration language</td><td><strong>Kotlin DSL（build.gradle.kts）</strong>。ビルド設定を書く形式です。</td></tr>
+</tbody></table>
+<figure><a href="images/panda2-project-settings.png"><img src="images/panda2-project-settings.png" width="1690" height="1275" loading="lazy" alt="Panda 2でA15RecyclerViewSample、jp.ac.jec.a15recyclerviewsample、Java、API 31、Kotlin DSLを設定した画面"></a><figcaption>A15の設定画面です。保存先は自分の <code>Documents/Android1/A15RecyclerViewSample</code> にします。画像ではMacのユーザ名を伏せています。</figcaption></figure>
+<ol start="4"><li><strong>Finish</strong> を押し、Gradle Sync（ビルド設定を読み込み、必要な部品をそろえる処理）の進行表示が消えるまで待ちます。</li>
+<li><strong>View → Tool Windows → Project</strong> で左のファイル一覧を開き、一覧上部の表示を <strong>Project</strong> にします。これから開くパスは <code>A15RecyclerViewSample</code> の直下から示します。</li>
+<li><code>app/src/main/java/jp/ac/jec/a15recyclerviewsample/MainActivity.java</code> を開き、先頭に <code>package jp.ac.jec.a15recyclerviewsample;</code> があることを確認します。左の一覧ではフォルダが <code>jp.ac.jec.a15recyclerviewsample</code> とまとめて表示されることもあります。</li>
+<li>上部の実行構成で <strong>app</strong>、端末で <strong>jec_26cm_android1_Pixel 9a</strong> を選び、三角の <strong>Run ▶</strong> をクリックします。エミュレータの中央に <strong>Hello World!</strong> が表示されます。</li></ol>
+<figure class="phone"><a href="../hello-android/images/app-starter.png"><img src="../hello-android/images/app-starter.png" width="1080" height="2424" loading="lazy" alt="ひな形を実行すると中央にHello World!と表示される"></a><figcaption>同じひな形を使った実行例。XMLを書く前は <strong>Hello World!</strong> が目印です。</figcaption></figure>
+<p>端末欄に指定の名前がないときは、<a href="../common/emulator.html?from=recycler-view-sample">エミュレータの準備手順</a>で端末を用意します。</p>
+<div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-1"><span>自分のA15のMainActivity.javaを開き、ひな形を起動できた。</span></label></div>
+<div class="next"><a href="#step-2">次へ：一覧とカードに使う部品を確かめる →</a></div></section>
+
+<section id="step-2" aria-labelledby="title-2">
+<p class="step-meta">STEP 02</p><h2 id="title-2">一覧とカードに使う部品を確かめる</h2>
+<p><strong>RecyclerView</strong> は複数の行を並べる部品、<strong>CardView</strong> は1件分の行を囲むカードです。授業の <strong>Android Studio Panda 2 / Empty Views Activity（Java）</strong> の初期設定では、最初から入っているMaterialライブラリが、この2つを一緒に読み込みます。</p>
+<p><strong>STEP 01でひな形を起動できたら、Gradleファイルは編集せず、そのままSTEP 03へ進みます。</strong> 次のSTEPでカード1枚をプレビューし、STEP 04で一覧を含む画面をRunして確かめます。</p>
+<details id="gradle-help"><summary>XMLの部品が見つからないときだけ：依存関係を追加してSyncする</summary>
+<p>まず、XMLのタグ名をSTEP 03・04の例と照合し、<strong>File → Sync Project with Gradle Files</strong> で同期します。同期が成功しても <code>androidx.cardview.widget.CardView</code> や <code>androidx.recyclerview.widget.RecyclerView</code> が見つからない環境では、次の順に2つを明示的に指定します。すでに同じ名前の行があれば重ねて書かず、その行を確かめます。</p>
+<h3>使う名前とバージョンを登録する</h3>
+<p class="file">開くファイル：gradle/libs.versions.toml</p>
+<ol><li>左の <strong>Project</strong> 一覧で <strong>gradle → libs.versions.toml</strong> をダブルクリックします。</li>
+<li>既存の <code>[versions]</code> の最後、次の <code>[libraries]</code> の手前に、下の2行を追加します。</li></ol>
+<pre><code>recyclerview = &quot;1.4.0&quot;
+cardview = &quot;1.0.0&quot;</code></pre>
+<ol start="3"><li>同じファイルで既存の <code>[libraries]</code> のすぐ下に、次の2行を追加します。<code>version.ref</code> の名前が、今書いたバージョンの名前と対応します。</li></ol>
+<pre><code>recyclerview = { module = &quot;androidx.recyclerview:recyclerview&quot;, version.ref = &quot;recyclerview&quot; }
+cardview = { module = &quot;androidx.cardview:cardview&quot;, version.ref = &quot;cardview&quot; }</code></pre>
+<p>見出しは各1個です。<code>[libraries]</code> の下に元からある行と <code>[plugins]</code> の行も使うので、そのまま残します。</p>
+<details><summary>入力位置をファイル全体で確かめる（libs.versions.toml）</summary><p>ひな形の他のバージョン番号は自分の環境のものを使います。</p><pre id="code-toml"><code>[versions]
+agp = &quot;9.1.1&quot;
+junit = &quot;4.13.2&quot;
+junitVersion = &quot;1.3.0&quot;
+espressoCore = &quot;3.7.0&quot;
+appcompat = &quot;1.8.0&quot;
+material = &quot;1.14.0&quot;
+activity = &quot;1.13.0&quot;
+constraintlayout = &quot;2.2.2&quot;
+recyclerview = &quot;1.4.0&quot;
+cardview = &quot;1.0.0&quot;
+
+[libraries]
+recyclerview = { module = &quot;androidx.recyclerview:recyclerview&quot;, version.ref = &quot;recyclerview&quot; }
+cardview = { module = &quot;androidx.cardview:cardview&quot;, version.ref = &quot;cardview&quot; }
+junit = { group = &quot;junit&quot;, name = &quot;junit&quot;, version.ref = &quot;junit&quot; }
+ext-junit = { group = &quot;androidx.test.ext&quot;, name = &quot;junit&quot;, version.ref = &quot;junitVersion&quot; }
+espresso-core = { group = &quot;androidx.test.espresso&quot;, name = &quot;espresso-core&quot;, version.ref = &quot;espressoCore&quot; }
+appcompat = { group = &quot;androidx.appcompat&quot;, name = &quot;appcompat&quot;, version.ref = &quot;appcompat&quot; }
+material = { group = &quot;com.google.android.material&quot;, name = &quot;material&quot;, version.ref = &quot;material&quot; }
+activity = { group = &quot;androidx.activity&quot;, name = &quot;activity&quot;, version.ref = &quot;activity&quot; }
+constraintlayout = { group = &quot;androidx.constraintlayout&quot;, name = &quot;constraintlayout&quot;, version.ref = &quot;constraintlayout&quot; }
+
+[plugins]
+android-application = { id = &quot;com.android.application&quot;, version.ref = &quot;agp&quot; }</code></pre></details>
+<h3>アプリから2つの部品を使う</h3>
+<p class="file">開くファイル：app/build.gradle.kts</p>
+<ol><li>左の一覧で <strong>app → build.gradle.kts</strong> を開きます。プロジェクト直下にも同名のファイルがあります。タブを開いたら <code>dependencies {</code> と既存の <code>implementation(libs.constraintlayout)</code> を探します。</li><li>その <code>implementation(libs.constraintlayout)</code> の下、同じ波かっこの内側に、次の2行を追加します。</li></ol>
+<pre><code>    implementation(libs.recyclerview)
+    implementation(libs.cardview)</code></pre>
+<details><summary>入力位置をファイル全体で確かめる（app/build.gradle.kts）</summary><pre id="code-app-gradle"><code>plugins {
+    alias(libs.plugins.android.application)
+}
+
+android {
+    namespace = &quot;jp.ac.jec.a15recyclerviewsample&quot;
+    compileSdk {
+        version = release(36) {
+            minorApiLevel = 1
+        }
+    }
+
+    defaultConfig {
+        applicationId = &quot;jp.ac.jec.a15recyclerviewsample&quot;
+        minSdk = 31
+        targetSdk = 36
+        versionCode = 1
+        versionName = &quot;1.0&quot;
+
+        testInstrumentationRunner = &quot;androidx.test.runner.AndroidJUnitRunner&quot;
+    }
+
+    buildTypes {
+        release {
+            isMinifyEnabled = false
+            proguardFiles(
+                getDefaultProguardFile(&quot;proguard-android-optimize.txt&quot;),
+                &quot;proguard-rules.pro&quot;
+            )
+        }
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_11
+        targetCompatibility = JavaVersion.VERSION_11
+    }
+}
+
+dependencies {
+    implementation(libs.appcompat)
+    implementation(libs.material)
+    implementation(libs.activity)
+    implementation(libs.constraintlayout)
+    implementation(libs.recyclerview)
+    implementation(libs.cardview)
+    testImplementation(libs.junit)
+    androidTestImplementation(libs.ext.junit)
+    androidTestImplementation(libs.espresso.core)
+}</code></pre></details>
+<ol start="3"><li>エディタ上部の <strong>Sync Now</strong> をクリックします。表示がないときはメニューの <strong>File → Sync Project with Gradle Files</strong> を選びます。</li><li>同期の進行表示が消え、赤いエラーがなくなるまで待ちます。<code>libs.recyclerview</code> や <code>libs.cardview</code> に赤線が残るときは、TOMLの見出しと名前を確認して、もう一度同期します。</li></ol>
+</details>
+<div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-2"><span>一覧を並べる部品と、1行を囲む部品の名前を確認した。</span></label></div>
+<div class="next"><a href="#step-3">次へ：ロボット1件分の行を作る →</a></div></section>
+
+<section id="step-3" aria-labelledby="title-3">
+<p class="step-meta">STEP 03</p><h2 id="title-3">ロボット1件分の行を作る</h2>
+<p>一覧に10件あっても、行のレイアウトは1ファイルです。カードの中の文字を入れ替えて使えるように、まず1件分の <code>list_item.xml</code> を作ります。</p>
+<p class="file">新しく作るファイル：app/src/main/res/layout/list_item.xml</p>
+<ol><li>左の <strong>Project</strong> 一覧で <strong>app → src → main → res → layout</strong> を開きます。すでにある <code>activity_main.xml</code> が目印です。<strong>layout フォルダ</strong>をクリックして選び、Projectの上部にある <strong>＋</strong> をクリックします。</li></ol>
+<figure><a href="images/panda2-project-add.png"><img src="images/panda2-project-add.png" width="627" height="84" loading="lazy" alt="左側のProjectウィンドウの上部。Project表示の右に新規作成のプラスボタンがある"></a><figcaption>ファイルの作成先は、先に選んだフォルダです。<strong>layout</strong> を選んでから <strong>＋</strong> を押します。</figcaption></figure>
+<ol start="2"><li>開いたメニューで <strong>Layout Resource File</strong> を選びます。</li></ol>
+<figure><a href="images/panda2-new-layout-menu.png"><img src="images/panda2-new-layout-menu.png" width="430" height="96" loading="lazy" alt="新規作成メニューのLayout Resource Fileと、その下のSample Data Directory"></a><figcaption>オレンジ色のXMLアイコンが付いた <strong>Layout Resource File</strong> をクリックします。</figcaption></figure>
+<ol start="3"><li><strong>File name</strong> に <code>list_item</code>、<strong>Root element</strong> に <code>androidx.cardview.widget.CardView</code> を入力し、<strong>OK</strong> をクリックします。<code>layout</code> の中に <code>list_item.xml</code> が増えます。</li>
+</ol>
+<figure><a href="images/panda2-layout-files.png"><img src="images/panda2-layout-files.png" width="576" height="247" loading="lazy" alt="Project表示のresの下でlayoutを開くと、activity_main.xmlのすぐ下にlist_item.xmlがある"></a><figcaption>作成後の <code>res/layout</code> フォルダ。今回開くのは、1行分の <code>list_item.xml</code> です。</figcaption></figure>
+<ol start="4"><li><code>list_item.xml</code> のタブを開き、右上の <strong>Code</strong>（横線のアイコン）を選ぶとXMLの文字が表示されます。</li></ol>
+<figure><a href="../hello-android/images/editor-code-view.png"><img src="../hello-android/images/editor-code-view.png" width="173" height="61" loading="lazy" alt="XMLエディタの表示切り替え。横に並んだ3つのアイコンの左端が選択されている"></a><figcaption>エディタ右上の実写。左端が <strong>Code</strong>、その右隣がXMLとプレビューを同時に開く <strong>Split</strong> です。</figcaption></figure>
+<p>次が <code>list_item.xml</code> の全体です。ひな形をこの内容に書き替えます。外側が1枚の <code>CardView</code>、内側が名前を表示する <code>TextView</code> です。<code>@+id/title</code> は、あとでJavaからこの文字の部品を見つける目印です。</p>
+<pre id="code-list-item"><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+&lt;androidx.cardview.widget.CardView xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;
+    xmlns:tools=&quot;http://schemas.android.com/tools&quot;
+    android:layout_width=&quot;match_parent&quot;
+    android:layout_height=&quot;wrap_content&quot;
+    android:layout_marginTop=&quot;8dp&quot;
+    android:foreground=&quot;?attr/selectableItemBackground&quot;
+    android:minHeight=&quot;48dp&quot;&gt;
+
+    &lt;TextView
+        android:id=&quot;@+id/title&quot;
+        android:layout_width=&quot;wrap_content&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:layout_gravity=&quot;center_vertical&quot;
+        android:ellipsize=&quot;end&quot;
+        android:maxLines=&quot;1&quot;
+        tools:text=&quot;ロボット1号&quot; /&gt;
+&lt;/androidx.cardview.widget.CardView&gt;</code></pre>
+<p>入力したら、右上の <strong>Split</strong> をクリックします。左のXMLと右のプレビューを見比べてください。A15では1枚のカードに「ロボット1号」と表示されます。<code>tools:text</code> に指定した、編集時だけの見本文字です。</p>
+<figure><a href="images/panda2-row-split.png"><img src="images/panda2-row-split.png" width="1517" height="728" loading="lazy" alt="A15のlist_item.xmlのSplit表示。左のTextViewにtools:textで指定したロボット1号が、右の白いカードに1行表示されている"></a><figcaption>左の <code>tools:text="ロボット1号"</code> が右のカードに表示されます。次のSTEP 04で画面を作ってRunすると、一覧は0件です。STEP 07でボタンの処理を書いたあと、「追加」を押すと最初の1件が現れます。</figcaption></figure>
+<div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-3"><span>layoutフォルダにlist_item.xmlがあり、そのプレビューに1件分の名前が出た。</span></label></div>
+<div class="next"><a href="#step-4">次へ：3つのボタンと一覧を配置する →</a></div></section>
+
+<section id="step-4" aria-labelledby="title-4">
+<p class="step-meta">STEP 04</p><h2 id="title-4">3つのボタンと一覧を配置する</h2>
+<p class="file">変更するファイル：app/src/main/res/layout/activity_main.xml</p>
+<ol><li>同じ <strong>layout</strong> フォルダの <code>activity_main.xml</code> を開き、<strong>Split</strong> を選びます。こちらが、アプリを開いたときに表示する画面全体です。</li>
+<li>左側のXMLを次の内容に書き替えます。先頭のXML宣言から最後の <code>&lt;/LinearLayout&gt;</code> までが1ファイルです。外側の <code>android:id="@+id/main"</code> は、最初からある <code>MainActivity.java</code> でも使います。</li></ol>
+<pre id="code-activity-main"><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+&lt;LinearLayout xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;
+    xmlns:tools=&quot;http://schemas.android.com/tools&quot;
+    android:id=&quot;@+id/main&quot;
+    android:layout_width=&quot;match_parent&quot;
+    android:layout_height=&quot;match_parent&quot;
+    android:gravity=&quot;center_horizontal&quot;
+    android:orientation=&quot;vertical&quot;
+    tools:context=&quot;.MainActivity&quot;&gt;
+
+    &lt;Button
+        android:id=&quot;@+id/btn_add&quot;
+        android:layout_width=&quot;wrap_content&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:layout_marginTop=&quot;8dp&quot;
+        android:text=&quot;追加&quot; /&gt;
+
+    &lt;Button
+        android:id=&quot;@+id/btn_update&quot;
+        android:layout_width=&quot;wrap_content&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:layout_marginTop=&quot;8dp&quot;
+        android:text=&quot;更新&quot; /&gt;
+
+    &lt;Button
+        android:id=&quot;@+id/btn_delete&quot;
+        android:layout_width=&quot;wrap_content&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:layout_marginTop=&quot;8dp&quot;
+        android:text=&quot;削除&quot; /&gt;
+
+    &lt;androidx.recyclerview.widget.RecyclerView
+        android:id=&quot;@+id/recycler_view&quot;
+        android:layout_width=&quot;match_parent&quot;
+        android:layout_height=&quot;match_parent&quot;
+        android:layout_marginHorizontal=&quot;8dp&quot;
+        tools:itemCount=&quot;20&quot;
+        tools:listitem=&quot;@layout/list_item&quot; /&gt;
+
+&lt;/LinearLayout&gt;</code></pre>
+<h3>プレビューでボタンと行の見本を確かめる</h3>
+<p>右側に「追加」「更新」「削除」のボタンが上から順に並び、その下に「ロボット1号」の見本が繰り返し表示されます。<code>tools:listitem="@layout/list_item"</code> が1件分のXMLを選び、<code>tools:itemCount="20"</code> が見本の件数を指定しています。プレビューには画面に収まる分が見えます。</p>
+<figure class="preview-rows"><strong>プレビューの見本（模式図）</strong>
+<ul><li>ロボット1号</li><li>ロボット1号</li><li>ロボット1号</li></ul>
+<figcaption>ボタンの下の最初の3行を抜き出した図です。同じ文字が並ぶのは、すべての見本が行XMLの <code>tools:text</code> を使うからです。</figcaption></figure>
+<h3>Runして、実際の一覧と比べる</h3>
+<p>上部の <strong>Run ▶</strong> を押します。エミュレータには同じ3つのボタンがあり、その下は空です。<code>tools:</code> で始まる指定はレイアウトを編集するときだけ使われます。Javaからまだデータを渡していないので、実行時の行数は<strong>0件</strong>です。ここでは、ボタンを押しても件数は変わりません。</p>
+<figure class="phone"><a href="images/01-empty.png"><img src="images/01-empty.png" width="1080" height="2424" loading="lazy" alt="A15のエミュレータ。上に追加、更新、削除の3ボタンが縦に並び、下は空になっている"></a><figcaption>A15の起動直後の実写。ボタンの下が広く空いているのが、一覧が0件のときの表示です。</figcaption></figure>
+<div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-4"><span>編集画面の行の見本と、エミュレータで行が0件の画面を見比べた。</span></label></div>
+<div class="next"><a href="#step-5">次へ：ロボット1件を表す Item を作る →</a></div></section>
+
+<section id="step-5" aria-labelledby="title-5">
+<p class="step-meta">STEP 05</p><h2 id="title-5">ロボット1件を表す Item を作る</h2>
+<p>ロボット1号には、更新しても変わらない番号 <code>1</code> と、画面に出すタイトル <code>ロボット1号</code> があります。この2つをひとまとめにするJavaのクラスが <code>Item</code> です。</p>
+<h3>MainActivity と同じ場所に Item.java を作る</h3>
+<p>左側のファイル一覧を <strong>Project</strong> 表示にします。<code>app → src → main → java</code> を開き、<code>MainActivity</code> が入っている <code>jp.ac.jec.a15recyclerviewsample</code> を右クリックして <strong>New → Java Class</strong> を選びます。</p>
+<figure><a href="images/new-java-class-action.png"><img src="images/new-java-class-action.png" width="936" height="72" loading="lazy" alt="パッケージを右クリックしたメニュー。左でNew、右でJava Classが選ばれている"></a><figcaption><strong>New</strong> にポインタを合わせると、右側のメニューに <strong>Java Class</strong> が出ます。</figcaption></figure>
+<p>名前欄に <code>Item</code> と入力し、下の <strong>Class</strong> を選んで <kbd>return</kbd> を押します。作成された <code>Item.java</code> の先頭に <code>package jp.ac.jec.a15recyclerviewsample;</code> があることを確認します。</p>
+<figure><a href="../room-sample/images/new-class-item.png"><img src="../room-sample/images/new-class-item.png" width="746" height="428" loading="lazy" alt="New Java Classの名前欄にItemが入り、種類の一覧でClassを選択した画面"></a><figcaption>この入力はA15でも同じです。名前は <code>Item</code>、種類は <strong>Class</strong> です。 <a href="../room-sample/images/new-class-item.png">拡大して見る</a></figcaption></figure>
+<h3>番号とタイトルを入れ、読み出せるようにする</h3>
+<p><code>public class Item {</code> のすぐ下に次の2行を書きます。<code>final</code> を付けると、作ったあとの <code>Item</code> は同じ番号とタイトルを持ち続けます。</p>
+<div class="code-head">Item.java のフィールド</div>
+<pre><code>private final int id;
+private final String title;</code></pre>
+<ol><li>2行の下、クラス最後の <code>}</code> の手前をクリックし、<kbd>⌘</kbd> + <kbd>N</kbd>（command + N）を押し、<strong>Generate</strong> メニューの <strong>Constructor</strong> を選びます。<code>id</code> と <code>title</code> の両方を選んで <strong>OK</strong> を押します。これで <code>new Item(1, "ロボット1号")</code> のように値を渡せます。</li><li>できたコンストラクタの閉じかっこの次の行をクリックし、もう一度 <kbd>⌘</kbd> + <kbd>N</kbd> を押し、<strong>Getter</strong> を選びます。両方のフィールドを選んで確定すると、<code>getId()</code> と <code>getTitle()</code> ができます。</li></ol>
+<details><summary>生成した3つを確認する・うまく生成できないときは手入力する</summary><div class="code-head">Item.java のコンストラクタとゲッター</div>
+<pre><code>public Item(int id, String title) {
+    this.id = id;
+    this.title = title;
+}
+
+public int getId() {
+    return id;
+}
+
+public String getTitle() {
+    return title;
+}</code></pre></details>
+<h3>2件の中身を比べるメソッドをそろえる</h3>
+<ol><li><code>Item.java</code> のエディタで、最後のゲッター <code>getTitle()</code> を閉じる <code>}</code> と、クラスを閉じる最後の <code>}</code> の間に空行を作り、そこにカーソルを置きます。</li><li><kbd>⌘</kbd> + <kbd>N</kbd>（command + N）を押します。<strong>Generate</strong> の一覧から <strong>equals() and hashCode()</strong> を選び、<kbd>return</kbd> を押します。<strong>New</strong> が開いた場合は <kbd>esc</kbd> で閉じて、Javaの本文をクリックしてから押し直します。</li></ol>
+<figure><a href="images/panda2-generate-equals.png"><img src="images/panda2-generate-equals.png" width="436" height="608" loading="lazy" alt="⌘Nで開いたGenerateメニューで、Getterのすぐ下のequals() and hashCode()が青く選択されている"></a><figcaption><code>Item.java</code> で開いた <strong>Generate</strong> メニュー。<strong>Getter</strong> のすぐ下が、今回選ぶ項目です。</figcaption></figure>
+<ol start="3"><li>最初の画面で <code>java.util.Objects</code> を使うテンプレートと <strong>getClass() comparison expression</strong> を確認します。<strong>Use getters when available</strong> はチェックを外した状態で、<strong>Next</strong> を押します。</li></ol>
+<figure><a href="images/panda2-equals-template.png"><img src="images/panda2-equals-template.png" width="852" height="530" loading="lazy" alt="Generate equals() and hashCode()の最初の画面。getClass() comparison expressionが選択され、右下にNextがある"></a><figcaption>この設定なら、下のコードと同じように <code>getClass()</code> でクラスを比べます。</figcaption></figure>
+<ol start="4"><li><strong>Choose fields to be included in equals()</strong> で <code>id: int</code> と <code>title: String</code> の両方にチェックを入れ、<strong>Next</strong> を押します。</li></ol>
+<figure><a href="images/panda2-equals-fields.png"><img src="images/panda2-equals-fields.png" width="852" height="530" loading="lazy" alt="equals()で比較する項目を選ぶ画面。id: intとtitle: Stringにチェックが入っている"></a><figcaption>青いチェックが2つあれば、番号とタイトルの両方を比較できます。</figcaption></figure>
+<ol start="5"><li>続く <code>hashCode()</code> の画面でも <code>id</code> と <code>title</code> の両方を選びます。最後に <strong>Finish</strong> を押し、<code>Item.java</code> に <code>equals</code> と <code>hashCode</code> の2つができたことを確認します。</li></ol>
+<p>生成される形は設定によって変わります。生成された2メソッドを次と見比べてそろえます。手入力する場合も同じ場所です。<code>equals</code> はIDとタイトルが両方等しいときに <code>true</code> を返します。<code>hashCode</code> も同じ2項目から数値を求めます。</p>
+<div class="code-head">Item.java の equals と hashCode</div>
+<pre><code>@Override
+public boolean equals(Object o) {
+    if (o == null || getClass() != o.getClass()) return false;
+    Item item = (Item) o;
+    return id == item.id &amp;&amp; Objects.equals(title, item.title);
+}
+
+@Override
+public int hashCode() {
+    return Objects.hash(id, title);
+}</code></pre>
+<p><code>Objects</code> が赤い場合はその単語にカーソルを置き、<kbd>option</kbd> + <kbd>return</kbd> で <strong>Import class</strong> を選び、<code>java.util.Objects</code> を指定します。候補が出なければ、先頭の <code>package</code> 行と <code>public class Item</code> の間に <code>import java.util.Objects;</code> を1行書きます。</p>
+<details><summary>Item.java の全体で入力位置とimportを確認する</summary>
+<pre id="code-item"><code>package jp.ac.jec.a15recyclerviewsample;
+
+import java.util.Objects;
+
+public class Item {
+    private final int id;
+    private final String title;
+
+    public Item(int id, String title) {
+        this.id = id;
+        this.title = title;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Item item = (Item) o;
+        return id == item.id &amp;&amp; Objects.equals(title, item.title);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id, title);
+    }
+}</code></pre></details>
+<div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-5"><span>Item.java に番号とタイトルのゲッターがあり、equals の最後で両方を比べている。</span></label></div>
+<div class="next"><a href="#step-6">次へ：行を作って表示する MyListAdapter を作る →</a></div></section>
+<section id="step-6" aria-labelledby="title-6">
+<p class="step-meta">STEP 06</p><h2 id="title-6">行を作って表示する MyListAdapter を作る</h2>
+<p><code>list_item.xml</code> はカードの形、<code>Item</code> はそのカードに入れたいデータです。2つをつなぐ <code>MyListAdapter</code> に、「どんな行を作るか」「そこに何を表示するか」「前とどこが違うか」を書きます。</p>
+<h3>Java Class を1つ作る</h3>
+<p><code>app/src/main/java</code> にある <code>jp.ac.jec.a15recyclerviewsample</code> を右クリックし、<strong>New → Java Class</strong> を選びます。今回は名前に <code>MyListAdapter</code> と入力し、<strong>Class</strong> を選んで <kbd>return</kbd> を押します。</p>
+<figure><a href="images/panda2-new-java-class.png"><img src="images/panda2-new-java-class.png" width="686" height="406" loading="lazy" alt="A15で開いたNew Java Class。上にName欄、すぐ下に選択済みのClassがある"></a><figcaption>入力前の画面です。上の <strong>Name</strong> に <code>MyListAdapter</code> と入力します。下の <strong>Class</strong> は選んだままでかまいません。</figcaption></figure>
+<figure><a href="images/panda2-adapter-created.png"><img src="images/panda2-adapter-created.png" width="716" height="253" loading="lazy" alt="JavaエディタにA15のpackage宣言とpublic class MyListAdapterのひな形が表示されている"></a><figcaption>ファイルが開いたら、先頭のパッケージ名が <code>jp.ac.jec.a15recyclerviewsample</code>、クラス名が <code>MyListAdapter</code> になっていることを確認します。</figcaption></figure>
+<p>作成された <code>MyListAdapter.java</code> の <code>public class MyListAdapter {</code> の1行を次の宣言にします。<code>ListAdapter</code> のimport先は <strong>androidx.recyclerview.widget.ListAdapter</strong> です。<code>&lt; &gt;</code> の中に、表示するデータの型 <code>Item</code> と、これから同じファイルの中に作る行の部品の型 <code>MyListAdapter.VH</code> を指定します。</p>
+<div class="code-head">MyListAdapter.java のクラス宣言</div>
+<pre><code>public class MyListAdapter extends ListAdapter&lt;Item, MyListAdapter.VH&gt; {</code></pre>
+<p><code>ListAdapter</code> が赤ければ、今その単語で <kbd>option</kbd> + <kbd>return</kbd> → <strong>Import class</strong> を選び、上のAndroidXの候補を確定します。<code>VH</code> とクラス宣言に残る赤い下線は、続けて行の型とメソッドをそろえると解消します。</p>
+<h3>行のタイトルとタップを受け持つ VH を書く</h3>
+<p>カーソルを今書いた行の次に置き、外側のクラスの最後の <code>}</code> より手前に、次の <code>class VH</code> を書きます。これは画面のカード1枚を受け取り、そのカード内の <code>TextView</code> を <code>title</code> として覚えておく部品です。</p>
+<div class="code-head">MyListAdapter.java の中に置く VH</div>
+<pre><code>class VH extends RecyclerView.ViewHolder {
+    private final TextView title;
+
+    VH(View itemView) {
+        super(itemView);
+        title = itemView.findViewById(R.id.title);
+
+        itemView.setOnClickListener(v -&gt; {
+            int position = getBindingAdapterPosition();
+            // 削除などで行の位置が分からなくなったら、ここで終了する。
+            if (position == RecyclerView.NO_POSITION) {
+                return;
+            }
+
+            var clickedItem = getItem(position);
+            Snackbar.make(v, clickedItem.getTitle() + &quot;を選択しました&quot;, Snackbar.LENGTH_LONG).show();
+        });
+    }
+}</code></pre>
+<p>赤い型名があれば順に <strong>Import class</strong> で解決します。<code>RecyclerView</code> は <code>androidx.recyclerview.widget.RecyclerView</code>、<code>View</code> は <code>android.view.View</code>、<code>TextView</code> は <code>android.widget.TextView</code>、<code>Snackbar</code> は <code>com.google.android.material.snackbar.Snackbar</code> を選びます。</p>
+<p>タップ時の位置を <code>getBindingAdapterPosition()</code> で調べ、<code>getItem(position)</code> でその位置のデータを読みます。削除の直後など、位置が決まらなければ <code>return</code> で終わります。位置が取れれば、ふだんのボタンと同じ <code>setOnClickListener</code> の中で「ロボット1号を選択しました」と画面下に表示できます。</p>
+<h3>比較の質問に答える2つのメソッドを作る</h3>
+<p><code>VH</code> を閉じる <code>}</code> の次、外側のクラスの中で <code>private static final DiffUtil.ItemCallback&lt;Item&gt; DIFF_CALLBACK = new DiffUtil.ItemCallback&lt;&gt;() {</code> と書き、次の行を <code>};</code> で閉じます。この内側に、前の一覧と次の一覧を比べるときの答えを書きます。</p>
+<p>ここで <code>DiffUtil</code> が赤ければ、先にその名前で <strong>Import class</strong> → <code>androidx.recyclerview.widget.DiffUtil</code> を選びます。これでIDEが比較用のメソッドを候補に出せます。</p>
+<ol><li><code>new DiffUtil.ItemCallback&lt;&gt;() {</code> と <code>};</code> の間をクリックし、<strong>Code → Implement Methods</strong> を開きます。</li><li><code>areItemsTheSame</code> と <code>areContentsTheSame</code> を選んで <strong>OK</strong> を押します。すでに生成されている場合は、その2つを使います。</li><li>各メソッドの <code>{ }</code> の中を下の <code>return</code> 行にします。生成された引数の名前が違うときは、前のデータが <code>oldItem</code>、次のデータが <code>newItem</code> になるように、宣言と本文の名前をそろえます。</li></ol>
+<div class="code-head">MyListAdapter.java の DIFF_CALLBACK</div>
+<pre><code>private static final DiffUtil.ItemCallback&lt;Item&gt; DIFF_CALLBACK = new DiffUtil.ItemCallback&lt;&gt;() {
+    @Override
+    public boolean areItemsTheSame(@NonNull Item oldItem, @NonNull Item newItem) {
+        return oldItem.getId() == newItem.getId();
+    }
+
+    @Override
+    public boolean areContentsTheSame(@NonNull Item oldItem, @NonNull Item newItem) {
+        return oldItem.equals(newItem);
+    }
+};</code></pre>
+<table><thead><tr><th>比較するメソッド</th><th>ロボット1号のタイトルだけを変えたら</th></tr></thead><tbody><tr><td><code>areItemsTheSame</code></td><td>前のIDも次のIDも <code>1</code>。<strong>true</strong> なので同じロボットの行です。</td></tr><tr><td><code>areContentsTheSame</code></td><td>STEP 05の <code>equals</code> がIDとタイトルを比較します。「ロボット1号」から「更新しました ロボット1号」に変わると <strong>false</strong>。この行の表示を更新します。</td></tr></tbody></table>
+<p><code>public class MyListAdapter … {</code> のすぐ下、<code>class VH</code> より上に次のコンストラクタを書きます。<code>super</code> で、いま作った比較方法を親クラス <code>ListAdapter</code> に渡します。</p>
+<div class="code-head">MyListAdapter.java のコンストラクタ</div>
+<pre><code>public MyListAdapter() {
+    super(DIFF_CALLBACK);
+}</code></pre>
+<h3>カードを作る処理と、カードに値を入れる処理を生成する</h3>
+<p>今書いた <code>public MyListAdapter()</code> の閉じかっこと <code>class VH</code> の間にカーソルを置き、<strong>Code → Implement Methods</strong> を開きます。今度は <code>onCreateViewHolder</code> と <code>onBindViewHolder</code> を選んで <strong>OK</strong> を押します。2つの中身を次のとおりにします。</p>
+<div class="code-head">MyListAdapter.java の行を作る・表示するメソッド</div>
+<pre><code>@NonNull
+@Override
+public VH onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+    var itemView =
+            LayoutInflater.from(parent.getContext()).inflate(R.layout.list_item, parent, false);
+    return new VH(itemView);
+}
+
+@Override
+public void onBindViewHolder(@NonNull VH holder, int position) {
+    var item = getItem(position);
+    holder.title.setText(item.getTitle());
+}</code></pre>
+<p><code>onCreateViewHolder</code> は、新しい行の入れ物が必要なときに <code>list_item.xml</code> を読み込み、カードを <code>VH</code> に渡します。<code>onBindViewHolder</code> は、その行に表示する位置の <code>Item</code> を取り出してタイトルを入れます。このように、データの値を画面の部品に割り当てることを <strong>bind（バインド）</strong> と呼びます。カードを別の位置で再利用したときも、現在のタイトルを表示できます。</p>
+<details><summary>メソッドの候補が出ないとき</summary><p>比較の2つを作るときは <code>DIFF_CALLBACK</code> の中、行の2つを作るときは <code>MyListAdapter</code> の直下にカーソルを置きます。<code>ListAdapter</code> のimport先と <code>MyListAdapter.VH</code> の綴りも確認しましょう。生成できない場合は、上の例から各メソッドの戻り値、名前、引数の型と名前、そして中身を該当の場所に入力できます。IDEが自動で付けた印はそのままにします。</p></details>
+<p>型名に赤い下線が残ったら、<kbd>option</kbd> + <kbd>return</kbd> → <strong>Import class</strong> で下の全体のimport欄と同じものを選びます。たとえば <code>DiffUtil</code> と <code>RecyclerView</code> は <code>androidx.recyclerview.widget</code>、<code>Snackbar</code> は <code>com.google.android.material.snackbar</code> にあります。候補が出なければ、該当する型のimport文を <code>package</code> 行とクラス宣言の間に書きます。<code>androidx.recyclerview</code> が見つからないときは<a href="#gradle-help">STEP 02の「XMLの部品が見つからないときだけ」</a>を開き、同期を確認します。</p>
+<details><summary>MyListAdapter.java の全体で入力位置とimportを確認する</summary>
+<pre id="code-adapter"><code>package jp.ac.jec.a15recyclerviewsample;
+
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
+
+import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.DiffUtil;
+import androidx.recyclerview.widget.ListAdapter;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.google.android.material.snackbar.Snackbar;
+
+public class MyListAdapter extends ListAdapter&lt;Item, MyListAdapter.VH&gt; {
+    public MyListAdapter() {
+        super(DIFF_CALLBACK);
+    }
+
+    @NonNull
+    @Override
+    public VH onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        var itemView =
+                LayoutInflater.from(parent.getContext()).inflate(R.layout.list_item, parent, false);
+        return new VH(itemView);
+    }
+
+    @Override
+    public void onBindViewHolder(@NonNull VH holder, int position) {
+        var item = getItem(position);
+        holder.title.setText(item.getTitle());
+    }
+
+    class VH extends RecyclerView.ViewHolder {
+        private final TextView title;
+
+        VH(View itemView) {
+            super(itemView);
+            title = itemView.findViewById(R.id.title);
+
+            itemView.setOnClickListener(v -&gt; {
+                int position = getBindingAdapterPosition();
+                // 削除などで行の位置が分からなくなったら、ここで終了する。
+                if (position == RecyclerView.NO_POSITION) {
+                    return;
+                }
+
+                var clickedItem = getItem(position);
+                Snackbar.make(v, clickedItem.getTitle() + &quot;を選択しました&quot;, Snackbar.LENGTH_LONG).show();
+            });
+        }
+    }
+
+    private static final DiffUtil.ItemCallback&lt;Item&gt; DIFF_CALLBACK = new DiffUtil.ItemCallback&lt;&gt;() {
+        @Override
+        public boolean areItemsTheSame(@NonNull Item oldItem, @NonNull Item newItem) {
+            return oldItem.getId() == newItem.getId();
+        }
+
+        @Override
+        public boolean areContentsTheSame(@NonNull Item oldItem, @NonNull Item newItem) {
+            return oldItem.equals(newItem);
+        }
+    };
+}</code></pre></details>
+<div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-6"><span>MyListAdapter.java の型名の赤い下線が消えた。onBindViewHolder で、取得した Item のタイトルを title に渡している。</span></label></div>
+<div class="next"><a href="#step-7">次へ：3つのボタンを一覧につなぐ →</a></div></section>
+<section id="step-7" aria-labelledby="title-7">
+<p class="step-meta">STEP 07</p><h2 id="title-7">3つのボタンを一覧につなぐ</h2>
+<p>ここから編集するのは <code>Item.java</code> と同じ場所にある <strong>MainActivity.java</strong> です。最初は空の一覧を用意し、ボタンが押されたときにだけ中身を変えます。</p>
+<h3>次の番号と、起動時の空の一覧を用意する</h3>
+<p><code>public class MainActivity extends AppCompatActivity {</code> の直下、<code>@Override</code> より上に、次に使う番号を1行書きます。最初に追加するロボットのIDは <code>1</code> です。</p>
+<div class="code-head">MainActivity.java のフィールド</div>
+<pre><code>private int nextId = 1;</code></pre>
+<p><code>onCreate</code> の中を見ます。ひな形にある <code>return insets;</code> の次の <code>});</code> が、余白を設定する処理の終わりです。<strong>その下、onCreate の閉じかっこより手前</strong>に次の処理を足します。</p>
+<div class="code-head">MainActivity.java の onCreate 内</div>
+<pre><code>var btnAdd = findViewById(R.id.btn_add);
+var btnUpdate = findViewById(R.id.btn_update);
+var btnDelete = findViewById(R.id.btn_delete);
+var recyclerView = (RecyclerView) findViewById(R.id.recycler_view);
+
+var items = new ArrayList&lt;Item&gt;();
+
+var adapter = new MyListAdapter();
+recyclerView.setAdapter(adapter);
+recyclerView.setLayoutManager(new LinearLayoutManager(this));</code></pre>
+<p><code>new ArrayList&lt;Item&gt;()</code> は0件の一覧です。<code>setAdapter</code> でSTEP 06のアダプターを画面につなぎ、<code>LinearLayoutManager</code> で縦1列に並べます。STEP 04のプレビューにあった見本は <code>items</code> に入りません。</p>
+<h3>追加で1件増やす</h3>
+<p><code>recyclerView.setLayoutManager(…);</code> の次に、次のリスナーを書きます。1回押すと、IDが1でタイトルが「ロボット1号」の <code>Item</code> が <code>items</code> の末尾に入ります。次の追加に備えて <code>nextId</code> を1増やします。</p>
+<div class="code-head">MainActivity.java の追加ボタン</div>
+<pre><code>btnAdd.setOnClickListener(v -&gt; {
+    var id = nextId;
+    var newItem = new Item(id, &quot;ロボット&quot; + id + &quot;号&quot;);
+    items.add(newItem);
+    adapter.submitList(new ArrayList&lt;&gt;(items));
+    nextId = nextId + 1;
+});</code></pre>
+<p><code>new ArrayList&lt;&gt;(items)</code> は、今の並びを別のリストに写して <code>submitList</code> に渡す書き方です。以後 <code>items</code> を編集しても、すでに渡したリストの並びは保たれます。中に入っている個々の <code>Item</code> は同じものを指します。</p>
+<h3>更新で同じIDの1行を書き換える</h3>
+<p><code>btnAdd</code> のリスナーを閉じる <code>});</code> の下に続けます。<code>index</code> は一覧の位置です。1件なら選ばれる位置は必ず <code>0</code> です。最初に追加した1号が残っている例では、そのロボットの <strong>IDは1</strong> です。</p>
+<div class="code-head">MainActivity.java の更新ボタン</div>
+<pre><code>btnUpdate.setOnClickListener(v -&gt; {
+    if (items.isEmpty()) {
+        Snackbar.make(v, &quot;更新するデータがありません&quot;, Snackbar.LENGTH_LONG).show();
+        return;
+    }
+    var index = ThreadLocalRandom.current().nextInt(items.size());
+    var item = items.get(index);
+    var id = item.getId();
+    items.set(index, new Item(id, &quot;更新しました ロボット&quot; + id + &quot;号&quot;));
+    adapter.submitList(new ArrayList&lt;&gt;(items));
+});</code></pre>
+<p><code>items.set(index, new Item(…))</code> は、この位置に同じIDの新しい <code>Item</code> を置きます。1号を初めて更新したときはタイトルが変わります。前に渡したリストには元のタイトルが残っています。更新後の並びを渡すと、アダプターはこの2件のタイトルを比べられます。<a href="#step-9">更新前後の図</a>で矢印をたどることもできます。複数件あるときは <code>nextInt(items.size())</code> が範囲内の位置を1つ選びます。</p>
+<h3>削除で1件減らす</h3>
+<p><code>btnUpdate</code> のリスナーの <code>});</code> の下、まだ <code>onCreate</code> の中に書きます。<code>remove(index)</code> でその位置を取り除きます。最後の1件を消した場合、次に渡すのは0件のリストです。</p>
+<div class="code-head">MainActivity.java の削除ボタン</div>
+<pre><code>btnDelete.setOnClickListener(v -&gt; {
+    if (items.isEmpty()) {
+        Snackbar.make(v, &quot;削除するデータがありません&quot;, Snackbar.LENGTH_LONG).show();
+        return;
+    }
+    var index = ThreadLocalRandom.current().nextInt(items.size());
+    items.remove(index);
+    adapter.submitList(new ArrayList&lt;&gt;(items));
+});</code></pre>
+<p>更新と削除で最初に <code>items.isEmpty()</code> を確かめるのは、0件のときには選べる位置がないからです。そのときは画面下に案内を出し、<code>return</code> でクリックの処理を終えます。</p>
+<p>赤い型名があれば <kbd>option</kbd> + <kbd>return</kbd> → <strong>Import class</strong> を使います。<code>ArrayList</code> は <code>java.util</code>、<code>ThreadLocalRandom</code> は <code>java.util.concurrent</code>、<code>LinearLayoutManager</code> と <code>RecyclerView</code> は <code>androidx.recyclerview.widget</code> です。自動で入らないときは下の全体を開き、足りないimport文を <code>package</code> 行の下に書きます。</p>
+<details><summary>MainActivity.java の全体で入力位置とimportを確認する</summary>
+<pre id="code-main"><code>package jp.ac.jec.a15recyclerviewsample;
+
+import android.os.Bundle;
+
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.google.android.material.snackbar.Snackbar;
+
+import java.util.ArrayList;
+import java.util.concurrent.ThreadLocalRandom;
+
+public class MainActivity extends AppCompatActivity {
+    private int nextId = 1;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_main);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -&gt; {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
+
+        var btnAdd = findViewById(R.id.btn_add);
+        var btnUpdate = findViewById(R.id.btn_update);
+        var btnDelete = findViewById(R.id.btn_delete);
+        var recyclerView = (RecyclerView) findViewById(R.id.recycler_view);
+
+        var items = new ArrayList&lt;Item&gt;();
+
+        var adapter = new MyListAdapter();
+        recyclerView.setAdapter(adapter);
+        recyclerView.setLayoutManager(new LinearLayoutManager(this));
+
+        btnAdd.setOnClickListener(v -&gt; {
+            var id = nextId;
+            var newItem = new Item(id, &quot;ロボット&quot; + id + &quot;号&quot;);
+            items.add(newItem);
+            adapter.submitList(new ArrayList&lt;&gt;(items));
+            nextId = nextId + 1;
+        });
+
+        btnUpdate.setOnClickListener(v -&gt; {
+            if (items.isEmpty()) {
+                Snackbar.make(v, &quot;更新するデータがありません&quot;, Snackbar.LENGTH_LONG).show();
+                return;
+            }
+            var index = ThreadLocalRandom.current().nextInt(items.size());
+            var item = items.get(index);
+            var id = item.getId();
+            items.set(index, new Item(id, &quot;更新しました ロボット&quot; + id + &quot;号&quot;));
+            adapter.submitList(new ArrayList&lt;&gt;(items));
+        });
+
+        btnDelete.setOnClickListener(v -&gt; {
+            if (items.isEmpty()) {
+                Snackbar.make(v, &quot;削除するデータがありません&quot;, Snackbar.LENGTH_LONG).show();
+                return;
+            }
+            var index = ThreadLocalRandom.current().nextInt(items.size());
+            items.remove(index);
+            adapter.submitList(new ArrayList&lt;&gt;(items));
+        });
+    }
+}</code></pre></details>
+<div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-7"><span>3つのクリック処理がそれぞれ onCreate の中に並び、add・set・remove のあとで新しいリストを渡している。</span></label></div>
+<div class="next"><a href="#step-8">次へ：端末で追加・更新・削除を試す →</a></div></section>
+
+<section id="step-8" aria-labelledby="title-8"><p class="step-meta">STEP 08</p><h2 id="title-8">端末で追加・更新・削除を試す</h2>
+<p>Android Studioで実行構成 <strong>app</strong> と <strong>jec_26cm_android1_Pixel 9a</strong> を選び、<strong>Run ▶</strong> で起動します。前の実行で操作した場合は <strong>Stop ■</strong> してからRunし直すと、空の一覧と1号から始められます。下の実写はタップすると拡大できます。</p>
+<h3>① 0件から1件にする</h3>
+<p>「追加」「更新」「削除」の下にカードがないことを確かめ、「追加」を<strong>1回だけ</strong>押します。ボタンの下に白いカードが1枚現れます。</p>
+<div class="phones">
+<figure><a href="images/01-empty.png"><img src="images/01-empty.png" width="1080" height="2424" loading="lazy" alt="3つのボタンの下にカードがない"></a><figcaption>起動直後は0件です。</figcaption></figure>
+<figure><a href="images/02-first-robot.png"><img src="images/02-first-robot.png" width="1080" height="2424" loading="lazy" alt="削除ボタンの下に白いカードが1枚あり、ロボット1号と表示されている"></a><figcaption>「追加」の直後。1行目は「ロボット1号」です。</figcaption></figure>
+</div>
+<h3>② 1号のカードをタップしてから「更新」を押す</h3>
+<p>「ロボット1号」と書かれた<strong>行</strong>をタップします。画面下部の短いメッセージ（Snackbar）を読みます。次に上の<strong>「更新」ボタン</strong>を押します。1件だけなら、選ばれるのは毎回1号です。</p>
+<div class="phones">
+<figure><a href="images/03-selected.png"><img src="images/03-selected.png" width="1080" height="2424" loading="lazy" alt="1号のカードと、画面下部にロボット1号を選択しましたというメッセージ"></a><figcaption>行タップの直後。「ロボット1号を選択しました」が下部に出ます。</figcaption></figure>
+<figure><a href="images/04-updated.png"><img src="images/04-updated.png" width="1080" height="2424" loading="lazy" alt="カード1枚に更新しました ロボット1号と表示されている"></a><figcaption>「更新」の直後。「更新しました ロボット1号」となり、カードは1枚です。</figcaption></figure>
+</div>
+<h3>③ 削除して空のときの動きも調べる</h3>
+<p>「削除」を1回押します。カードが消えて、3つのボタンだけが残ります。</p>
+<figure class="phone"><a href="images/05-deleted.png"><img src="images/05-deleted.png" width="1080" height="2424" loading="lazy" alt="削除操作後、3つのボタンは残り、1号のカードだけが消えた画面"></a><figcaption>「削除」の直後。ボタンの下にカードはありません。</figcaption></figure>
+<p>0件のまま「更新」を押します。案内が消えたら「削除」も押し、画面下部のメッセージの違いを読みます。どちらも0件のままです。</p>
+<div class="phones">
+<figure><a href="images/06-empty-update.png"><img src="images/06-empty-update.png" width="1080" height="2424" loading="lazy" alt="一覧が空の状態で、画面下部に更新するデータがありませんと表示されている"></a><figcaption>0件で「更新」したときの案内です。</figcaption></figure>
+<figure><a href="images/07-empty-delete.png"><img src="images/07-empty-delete.png" width="1080" height="2424" loading="lazy" alt="一覧が空の状態で、画面下部に削除するデータがありませんと表示されている"></a><figcaption>0件で「削除」したときの案内です。</figcaption></figure>
+</div>
+<h3>④ 番号と並び順を見分ける</h3>
+<p>アプリを閉じずに「追加」を3回押します。先頭に現れるのは2号です。<code>nextId</code> は追加のたびに1つ進み、削除しても戻りません。</p>
+<figure class="phone"><a href="images/08-several-robots.png"><img src="images/08-several-robots.png" width="1080" height="2424" loading="lazy" alt="ロボット2号、ロボット3号、ロボット4号の3行が上から順に並んでいる"></a><figcaption>1号を削除したあとに追加した3件。2号がいちばん上にあります。</figcaption></figure>
+<p>上から1番目の2号は、リストの位置 <code>0</code>、ロボットのIDは <code>2</code> です。ここで「更新」か「削除」を押すと、<code>ThreadLocalRandom</code> が現在の3件から位置を1つ選びます。直前にタップした行を選ぶ処理はありません。</p>
+<div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-8"><span>1号の行を追加・更新・削除し、0件ではボタンに応じた案内を読めた。</span></label></div>
+<div class="next"><a href="#step-9">次へ：更新ボタンから1行の表示までをたどる →</a></div></section>
+<section id="step-9" aria-labelledby="title-9"><p class="step-meta">STEP 09</p><h2 id="title-9">更新ボタンから1行の表示までをたどる</h2>
+<p>1号を追加した直後に戻って考えます。「更新」を押してから、さきほどの新しいタイトルが表示されるまで、次の図を上から矢印の順に読んでみましょう。</p>
+<figure><ol class="robot-flow">
+<li><div><strong>MainActivity が作業用の ArrayList を編集する</strong><p><code>items.set(index, new Item(id, …))</code><br>位置0に新しい1件を置きます。IDは1のまま、タイトルを「更新しました ロボット1号」にします。</p></div></li>
+<li><div><strong>編集した一覧のコピーを送る</strong><p><code>adapter.submitList(new ArrayList&lt;&gt;(items));</code><br>今の並びを別のリストに写して渡します。前回渡したリストには、元の1号が残っています。</p></div></li>
+<li><div><strong>MyListAdapter が差を調べ、文字を行に設定する</strong><p><strong>比較</strong>　AndroidXの <code>ListAdapter</code> が <code>DIFF_CALLBACK</code> で調べると、IDは同じ、タイトルは違うので、この行が更新対象です。</p><p><strong>bind</strong>　<code>onBindViewHolder</code> が <code>getItem(position)</code> で今回の1件を取り、<code>holder.title.setText(item.getTitle())</code> で文字を入れます。</p></div></li>
+<li><div><strong>RecyclerView に更新後の1行が見える</strong><p>同じ位置の白いカードに「更新しました ロボット1号」と表示されます。行数は1件のままです。</p></div></li>
+</ol><figcaption>データの流れを表す概念図。STEP 08の「更新」直後の実写と見比べましょう。</figcaption></figure>
+<h3>前回と今回のリストは何を指す？</h3>
+<figure><div class="item-pair"><div><strong>前回渡したリスト</strong><p>位置 <code>0</code> → 元の <code>Item</code></p><p>ID <code>1</code><br>タイトル「ロボット1号」</p></div><div><strong>作業用リストと今回渡したコピー</strong><p>作業用の位置 <code>0</code> ↘<br>コピーの位置 <code>0</code> → 同じ新しい <code>Item</code></p><p>ID <code>1</code><br>タイトル「更新しました ロボット1号」</p></div></div>
+<figcaption>更新前後の参照を並べた概念図。どちらのリストからも、その時点のタイトルを読めます。</figcaption></figure>
+<p><code>new ArrayList&lt;&gt;(items)</code> が新しく作るのは、並びを入れるリストです。コピーの各位置には、元と同じ <code>Item</code> への参照が入ります。もし共有している1件の中身を直接書き換えると、前回のリストからも書き換え後の値が見え、違いを調べられません。このアプリの <code>Item</code> のIDとタイトルは作成後に変わらないので、更新する位置にだけ新しい <code>Item</code> を置きます。</p>
+<h3>DiffUtil が尋ねる2つのこと</h3>
+<table><thead><tr><th>比較の順番</th><th>1号を初めて更新したときの答え</th></tr></thead><tbody>
+<tr><td>① 同じロボット？<br><code>areItemsTheSame</code></td><td>前と後の <code>getId()</code> はどちらも <code>1</code>。同じロボットです。</td></tr>
+<tr><td>② 表示する内容も同じ？<br><code>areContentsTheSame</code></td><td><code>Item.equals</code> はIDとタイトルを比べます。今回はタイトルが違うので <code>false</code>。新しい文字を行に設定します。</td></tr>
+</tbody></table>
+<p>1件のまま「更新」をもう一度押したらどうなるでしょう。今度も新しい <code>Item</code> を作りますが、IDも「更新しました ロボット1号」というタイトルも前回と同じです。内容の比較は <code>true</code> になり、見える文字は同じままです。</p>
+<h3>空の一覧から、もう一度たどる</h3>
+<p>最初は0件。どのボタンも、作業用リストを編集したらそのコピーを <code>submitList</code> に渡します。各操作の直後にどんな行が見えるか、表の右側を隠して確かめましょう。</p>
+<table><thead><tr><th>ボタンと編集</th><th>コピーに含まれるデータ</th><th>RecyclerViewの表示</th></tr></thead><tbody>
+<tr><td>追加 <code>add</code></td><td>1件。ID 1、「ロボット1号」</td><td>0行 → 1行。新しいカードに「ロボット1号」</td></tr>
+<tr><td>更新 <code>set</code></td><td>1件。ID 1、「更新しました ロボット1号」</td><td>1行 → 1行。同じカードの文字が変わる</td></tr>
+<tr><td>削除 <code>remove</code></td><td>0件。ID 1が一覧から消える</td><td>1行 → 0行。ボタンの下は空</td></tr>
+</tbody></table>
+<div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-9"><span>1号を例に、作業用リストを変える場所・前後を比べる場所・行の文字を設定する場所を指せる。</span></label></div></section>
+<section id="help"><h2>困ったとき</h2>
+<table><thead><tr><th>見えていること</th><th>確かめる場所</th></tr></thead><tbody>
+<tr><td>XMLのCardViewやRecyclerViewが赤い</td><td>STEP 03・04のXMLのタグ名を確かめます。タグ名が合っていれば<a href="#gradle-help">STEP 02の補足</a>を開き、まずGradleを同期します。</td></tr>
+<tr><td>プレビューには行があるのに、Runすると空</td><td>起動時は0件です。STEP 07まで書いてから「追加」を1回押します。増えなければ <code>setAdapter</code>、<code>setLayoutManager</code>、追加処理の <code>submitList</code> を順に確かめます。</td></tr>
+<tr><td>ListAdapterやItemのエラーでRunできない</td><td>STEP 05・06のファイルの先頭を照合します。<code>Item</code> と <code>MyListAdapter</code> は <code>MainActivity</code> と同じパッケージ、<code>ListAdapter</code> は <code>androidx.recyclerview.widget</code> のクラスです。</td></tr>
+<tr><td>更新したはずの文字が変わらない</td><td>最初の1件を初めて更新したときの画面で比べます。<code>items.set</code> に同じIDの新しい <code>Item</code> を渡し、その後でリストのコピーを渡したかSTEP 07と照合します。</td></tr>
+</tbody></table>
+<p>まだ先へ進めないときは、開いているファイル名・STEP番号と、Buildに出る最初のエラーを先生に見せましょう。</p></section>
+</main></div></body></html>
