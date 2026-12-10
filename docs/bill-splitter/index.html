@@ -528,7 +528,7 @@ final class BillSplitter {
 </tbody></table>
 <div class="note"><p class="box-title">大事な約束</p><p>「金額は1以上」「2人以上」を守るのは<strong>呼び出す側の仕事</strong>です。守らずに呼ぶとアプリが終了します。次のSTEPで、その前にチェックを入れます。</p></div>
 <h3 id="how-split">解説：1円の端数はだれが払う？</h3>
-<p>1234円を3人で割ると411円あまり1円です。<code>BillSplitter</code> は、全員に411円を割り当ててから、あまった1円を1人に足します。だれが払うかは<strong>実行するたびに変わります</strong>。同じ金額でもう一度計算すると、412円の人が入れ替わります。</p>
+<p>1234円を3人で割ると411円あまり1円です。<code>BillSplitter</code> は、全員に411円を割り当ててから、あまった1円を1人に足します。412円を払う人は、計算するたびにランダムに決まります。<strong>同じ人が続くこともあります。</strong></p>
 <div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-7"><span>BillSplitter.javaを自分のプロジェクトに置き、赤いエラーが出ないことを確認した。</span></label><p>できたらチェックします。困ったときはSTEP番号と画面を先生に見せましょう。</p></div>
 <div class="next"><a href="#step-8">次へ：入力チェックを作る →</a></div></section>
 
@@ -595,7 +595,7 @@ txtParticipantList.setText(result);</code></pre>
 <h3>Runで確かめる</h3>
 <ol><li>3人のときに <code>1234</code> と入れて <strong>計算実行</strong> を押します。</li></ol>
 <figure class="phone"><a href="images/app-split-result.png"><img src="images/app-split-result.png" width="1080" height="2424" loading="lazy" alt="1234円を3人で割った結果。Sato 411円、Suzuki 412円、Tanaka 411円、合計1234円"></a><figcaption>411円・412円・411円。合計は入力した1234円に戻ります。 <a href="images/app-split-result.png">画像を大きく開く</a></figcaption></figure>
-<ol start="2"><li>もう一度 <strong>計算実行</strong> を押します。412円の人が変わることを確かめます。</li><li>金額を <code>999999999</code>（9桁）にして押します。</li></ol>
+<ol start="2"><li>もう一度 <strong>計算実行</strong> を押します。今回も411円が2人、412円が1人で、合計が1234円になることを確かめます。412円を払う人は前回と同じでも正解です。</li><li>金額を <code>999999999</code>（9桁）にして押します。</li></ol>
 <figure class="phone"><a href="images/app-split-result-max.png"><img src="images/app-split-result-max.png" width="1080" height="2424" loading="lazy" alt="999999999円を3人で割った結果。3人とも333,333,333円、合計999,999,999円"></a><figcaption>3で割り切れるので、3人とも同じ金額です。 <a href="images/app-split-result-max.png">画像を大きく開く</a></figcaption></figure>
 <p>金額に <code>,</code> が入るのは、<code>BillSplitter</code> が日本円の表示に整えているためです。</p>
 <div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-9"><span>計算結果と合計を表示でき、合計が入力した金額と一致することを確かめられた。</span></label><p>できたらチェックします。困ったときはSTEP番号と画面を先生に見せましょう。</p></div>
