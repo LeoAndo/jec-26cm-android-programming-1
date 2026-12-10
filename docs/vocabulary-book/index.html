@@ -532,7 +532,8 @@ public class CardAddActivity extends AppCompatActivity {
 <h3>Runで確かめる</h3>
 <ol><li><strong>単語を追加する</strong> を押して、この画面が出ることを確認します。</li>
 <li>英単語に <code>apple</code>、日本語に <code>りんご</code> を入れて <strong>追加する</strong>。下の一覧に増えます。</li>
-<li>同じ <code>apple</code> をもう一度登録してみます。メッセージが出て、一覧は増えません。</li></ol>
+<li>同じ方法で <code>study</code> と <code>勉強する</code>、続いて <code>library</code> と <code>図書館</code> を登録します。下の一覧に3件並びます。次のSTEPでこの3件を使います。</li>
+<li><code>apple</code> と <code>りんご</code> をもう一度入力して <strong>追加する</strong> を押します。「すでに登録されている単語です」と出て、一覧は3件のままです。</li></ol>
 <figure class="phone"><a href="images/app-duplicate.png"><img src="images/app-duplicate.png" width="1080" height="2424" loading="lazy" alt="英単語にapple、日本語にringoを入れて追加するを押したときに、すでに登録されている単語ですのメッセージが出て、一覧が3行のままの画面"></a><figcaption>同じ英単語は登録されません。一覧も増えません。 <a href="images/app-duplicate.png">画像を大きく開く</a></figcaption></figure>
 <div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-5"><span>単語を登録でき、同じ英単語が登録できないことを確かめた。</span></label><p>できたらチェックします。困ったときはSTEP番号と画面を先生に見せましょう。</p></div>
 <div class="next"><a href="#step-6">次へ：カード画面を作る →</a></div></section>
@@ -719,7 +720,7 @@ public class CardActivity extends AppCompatActivity {
 }
 </code></pre>
 <table><thead><tr><th>書いたもの</th><th>意味</th></tr></thead><tbody>
-<tr><td><code>cardList.clear()</code> してから <code>addAll</code></td><td>LiveDataは変わるたびに呼ばれる。<strong>clearを忘れると、戻ってくるたびに一覧が二重になる</strong></td></tr>
+<tr><td><code>cardList.clear()</code> してから <code>addAll</code></td><td>単語が増えると、LiveDataは<strong>登録ずみの単語をすべて</strong>届ける。前回の中身を <code>clear()</code> で空にしてから今回の一覧を入れると、同じ単語が重ならない</td></tr>
 <tr><td><code>Snackbar.LENGTH_INDEFINITE</code> と <code>.setAction("単語を追加する", v -&gt; { … })</code></td><td>単語が1件もないときに出すメッセージ。<code>LENGTH_INDEFINITE</code> は、時間がたっても消えない設定。<code>setAction</code> は、メッセージの右にボタンを付ける。1つ目がボタンの文字、2つ目が押したときの処理で、ここでは単語を追加する画面を開く。すぐ下の <code>return</code> で、カードを出す処理には進まない</td></tr>
 <tr><td><code>cardIndex</code> の調整</td><td>いま見ているカードが最後より後ろにならないようにそろえる</td></tr>
 <tr><td><code>isVisible ? View.INVISIBLE : View.VISIBLE</code></td><td><code>btn_answer</code> のリスナの中。<code>isVisible</code> には、答え（日本語）がいま見えていれば <code>true</code>、隠れていれば <code>false</code> が入る。<code>条件 ? A : B</code> は三項演算子といい、<code>if</code> / <code>else</code> を1行で書いた形。条件が <code>true</code> なら <code>A</code>、<code>false</code> なら <code>B</code> になる。見えていれば隠し、隠れていれば見せる。次の行も同じ形で、ボタンの文字を切り替える</td></tr>
@@ -732,10 +733,10 @@ public class CardActivity extends AppCompatActivity {
             CardActivity.start(this);
         });</code></pre>
 <h3>Runで確かめる</h3>
-<ol><li><strong>単語帳画面へ</strong> を押します。1問目が出ます。<strong>前へ</strong> は押せません。</li>
+<ol><li><strong>単語帳画面へ</strong> を押します。STEP 05で登録した3件のうち、1問目が出ます。<strong>前へ</strong> は押せません。</li>
 <li><strong>答えを表示する</strong> を押すと日本語が出て、ボタンの文字が変わります。</li>
 <li><strong>次へ</strong> を押すと2問目になり、<strong>答えはまた隠れます</strong>。</li>
-<li>最後のカードでは <strong>次へ</strong> が押せなくなります。</li></ol>
+<li>もう一度 <strong>次へ</strong> を押します。3問目が最後のカードなので、<strong>次へ</strong> が押せなくなります。</li></ol>
 <figure class="phone"><a href="images/app-card2.png"><img src="images/app-card2.png" width="1080" height="2424" loading="lazy" alt="次へを押したあと、2問目/全3問中とstudyが表示され、答えは隠れた状態に戻っているカード画面。前へと次へはどちらも押せる"></a><figcaption>次へを押したところ。2問目になり、答えはまた隠れています。 <a href="images/app-card2.png">画像を大きく開く</a></figcaption></figure>
 <figure class="phone"><a href="images/app-empty.png"><img src="images/app-empty.png" width="1080" height="2424" loading="lazy" alt="単語が1件もないときに、単語がありませんのメッセージと単語を追加するボタンが画面下に出ているカード画面"></a><figcaption>単語が1件もないとき。メッセージから追加画面へ行けます。 <a href="images/app-empty.png">画像を大きく開く</a></figcaption></figure>
 <div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-6"><span>カードを送れて、答えの表示・非表示が切り替わることを確かめた。</span></label><p>できたらチェックします。困ったときはSTEP番号と画面を先生に見せましょう。</p></div>
@@ -790,19 +791,19 @@ public class MainActivity extends AppCompatActivity {
 <tr><td>アプリを終了して開き直す</td><td>「単語帳画面へ」を押すと、登録した2件が残っていて、「1問目/全2問中」と apple が出る。</td></tr>
 </tbody></table>
 <h3>練習</h3>
-<p>上から順に試します。<strong>予想 → 変更 → Run → 説明 → 元に戻す</strong>の順で行います。3つともコードを書き換えるので、<strong>1つ試すごとに元に戻してから</strong>次へ進みます。</p>
+<p>時間があれば、完成チェックで使った単語を残したまま試してみましょう。</p>
 <ol>
-<li><code>CardAddActivity</code> の <code>observe</code> の中を消してRunする。単語を追加したとき、一覧はどうなるか。<strong>確かめたら元に戻す。</strong></li>
-<li><code>CardActivity</code> の <code>cardList.clear()</code> を消してRunする。単語を追加してカード画面に戻ると、全何問中になるか。<strong>確かめたら元に戻す。</strong></li>
-<li><code>activity_card.xml</code> の <code>android:enabled="false"</code> を2つとも消してRunし、単語が0件の状態で <strong>次へ</strong> を押すとどうなるか確かめる。<strong>確かめたら元に戻す。</strong></li>
+<li><strong>一覧の更新を確かめる。</strong><code>CardAddActivity</code> の <code>observe</code> の中身だけを一時的に消してRunします。「単語を追加する」画面で、まだ登録していない英単語と日本語を追加すると、下の一覧はどうなりますか。<strong>消したコードを元に戻してRun</strong>し、もう一度「単語を追加する」を開きます。さきほど登録した単語も一覧に出ることを確かめましょう。</li>
+<li><strong>カードの件数を数える。</strong>紙に、<code>cardList</code> に残っている2件（apple、study）を書きます。そこへLiveDataから3件（apple、study、library）が届いたとします。STEP 06②の <code>clear()</code> と <code>addAll(items)</code> の順に紙の一覧を更新すると、何件残りますか。次に最初の2件からやり直し、<code>addAll(items)</code> だけを行った場合の一覧と比べましょう。</li>
+<li><strong>0件のときのボタンを調べる。</strong>完成チェックで、最初の単語を登録する前は「次へ」を押せませんでした。STEP 06①の <code>activity_card.xml</code> で「前へ」「次へ」の初期状態を指定する行を探します。もし空のまま「次へ」を押せたら、STEP 06②の <code>cardIndex++</code> のあと、<code>cardList.get(cardIndex)</code> は何番の位置を読もうとするでしょうか。</li>
 </ol>
-<div class="note"><p class="box-title">完成版に戻してから確認</p><p>練習1の <code>observe</code> の中、練習2の <code>cardList.clear()</code>、練習3の <code>android:enabled="false"</code>（<code>btn_back</code> と <code>btn_next</code> の2つ）を元に戻します。戻したらRunして、単語を追加するとその場で「登録ずみの単語」に出ること、カード画面が「全2問中」のように追加した件数を数えること、単語が0件のときに「前へ」「次へ」が押せないことを確かめます。<strong>練習3を戻さないままだと、単語が0件のときに「次へ」を押すとアプリが終了します。</strong></p></div>
+<details><summary>練習2・3の答えを確かめる</summary><p>練習2では、<code>clear()</code> で空にして3件を入れると、残るのは3件です。最初の2件の後ろにそのまま3件を足すと、appleとstudyが2回ずつ入り、合計5件です。</p><p>練習3では、2つのボタンに <code>android:enabled="false"</code> があります。「次へ」を押せたとすると、初めは0の <code>cardIndex</code> が1になります。空のリストには位置1のカードがないので、取り出すとエラーになります。</p></details>
 <h3>保存</h3>
 <p>Android Studioは、書いたコードを自動でファイルに保存します。保存の操作は要りません。ここでは、保存された場所を確かめます。</p>
 <ol><li>Finderを開き、左側の <strong>書類</strong>（<code>Documents</code>）をクリックします。</li><li>その中の <code>Android1</code> フォルダを開き、<code>A11VocabularyBook</code> フォルダがあることを確かめます。</li></ol>
 <p>この <code>Documents/Android1/A11VocabularyBook</code> フォルダが、自分で作ったアプリです。あとの授業でもう一度開けるように、消したり、別の場所へ移動したり、名前を変えたりせずに、そのまま残します。</p>
 <p>教材のチェックは自分用です。先生への送信はしません。印刷は <kbd>⌘ P</kbd> で行えます。</p>
-<div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-7"><span>完成チェックの操作をすべて試して表のとおりの結果になり、練習1〜3で消したコードを元に戻した。</span></label><p>できたらチェックします。困ったときはSTEP番号と画面を先生に見せましょう。</p></div>
+<div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-7"><span>完成チェックの表で、単語の登録・カード送り・保存を確かめた。練習1を試した場合は、コードを元に戻して一覧も確かめた。</span></label><p>できたらチェックします。困ったときはSTEP番号と画面を先生に見せましょう。</p></div>
 </section>
 
 <section id="help" aria-labelledby="title-help">
