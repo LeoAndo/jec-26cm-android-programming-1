@@ -19,7 +19,7 @@
 <tr><td>メモ一覧を <code>ArrayList</code> ではなく<strong>TextViewの表示文字列として保存</strong>する</td><td>A07で <code>ArrayList</code> を使ったのは重複チェックと人数チェックのため。A09には判定がなく、<code>ArrayList</code> にすると保存時の <code>String.join</code> と復元時の <code>split</code> が増えるだけで、学習項目も増える。「空文字を <code>split</code> すると要素1個の配列が返る」という初学者が確実に踏む罠も抱える。</td><td>STEP 05の解説「なぜArrayListを使わないのか」でA07と表で比較する。<strong>この説明を飛ばすと「単元ごとに書き方が違う」とだけ受け取られる。</strong></td></tr>
 <tr><td><strong>保存なし（STEP 04）→ 保存あり（STEP 05）</strong>の順で作る</td><td>先に画面の中だけで動かすと、<code>append</code> の働きに集中できる。保存を足したときの変化（終了しても残る）が体験として際立つ。</td><td>STEP 04の最後に「いま終了すると消えます」と明示し、実際に試させてからSTEP 05へ進む。</td></tr>
 <tr><td>キーは <code>private static final String</code> にまとめる</td><td>A08のSTEP 09練習3で「直書きは打ち間違えても赤いエラーにならない」を実演させている。直後の単元で直書きに戻ると方針がぶれる。</td><td>STEP 05①で、A08と同じ形だと一言添える。</td></tr>
-<tr><td>一覧のTextViewに <code>layout_weight="1"</code> を付ける</td><td><code>lines</code> による固定高だと、画面サイズによって余白が大きく残ったり足りなくなったりする。メモの増減でボタンの位置が動かない利点もある。</td><td>STEP 03の表で理由を短く扱う。</td></tr>
+<tr><td>一覧を囲む <code>ScrollView</code> に <code>layout_height="0dp"</code> と <code>layout_weight="1"</code> を付ける</td><td><code>lines</code> による固定高だと、画面サイズによって余白が大きく残ったり足りなくなったりする。メモの増減でボタンの位置が動かない利点もある。</td><td>STEP 03の表で理由を短く扱う。</td></tr>
 <tr><td>「データ削除」で<strong>保存と画面の両方</strong>を消す</td><td>片方だけ消すと、画面には残るが再起動すると消えている、という分かりにくい状態になる。保存と表示が別物だと気づかせる良い教材。</td><td>STEP 06の解説とSTEP 07練習3で扱う。</td></tr>
 </tbody></table>
 <div class="note"><p class="box-title">完成コードを説明するときの注意</p><p><code>var</code>、ラムダ式、<code>findViewById</code> の明示キャスト、<code>Snackbar</code> の書き方は変えません。単元をまたいで同じ形にそろえるためです（READMEの「完成コードの書き方（全単元共通）」）。</p></div>
@@ -37,7 +37,7 @@
 <section><h2>4. STEPごとの照合コード</h2>
 <table><thead><tr><th>到達地点</th><th>参照ファイル</th><th>教員の確認ポイント</th></tr></thead><tbody>
 <tr><td>出発点（STEP 01）</td><td><a href="code/01-MainActivity.java">01-MainActivity.java</a> / <a href="code/01-activity_main.xml">01-activity_main.xml</a></td><td>Hello World!をRunできる。ひな形のまま。</td></tr>
-<tr><td>画面のレイアウト（STEP 03）</td><td><a href="code/03-activity_main.xml">03-activity_main.xml</a></td><td>id/mainのLinearLayout（vertical）。ImageView、txt_memo_list、edt_memo、横向きLinearLayout（btn_clear→btn_add）の順。txt_memo_listが <code>0dp</code> + <code>weight="1"</code>。ルートに <code>android:padding</code> を書かない。</td></tr>
+<tr><td>画面のレイアウト（STEP 03）</td><td><a href="code/03-activity_main.xml">03-activity_main.xml</a></td><td>id/mainのLinearLayout（vertical）。ImageView、ScrollView、edt_memo、横向きLinearLayout（btn_clear→btn_add）の順。ScrollViewに <code>layout_height="0dp"</code> と <code>layout_weight="1"</code> があり、その子のTextView（txt_memo_list）は <code>layout_height="wrap_content"</code>。ルートに <code>android:padding</code> を書かない。</td></tr>
 <tr><td>メモの追加（STEP 04）</td><td><a href="code/04-MainActivity.java">04-MainActivity.java</a></td><td>2つの <code>findViewById</code> が <code>onCreate</code> の冒頭にまとまっている。<code>btn_add</code> のリスナだけがある。一覧は <code>append</code>（<code>setText</code> ではない）。空チェックの <code>return;</code> がある。<strong>SharedPreferencesはまだ出てこない。</strong></td></tr>
 <tr><td>保存と復元（STEP 05）</td><td><a href="code/05-MainActivity.java">05-MainActivity.java</a></td><td>定数2つがクラスの先頭にある。<code>var prefs = ...</code> がリスナより上。<code>append</code> の下に <code>edit()</code> → <code>putString</code> → <code>apply()</code> の3行。まだ <code>btn_clear</code> のリスナはない。</td></tr>
 <tr><td>完成（STEP 06）</td><td><a href="code/06-MainActivity.java">06-MainActivity.java</a></td><td><code>btn_clear</code> のリスナがあり、<code>edit.clear()</code> → <code>edit.apply()</code> の下に <code>txtMemoList.setText("")</code> がある。</td></tr>
