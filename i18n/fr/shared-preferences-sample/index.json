@@ -395,16 +395,16 @@
       "translation": "<code>layout_height=\"0dp\"</code> et <code>layout_weight=\"1\"</code>"
     },
     {
-      "source": "表示欄が<strong>残りの高さを全部使う</strong>という指定。表示する文字が長くても短くても大きさが変わらないので、上のボタンの位置がずれません。",
-      "translation": "Indique que la zone d'affichage <strong>occupe toute la hauteur restante</strong>. Sa taille reste identique quelle que soit la longueur du texte, et les boutons au-dessus ne se déplacent pas."
+      "source": "4つのボタンを上から並べたあと、表示欄が<strong>残りの高さを全部使う</strong>という指定です。",
+      "translation": "Une fois les quatre boutons disposés de haut en bas, la zone d'affichage <strong>occupe toute la hauteur restante</strong>."
     },
     {
       "source": "なぜ表示欄にweightを付けるのか",
       "translation": "Pourquoi donner un weight à la zone d'affichage ?"
     },
     {
-      "source": "<code>layout_height=\"wrap_content\"</code>（中身の分だけ）にすると、表示する文字が増えたときに表示欄が大きくなり、上のボタンが動いてしまいます。ボタンを何度も押す教材なので、押す場所が変わらないようにしています。",
-      "translation": "Avec <code>layout_height=\"wrap_content\"</code> (juste la taille du contenu), la zone grandit quand le texte augmente et les boutons au-dessus se déplacent. Comme vous appuierez souvent sur ces boutons, leur position doit rester fixe."
+      "source": "<code>layout_height=\"wrap_content\"</code> だけを指定すると、表示欄は文字の量に合わせた高さになります。この画面では、短い値を表示するときも、何行もあるXMLを表示するときも、ボタンの下の空き全体を結果の表示に使います。",
+      "translation": "Avec seulement <code>layout_height=\"wrap_content\"</code>, la hauteur de la zone d'affichage dépend de la quantité de texte. Sur cet écran, tout l'espace sous les boutons sert à afficher le résultat, qu'il s'agisse d'une valeur courte ou d'un XML de plusieurs lignes."
     },
     {
       "source": "文字を直接書いたことによる <code>Hardcoded text</code> の警告は、これまでの単元と同様にそのまま進めます。",
@@ -1283,20 +1283,12 @@
       "translation": "C'est normal. Un <code>Set</code> ne garantit pas l'ordre."
     },
     {
-      "source": "表示欄の文字が画面の下からはみ出す",
-      "translation": "Le texte de la zone d'affichage dépasse en bas de l'écran"
+      "source": "4つのボタンは見えるのに、getを押しても結果が見えない",
+      "translation": "Les quatre boutons sont visibles, mais le résultat n'apparaît pas quand j'appuie sur get"
     },
     {
-      "source": "activity_main.xmlの <code>txt_output</code> が <code>layout_height=\"0dp\"</code> と <code>layout_weight=\"1\"</code> になっているか確認する。",
-      "translation": "Dans activity_main.xml, vérifiez que <code>txt_output</code> a <code>layout_height=\"0dp\"</code> et <code>layout_weight=\"1\"</code>."
-    },
-    {
-      "source": "ボタンを押すたびにボタンの位置が動く",
-      "translation": "Les boutons se déplacent à chaque appui"
-    },
-    {
-      "source": "同上。<code>wrap_content</code> のままだと、表示する文字の量で位置が変わる。",
-      "translation": "Même vérification que ci-dessus. Avec <code>wrap_content</code>, leur position change selon la quantité de texte affichée."
+      "source": "STEP 02のXMLで <code>txt_output</code> の高さを確認する。<code>layout_height=\"0dp\"</code> だけだと表示欄の高さは0のままなので、<code>layout_weight=\"1\"</code> も指定する。",
+      "translation": "Dans le XML du STEP 02, vérifiez la hauteur de <code>txt_output</code>. Avec seulement <code>layout_height=\"0dp\"</code>, la hauteur de la zone d'affichage reste nulle : ajoutez aussi <code>layout_weight=\"1\"</code>."
     },
     {
       "source": "直したのに動きが変わらない",

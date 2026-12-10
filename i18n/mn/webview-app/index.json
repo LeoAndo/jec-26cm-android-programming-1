@@ -1615,8 +1615,8 @@
       "translation": "※1 AndroidManifest.xml-д урьдчилан харуулдаг «буцах» үйлдлийг өөрөө идэвхжүүлсэн (<code>android:enableOnBackInvokedCallback=\"true\"</code>) апп үүнд хамаарахгүй.<br>※2 Доорх «Өмнөх ажиллагаанд буцаах тохиргоо» (<code>android:enableOnBackInvokedCallback=\"false\"</code>)-г бичсэн апп үүнд хамаарахгүй."
     },
     {
-      "source": "授業のプロジェクトは <code>app/build.gradle.kts</code> で <code>targetSdk = 36</code> です。教材撮影用の <strong>jec_26cm_android1_Pixel 9a</strong> はAndroid 17です。このため、<code>onKeyDown</code> の方法では前のページに戻れません。<code>OnBackPressedCallback</code> は、Android 15以前の端末でもそのまま動きます。",
-      "translation": "Хичээлийн төслийн <code>app/build.gradle.kts</code>-д <code>targetSdk = 36</code> гэж байна. Материалын зураг авах <strong>jec_26cm_android1_Pixel 9a</strong> нь Android 17 юм. Тиймээс <code>onKeyDown</code> аргаар өмнөх хуудас руу буцахгүй. <code>OnBackPressedCallback</code> нь Android 15 болон түүнээс өмнөх төхөөрөмж дээр мөн хэвээр ажиллана."
+      "source": "自分のプロジェクトの <code>app/build.gradle.kts</code> を開いて、<code>targetSdk</code> の値を上の表と見比べましょう。授業で使うひな形では、Panda 2で作ると36、Quail 4で作ると37です。どちらも、教材撮影用の <strong>jec_26cm_android1_Pixel 9a</strong>（Android 17）では <code>onKeyDown</code> に戻るキーが届きません。<code>OnBackPressedCallback</code> は、Android 15以前の端末でもそのまま動きます。",
+      "translation": "Өөрийн төслийн <code>app/build.gradle.kts</code> файлыг нээж <code>targetSdk</code>-ийн утгыг дээрх хүснэгттэй харьцуулна уу. Хичээлийн загвараар Panda 2 дээр үүсгэвэл 36, Quail 4 дээр үүсгэвэл 37 байна. Аль алинд нь зураг авсан <strong>jec_26cm_android1_Pixel 9a</strong> (Android 17) дээр <code>onKeyDown</code>-д буцах товчны дохио очихгүй. <code>OnBackPressedCallback</code> нь Android 15 болон түүнээс өмнөх төхөөрөмж дээр ч хэвээр ажиллана."
     },
     {
       "source": "なぜ変わったのか：予測型「戻る」",
@@ -1703,8 +1703,8 @@
       "translation": "STEP 8-ын тайлбарт байгаа <code>onKeyDown</code> методыг <code>onCreateOptionsMenu</code>-ийн дээр (onCreate-ийн гадна, MainActivity-ийн дотор) нэмнэ үү. import нь <code>android.view.KeyEvent</code> юм. Мөн <code>getOnBackPressedDispatcher().addCallback(this, backCallback);</code> мөрийг <kbd>⌘ /</kbd>-ээр тайлбар болгоно уу. ⋮-ээс Yahoo!ニュース (Yahoo! мэдээ)-ийг нээж, нийтлэлийн холбоосыг дараад буцах үйлдэл хийвэл юу болох вэ?"
     },
     {
-      "source": "前のページがあっても、ホーム画面に戻ります。targetSdk 36のアプリをAndroid 16以降のエミュレータで動かしているため、<code>onKeyDown</code> に <code>KEYCODE_BACK</code> が届きません。先生の指示でAndroid 15以前のエミュレータを使っている場合は、<code>onKeyDown</code> でも前のページに戻れます。結果が違う理由を、STEP 8の表で確かめましょう。確認後は <code>onKeyDown</code> のメソッドを削除し、<code>addCallback</code> の行のコメントを外します。使わなくなった <code>KeyEvent</code> のimportが残っていたら削除します。",
-      "translation": "Өмнөх хуудас байсан ч үндсэн дэлгэц рүү буцна. targetSdk 36 бүхий аппыг Android 16 ба түүнээс хойших эмулятор дээр ажиллуулж байгаа тул <code>onKeyDown</code>-д <code>KEYCODE_BACK</code> ирэхгүй. Багшийн заавраар Android 15 болон түүнээс өмнөх эмулятор хэрэглэж байгаа бол <code>onKeyDown</code>-аар ч өмнөх хуудас руу буцаж болно. Үр дүн зөрөх шалтгааныг STEP 8-ын хүснэгтээс шалгана уу. Шалгасны дараа <code>onKeyDown</code> методыг устгаж, <code>addCallback</code> мөрийг тайлбар болгосныг буцаана уу. Хэрэглэхээ больсон <code>KeyEvent</code>-ийн import үлдсэн бол устгана уу."
+      "source": "授業のひな形（<code>targetSdk</code> が36以上）でAndroid 16以降のエミュレータを使うと、ホーム画面に戻ります。<code>onKeyDown</code> に <code>KEYCODE_BACK</code> が届かないためです。先生の指示でAndroid 15以前のエミュレータを使っている場合は、前のページに戻ります。自分の結果を<a1>STEP 8の表</a1>と見比べましょう。確認後は <code>onKeyDown</code> のメソッドを削除し、<code>addCallback</code> の行のコメントを外します。使わなくなった <code>KeyEvent</code> のimportが残っていたら削除します。",
+      "translation": "Хичээлийн загвараар (<code>targetSdk</code> нь 36 буюу түүнээс дээш) Android 16 буюу түүнээс хойших эмулятор дээр ажиллуулбал үндсэн дэлгэц рүү буцна. Учир нь <code>onKeyDown</code>-д <code>KEYCODE_BACK</code> очихгүй. Багшийн заавраар Android 15 буюу түүнээс өмнөх эмулятор ашиглаж байгаа бол өмнөх хуудас руу буцна. Өөрийн үр дүнг <a1>STEP 8-ын хүснэгттэй</a1> харьцуулна уу. Шалгаад <code>onKeyDown</code> методыг устгаж, <code>addCallback</code> мөрийн тайлбарын тэмдгийг авна уу. Ашиглахаа больсон <code>KeyEvent</code>-ийн import өгүүлбэр үлдсэн бол устгана уу."
     },
     {
       "source": "完成版に戻してから確認",
@@ -1715,8 +1715,8 @@
       "translation": "Дасгал 1-ийн JEC мөр (<code>CHAT_GPT(...)</code>-ийн төгсгөлийг <code>;</code> болгох), дасгал 2-ын тайлбар, дасгал 3-ын <code>onKeyDown</code> болон тайлбарын өөрчлөлтийг буцааж сэргээнэ үү. Цэс 4 зүйлтэй, холбоосоор орсон хуудаснаас буцах үйлдлээр өмнөх хуудас руу буцаж байгааг Run-аар шалгана уу."
     },
     {
-      "source": "3つの練習を試して、メニューが5項目になること・リンクでChromeが開くこと・戻る操作でホーム画面に戻ることを確かめ、完成版のコードに戻した。",
-      "translation": "3 дасгалыг туршиж, цэс 5 зүйлтэй болох, холбоосоор Chrome нээгдэх, буцах үйлдлээр үндсэн дэлгэц рүү буцахыг шалгаад бэлэн хувилбарын кодыг сэргээсэн."
+      "source": "メニューが5項目になることと、リンクでChromeが開くことを確かめた。練習3では、自分のエミュレータでどこに戻ったかを調べ、練習3の答えと照らし合わせた。最後に完成版のコードに戻した。",
+      "translation": "Цэс таван зүйлтэй болсныг, холбоосоор Chrome нээгдсэнийг шалгасан. 3-р дасгалд өөрийн эмулятор хаашаа буцсаныг шалгаж, 3-р дасгалын хариутай тулгасан. Эцэст нь кодыг бэлэн хувилбарт нь буцаасан."
     },
     {
       "source": "次へ：完成 →",

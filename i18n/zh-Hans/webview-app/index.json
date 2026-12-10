@@ -1615,8 +1615,8 @@
       "translation": "※1 不包括在AndroidManifest.xml中自行启用预测性返回（<code>android:enableOnBackInvokedCallback=\"true\"</code>）的应用。<br>※2 不包括写入下方“恢复以前行为的设置”（<code>android:enableOnBackInvokedCallback=\"false\"</code>）的应用。"
     },
     {
-      "source": "授業のプロジェクトは <code>app/build.gradle.kts</code> で <code>targetSdk = 36</code> です。教材撮影用の <strong>jec_26cm_android1_Pixel 9a</strong> はAndroid 17です。このため、<code>onKeyDown</code> の方法では前のページに戻れません。<code>OnBackPressedCallback</code> は、Android 15以前の端末でもそのまま動きます。",
-      "translation": "课堂项目在<code>app/build.gradle.kts</code>中设为<code>targetSdk = 36</code>。拍摄教材图片所用的<strong>jec_26cm_android1_Pixel 9a</strong>运行Android 17。因此，用<code>onKeyDown</code>的方法无法返回上一页。<code>OnBackPressedCallback</code>在Android 15及以前的设备上也能直接运行。"
+      "source": "自分のプロジェクトの <code>app/build.gradle.kts</code> を開いて、<code>targetSdk</code> の値を上の表と見比べましょう。授業で使うひな形では、Panda 2で作ると36、Quail 4で作ると37です。どちらも、教材撮影用の <strong>jec_26cm_android1_Pixel 9a</strong>（Android 17）では <code>onKeyDown</code> に戻るキーが届きません。<code>OnBackPressedCallback</code> は、Android 15以前の端末でもそのまま動きます。",
+      "translation": "打开自己项目中的 <code>app/build.gradle.kts</code>，将 <code>targetSdk</code> 的值与上表对比。使用课堂模板时，Panda 2创建的项目为36，Quail 4为37。在教材拍摄用的 <strong>jec_26cm_android1_Pixel 9a</strong>（Android 17）上，这两种项目的 <code>onKeyDown</code> 都收不到返回键事件。<code>OnBackPressedCallback</code> 在Android 15及更早版本的设备上也能直接使用。"
     },
     {
       "source": "なぜ変わったのか：予測型「戻る」",
@@ -1703,8 +1703,8 @@
       "translation": "将STEP 8讲解中的<code>onKeyDown</code>方法添加到<code>onCreateOptionsMenu</code>上方（onCreate外、MainActivity内）。import为<code>android.view.KeyEvent</code>。再用<kbd>⌘ /</kbd>注释掉<code>getOnBackPressedDispatcher().addCallback(this, backCallback);</code>这一行。通过⋮打开Yahoo!ニュース（Yahoo!新闻），点击新闻链接后执行返回操作，会发生什么？"
     },
     {
-      "source": "前のページがあっても、ホーム画面に戻ります。targetSdk 36のアプリをAndroid 16以降のエミュレータで動かしているため、<code>onKeyDown</code> に <code>KEYCODE_BACK</code> が届きません。先生の指示でAndroid 15以前のエミュレータを使っている場合は、<code>onKeyDown</code> でも前のページに戻れます。結果が違う理由を、STEP 8の表で確かめましょう。確認後は <code>onKeyDown</code> のメソッドを削除し、<code>addCallback</code> の行のコメントを外します。使わなくなった <code>KeyEvent</code> のimportが残っていたら削除します。",
-      "translation": "即使有上一页，也会回到主屏幕。因为targetSdk为36的应用运行在Android 16及以后的模拟器上，<code>onKeyDown</code>收不到<code>KEYCODE_BACK</code>。如果按照老师指示使用Android 15及以前的模拟器，<code>onKeyDown</code>也能返回上一页。请用STEP 8的表格确认结果不同的原因。确认后删除<code>onKeyDown</code>方法，取消<code>addCallback</code>这一行的注释。如果仍有不再使用的<code>KeyEvent</code>的import，也将其删除。"
+      "source": "授業のひな形（<code>targetSdk</code> が36以上）でAndroid 16以降のエミュレータを使うと、ホーム画面に戻ります。<code>onKeyDown</code> に <code>KEYCODE_BACK</code> が届かないためです。先生の指示でAndroid 15以前のエミュレータを使っている場合は、前のページに戻ります。自分の結果を<a1>STEP 8の表</a1>と見比べましょう。確認後は <code>onKeyDown</code> のメソッドを削除し、<code>addCallback</code> の行のコメントを外します。使わなくなった <code>KeyEvent</code> のimportが残っていたら削除します。",
+      "translation": "课堂模板（<code>targetSdk</code> 为36或更高）在Android 16及更新版本的模拟器上会返回主屏幕。这是因为 <code>onKeyDown</code> 收不到 <code>KEYCODE_BACK</code>。如果按老师指示使用Android 15或更早版本的模拟器，就会返回上一页。将自己的结果与<a1>STEP 8的表格</a1>对照。确认后删除 <code>onKeyDown</code> 方法，取消 <code>addCallback</code> 行的注释。如果还有未使用的 <code>KeyEvent</code> 导入语句，也将其删除。"
     },
     {
       "source": "完成版に戻してから確認",
@@ -1715,8 +1715,8 @@
       "translation": "恢复练习1中的JEC行（将<code>CHAT_GPT(...)</code>末尾恢复为<code>;</code>）、练习2中的注释，以及练习3中的<code>onKeyDown</code>和注释。通过Run确认菜单有4项，并且从链接打开的网页执行返回操作能回到上一页。"
     },
     {
-      "source": "3つの練習を試して、メニューが5項目になること・リンクでChromeが開くこと・戻る操作でホーム画面に戻ることを確かめ、完成版のコードに戻した。",
-      "translation": "已尝试3个练习，确认菜单变为5项、链接会打开Chrome、返回操作会回到主屏幕，并恢复了完成版代码。"
+      "source": "メニューが5項目になることと、リンクでChromeが開くことを確かめた。練習3では、自分のエミュレータでどこに戻ったかを調べ、練習3の答えと照らし合わせた。最後に完成版のコードに戻した。",
+      "translation": "我已确认菜单有五项，点击链接会打开Chrome。练习3中，我已查看自己的模拟器返回到哪里，并与练习3的答案对照。最后已恢复完成版代码。"
     },
     {
       "source": "次へ：完成 →",

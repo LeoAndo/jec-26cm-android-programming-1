@@ -139,8 +139,8 @@
       "translation": "Objectif du jour"
     },
     {
-      "source": "データを1件ずつ保存して、一覧に表示するアプリを作ります。保存したデータには <strong>id</strong> という番号が自動で付きます。その番号を指定すると、あとから<strong>書き換え</strong>たり<strong>削除</strong>したりできます。",
-      "translation": "Créez une application qui enregistre les données une par une et les affiche dans une liste. Un numéro appelé <strong>id</strong> est attribué automatiquement à chaque enregistrement. En indiquant ce numéro, vous pourrez ensuite le <strong>modifier</strong> ou le <strong>supprimer</strong>."
+      "source": "データを1件ずつ保存して、一覧に表示するアプリを作ります。番号を入力せずに保存すると、<strong>id</strong> という番号が自動で付きます。その番号を指定すると、あとから<strong>書き換え</strong>たり<strong>削除</strong>したりできます。",
+      "translation": "Vous allez créer une application qui enregistre les données une par une et les affiche dans une liste. Si vous enregistrez une entrée sans saisir de numéro, un numéro appelé <strong>id</strong> lui est attribué automatiquement. Vous pouvez ensuite indiquer ce numéro pour <strong>modifier</strong> ou <strong>supprimer</strong> l'entrée."
     },
     {
       "source": "id入力欄、タイトル入力欄、保存と削除のボタン、保存されているデータの見出しが並んだ画面。一覧は空",
@@ -631,12 +631,12 @@
       "translation": "Indique que cette classe représente <strong>une table</strong>. Le nom de classe <code>Item</code> devient directement celui de la table"
     },
     {
-      "source": "この項目が<strong>行を見分ける番号</strong>。<code>autoGenerate = true</code> で、保存するたびに1・2・3…と自動で増える",
-      "translation": "Cet élément est le <strong>numéro qui identifie une ligne</strong>. Avec <code>autoGenerate = true</code>, il augmente automatiquement à chaque enregistrement : 1, 2, 3…"
+      "source": "この項目が<strong>行を見分ける番号</strong>。<code>autoGenerate = true</code> で、idを指定せずに追加すると新しい番号が付く",
+      "translation": "Ce champ est le <strong>numéro qui identifie la ligne</strong>. Avec <code>autoGenerate = true</code>, une ligne ajoutée sans préciser d'id reçoit un nouveau numéro"
     },
     {
-      "source": "自動で付く番号。画面の <code>edt_id</code> に入れるのはこの番号",
-      "translation": "Numéro attribué automatiquement. C'est ce numéro que l'on saisit dans <code>edt_id</code> à l'écran"
+      "source": "各行の番号。画面の <code>edt_id</code> に入れるのはこの番号",
+      "translation": "Le numéro de chaque ligne. C'est lui qu'il faut saisir dans <code>edt_id</code> à l'écran"
     },
     {
       "source": "保存したい文字。表の項目はこの2つだけ",
@@ -775,8 +775,8 @@
       "translation": "Pourquoi utiliser uniquement <code>@Upsert</code> ?"
     },
     {
-      "source": "Roomには <code>@Insert</code>（追加）と <code>@Update</code>（書き換え）もあります。この授業では、2つを使い分ける判断を増やさないために <code>@Upsert</code> 1つにまとめています。idが空なら追加、idを入れたら書き換え、という<strong>画面の動きがそのままメソッド1つに対応</strong>します。",
-      "translation": "Room propose aussi <code>@Insert</code> (ajouter) et <code>@Update</code> (modifier). Ce cours regroupe ces actions dans <code>@Upsert</code> pour éviter d'avoir à choisir entre deux méthodes. <strong>Le comportement à l'écran correspond directement à une seule méthode</strong> : ajouter si l'id est vide, modifier si un id est saisi."
+      "source": "Roomには <code>@Insert</code>（追加）と <code>@Update</code>（書き換え）もあります。この授業では、2つを使い分ける判断を増やさないために <code>@Upsert</code> 1つにまとめています。タイトルを入力して保存すると、id欄が空（または0）なら、新しい番号が付いて1行増えます。正のidを指定した場合は、<strong>同じidの行があればタイトルを書き換え、なければそのidで1行追加</strong>します。",
+      "translation": "Room propose aussi <code>@Insert</code> (ajouter) et <code>@Update</code> (modifier). Ce cours utilise seulement <code>@Upsert</code> pour vous éviter d'avoir à choisir entre ces deux opérations. Si vous saisissez un titre et l'enregistrez avec le champ id vide ou égal à 0, une ligne est ajoutée avec un nouveau numéro. Si vous indiquez un id positif, <strong>le titre est modifié si une ligne a déjà cet id ; sinon, une ligne est ajoutée avec cet id</strong>."
     },
     {
       "source": "ItemDaoをInterfaceで作り、どのメソッドにも中身の <code>{ }</code> がないことを確認した。",

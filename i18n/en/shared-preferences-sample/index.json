@@ -395,16 +395,16 @@
       "translation": "<code>layout_height=\"0dp\"</code> and <code>layout_weight=\"1\"</code>"
     },
     {
-      "source": "表示欄が<strong>残りの高さを全部使う</strong>という指定。表示する文字が長くても短くても大きさが変わらないので、上のボタンの位置がずれません。",
-      "translation": "Tells the display area to <strong>use all the remaining height</strong>. Its size stays the same whether the text is long or short, so the buttons above it do not move."
+      "source": "4つのボタンを上から並べたあと、表示欄が<strong>残りの高さを全部使う</strong>という指定です。",
+      "translation": "After the four buttons are arranged from the top, the output area <strong>uses all the remaining height</strong>."
     },
     {
       "source": "なぜ表示欄にweightを付けるのか",
       "translation": "Why we give the display area a weight"
     },
     {
-      "source": "<code>layout_height=\"wrap_content\"</code>（中身の分だけ）にすると、表示する文字が増えたときに表示欄が大きくなり、上のボタンが動いてしまいます。ボタンを何度も押す教材なので、押す場所が変わらないようにしています。",
-      "translation": "With <code>layout_height=\"wrap_content\"</code> (just enough for the contents), the display area grows as the text increases and the buttons above it move. Since you press the buttons repeatedly in this textbook, their positions should stay the same."
+      "source": "<code>layout_height=\"wrap_content\"</code> だけを指定すると、表示欄は文字の量に合わせた高さになります。この画面では、短い値を表示するときも、何行もあるXMLを表示するときも、ボタンの下の空き全体を結果の表示に使います。",
+      "translation": "With only <code>layout_height=\"wrap_content\"</code>, the output area is as tall as its text. On this screen, the full space below the buttons is used for the result, whether it is a short value or many lines of XML."
     },
     {
       "source": "文字を直接書いたことによる <code>Hardcoded text</code> の警告は、これまでの単元と同様にそのまま進めます。",
@@ -1283,20 +1283,12 @@
       "translation": "This is normal. A <code>Set</code> does not guarantee order."
     },
     {
-      "source": "表示欄の文字が画面の下からはみ出す",
-      "translation": "The text in the display area extends beyond the bottom of the screen"
+      "source": "4つのボタンは見えるのに、getを押しても結果が見えない",
+      "translation": "I can see all four buttons, but pressing get does not show the result"
     },
     {
-      "source": "activity_main.xmlの <code>txt_output</code> が <code>layout_height=\"0dp\"</code> と <code>layout_weight=\"1\"</code> になっているか確認する。",
-      "translation": "Check that <code>txt_output</code> in activity_main.xml has <code>layout_height=\"0dp\"</code> and <code>layout_weight=\"1\"</code>."
-    },
-    {
-      "source": "ボタンを押すたびにボタンの位置が動く",
-      "translation": "The buttons move every time you press one"
-    },
-    {
-      "source": "同上。<code>wrap_content</code> のままだと、表示する文字の量で位置が変わる。",
-      "translation": "Check the same settings as above. With <code>wrap_content</code>, the position changes with the amount of text displayed."
+      "source": "STEP 02のXMLで <code>txt_output</code> の高さを確認する。<code>layout_height=\"0dp\"</code> だけだと表示欄の高さは0のままなので、<code>layout_weight=\"1\"</code> も指定する。",
+      "translation": "Check the height of <code>txt_output</code> in the STEP 02 XML. With only <code>layout_height=\"0dp\"</code>, the output area stays at zero height, so also specify <code>layout_weight=\"1\"</code>."
     },
     {
       "source": "直したのに動きが変わらない",
