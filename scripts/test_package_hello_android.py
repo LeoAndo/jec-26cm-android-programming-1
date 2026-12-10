@@ -70,6 +70,25 @@ class PackageHelloAndroidTest(unittest.TestCase):
         self.git("init")
         self.assert_rejected(self.run_package(), "プロジェクトが見つかりません")
 
+    def test_missing_second_file_preserves_previous_archive(self):
+        """2件目を読めなくても配布先とその周囲を変更しない。"""
+        self.git("init")
+        project = self.root / "A01HelloAndroid"
+        project.mkdir()
+        first, second = project / "a.txt", project / "b.txt"
+        first.write_text("first")
+        second.write_text("second")
+        self.git("add", "A01HelloAndroid")
+        result = self.run_package()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        previous = self.output.read_bytes()
+
+        first.write_text("updated")
+        second.unlink()
+        self.assertNotEqual(self.run_package().returncode, 0)
+        self.assertEqual(self.output.read_bytes(), previous)
+        self.assertEqual(list(self.output.parent.iterdir()), [self.output])
+
     def test_tracked_sources_only_and_repeatable_archive(self):
         """編集済みの管理対象と実行権限を保持し、ローカル状態を除外する。"""
         self.git("init")
@@ -86,8 +105,10 @@ class PackageHelloAndroidTest(unittest.TestCase):
         self.git("add", "A01HelloAndroid")
         (project / "app/src/main/MainActivity.java").write_text("edited")
         (project / "untracked.txt").write_text("not for distribution")
+        self.output.chmod(0o640)
         result = self.run_package()
         self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(self.output.stat().st_mode & 0o777, 0o640)
         with ZipFile(self.output) as archive:
             self.assertEqual(archive.namelist(), [
                 "A01HelloAndroid/app/src/main/MainActivity.java",
