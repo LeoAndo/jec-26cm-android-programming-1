@@ -632,7 +632,6 @@ public class MainActivity extends AppCompatActivity {
 <div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-9"><span>1号を例に、作業用リストを変える場所・前後を比べる場所・行の文字を設定する場所を指せる。</span></label></div></section>
 <section id="help"><h2>困ったとき</h2>
 <table><thead><tr><th>見えていること</th><th>確かめる場所</th></tr></thead><tbody>
-<tr><td>XMLのCardViewやRecyclerViewが赤い</td><td><a href="#step-3">STEP 03</a>・<a href="#step-4">STEP 04</a>のXMLとタグ名を見比べます。タグ名が合っていれば、<strong>File → Sync Project with Gradle Files</strong> を選んで同期します。</td></tr>
 <tr><td>プレビューには行があるのに、Runすると空</td><td>起動時は0件です。STEP 07まで書いてから「追加」を1回押します。増えなければ <code>setAdapter</code>、<code>setLayoutManager</code>、追加処理の <code>submitList</code> を順に確かめます。</td></tr>
 <tr><td>ListAdapterやItemのエラーでRunできない</td><td>STEP 05・06のファイルの先頭を照合します。<code>Item</code> と <code>MyListAdapter</code> は <code>MainActivity</code> と同じパッケージ、<code>ListAdapter</code> は <code>androidx.recyclerview.widget</code> のクラスです。</td></tr>
 <tr><td>更新したはずの文字が変わらない</td><td>最初の1件を初めて更新したときの画面で比べます。<code>items.set</code> に同じIDの新しい <code>Item</code> を渡し、その後でリストのコピーを渡したかSTEP 07と照合します。</td></tr>
