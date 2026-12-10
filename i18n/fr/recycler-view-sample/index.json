@@ -64,7 +64,7 @@
     },
     {
       "source": "09　更新ボタンから1行の表示までをたどる",
-      "translation": "09　Suivre la mise à jour du bouton jusqu'à la ligne affichée"
+      "translation": "09　Suivre le parcours depuis le bouton de mise à jour jusqu'à l'affichage d'une ligne"
     },
     {
       "source": "0 / 10 ステップ確認済み",
@@ -500,7 +500,7 @@
     },
     {
       "source": "<code>Item.java</code> のエディタで、最後のゲッター <code>getTitle()</code> を閉じる <code>}</code> と、クラスを閉じる最後の <code>}</code> の間に空行を作り、そこにカーソルを置きます。",
-      "translation": "Dans l'éditeur de <code>Item.java</code>, insérez une ligne vide entre le <code>}</code> qui ferme le dernier accesseur <code>getTitle()</code> et le dernier <code>}</code> qui ferme la classe. Placez le curseur sur cette ligne."
+      "translation": "Dans l'éditeur du fichier <code>Item.java</code>, insérez une ligne vide entre le <code>}</code> qui ferme le dernier accesseur <code>getTitle()</code> et le dernier <code>}</code> qui ferme la classe. Placez le curseur sur cette ligne."
     },
     {
       "source": "<kbd>⌘</kbd> + <kbd>N</kbd>（command + N）を押します。<strong>Generate</strong> の一覧から <strong>equals() and hashCode()</strong> を選び、<kbd>return</kbd> を押します。<strong>New</strong> が開いた場合は <kbd>esc</kbd> で閉じて、Javaの本文をクリックしてから押し直します。",
@@ -696,7 +696,7 @@
     },
     {
       "source": "<code>onCreateViewHolder</code> は、新しい行の入れ物が必要なときに <code>list_item.xml</code> を読み込み、カードを <code>VH</code> に渡します。<code>onBindViewHolder</code> は、その行に表示する位置の <code>Item</code> を取り出してタイトルを入れます。このように、データの値を画面の部品に割り当てることを <strong>bind（バインド）</strong> と呼びます。カードを別の位置で再利用したときも、現在のタイトルを表示できます。",
-      "translation": "Quand il faut un nouveau conteneur de ligne, <code>onCreateViewHolder</code> charge <code>list_item.xml</code> et transmet la carte à <code>VH</code>. <code>onBindViewHolder</code> récupère le <code>Item</code> à la position à afficher et renseigne le titre. Associer ainsi une valeur à un composant à l'écran s'appelle <strong>lier les données (bind)</strong>. Même réutilisée à une autre position, la carte peut afficher le titre actuel."
+      "translation": "Quand il faut un nouveau conteneur de ligne, <code>onCreateViewHolder</code> charge <code>list_item.xml</code> et transmet la carte à <code>VH</code>. <code>onBindViewHolder</code> récupère l'objet <code>Item</code> à la position à afficher et renseigne le titre. Associer ainsi une valeur à un composant à l'écran s'appelle <strong>lier les données (bind)</strong>. Même réutilisée à une autre position, la carte peut afficher le titre actuel."
     },
     {
       "source": "メソッドの候補が出ないとき",
@@ -744,7 +744,7 @@
     },
     {
       "source": "<code>onCreate</code> の中を見ます。ひな形にある <code>return insets;</code> の次の <code>});</code> が、余白を設定する処理の終わりです。<strong>その下、onCreate の閉じかっこより手前</strong>に次の処理を足します。",
-      "translation": "Regardez dans <code>onCreate</code>. Dans le modèle, le <code>});</code> qui suit <code>return insets;</code> marque la fin du code qui règle l'espacement. Ajoutez le code suivant <strong>en dessous, avant l'accolade fermante de onCreate</strong>."
+      "translation": "Regardez dans <code>onCreate</code>. Dans le modèle, le <code>});</code> qui suit <code>return insets;</code> marque la fin du code qui règle la marge intérieure. Ajoutez le code suivant <strong>en dessous, avant l'accolade fermante de onCreate</strong>."
     },
     {
       "source": "MainActivity.java の onCreate 内",
@@ -768,7 +768,7 @@
     },
     {
       "source": "<code>new ArrayList&lt;&gt;(items)</code> は、今の並びを別のリストに写して <code>submitList</code> に渡す書き方です。以後 <code>items</code> を編集しても、すでに渡したリストの並びは保たれます。中に入っている個々の <code>Item</code> は同じものを指します。",
-      "translation": "<code>new ArrayList&lt;&gt;(items)</code> copie la suite actuelle des éléments dans une autre liste et la transmet à <code>submitList</code>. Les modifications ultérieures de <code>items</code> ne changent pas l'ordre des éléments dans la liste déjà transmise. Les deux listes désignent toujours les mêmes objets <code>Item</code>."
+      "translation": "<code>new ArrayList&lt;&gt;(items)</code> copie la suite actuelle des éléments dans une autre liste. Transmettez cette copie à <code>submitList</code>. Les modifications ultérieures de <code>items</code> ne changent pas l'ordre des éléments dans la liste déjà transmise. Les deux listes désignent toujours les mêmes objets <code>Item</code>."
     },
     {
       "source": "更新で同じIDの1行を書き換える",
@@ -784,7 +784,7 @@
     },
     {
       "source": "<code>items.set(index, new Item(…))</code> は、この位置に同じIDの新しい <code>Item</code> を置きます。1号を初めて更新したときはタイトルが変わります。前に渡したリストには元のタイトルが残っています。更新後の並びを渡すと、アダプターはこの2件のタイトルを比べられます。<a1>更新前後の図</a1>で矢印をたどることもできます。複数件あるときは <code>nextInt(items.size())</code> が範囲内の位置を1つ選びます。",
-      "translation": "<code>items.set(index, new Item(…))</code> place un nouveau <code>Item</code> de même identifiant à cette position. À la première mise à jour du robot 1, son titre change. La liste transmise précédemment conserve le titre d'origine. Une fois la liste mise à jour transmise, l'adaptateur peut comparer les deux titres. Vous pouvez aussi suivre les flèches du <a1>schéma avant et après la mise à jour</a1>. S'il y a plusieurs éléments, <code>nextInt(items.size())</code> choisit une position dans la plage disponible."
+      "translation": "<code>items.set(index, new Item(…))</code> place un nouvel objet <code>Item</code> de même identifiant à cette position. À la première mise à jour du robot 1, son titre change. La liste transmise précédemment conserve le titre d'origine. Une fois la liste mise à jour transmise, l'adaptateur peut comparer les deux titres. Vous pouvez aussi suivre les flèches du <a1>schéma avant et après la mise à jour</a1>. S'il y a plusieurs éléments, <code>nextInt(items.size())</code> choisit une position dans la plage disponible."
     },
     {
       "source": "削除で1件減らす",
@@ -928,7 +928,7 @@
     },
     {
       "source": "上から1番目の2号は、リストの位置 <code>0</code>、ロボットのIDは <code>2</code> です。ここで「更新」か「削除」を押すと、<code>ThreadLocalRandom</code> が現在の3件から位置を1つ選びます。直前にタップした行を選ぶ処理はありません。",
-      "translation": "Le robot 2 est le premier en partant du haut. Sa position dans la liste est <code>0</code> et son identifiant de robot est <code>2</code>. Si vous appuyez sur 「更新」 (Mettre à jour) ou 「削除」 (Supprimer), <code>ThreadLocalRandom</code> choisit une position parmi les trois éléments actuels. Le code ne sélectionne pas la dernière ligne que vous avez touchée."
+      "translation": "Le robot 2 est le premier en partant du haut. Sa position dans la liste est <code>0</code> et son identifiant de robot est <code>2</code>. Si vous appuyez sur 「更新」 (Mettre à jour) ou 「削除」 (Supprimer), <code>ThreadLocalRandom</code> choisit une position parmi les trois éléments actuels. Ce choix ne dépend pas de la dernière ligne que vous avez touchée."
     },
     {
       "source": "1号の行を追加・更新・削除し、0件ではボタンに応じた案内を読めた。",
@@ -936,11 +936,11 @@
     },
     {
       "source": "次へ：更新ボタンから1行の表示までをたどる →",
-      "translation": "Suite : suivre la mise à jour du bouton jusqu'à la ligne affichée →"
+      "translation": "Suite : suivre le parcours depuis le bouton de mise à jour jusqu'à l'affichage d'une ligne →"
     },
     {
       "source": "更新ボタンから1行の表示までをたどる",
-      "translation": "Suivre la mise à jour du bouton jusqu'à la ligne affichée"
+      "translation": "Suivre le parcours depuis le bouton de mise à jour jusqu'à l'affichage d'une ligne"
     },
     {
       "source": "1号を追加した直後に戻って考えます。「更新」を押してから、さきほどの新しいタイトルが表示されるまで、次の図を上から矢印の順に読んでみましょう。",
@@ -1020,15 +1020,15 @@
     },
     {
       "source": "上の矢印は元の <code>Item</code> を指します。下の2本は同じ新しい <code>Item</code> を指します。IDはどちらも1です。",
-      "translation": "La flèche du haut désigne le <code>Item</code> d'origine. Les deux flèches du bas désignent le même nouvel <code>Item</code>. Les deux objets ont l'identifiant 1."
+      "translation": "La flèche du haut désigne l'objet <code>Item</code> d'origine. Les deux flèches du bas désignent le même nouvel objet <code>Item</code>. Les deux objets ont l'identifiant 1."
     },
     {
       "source": "<code>items.set(…)</code> で、作業用リストの位置 <code>0</code> に新しい <code>Item</code> を置きます。次に <code>new ArrayList&lt;&gt;(items)</code> でリストをコピーすると、コピーの位置 <code>0</code> からも同じ <code>Item</code> を読めます。前回渡したリストには元のタイトルが残るので、<code>DiffUtil</code> は更新前後のタイトルを比べられます。",
-      "translation": "<code>items.set(…)</code> place un nouveau <code>Item</code> à la position <code>0</code> de la liste de travail. Lorsque vous copiez la liste avec <code>new ArrayList&lt;&gt;(items)</code>, la position <code>0</code> de la copie permet de lire le même <code>Item</code>. La liste transmise auparavant conserve le titre initial : <code>DiffUtil</code> peut donc comparer les titres avant et après la mise à jour."
+      "translation": "<code>items.set(…)</code> place un nouvel objet <code>Item</code> à la position <code>0</code> de la liste de travail. Lorsque vous copiez la liste avec <code>new ArrayList&lt;&gt;(items)</code>, la position <code>0</code> de la copie permet de lire le même <code>Item</code>. La liste transmise auparavant conserve le titre initial : <code>DiffUtil</code> peut donc comparer les titres avant et après la mise à jour."
     },
     {
       "source": "もし元の <code>Item</code> のタイトルを直接書き換えたら、上の矢印をたどっても新しいタイトルが見えてしまいます。このアプリでは <code>Item</code> のIDとタイトルを作成時に決め、更新するたびに新しい <code>Item</code> を作ります。",
-      "translation": "Si vous modifiiez directement le titre du <code>Item</code> d'origine, même la flèche du haut mènerait au nouveau titre. Dans cette application, l'identifiant et le titre d'un <code>Item</code> sont fixés à sa création et chaque mise à jour crée un nouvel <code>Item</code>."
+      "translation": "Si vous modifiiez directement le titre de l'objet <code>Item</code> d'origine, même la flèche du haut mènerait au nouveau titre. Dans cette application, l'identifiant et le titre d'un <code>Item</code> sont fixés à sa création et chaque mise à jour crée un nouvel <code>Item</code>."
     },
     {
       "source": "DiffUtil が尋ねる2つのこと",
