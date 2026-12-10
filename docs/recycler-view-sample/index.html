@@ -17,11 +17,21 @@
 .preview-rows { max-width: 28rem; }
 .preview-rows ul { list-style: none; padding: .5rem; margin: .4rem 0; background: #f2f4f7; }
 .preview-rows li { background: white; border: 1px solid #d4dce8; margin: .3rem; padding: .2rem .7rem; }
-.item-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-.item-pair div { border: 1px solid #c9d3e2; border-radius: .5rem; padding: .8rem 1rem; }
-.item-pair p { margin: .3rem 0 0; }
+.item-references { --arrow-width: clamp(20px, 5vw, 52px); max-width: 38rem; }
+.reference-row { --accent: #31578c; --tint: #f0f5fc; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: var(--arrow-width); align-items: center; }
+.reference-row + .reference-row { --accent: #176658; --tint: #edf7f4; margin-top: 1rem; }
+.reference-lists { display: grid; gap: .6rem; }
+.reference-slot { position: relative; padding: .45rem .65rem; border: 1px solid var(--accent); border-radius: .4rem; background: var(--tint); }
+.reference-slot small { display: block; }
+.reference-slot::before, .reference-slot::after { content: ""; position: absolute; top: 50%; }
+.reference-slot::before { left: 100%; width: var(--arrow-width); border-top: 2px solid var(--accent); }
+.reference-slot::after { left: calc(100% + var(--arrow-width) - 7px); transform: translateY(-3px) rotate(45deg); width: 7px; height: 7px; border-top: 2px solid var(--accent); border-right: 2px solid var(--accent); }
+.reference-item { align-self: stretch; display: grid; align-content: center; justify-items: center; padding: .65rem; gap: .25rem; border: 2px solid var(--accent); border-radius: .75rem; text-align: center; line-height: 1.45; }
+.reference-item img { width: 58px; height: 58px; border: 0; }
+.reference-item small { font-weight: 600; color: var(--accent); }
+.reference-item code { white-space: normal; }
 @media (max-width: 540px) {
-  .robot-demo, .item-pair { grid-template-columns: 1fr; }
+  .robot-demo { grid-template-columns: 1fr; }
   .robot-demo video { width: min(200px, 100%); }
 }
 </style></head>
@@ -90,98 +100,6 @@
 <p class="step-meta">STEP 02</p><h2 id="title-2">一覧とカードに使う部品を確かめる</h2>
 <p><strong>RecyclerView</strong> は複数の行を並べる部品、<strong>CardView</strong> は1件分の行を囲むカードです。授業の <strong>Android Studio Panda 2 / Empty Views Activity（Java）</strong> の初期設定では、最初から入っているMaterialライブラリが、この2つを一緒に読み込みます。</p>
 <p><strong>STEP 01でひな形を起動できたら、Gradleファイルは編集せず、そのままSTEP 03へ進みます。</strong> 次のSTEPでカード1枚をプレビューし、STEP 04で一覧を含む画面をRunして確かめます。</p>
-<details id="gradle-help"><summary>XMLの部品が見つからないときだけ：依存関係を追加してSyncする</summary>
-<p>まず、XMLのタグ名をSTEP 03・04の例と照合し、<strong>File → Sync Project with Gradle Files</strong> で同期します。同期が成功しても <code>androidx.cardview.widget.CardView</code> や <code>androidx.recyclerview.widget.RecyclerView</code> が見つからない環境では、次の順に2つを明示的に指定します。すでに同じ名前の行があれば重ねて書かず、その行を確かめます。</p>
-<h3>使う名前とバージョンを登録する</h3>
-<p class="file">開くファイル：gradle/libs.versions.toml</p>
-<ol><li>左の <strong>Project</strong> 一覧で <strong>gradle → libs.versions.toml</strong> をダブルクリックします。</li>
-<li>既存の <code>[versions]</code> の最後、次の <code>[libraries]</code> の手前に、下の2行を追加します。</li></ol>
-<pre><code>recyclerview = &quot;1.4.0&quot;
-cardview = &quot;1.0.0&quot;</code></pre>
-<ol start="3"><li>同じファイルで既存の <code>[libraries]</code> のすぐ下に、次の2行を追加します。<code>version.ref</code> の名前が、今書いたバージョンの名前と対応します。</li></ol>
-<pre><code>recyclerview = { module = &quot;androidx.recyclerview:recyclerview&quot;, version.ref = &quot;recyclerview&quot; }
-cardview = { module = &quot;androidx.cardview:cardview&quot;, version.ref = &quot;cardview&quot; }</code></pre>
-<p>見出しは各1個です。<code>[libraries]</code> の下に元からある行と <code>[plugins]</code> の行も使うので、そのまま残します。</p>
-<details><summary>入力位置をファイル全体で確かめる（libs.versions.toml）</summary><p>ひな形の他のバージョン番号は自分の環境のものを使います。</p><pre id="code-toml"><code>[versions]
-agp = &quot;9.1.1&quot;
-junit = &quot;4.13.2&quot;
-junitVersion = &quot;1.3.0&quot;
-espressoCore = &quot;3.7.0&quot;
-appcompat = &quot;1.8.0&quot;
-material = &quot;1.14.0&quot;
-activity = &quot;1.13.0&quot;
-constraintlayout = &quot;2.2.2&quot;
-recyclerview = &quot;1.4.0&quot;
-cardview = &quot;1.0.0&quot;
-
-[libraries]
-recyclerview = { module = &quot;androidx.recyclerview:recyclerview&quot;, version.ref = &quot;recyclerview&quot; }
-cardview = { module = &quot;androidx.cardview:cardview&quot;, version.ref = &quot;cardview&quot; }
-junit = { group = &quot;junit&quot;, name = &quot;junit&quot;, version.ref = &quot;junit&quot; }
-ext-junit = { group = &quot;androidx.test.ext&quot;, name = &quot;junit&quot;, version.ref = &quot;junitVersion&quot; }
-espresso-core = { group = &quot;androidx.test.espresso&quot;, name = &quot;espresso-core&quot;, version.ref = &quot;espressoCore&quot; }
-appcompat = { group = &quot;androidx.appcompat&quot;, name = &quot;appcompat&quot;, version.ref = &quot;appcompat&quot; }
-material = { group = &quot;com.google.android.material&quot;, name = &quot;material&quot;, version.ref = &quot;material&quot; }
-activity = { group = &quot;androidx.activity&quot;, name = &quot;activity&quot;, version.ref = &quot;activity&quot; }
-constraintlayout = { group = &quot;androidx.constraintlayout&quot;, name = &quot;constraintlayout&quot;, version.ref = &quot;constraintlayout&quot; }
-
-[plugins]
-android-application = { id = &quot;com.android.application&quot;, version.ref = &quot;agp&quot; }</code></pre></details>
-<h3>アプリから2つの部品を使う</h3>
-<p class="file">開くファイル：app/build.gradle.kts</p>
-<ol><li>左の一覧で <strong>app → build.gradle.kts</strong> を開きます。プロジェクト直下にも同名のファイルがあります。タブを開いたら <code>dependencies {</code> と既存の <code>implementation(libs.constraintlayout)</code> を探します。</li><li>その <code>implementation(libs.constraintlayout)</code> の下、同じ波かっこの内側に、次の2行を追加します。</li></ol>
-<pre><code>    implementation(libs.recyclerview)
-    implementation(libs.cardview)</code></pre>
-<details><summary>入力位置をファイル全体で確かめる（app/build.gradle.kts）</summary><pre id="code-app-gradle"><code>plugins {
-    alias(libs.plugins.android.application)
-}
-
-android {
-    namespace = &quot;jp.ac.jec.a15recyclerviewsample&quot;
-    compileSdk {
-        version = release(36) {
-            minorApiLevel = 1
-        }
-    }
-
-    defaultConfig {
-        applicationId = &quot;jp.ac.jec.a15recyclerviewsample&quot;
-        minSdk = 31
-        targetSdk = 36
-        versionCode = 1
-        versionName = &quot;1.0&quot;
-
-        testInstrumentationRunner = &quot;androidx.test.runner.AndroidJUnitRunner&quot;
-    }
-
-    buildTypes {
-        release {
-            isMinifyEnabled = false
-            proguardFiles(
-                getDefaultProguardFile(&quot;proguard-android-optimize.txt&quot;),
-                &quot;proguard-rules.pro&quot;
-            )
-        }
-    }
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
-    }
-}
-
-dependencies {
-    implementation(libs.appcompat)
-    implementation(libs.material)
-    implementation(libs.activity)
-    implementation(libs.constraintlayout)
-    implementation(libs.recyclerview)
-    implementation(libs.cardview)
-    testImplementation(libs.junit)
-    androidTestImplementation(libs.ext.junit)
-    androidTestImplementation(libs.espresso.core)
-}</code></pre></details>
-<ol start="3"><li>エディタ上部の <strong>Sync Now</strong> をクリックします。表示がないときはメニューの <strong>File → Sync Project with Gradle Files</strong> を選びます。</li><li>同期の進行表示が消え、赤いエラーがなくなるまで待ちます。<code>libs.recyclerview</code> や <code>libs.cardview</code> に赤線が残るときは、TOMLの見出しと名前を確認して、もう一度同期します。</li></ol>
-</details>
 <div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-2"><span>一覧を並べる部品と、1行を囲む部品の名前を確認した。</span></label></div>
 <div class="next"><a href="#step-3">次へ：ロボット1件分の行を作る →</a></div></section>
 
@@ -438,7 +356,7 @@ public void onBindViewHolder(@NonNull VH holder, int position) {
 }</code></pre>
 <p><code>onCreateViewHolder</code> は、新しい行の入れ物が必要なときに <code>list_item.xml</code> を読み込み、カードを <code>VH</code> に渡します。<code>onBindViewHolder</code> は、その行に表示する位置の <code>Item</code> を取り出してタイトルを入れます。このように、データの値を画面の部品に割り当てることを <strong>bind（バインド）</strong> と呼びます。カードを別の位置で再利用したときも、現在のタイトルを表示できます。</p>
 <details><summary>メソッドの候補が出ないとき</summary><p>比較の2つを作るときは <code>DIFF_CALLBACK</code> の中、行の2つを作るときは <code>MyListAdapter</code> の直下にカーソルを置きます。<code>ListAdapter</code> のimport先と <code>MyListAdapter.VH</code> の綴りも確認しましょう。生成できない場合は、上の例から各メソッドの戻り値、名前、引数の型と名前、そして中身を該当の場所に入力できます。IDEが自動で付けた印はそのままにします。</p></details>
-<p>型名に赤い下線が残ったら、<kbd>option</kbd> + <kbd>return</kbd> → <strong>Import class</strong> で下の全体のimport欄と同じものを選びます。たとえば <code>DiffUtil</code> と <code>RecyclerView</code> は <code>androidx.recyclerview.widget</code>、<code>Snackbar</code> は <code>com.google.android.material.snackbar</code> にあります。候補が出なければ、該当する型のimport文を <code>package</code> 行とクラス宣言の間に書きます。<code>androidx.recyclerview</code> が見つからないときは<a href="#gradle-help">STEP 02の「XMLの部品が見つからないときだけ」</a>を開き、同期を確認します。</p>
+<p>型名に赤い下線が残ったら、<kbd>option</kbd> + <kbd>return</kbd> → <strong>Import class</strong> で下の全体のimport欄と同じものを選びます。たとえば <code>DiffUtil</code> と <code>RecyclerView</code> は <code>androidx.recyclerview.widget</code>、<code>Snackbar</code> は <code>com.google.android.material.snackbar</code> にあります。候補が出なければ、該当する型のimport文を <code>package</code> 行とクラス宣言の間に書きます。</p>
 <details><summary>MyListAdapter.java の全体で入力位置とimportを確認する</summary>
 <pre id="code-adapter"><code>package jp.ac.jec.a15recyclerviewsample;
 
@@ -681,9 +599,23 @@ public class MainActivity extends AppCompatActivity {
 <li><div><strong>RecyclerView に更新後の1行が見える</strong><p>同じ位置の白いカードに「更新しました ロボット1号」と表示されます。行数は1件のままです。</p></div></li>
 </ol><figcaption>データの流れを表す概念図。STEP 08の「更新」直後の実写と見比べましょう。</figcaption></figure>
 <h3>前回と今回のリストは何を指す？</h3>
-<figure><div class="item-pair"><div><strong>前回渡したリスト</strong><p>位置 <code>0</code> → 元の <code>Item</code></p><p>ID <code>1</code><br>タイトル「ロボット1号」</p></div><div><strong>作業用リストと今回渡したコピー</strong><p>作業用の位置 <code>0</code> ↘<br>コピーの位置 <code>0</code> → 同じ新しい <code>Item</code></p><p>ID <code>1</code><br>タイトル「更新しました ロボット1号」</p></div></div>
-<figcaption>更新前後の参照を並べた概念図。どちらのリストからも、その時点のタイトルを読めます。</figcaption></figure>
-<p><code>new ArrayList&lt;&gt;(items)</code> が新しく作るのは、並びを入れるリストです。コピーの各位置には、元と同じ <code>Item</code> への参照が入ります。もし共有している1件の中身を直接書き換えると、前回のリストからも書き換え後の値が見え、違いを調べられません。このアプリの <code>Item</code> のIDとタイトルは作成後に変わらないので、更新する位置にだけ新しい <code>Item</code> を置きます。</p>
+<p>1号だけがいるときに、初めて「更新」を押した場面です。左のリストの位置 <code>0</code> から矢印をたどり、右の <code>Item</code> に書かれたタイトルを読んでみましょう。</p>
+<figure class="item-references">
+<div class="reference-row">
+  <div class="reference-slot"><strong>前回渡したリスト</strong><small>位置 <code>0</code></small></div>
+  <div class="reference-item"><small>元の <code>Item</code></small><img src="images/robot-portrait.png" width="58" height="58" alt=""><strong>ID 1</strong><code>ロボット1号</code></div>
+</div>
+<div class="reference-row">
+  <div class="reference-lists">
+    <div class="reference-slot"><strong>作業用リスト</strong><small>位置 <code>0</code></small></div>
+    <div class="reference-slot"><strong>今回渡したコピー</strong><small>位置 <code>0</code></small></div>
+  </div>
+  <div class="reference-item"><small>新しい <code>Item</code></small><img src="images/robot-portrait.png" width="58" height="58" alt=""><strong>ID 1</strong><code>更新しました ロボット1号</code></div>
+</div>
+<figcaption>上の矢印は元の <code>Item</code> を指します。下の2本は同じ新しい <code>Item</code> を指します。IDはどちらも1です。</figcaption>
+</figure>
+<p><code>items.set(…)</code> で、作業用リストの位置 <code>0</code> に新しい <code>Item</code> を置きます。次に <code>new ArrayList&lt;&gt;(items)</code> でリストをコピーすると、コピーの位置 <code>0</code> からも同じ <code>Item</code> を読めます。前回渡したリストには元のタイトルが残るので、<code>DiffUtil</code> は更新前後のタイトルを比べられます。</p>
+<p>もし元の <code>Item</code> のタイトルを直接書き換えたら、上の矢印をたどっても新しいタイトルが見えてしまいます。このアプリでは <code>Item</code> のIDとタイトルを作成時に決め、更新するたびに新しい <code>Item</code> を作ります。</p>
 <h3>DiffUtil が尋ねる2つのこと</h3>
 <table><thead><tr><th>比較の順番</th><th>1号を初めて更新したときの答え</th></tr></thead><tbody>
 <tr><td>① 同じロボット？<br><code>areItemsTheSame</code></td><td>前と後の <code>getId()</code> はどちらも <code>1</code>。同じロボットです。</td></tr>
@@ -700,7 +632,7 @@ public class MainActivity extends AppCompatActivity {
 <div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-9"><span>1号を例に、作業用リストを変える場所・前後を比べる場所・行の文字を設定する場所を指せる。</span></label></div></section>
 <section id="help"><h2>困ったとき</h2>
 <table><thead><tr><th>見えていること</th><th>確かめる場所</th></tr></thead><tbody>
-<tr><td>XMLのCardViewやRecyclerViewが赤い</td><td>STEP 03・04のXMLのタグ名を確かめます。タグ名が合っていれば<a href="#gradle-help">STEP 02の補足</a>を開き、まずGradleを同期します。</td></tr>
+<tr><td>XMLのCardViewやRecyclerViewが赤い</td><td><a href="#step-3">STEP 03</a>・<a href="#step-4">STEP 04</a>のXMLとタグ名を見比べます。タグ名が合っていれば、<strong>File → Sync Project with Gradle Files</strong> を選んで同期します。</td></tr>
 <tr><td>プレビューには行があるのに、Runすると空</td><td>起動時は0件です。STEP 07まで書いてから「追加」を1回押します。増えなければ <code>setAdapter</code>、<code>setLayoutManager</code>、追加処理の <code>submitList</code> を順に確かめます。</td></tr>
 <tr><td>ListAdapterやItemのエラーでRunできない</td><td>STEP 05・06のファイルの先頭を照合します。<code>Item</code> と <code>MyListAdapter</code> は <code>MainActivity</code> と同じパッケージ、<code>ListAdapter</code> は <code>androidx.recyclerview.widget</code> のクラスです。</td></tr>
 <tr><td>更新したはずの文字が変わらない</td><td>最初の1件を初めて更新したときの画面で比べます。<code>items.set</code> に同じIDの新しい <code>Item</code> を渡し、その後でリストのコピーを渡したかSTEP 07と照合します。</td></tr>
