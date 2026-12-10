@@ -627,7 +627,7 @@ public class TestActivity extends AppCompatActivity {
 <p>赤いエラーは出るでしょうか。Test 2を押すと、intValueは何と出るでしょうか。予想してから試します。</p>
 <details><summary>試したあとに答えを見る</summary><p>赤いエラーは出ません。Test 2でも <code>intValue: 0</code> になります（<code>stringValue</code> は送った値のままです）。送ったキーは "intValue"、探したキーは "intvalue" で、見つからないため既定値の0が返るからです。定数の名前を <code>EXTRA_KEY_INT_VALU</code> のように打ち間違えた場合は、すぐ赤いエラーになります。キーを定数にしてTestActivityの1か所で使う理由を説明できれば十分です。確認後は <code>EXTRA_KEY_INT_VALUE</code> に戻します。</p></details></div>
 <div class="task"><p class="box-title">練習3：渡す値の型を変えるとどうなる？</p><p>MainActivityのbtn2の <code>&quot;2&quot;</code> を <code>2</code> に変えます（<code>&quot; &quot;</code> を外します）。Runする前に、何が起きるか予想します。</p>
-<details><summary>試したあとに答えを見る</summary><p><code>start</code> に赤い波線が出て、Runするとビルドエラーになります。<code>2</code> はintで、2つ目の引数はStringなので、渡した値に合うstartがないからです。Runの前に間違いに気付けることを説明できれば十分です。確認後は <code>&quot;2&quot;</code> に戻します。</p></details></div>
+<details><summary>試したあとに答えを見る</summary><p><code>start</code> に赤い波線が出て、Runするとビルドエラーになります。3つ目の引数 <code>String stringValue</code> に、整数の <code>2</code> を渡しているからです。Runの前に間違いに気付けることを説明できれば十分です。確認後は <code>&quot;2&quot;</code> に戻します。</p></details></div>
 <div class="note"><p class="box-title">完成版に戻してから確認</p><p>練習1の <code>1</code> と <code>"2"</code>、練習2の <code>EXTRA_KEY_INT_VALUE</code>、練習3の <code>"2"</code> を元に戻します。Runして、Test 2が intValue: 1・stringValue: 2 に戻ることを確かめます。</p></div>
 <div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-8"><span>3つの練習を予想してから試し、完成版に戻してTest 2の結果が元に戻ったことを確認した。</span></label><p>できたらチェックします。困ったときはSTEP番号と画面を先生に見せましょう。</p></div>
 <div class="next"><a href="#step-9">次へ：完成 →</a></div>
