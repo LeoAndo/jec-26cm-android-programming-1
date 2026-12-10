@@ -127,10 +127,8 @@
   // 本文・翻訳の原文を変えず、翻訳済みの要素を使って教科書の表示を整える。
   const enhanceTextbook = () => {
     if (!document.body.classList.contains('textbook')) return null;
-    const sidebar = document.querySelector('.sidebar');
-    const inner = sidebar?.querySelector('.sidebar-inner');
     const main = document.querySelector('main');
-    if (!sidebar || !inner || !main) return null;
+    if (!main) return null;
     const element = (tag, className, text) => {
       const node = document.createElement(tag);
       if (className) node.className = className;
@@ -230,6 +228,22 @@
       }
     });
 
+    const updateScrollHints = () => {
+      scrollHints.forEach(([container, hint]) => { hint.hidden = container.scrollWidth <= container.clientWidth; });
+    };
+    updateScrollHints();
+    if ('ResizeObserver' in window) {
+      const observer = new ResizeObserver(updateScrollHints);
+      scrollHints.forEach(([container]) => observer.observe(container));
+    } else {
+      window.addEventListener('resize', updateScrollHints);
+      main.addEventListener('toggle', updateScrollHints, true);
+    }
+
+    // 共通資料もここまでの本文整形を使い、単元の目次・進捗はサイドバーがあるページに付ける。
+    const sidebar = document.querySelector('.sidebar');
+    const inner = sidebar?.querySelector('.sidebar-inner');
+    if (!inner) return null;
     const unit = inner.querySelector('[aria-current="page"]')?.textContent.trim() || document.title;
     const nav = inner.querySelector('nav');
     const eyebrow = inner.querySelector('.eyebrow');
@@ -281,14 +295,12 @@
     window.visualViewport?.addEventListener('scroll', resizeMenu);
     const resize = () => {
       document.documentElement.style.setProperty('--lesson-nav-height', `${bar.getBoundingClientRect().height}px`);
-      scrollHints.forEach(([container, hint]) => { hint.hidden = container.scrollWidth <= container.clientWidth; });
       resizeMenu();
     };
     resize();
     if ('ResizeObserver' in window) {
       const observer = new ResizeObserver(resize);
       observer.observe(bar, { box: 'border-box' });
-      scrollHints.forEach(([container]) => observer.observe(container));
       const menuObserver = new ResizeObserver(resizeMenu);
       document.querySelectorAll('.language-nav, .translation-note, .topbar').forEach(item => menuObserver.observe(item, { box: 'border-box' }));
     } else {

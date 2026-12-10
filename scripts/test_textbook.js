@@ -80,7 +80,7 @@ function page(storage = {}, href = 'file:///docs/unit/index.html?from=setup#step
       classList: { add(name) { classes.add(name); } } },
     querySelector(selector) {
       return ({ '[data-progress-label]': label, progress, '.language-nav': nav, '[data-copy-status]': status,
-        '.sidebar': bodyClasses.has('textbook') ? sidebar : null, main,
+        '.sidebar': bodyClasses.has('textbook') && options.sidebar !== false ? sidebar : null, main,
         '#textbook-i18n': options.messages && { textContent: JSON.stringify(options.messages) } })[selector] || null;
     },
     createElement,
@@ -163,7 +163,11 @@ test('短い画面でも教材バーと、フォーカスした言語リンク�
   assert.equal(textbook.currentStep(), 'STEP 04');
   assert.equal(textbook.focusLanguage().hash, '#step-4');
   // 共通資料は教材バーを使わず、従来どおり画面の上から1/3を境に判断する。
-  const common = page({}, 'file:///docs/common/setup.html', { ...options, bodyClasses: ['plain'] });
+  const common = page({}, 'file:///docs/common/setup.html', {
+    ...options, bodyClasses: ['textbook'], sidebar: false, actionHeading: '① 設定を確認する'
+  });
+  assert.equal(common.actionHeading.children[0].textContent, '1');
+  assert.equal(common.currentStep(), undefined);
   assert.equal(common.focusLanguage().hash, '#step-3');
 });
 
@@ -313,6 +317,7 @@ test('実際のHTMLで、単元と共通資料のリンクに戻り先の指定�
     .map(file => `docs/common/${file}`);
   for (const file of [...textbooks, ...common]) {
     const source = readFileSync(path.join(root, file), 'utf8');
+    assert.match(source, /<body\b[^>]*\bclass="[^"]*\btextbook\b[^"]*"/, file);
     const current = new URL(`file:///${file}`);
     for (const [tag] of source.matchAll(/<a\b[^>]*>[\s\S]*?<\/a>/g)) {
       const href = /\bhref="([^"]+)"/.exec(tag)?.[1];
