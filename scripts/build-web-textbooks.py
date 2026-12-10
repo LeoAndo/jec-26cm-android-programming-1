@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 VERSION_PATTERN = re.compile(r"materials-(\d{4})\.(\d{2})\.(\d{2})-([0-9a-f]{12})")
 BODY_PATTERN = re.compile(r"<body\b(?:[^>\"']|\"[^\"]*\"|'[^']*')*>", re.I)
 PROGRESS_PATTERN = re.compile(r"\sdata-progress-key\s*=\s*(?:\"([^\"]*)\"|'([^']*)'|([^\s>]+))", re.I)
-EXTENSIONS = {".html", ".css", ".js", ".png", ".jpg", ".jpeg", ".webp", ".gif", ".avif", ".svg", ".ico", ".ttf", ".otf", ".woff", ".woff2"}
+EXTENSIONS = {".html", ".css", ".js", ".png", ".jpg", ".jpeg", ".webp", ".gif", ".avif", ".svg", ".ico", ".mp4", ".ttf", ".otf", ".woff", ".woff2"}
 ASSETS = ("site.css", "manifest.webmanifest", "icon-192.png", "icon-512.png")
 FONTS = ("noto-sans-jp/NotoSansJP-wght.ttf", "noto-sans-jp/OFL.txt",
          "roboto-mono/RobotoMono-wght.ttf", "roboto-mono/OFL.txt")
@@ -44,10 +44,10 @@ class Document(HTMLParser):
         self.stack.append((tag, attrs))
         if tag == "html":
             self.language = attrs.get("lang", "ja")
-        self.links.extend(attrs[key] for key in ("href", "src") if attrs.get(key))
+        self.links.extend(attrs[key] for key in ("href", "src", "poster") if attrs.get(key))
 
     def handle_startendtag(self, tag, attrs):
-        self.links.extend(value for key, value in attrs if key in {"href", "src"} and value)
+        self.links.extend(value for key, value in attrs if key in {"href", "src", "poster"} and value)
 
     def handle_endtag(self, tag):
         for index in range(len(self.stack) - 1, -1, -1):

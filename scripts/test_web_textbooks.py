@@ -148,6 +148,19 @@ class WebTextbooksTest(unittest.TestCase):
         self.assertIn(f"versions/{self.old}/docs/one/downloads/title.png", relative_paths)
         self.assertIn(f"versions/{self.old}/docs/assets/fonts/OFL.txt", relative_paths)
 
+    def test_lesson_video_keeps_its_relative_source_and_requires_its_poster(self):
+        video = '<video controls playsinline src="videos/demo.mp4" poster="images/preview.png"></video>'
+        lesson = self.document("ja", "../assets/textbook.css", "../assets/textbook.js", video)
+        files = {"docs/one/index.html": lesson, "docs/one/videos/demo.mp4": b"lesson video"}
+        with self.assertRaisesRegex(ValueError, "images/preview.png"):
+            self.build([self.release(overrides=files)])
+        files["docs/one/images/preview.png"] = b"preview"
+        self.build([self.release(overrides=files)])
+        unit = self.output / "versions" / self.old / "docs" / "one"
+        self.assertIn(video, (unit / "index.html").read_text())
+        self.assertEqual(b"lesson video", (unit / "videos/demo.mp4").read_bytes())
+        self.assertEqual(b"preview", (unit / "images/preview.png").read_bytes())
+
     def test_each_release_keeps_its_own_links_and_notes_even_on_the_same_day(self):
         same_day = "materials-2026.12.02-" + "c" * 12
         entries = [self.release(), self.release(self.new), self.release(same_day)]
