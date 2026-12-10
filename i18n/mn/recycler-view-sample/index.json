@@ -1,0 +1,1162 @@
+{
+  "source": "docs/recycler-view-sample/index.html",
+  "language": "mn",
+  "entries": [
+    {
+      "source": "ロボット一覧をJavaで作り、1件の追加・更新・削除をAndroidの画面とデータの両方からたどる実習。",
+      "translation": "Java ашиглан роботын жагсаалт хийж, нэг робот нэмэх, шинэчлэх, устгахад Android-ын дэлгэц болон өгөгдөл хэрхэн өөрчлөгдөхийг ажиглах дадлага."
+    },
+    {
+      "source": "A15 RecyclerViewSample — ロボット一覧を作ろう | Androidプログラミング1",
+      "translation": "A15 RecyclerViewSample — Роботын жагсаалт хийцгээе | Android програмчлал 1"
+    },
+    {
+      "source": "本文へ移動",
+      "translation": "Үндсэн агуулга руу очих"
+    },
+    {
+      "source": "JEC / Androidプログラミング1",
+      "translation": "JEC / Android програмчлал 1"
+    },
+    {
+      "source": "CONTENTS / 学習の順番",
+      "translation": "CONTENTS / Суралцах дараалал"
+    },
+    {
+      "source": "学習ステップ",
+      "translation": "Суралцах алхмууд"
+    },
+    {
+      "source": "00　1件のロボットの変化を見る",
+      "translation": "00　Нэг робот хэрхэн өөрчлөгдөхийг ажиглах"
+    },
+    {
+      "source": "01　プロジェクトを作って起動する",
+      "translation": "01　Төсөл үүсгээд эхлүүлэх"
+    },
+    {
+      "source": "02　一覧とカードに使う部品を確かめる",
+      "translation": "02　Жагсаалт болон картанд ашиглах бүрэлдэхүүнүүдийг таних"
+    },
+    {
+      "source": "03　ロボット1件分の行を作る",
+      "translation": "03　Нэг роботын мөр үүсгэх"
+    },
+    {
+      "source": "04　3つのボタンと一覧を配置する",
+      "translation": "04　Гурван товч болон жагсаалтыг байрлуулах"
+    },
+    {
+      "source": "05　ロボット1件を表す Item を作る",
+      "translation": "05　Нэг роботыг төлөөлөх Item үүсгэх"
+    },
+    {
+      "source": "06　行を作って表示する MyListAdapter を作る",
+      "translation": "06　Мөр үүсгэж харуулах MyListAdapter үүсгэх"
+    },
+    {
+      "source": "07　3つのボタンを一覧につなぐ",
+      "translation": "07　Гурван товчийг жагсаалттай холбох"
+    },
+    {
+      "source": "08　端末で追加・更新・削除を試す",
+      "translation": "08　Төхөөрөмж дээр нэмэх, шинэчлэх, устгахыг турших"
+    },
+    {
+      "source": "09　更新ボタンから1行の表示までをたどる",
+      "translation": "09　Шинэчлэх товчноос нэг мөрийн харагдац хүртэл мөрдөх"
+    },
+    {
+      "source": "0 / 10 ステップ確認済み",
+      "translation": "0 / 10 алхмыг шалгасан"
+    },
+    {
+      "source": "学習の進み具合",
+      "translation": "Суралцах явц"
+    },
+    {
+      "source": "困ったとき",
+      "translation": "Асуудал гарвал"
+    },
+    {
+      "source": "共通：はじめの準備",
+      "translation": "Нийтлэг: Эхний бэлтгэл"
+    },
+    {
+      "source": "共通：エミュレータ",
+      "translation": "Нийтлэг: Эмулятор"
+    },
+    {
+      "source": "共通：Auto Import",
+      "translation": "Нийтлэг: Auto Import"
+    },
+    {
+      "source": "共通：APKの提出",
+      "translation": "Нийтлэг: APK илгээх"
+    },
+    {
+      "source": "共通：開発Tips",
+      "translation": "Нийтлэг: Хөгжүүлэлтийн зөвлөмж"
+    },
+    {
+      "source": "共通：Android Studioのバージョン",
+      "translation": "Нийтлэг: Android Studio-ийн хувилбар"
+    },
+    {
+      "source": "共通：困ったとき",
+      "translation": "Нийтлэг: Асуудал гарвал"
+    },
+    {
+      "source": "ロボット一覧を作ろう",
+      "translation": "Роботын жагсаалт хийцгээе"
+    },
+    {
+      "source": "「追加」を押すとロボットが1行現れ、「更新」を押すと同じロボットの名前が変わります。Javaで1件のデータを変えて、画面のどこに届くかを追ってみましょう。",
+      "translation": "「追加」 (Нэмэх) товчийг дарахад нэг роботын мөр гарч ирнэ. 「更新」 (Шинэчлэх) товчийг дарахад мөн тэр роботын нэр өөрчлөгдөнө. Java дээр нэг өгөгдлийг өөрчлөөд дэлгэцийн хаана энэ өөрчлөлт харагдахыг ажиглана уу."
+    },
+    {
+      "source": "1件のロボットの変化を見る",
+      "translation": "Нэг робот хэрхэн өөрчлөгдөхийг ажиглах"
+    },
+    {
+      "source": "まずは下の動画を再生し、3つのボタンのすぐ下を見てください。ここが <strong>RecyclerView</strong>、ロボットを1行ずつ並べる場所です。",
+      "translation": "Эхлээд доорх бичлэгийг тоглуулаад гурван товчны яг доорх хэсгийг харна уу. Энэ бол <strong>RecyclerView</strong> буюу роботуудыг мөр мөрөөр байрлуулах хэсэг юм."
+    },
+    {
+      "source": "ロボットを1件追加し、更新して削除する操作の実録",
+      "translation": "Нэг робот нэмж, шинэчлээд устгаж буй үйлдлийн бичлэг"
+    },
+    {
+      "source": "完成したアプリの操作順",
+      "translation": "Бэлэн апп дээр хийх үйлдлийн дараалал"
+    },
+    {
+      "source": "起動すると、一覧は空です。",
+      "translation": "Апп эхлэхэд жагсаалт хоосон байна."
+    },
+    {
+      "source": "「追加」を1回押すと、「ロボット1号」が現れます。",
+      "translation": "「追加」 (Нэмэх) товчийг нэг удаа дарахад 「ロボット1号」 (1-р робот) гарч ирнэ."
+    },
+    {
+      "source": "「更新」を押すと、その1行が「更新しました ロボット1号」に変わります。",
+      "translation": "「更新」 (Шинэчлэх) товчийг дарахад тэр мөрийн бичвэр 「更新しました ロボット1号」 (Шинэчилсэн 1-р робот) болж өөрчлөгдөнө."
+    },
+    {
+      "source": "「削除」を押すと、一覧が空に戻ります。",
+      "translation": "「削除」 (Устгах) товчийг дарахад жагсаалт дахин хоосорно."
+    },
+    {
+      "source": "指定エミュレータでの実録・約11秒・音声なし。再生ボタンで開始し、途中で一時停止できます。",
+      "translation": "Заасан эмулятор дээр хийсэн, ойролцоогоор 11 секунд үргэлжлэх дуугүй бичлэг. Тоглуулах товчоор эхлүүлж, дунд нь түр зогсоож болно."
+    },
+    {
+      "source": "今日のゴール",
+      "translation": "Өнөөдрийн зорилго"
+    },
+    {
+      "source": "ボタンを押して変えるのは、Javaが持つロボットの一覧です。1件分のデータ、1行分のレイアウト、両者を結ぶアダプターを順に作り、どの行が増えたか、どの行の文字が変わったかを画面で確かめます。",
+      "translation": "Товч дарахад Java доторх роботын жагсаалт өөрчлөгдөнө. Нэг роботын өгөгдөл, нэг мөрийн байрлал, энэ хоёрыг холбох адаптерийг дарааллаар нь үүсгэнэ. Аль мөр нэмэгдсэн, аль мөрийн бичвэр өөрчлөгдсөнийг дэлгэц дээр шалгана."
+    },
+    {
+      "source": "ここで止まって、確認",
+      "translation": "Энд түр зогсоод шалгана уу"
+    },
+    {
+      "source": "「追加」では行が増え、「更新」では同じ1行の文字が変わることを見分けた。",
+      "translation": "「追加」 (Нэмэх) товчоор мөр нэмэгддэг, 「更新」 (Шинэчлэх) товчоор мөн тэр мөрийн бичвэр өөрчлөгддөгийг ялгаж чадсан."
+    },
+    {
+      "source": "次へ：プロジェクトを作って起動する →",
+      "translation": "Дараах: Төсөл үүсгээд эхлүүлэх →"
+    },
+    {
+      "source": "プロジェクトを作って起動する",
+      "translation": "Төсөл үүсгээд эхлүүлэх"
+    },
+    {
+      "source": "これから作るのは、Javaでボタンの動きを書き、XMLで画面を組み立てるアプリです。まずは、Android Studioが用意した画面を自分のエミュレータで起動します。",
+      "translation": "Одоо хийх аппын товчны үйлдлийг Java хэлээр бичиж, дэлгэцийг XML ашиглан угсарна. Эхлээд Android Studio-ийн бэлтгэсэн дэлгэцийг өөрийн эмулятор дээр эхлүүлнэ үү."
+    },
+    {
+      "source": "Android Studioを開き、起動画面の <strong>New Project</strong> をクリックします。すでに別のプロジェクトが開いているときは <strong>File → New → New Project</strong> を選びます。",
+      "translation": "Android Studio-г нээгээд эхлэх дэлгэцийн <strong>New Project</strong> дээр дарна уу. Хэрэв өөр төсөл аль хэдийн нээлттэй бол <strong>File → New → New Project</strong>-ийг сонгоно уу."
+    },
+    {
+      "source": "Android Studioの起動画面。上部のNew Projectボタンに赤い枠がある",
+      "translation": "Android Studio-ийн эхлэх дэлгэц. Дээд талын New Project товчийг улаан хүрээгээр тэмдэглэсэн байна"
+    },
+    {
+      "source": "起動画面の実写。赤枠の <strong>New Project</strong> から始めます。",
+      "translation": "Эхлэх дэлгэцийн зураг. Улаан хүрээн доторх <strong>New Project</strong> товчноос эхэлнэ үү."
+    },
+    {
+      "source": "左で <strong>Phone and Tablet</strong> を選び、中央の一覧で <strong>Empty Views Activity</strong> を選んで <strong>Next</strong> をクリックします。名前に <strong>Views</strong> が入ったひな形を選ぶと、画面を作るXMLが用意されます。",
+      "translation": "Зүүн талаас <strong>Phone and Tablet</strong>, голын жагсаалтаас <strong>Empty Views Activity</strong>-г сонгоод <strong>Next</strong> дээр дарна уу. Нэрэндээ <strong>Views</strong> гэсэн үгтэй загварыг сонгоход дэлгэц хийх XML файл бэлэн байна."
+    },
+    {
+      "source": "テンプレート選択画面の中央でEmpty Views Activityが選択され、右下のNextが有効になっている",
+      "translation": "Загвар сонгох дэлгэцийн голд Empty Views Activity сонгогдсон бөгөөд баруун доод талын Next товч идэвхтэй байна"
+    },
+    {
+      "source": "テンプレートの選択画面。中央の <strong>Empty Views Activity</strong> が青く選択されています。",
+      "translation": "Загвар сонгох дэлгэц. Голд байгаа <strong>Empty Views Activity</strong> цэнхрээр тодорч сонгогдсон байна."
+    },
+    {
+      "source": "次の表のとおりに設定します。保存先の <code>ユーザ名</code> は自分のMacのユーザ名に置き換えます。「書類」の中に <code>Android1</code> フォルダがまだなければ、Finderで作成します。",
+      "translation": "Дараах хүснэгтийн дагуу тохируулна уу. Хадгалах зам дахь <code>ユーザ名</code> (хэрэглэгчийн нэр)-ийг өөрийн Mac-ийн хэрэглэгчийн нэрээр солино уу. Хэрэв 「書類」 (Баримт бичиг) дотор <code>Android1</code> хавтас байхгүй бол Finder дээр үүсгэнэ үү."
+    },
+    {
+      "source": "画面の項目",
+      "translation": "Дэлгэц дээрх талбар"
+    },
+    {
+      "source": "A15で入力・選択する値",
+      "translation": "A15-д оруулах буюу сонгох утга"
+    },
+    {
+      "source": "<code>jp.ac.jec.a15recyclerviewsample</code>（すべて小文字）",
+      "translation": "<code>jp.ac.jec.a15recyclerviewsample</code> (бүгд жижиг үсгээр)"
+    },
+    {
+      "source": "<strong>Kotlin DSL（build.gradle.kts）</strong>。ビルド設定を書く形式です。",
+      "translation": "<strong>Kotlin DSL（build.gradle.kts）</strong>. Энэ нь бүтээлтийн тохиргоог бичих хэлбэр юм."
+    },
+    {
+      "source": "Panda 2でA15RecyclerViewSample、jp.ac.jec.a15recyclerviewsample、Java、API 31、Kotlin DSLを設定した画面",
+      "translation": "Panda 2 дээр A15RecyclerViewSample, jp.ac.jec.a15recyclerviewsample, Java, API 31, Kotlin DSL-ийг тохируулсан дэлгэц"
+    },
+    {
+      "source": "A15の設定画面です。保存先は自分の <code>Documents/Android1/A15RecyclerViewSample</code> にします。画像ではMacのユーザ名を伏せています。",
+      "translation": "A15-ын тохиргооны дэлгэц. Өөрийн <code>Documents/Android1/A15RecyclerViewSample</code> хавтсыг хадгалах байршлаар сонгоно уу. Зураг дээр Mac-ийн хэрэглэгчийн нэрийг нууцалсан."
+    },
+    {
+      "source": "<strong>Finish</strong> を押し、Gradle Sync（ビルド設定を読み込み、必要な部品をそろえる処理）の進行表示が消えるまで待ちます。",
+      "translation": "<strong>Finish</strong> дээр дарж, Gradle Sync-ийн явцыг заасан тэмдэг арилахыг хүлээнэ үү. Энэ үйл явц бүтээлтийн тохиргоог уншиж, хэрэгтэй бүрэлдэхүүнүүдийг бэлтгэдэг."
+    },
+    {
+      "source": "<strong>View → Tool Windows → Project</strong> で左のファイル一覧を開き、一覧上部の表示を <strong>Project</strong> にします。これから開くパスは <code>A15RecyclerViewSample</code> の直下から示します。",
+      "translation": "<strong>View → Tool Windows → Project</strong>-ээр зүүн талын файлын жагсаалтыг нээгээд, дээд талд нь <strong>Project</strong> харагдацыг сонгоно уу. Үүнээс цааш файлын замыг <code>A15RecyclerViewSample</code> хавтас дотроос эхэлж бичнэ."
+    },
+    {
+      "source": "<code>app/src/main/java/jp/ac/jec/a15recyclerviewsample/MainActivity.java</code> を開き、先頭に <code>package jp.ac.jec.a15recyclerviewsample;</code> があることを確認します。左の一覧ではフォルダが <code>jp.ac.jec.a15recyclerviewsample</code> とまとめて表示されることもあります。",
+      "translation": "<code>app/src/main/java/jp/ac/jec/a15recyclerviewsample/MainActivity.java</code> файлыг нээгээд эхэнд нь <code>package jp.ac.jec.a15recyclerviewsample;</code> байгааг шалгана уу. Зүүн талын жагсаалтад хавтаснуудыг нэгтгэн <code>jp.ac.jec.a15recyclerviewsample</code> гэж харуулж болно."
+    },
+    {
+      "source": "上部の実行構成で <strong>app</strong>、端末で <strong>jec_26cm_android1_Pixel 9a</strong> を選び、三角の <strong>Run ▶</strong> をクリックします。エミュレータの中央に <strong>Hello World!</strong> が表示されます。",
+      "translation": "Дээд талын ажиллуулах тохиргооноос <strong>app</strong>, төхөөрөмжөөс <strong>jec_26cm_android1_Pixel 9a</strong>-г сонгоод гурвалжин <strong>Run ▶</strong> дээр дарна уу. Эмуляторын голд <strong>Hello World!</strong> гарна."
+    },
+    {
+      "source": "ひな形を実行すると中央にHello World!と表示される",
+      "translation": "Загварыг ажиллуулахад голд нь Hello World! харагдана"
+    },
+    {
+      "source": "同じひな形を使った実行例。XMLを書く前は <strong>Hello World!</strong> が目印です。",
+      "translation": "Ижил загварыг ажиллуулсан жишээ. XML бичихийн өмнө <strong>Hello World!</strong> гарсан эсэхийг харна уу."
+    },
+    {
+      "source": "端末欄に指定の名前がないときは、<a1>エミュレータの準備手順</a1>で端末を用意します。",
+      "translation": "Төхөөрөмж сонгох хэсэгт заасан нэр байхгүй бол <a1>эмулятор бэлтгэх заавар</a1> дагуу төхөөрөмжөө бэлтгэнэ үү."
+    },
+    {
+      "source": "自分のA15のMainActivity.javaを開き、ひな形を起動できた。",
+      "translation": "Өөрийн A15-ын MainActivity.java файлыг нээж, загварыг эхлүүлж чадсан."
+    },
+    {
+      "source": "次へ：一覧とカードに使う部品を確かめる →",
+      "translation": "Дараах: Жагсаалт болон картанд ашиглах бүрэлдэхүүнүүдийг таних →"
+    },
+    {
+      "source": "一覧とカードに使う部品を確かめる",
+      "translation": "Жагсаалт болон картанд ашиглах бүрэлдэхүүнүүдийг таних"
+    },
+    {
+      "source": "<strong>RecyclerView</strong> は複数の行を並べる部品、<strong>CardView</strong> は1件分の行を囲むカードです。授業の <strong>Android Studio Panda 2 / Empty Views Activity（Java）</strong> の初期設定では、最初から入っているMaterialライブラリが、この2つを一緒に読み込みます。",
+      "translation": "<strong>RecyclerView</strong> нь олон мөрийг жагсаадаг бүрэлдэхүүн, <strong>CardView</strong> нь нэг мөрийг хүрээлдэг карт юм. Хичээлд ашиглах <strong>Android Studio Panda 2 / Empty Views Activity (Java)</strong>-ийн анхны тохиргоонд орсон Material сан энэ хоёрыг хамтад нь ачаалдаг."
+    },
+    {
+      "source": "<strong>STEP 01でひな形を起動できたら、Gradleファイルは編集せず、そのままSTEP 03へ進みます。</strong> 次のSTEPでカード1枚をプレビューし、STEP 04で一覧を含む画面をRunして確かめます。",
+      "translation": "<strong>STEP 01-д загварыг эхлүүлж чадсан бол Gradle файлыг засалгүй шууд STEP 03 руу шилжинэ үү.</strong> Дараагийн алхамд нэг картыг урьдчилан харж, STEP 04-д жагсаалт бүхий дэлгэцийг Run ашиглан шалгана."
+    },
+    {
+      "source": "一覧を並べる部品と、1行を囲む部品の名前を確認した。",
+      "translation": "Жагсаалтын мөрүүдийг байрлуулах, нэг мөрийг хүрээлэх бүрэлдэхүүнүүдийн нэрийг шалгасан."
+    },
+    {
+      "source": "次へ：ロボット1件分の行を作る →",
+      "translation": "Дараах: Нэг роботын мөр үүсгэх →"
+    },
+    {
+      "source": "ロボット1件分の行を作る",
+      "translation": "Нэг роботын мөр үүсгэх"
+    },
+    {
+      "source": "一覧に10件あっても、行のレイアウトは1ファイルです。カードの中の文字を入れ替えて使えるように、まず1件分の <code>list_item.xml</code> を作ります。",
+      "translation": "Жагсаалтад 10 робот байсан ч мөрийн байрлалыг нэг л файлаар тодорхойлно. Карт доторх бичвэрийг солин ашиглахын тулд эхлээд нэг роботод зориулсан <code>list_item.xml</code> файлыг үүсгэнэ үү."
+    },
+    {
+      "source": "新しく作るファイル：app/src/main/res/layout/list_item.xml",
+      "translation": "Шинээр үүсгэх файл: app/src/main/res/layout/list_item.xml"
+    },
+    {
+      "source": "左の <strong>Project</strong> 一覧で <strong>app → src → main → res → layout</strong> を開きます。すでにある <code>activity_main.xml</code> が目印です。<strong>layout フォルダ</strong>をクリックして選び、Projectの上部にある <strong>＋</strong> をクリックします。",
+      "translation": "Зүүн талын <strong>Project</strong> жагсаалтаас <strong>app → src → main → res → layout</strong>-ыг нээнэ үү. Дотор нь байгаа <code>activity_main.xml</code> файлаар зөв газраа олж болно. <strong>layout хавтас</strong> дээр дарж сонгоод, Project-ийн дээд талд байгаа <strong>＋</strong> дээр дарна уу."
+    },
+    {
+      "source": "左側のProjectウィンドウの上部。Project表示の右に新規作成のプラスボタンがある",
+      "translation": "Зүүн талын Project цонхны дээд хэсэг. Project харагдацын баруун талд шинээр үүсгэх нэмэх тэмдэгтэй товч байна"
+    },
+    {
+      "source": "ファイルの作成先は、先に選んだフォルダです。<strong>layout</strong> を選んでから <strong>＋</strong> を押します。",
+      "translation": "Файл таны урьдчилж сонгосон хавтаст үүснэ. Эхлээд <strong>layout</strong>-ыг сонгоод дараа нь <strong>＋</strong> дээр дарна уу."
+    },
+    {
+      "source": "開いたメニューで <strong>Layout Resource File</strong> を選びます。",
+      "translation": "Нээгдсэн цэснээс <strong>Layout Resource File</strong>-ийг сонгоно уу."
+    },
+    {
+      "source": "新規作成メニューのLayout Resource Fileと、その下のSample Data Directory",
+      "translation": "Шинээр үүсгэх цэс дэх Layout Resource File болон түүний доорх Sample Data Directory"
+    },
+    {
+      "source": "オレンジ色のXMLアイコンが付いた <strong>Layout Resource File</strong> をクリックします。",
+      "translation": "Улбар шар XML дүрстэй <strong>Layout Resource File</strong> дээр дарна уу."
+    },
+    {
+      "source": "<strong>File name</strong> に <code>list_item</code>、<strong>Root element</strong> に <code>androidx.cardview.widget.CardView</code> を入力し、<strong>OK</strong> をクリックします。<code>layout</code> の中に <code>list_item.xml</code> が増えます。",
+      "translation": "<strong>File name</strong> талбарт <code>list_item</code>, <strong>Root element</strong> талбарт <code>androidx.cardview.widget.CardView</code> гэж оруулаад <strong>OK</strong> дээр дарна уу. <code>layout</code> дотор <code>list_item.xml</code> файл нэмэгдэнэ."
+    },
+    {
+      "source": "Project表示のresの下でlayoutを開くと、activity_main.xmlのすぐ下にlist_item.xmlがある",
+      "translation": "Project харагдацад res доторх layout-ыг нээхэд activity_main.xml-ийн яг доор list_item.xml байна"
+    },
+    {
+      "source": "作成後の <code>res/layout</code> フォルダ。今回開くのは、1行分の <code>list_item.xml</code> です。",
+      "translation": "Файл үүсгэсний дараах <code>res/layout</code> хавтас. Энэ удаа нэг мөрийн <code>list_item.xml</code> файлыг нээнэ."
+    },
+    {
+      "source": "<code>list_item.xml</code> のタブを開き、右上の <strong>Code</strong>（横線のアイコン）を選ぶとXMLの文字が表示されます。",
+      "translation": "<code>list_item.xml</code> файлын табыг нээгээд баруун дээд талын <strong>Code</strong> (хөндлөн зураастай дүрс)-ыг сонгоход XML бичвэр гарна."
+    },
+    {
+      "source": "XMLエディタの表示切り替え。横に並んだ3つのアイコンの左端が選択されている",
+      "translation": "XML засварлагчийн харагдац солих хэсэг. Зэрэгцээ гурван дүрсний хамгийн зүүн талынх сонгогдсон байна"
+    },
+    {
+      "source": "エディタ右上の実写。左端が <strong>Code</strong>、その右隣がXMLとプレビューを同時に開く <strong>Split</strong> です。",
+      "translation": "Засварлагчийн баруун дээд хэсгийн зураг. Зүүн захынх нь <strong>Code</strong>, түүний баруун талынх нь XML болон урьдчилсан харагдацыг хамт нээдэг <strong>Split</strong> юм."
+    },
+    {
+      "source": "次が <code>list_item.xml</code> の全体です。ひな形をこの内容に書き替えます。外側が1枚の <code>CardView</code>、内側が名前を表示する <code>TextView</code> です。<code>@+id/title</code> は、あとでJavaからこの文字の部品を見つける目印です。",
+      "translation": "Доор <code>list_item.xml</code> файлыг бүхэлд нь харуулав. Загварыг энэ агуулгаар солино уу. Гадна талд нэг <code>CardView</code>, дотор нь нэр харуулах <code>TextView</code> байна. Дараа нь <code>@+id/title</code>-өөр энэ бичвэрийн бүрэлдэхүүнийг Java-аас олно."
+    },
+    {
+      "source": "入力したら、右上の <strong>Split</strong> をクリックします。左のXMLと右のプレビューを見比べてください。A15では1枚のカードに「ロボット1号」と表示されます。<code>tools:text</code> に指定した、編集時だけの見本文字です。",
+      "translation": "Оруулж дуусаад баруун дээд талын <strong>Split</strong> дээр дарна уу. Зүүн талын XML-ийг баруун талын урьдчилсан харагдацтай харьцуулна уу. A15-д нэг картан дээр 「ロボット1号」 (1-р робот) гэж гарна. Энэ бол зөвхөн засварлах үед харагдах, <code>tools:text</code>-д заасан жишээ бичвэр юм."
+    },
+    {
+      "source": "A15のlist_item.xmlのSplit表示。左のTextViewにtools:textで指定したロボット1号が、右の白いカードに1行表示されている",
+      "translation": "A15-ын list_item.xml файлын Split харагдац. Зүүн талын TextView-ийн tools:text-д заасан 「ロボット1号」 (1-р робот) баруун талын цагаан картанд нэг мөрөөр харагдана"
+    },
+    {
+      "source": "左の <code>tools:text=\"ロボット1号\"</code> が右のカードに表示されます。次のSTEP 04で画面を作ってRunすると、一覧は0件です。STEP 07でボタンの処理を書いたあと、「追加」を押すと最初の1件が現れます。",
+      "translation": "Зүүн талд заасан <code>tools:text=\"ロボット1号\"</code> баруун талын картанд гарна. Дараагийн STEP 04-д дэлгэцээ хийгээд Run дарахад жагсаалт хоосон байна. STEP 07-д товчны үйлдлийг бичсэний дараа 「追加」 (Нэмэх) товчийг дарахад эхний робот гарч ирнэ."
+    },
+    {
+      "source": "layoutフォルダにlist_item.xmlがあり、そのプレビューに1件分の名前が出た。",
+      "translation": "layout хавтсанд list_item.xml байгааг шалгаж, урьдчилсан харагдацад нэг роботын нэрийг харсан."
+    },
+    {
+      "source": "次へ：3つのボタンと一覧を配置する →",
+      "translation": "Дараах: Гурван товч болон жагсаалтыг байрлуулах →"
+    },
+    {
+      "source": "3つのボタンと一覧を配置する",
+      "translation": "Гурван товч болон жагсаалтыг байрлуулах"
+    },
+    {
+      "source": "変更するファイル：app/src/main/res/layout/activity_main.xml",
+      "translation": "Өөрчлөх файл: app/src/main/res/layout/activity_main.xml"
+    },
+    {
+      "source": "同じ <strong>layout</strong> フォルダの <code>activity_main.xml</code> を開き、<strong>Split</strong> を選びます。こちらが、アプリを開いたときに表示する画面全体です。",
+      "translation": "Мөн тэр <strong>layout</strong> хавтас дахь <code>activity_main.xml</code> файлыг нээгээд <strong>Split</strong>-ийг сонгоно уу. Энэ файлд апп эхлэхэд харагдах дэлгэцийг бүхэлд нь тодорхойлно."
+    },
+    {
+      "source": "左側のXMLを次の内容に書き替えます。先頭のXML宣言から最後の <code>&lt;/LinearLayout&gt;</code> までが1ファイルです。外側の <code>android:id=\"@+id/main\"</code> は、最初からある <code>MainActivity.java</code> でも使います。",
+      "translation": "Зүүн талын XML-ийг дараах агуулгаар солино уу. Эхний XML зарлалаас сүүлийн <code>&lt;/LinearLayout&gt;</code> хүртэлх хэсэг нь нэг файл юм. Хамгийн гаднах <code>android:id=\"@+id/main\"</code>-г анхнаасаа байгаа <code>MainActivity.java</code> файлд ч ашигладаг."
+    },
+    {
+      "source": "プレビューでボタンと行の見本を確かめる",
+      "translation": "Урьдчилсан харагдац дээр товчнууд болон жишээ мөрүүдийг шалгах"
+    },
+    {
+      "source": "右側に「追加」「更新」「削除」のボタンが上から順に並び、その下に「ロボット1号」の見本が繰り返し表示されます。<code>tools:listitem=\"@layout/list_item\"</code> が1件分のXMLを選び、<code>tools:itemCount=\"20\"</code> が見本の件数を指定しています。プレビューには画面に収まる分が見えます。",
+      "translation": "Баруун талд 「追加」 (Нэмэх), 「更新」 (Шинэчлэх), 「削除」 (Устгах) товч дээрээс доош дараалан байрлаж, доор нь 「ロボット1号」 (1-р робот) гэсэн жишээ мөр давтагдана. <code>tools:listitem=\"@layout/list_item\"</code> нь нэг мөрийн XML-ийг, <code>tools:itemCount=\"20\"</code> нь жишээ мөрийн тоог заана. Урьдчилсан харагдацад дэлгэцэд багтах мөрүүд нь харагдана."
+    },
+    {
+      "source": "プレビューの見本（模式図）",
+      "translation": "Урьдчилсан харагдацын жишээ (бүдүүвч зураг)"
+    },
+    {
+      "source": "ロボット1号",
+      "translation": "「ロボット1号」 (1-р робот)"
+    },
+    {
+      "source": "ボタンの下の最初の3行を抜き出した図です。同じ文字が並ぶのは、すべての見本が行XMLの <code>tools:text</code> を使うからです。",
+      "translation": "Товчны доорх эхний гурван мөрийг харуулсан зураг. Бүх жишээ мөр XML дэх ижил <code>tools:text</code>-г ашигладаг тул бичвэр нь адилхан байна."
+    },
+    {
+      "source": "Runして、実際の一覧と比べる",
+      "translation": "Run ашиглан ажиллуулж бодит жагсаалттай харьцуулах"
+    },
+    {
+      "source": "上部の <strong>Run ▶</strong> を押します。エミュレータには同じ3つのボタンがあり、その下は空です。<code>tools:</code> で始まる指定はレイアウトを編集するときだけ使われます。Javaからまだデータを渡していないので、実行時の行数は<strong>0件</strong>です。ここでは、ボタンを押しても件数は変わりません。",
+      "translation": "Дээд талын <strong>Run ▶</strong> дээр дарна уу. Эмулятор дээр мөн гурван товч харагдах боловч доорх хэсэг нь хоосон байна. <code>tools:</code>-оор эхэлсэн тохиргоонуудыг зөвхөн байрлалыг засварлах үед ашиглана. Java-аас өгөгдөл дамжуулаагүй тул ажиллах үед <strong>0 мөр</strong> байна. Одоогоор товч дарсан ч мөрийн тоо өөрчлөгдөхгүй."
+    },
+    {
+      "source": "A15のエミュレータ。上に追加、更新、削除の3ボタンが縦に並び、下は空になっている",
+      "translation": "A15-ын эмулятор. Дээр нь 「追加」 (Нэмэх), 「更新」 (Шинэчлэх), 「削除」 (Устгах) гэсэн гурван товч босоогоор байрлаж, доорх хэсэг нь хоосон байна"
+    },
+    {
+      "source": "A15の起動直後の実写。ボタンの下が広く空いているのが、一覧が0件のときの表示です。",
+      "translation": "A15 дөнгөж эхэлсний дараах дэлгэцийн зураг. Жагсаалт 0 мөртэй үед товчны доор өргөн хоосон зай харагдана."
+    },
+    {
+      "source": "編集画面の行の見本と、エミュレータで行が0件の画面を見比べた。",
+      "translation": "Засварлагчийн жишээ мөрүүдийг эмулятор дээрх 0 мөртэй дэлгэцтэй харьцуулсан."
+    },
+    {
+      "source": "次へ：ロボット1件を表す Item を作る →",
+      "translation": "Дараах: Нэг роботыг төлөөлөх Item үүсгэх →"
+    },
+    {
+      "source": "ロボット1件を表す Item を作る",
+      "translation": "Нэг роботыг төлөөлөх Item үүсгэх"
+    },
+    {
+      "source": "ロボット1号には、更新しても変わらない番号 <code>1</code> と、画面に出すタイトル <code>ロボット1号</code> があります。この2つをひとまとめにするJavaのクラスが <code>Item</code> です。",
+      "translation": "1-р робот нь шинэчилсэн ч өөрчлөгдөхгүй <code>1</code> гэсэн дугаар, дэлгэц дээр харагдах <code>ロボット1号</code> (1-р робот) гэсэн гарчигтай. Энэ хоёрыг нэгтгэдэг Java класс нь <code>Item</code> юм."
+    },
+    {
+      "source": "MainActivity と同じ場所に Item.java を作る",
+      "translation": "Item.java-г MainActivity-тай ижил байршилд үүсгэх"
+    },
+    {
+      "source": "左側のファイル一覧を <strong>Project</strong> 表示にします。<code>app → src → main → java</code> を開き、<code>MainActivity</code> が入っている <code>jp.ac.jec.a15recyclerviewsample</code> を右クリックして <strong>New → Java Class</strong> を選びます。",
+      "translation": "Зүүн талын файлын жагсаалтыг <strong>Project</strong> харагдацад шилжүүлнэ үү. <code>app → src → main → java</code>-г нээгээд <code>MainActivity</code>-г агуулсан <code>jp.ac.jec.a15recyclerviewsample</code> багц дээр баруун товчоор дарж <strong>New → Java Class</strong>-ийг сонгоно уу."
+    },
+    {
+      "source": "パッケージを右クリックしたメニュー。左でNew、右でJava Classが選ばれている",
+      "translation": "Багц дээр баруун товчоор дарахад гарсан цэс. Зүүн талд New, баруун талд Java Class сонгогдсон байна"
+    },
+    {
+      "source": "<strong>New</strong> にポインタを合わせると、右側のメニューに <strong>Java Class</strong> が出ます。",
+      "translation": "Заагчийг <strong>New</strong> дээр аваачихад баруун талын цэсэнд <strong>Java Class</strong> гарна."
+    },
+    {
+      "source": "名前欄に <code>Item</code> と入力し、下の <strong>Class</strong> を選んで <kbd>return</kbd> を押します。作成された <code>Item.java</code> の先頭に <code>package jp.ac.jec.a15recyclerviewsample;</code> があることを確認します。",
+      "translation": "Нэрийн талбарт <code>Item</code> гэж оруулаад доорх <strong>Class</strong>-ыг сонгон <kbd>return</kbd> дарна уу. Үүссэн <code>Item.java</code> файлын эхэнд <code>package jp.ac.jec.a15recyclerviewsample;</code> байгааг шалгана уу."
+    },
+    {
+      "source": "New Java Classの名前欄にItemが入り、種類の一覧でClassを選択した画面",
+      "translation": "New Java Class-ийн нэрийн талбарт Item гэж бичиж, төрлийн жагсаалтаас Class-ыг сонгосон дэлгэц"
+    },
+    {
+      "source": "この入力はA15でも同じです。名前は <code>Item</code>、種類は <strong>Class</strong> です。 <a1>拡大して見る</a1>",
+      "translation": "A15-д ч мөн адил оруулна. Нэр нь <code>Item</code>, төрөл нь <strong>Class</strong>. <a1>Томруулж харах</a1>"
+    },
+    {
+      "source": "番号とタイトルを入れ、読み出せるようにする",
+      "translation": "Дугаар, гарчгийг хадгалж, унших боломжтой болгох"
+    },
+    {
+      "source": "<code>public class Item {</code> のすぐ下に次の2行を書きます。<code>final</code> を付けると、作ったあとの <code>Item</code> は同じ番号とタイトルを持ち続けます。",
+      "translation": "<code>public class Item {</code> мөрийн яг доор дараах хоёр мөрийг бичнэ үү. <code>final</code> гэж заавал үүссэн <code>Item</code> нь анхны дугаар, гарчгаа хэвээр хадгална."
+    },
+    {
+      "source": "Item.java のフィールド",
+      "translation": "Item.java файлын талбарууд"
+    },
+    {
+      "source": "2行の下、クラス最後の <code>}</code> の手前をクリックし、<kbd>⌘</kbd> + <kbd>N</kbd>（command + N）を押し、<strong>Generate</strong> メニューの <strong>Constructor</strong> を選びます。<code>id</code> と <code>title</code> の両方を選んで <strong>OK</strong> を押します。これで <code>new Item(1, \"ロボット1号\")</code> のように値を渡せます。",
+      "translation": "Хоёр мөрийн доор, классын сүүлийн <code>}</code>-ийн өмнө дараад <kbd>⌘</kbd> + <kbd>N</kbd> (command + N) дарна уу. <strong>Generate</strong> цэснээс <strong>Constructor</strong>-ыг сонгоно уу. <code>id</code>, <code>title</code> хоёуланг нь сонгоод <strong>OK</strong> дарна уу. Одоо <code>new Item(1, \"ロボット1号\")</code> гэх мэтээр утгуудыг дамжуулж болно."
+    },
+    {
+      "source": "できたコンストラクタの閉じかっこの次の行をクリックし、もう一度 <kbd>⌘</kbd> + <kbd>N</kbd> を押し、<strong>Getter</strong> を選びます。両方のフィールドを選んで確定すると、<code>getId()</code> と <code>getTitle()</code> ができます。",
+      "translation": "Үүссэн байгуулагчийн төгсгөлийн буржгар хаалтын дараагийн мөрөнд дараад <kbd>⌘</kbd> + <kbd>N</kbd> дахин дарж <strong>Getter</strong>-ийг сонгоно уу. Хоёр талбарыг хоёуланг нь сонгон баталгаажуулахад <code>getId()</code> болон <code>getTitle()</code> үүснэ."
+    },
+    {
+      "source": "生成した3つを確認する・うまく生成できないときは手入力する",
+      "translation": "Үүссэн гурван хэсгийг шалгах, үүсгэж чадахгүй бол гараар оруулах"
+    },
+    {
+      "source": "Item.java のコンストラクタとゲッター",
+      "translation": "Item.java файлын байгуулагч болон getter методууд"
+    },
+    {
+      "source": "2件の中身を比べるメソッドをそろえる",
+      "translation": "Хоёр элементийн агуулгыг харьцуулах методуудыг бэлтгэх"
+    },
+    {
+      "source": "<code>Item.java</code> のエディタで、最後のゲッター <code>getTitle()</code> を閉じる <code>}</code> と、クラスを閉じる最後の <code>}</code> の間に空行を作り、そこにカーソルを置きます。",
+      "translation": "<code>Item.java</code> файлын засварлагчид сүүлийн getter метод болох <code>getTitle()</code>-ийг хаасан <code>}</code> ба классыг хаасан сүүлийн <code>}</code> хоёрын хооронд хоосон мөр гаргаад тэнд курсороо байрлуулна уу."
+    },
+    {
+      "source": "<kbd>⌘</kbd> + <kbd>N</kbd>（command + N）を押します。<strong>Generate</strong> の一覧から <strong>equals() and hashCode()</strong> を選び、<kbd>return</kbd> を押します。<strong>New</strong> が開いた場合は <kbd>esc</kbd> で閉じて、Javaの本文をクリックしてから押し直します。",
+      "translation": "<kbd>⌘</kbd> + <kbd>N</kbd> (command + N) дарна уу. <strong>Generate</strong> жагсаалтаас <strong>equals() and hashCode()</strong>-ыг сонгоод <kbd>return</kbd> дарна уу. <strong>New</strong> цэс гарвал <kbd>esc</kbd> товчоор хааж, Java код дотор дараад товчны хослолыг дахин дарна уу."
+    },
+    {
+      "source": "⌘Nで開いたGenerateメニューで、Getterのすぐ下のequals() and hashCode()が青く選択されている",
+      "translation": "⌘N дарж нээсэн Generate цэсэнд Getter-ийн яг доорх equals() and hashCode() зүйл цэнхрээр сонгогдсон байна"
+    },
+    {
+      "source": "<code>Item.java</code> で開いた <strong>Generate</strong> メニュー。<strong>Getter</strong> のすぐ下が、今回選ぶ項目です。",
+      "translation": "<code>Item.java</code> файлд нээсэн <strong>Generate</strong> цэс. Энэ удаа <strong>Getter</strong>-ийн яг доорх зүйлийг сонгоно."
+    },
+    {
+      "source": "最初の画面で <code>java.util.Objects</code> を使うテンプレートと <strong>getClass() comparison expression</strong> を確認します。<strong>Use getters when available</strong> はチェックを外した状態で、<strong>Next</strong> を押します。",
+      "translation": "Эхний дэлгэцэд <code>java.util.Objects</code> ашигладаг загвар болон <strong>getClass() comparison expression</strong> сонгогдсоныг шалгана уу. <strong>Use getters when available</strong>-ыг чагтлаагүй хэвээр үлдээгээд <strong>Next</strong> дарна уу."
+    },
+    {
+      "source": "Generate equals() and hashCode()の最初の画面。getClass() comparison expressionが選択され、右下にNextがある",
+      "translation": "Generate equals() and hashCode()-ийн эхний дэлгэц. getClass() comparison expression сонгогдсон бөгөөд баруун доор Next товч байна"
+    },
+    {
+      "source": "この設定なら、下のコードと同じように <code>getClass()</code> でクラスを比べます。",
+      "translation": "Ингэж тохируулбал доорх кодын адил <code>getClass()</code> ашиглан классуудыг харьцуулна."
+    },
+    {
+      "source": "<strong>Choose fields to be included in equals()</strong> で <code>id: int</code> と <code>title: String</code> の両方にチェックを入れ、<strong>Next</strong> を押します。",
+      "translation": "<strong>Choose fields to be included in equals()</strong> дэлгэц дээр <code>id: int</code>, <code>title: String</code> хоёуланг чагтлаад <strong>Next</strong> дарна уу."
+    },
+    {
+      "source": "equals()で比較する項目を選ぶ画面。id: intとtitle: Stringにチェックが入っている",
+      "translation": "equals()-ээр харьцуулах талбаруудыг сонгох дэлгэц. id: int, title: String хоёулаа чагтлагдсан байна"
+    },
+    {
+      "source": "青いチェックが2つあれば、番号とタイトルの両方を比較できます。",
+      "translation": "Хоёр цэнхэр чагт байвал дугаар, гарчиг хоёуланг нь харьцуулж болно."
+    },
+    {
+      "source": "続く <code>hashCode()</code> の画面でも <code>id</code> と <code>title</code> の両方を選びます。最後に <strong>Finish</strong> を押し、<code>Item.java</code> に <code>equals</code> と <code>hashCode</code> の2つができたことを確認します。",
+      "translation": "Дараагийн <code>hashCode()</code> дэлгэц дээр мөн <code>id</code>, <code>title</code> хоёуланг сонгоно уу. Эцэст нь <strong>Finish</strong> дээр дарж, <code>Item.java</code> дотор <code>equals</code> болон <code>hashCode</code> гэсэн хоёр метод үүссэнийг шалгана уу."
+    },
+    {
+      "source": "生成される形は設定によって変わります。生成された2メソッドを次と見比べてそろえます。手入力する場合も同じ場所です。<code>equals</code> はIDとタイトルが両方等しいときに <code>true</code> を返します。<code>hashCode</code> も同じ2項目から数値を求めます。",
+      "translation": "Үүсэх код тохиргооноос хамаарна. Үүссэн хоёр методыг дараахтай харьцуулж ижил болгоно уу. Гараар оруулахад ч байршил нь адил. <code>equals</code> нь ID болон гарчиг хоёулаа ижил үед <code>true</code> буцаана. <code>hashCode</code> нь мөн тэр хоёр талбараас тоон утга гаргана."
+    },
+    {
+      "source": "Item.java の equals と hashCode",
+      "translation": "Item.java файлын equals ба hashCode"
+    },
+    {
+      "source": "<code>Objects</code> が赤い場合はその単語にカーソルを置き、<kbd>option</kbd> + <kbd>return</kbd> で <strong>Import class</strong> を選び、<code>java.util.Objects</code> を指定します。候補が出なければ、先頭の <code>package</code> 行と <code>public class Item</code> の間に <code>import java.util.Objects;</code> を1行書きます。",
+      "translation": "Хэрэв <code>Objects</code> улаанаар харагдвал тухайн үгэн дээр курсороо байрлуулж, <kbd>option</kbd> + <kbd>return</kbd> дараад <strong>Import class</strong>-аас <code>java.util.Objects</code>-г сонгоно уу. Сонголт гарахгүй бол файлын эхний <code>package</code> мөр болон <code>public class Item</code>-ийн хооронд <code>import java.util.Objects;</code> гэсэн нэг мөр бичнэ үү."
+    },
+    {
+      "source": "Item.java の全体で入力位置とimportを確認する",
+      "translation": "Бүтэн Item.java файлаас код оруулах байршил болон import өгүүлбэрүүдийг шалгах"
+    },
+    {
+      "source": "Item.java に番号とタイトルのゲッターがあり、equals の最後で両方を比べている。",
+      "translation": "Item.java файлд дугаар, гарчгийг унших getter методууд байгааг, мөн equals-ийн төгсгөлд хоёуланг нь харьцуулж байгааг шалгалаа."
+    },
+    {
+      "source": "次へ：行を作って表示する MyListAdapter を作る →",
+      "translation": "Дараах: Мөр үүсгэж харуулах MyListAdapter үүсгэх →"
+    },
+    {
+      "source": "行を作って表示する MyListAdapter を作る",
+      "translation": "Мөр үүсгэж харуулах MyListAdapter үүсгэх"
+    },
+    {
+      "source": "<code>list_item.xml</code> はカードの形、<code>Item</code> はそのカードに入れたいデータです。2つをつなぐ <code>MyListAdapter</code> に、「どんな行を作るか」「そこに何を表示するか」「前とどこが違うか」を書きます。",
+      "translation": "<code>list_item.xml</code> нь картын хэлбэр, <code>Item</code> нь тэр картанд оруулах өгөгдөл юм. Энэ хоёрыг холбодог <code>MyListAdapter</code> дотор ямар мөр үүсгэх, түүнд юу харуулах, өмнөхөөс нь юу өөрчлөгдсөнийг хэрхэн танихыг бичнэ."
+    },
+    {
+      "source": "Java Class を1つ作る",
+      "translation": "Нэг Java Class үүсгэх"
+    },
+    {
+      "source": "<code>app/src/main/java</code> にある <code>jp.ac.jec.a15recyclerviewsample</code> を右クリックし、<strong>New → Java Class</strong> を選びます。今回は名前に <code>MyListAdapter</code> と入力し、<strong>Class</strong> を選んで <kbd>return</kbd> を押します。",
+      "translation": "<code>app/src/main/java</code> доторх <code>jp.ac.jec.a15recyclerviewsample</code> дээр баруун товчоор дараад <strong>New → Java Class</strong>-ыг сонгоно уу. Энэ удаа нэрийг <code>MyListAdapter</code> гэж оруулж, <strong>Class</strong>-ыг сонгоод <kbd>return</kbd> дарна уу."
+    },
+    {
+      "source": "A15で開いたNew Java Class。上にName欄、すぐ下に選択済みのClassがある",
+      "translation": "A15 дээр нээсэн New Java Class. Дээр нь Name талбар, яг доор нь сонгогдсон Class байна"
+    },
+    {
+      "source": "入力前の画面です。上の <strong>Name</strong> に <code>MyListAdapter</code> と入力します。下の <strong>Class</strong> は選んだままでかまいません。",
+      "translation": "Нэр оруулахын өмнөх дэлгэц. Дээд талын <strong>Name</strong> талбарт <code>MyListAdapter</code> гэж оруулна уу. Доорх <strong>Class</strong>-ыг сонгосон хэвээр үлдээнэ."
+    },
+    {
+      "source": "JavaエディタにA15のpackage宣言とpublic class MyListAdapterのひな形が表示されている",
+      "translation": "Java засварлагчид A15-ын package зарлал болон public class MyListAdapter загвар харагдаж байна"
+    },
+    {
+      "source": "ファイルが開いたら、先頭のパッケージ名が <code>jp.ac.jec.a15recyclerviewsample</code>、クラス名が <code>MyListAdapter</code> になっていることを確認します。",
+      "translation": "Файл нээгдэхэд эхний багцын нэр <code>jp.ac.jec.a15recyclerviewsample</code>, классын нэр <code>MyListAdapter</code> байгааг шалгана уу."
+    },
+    {
+      "source": "作成された <code>MyListAdapter.java</code> の <code>public class MyListAdapter {</code> の1行を次の宣言にします。<code>ListAdapter</code> のimport先は <strong>androidx.recyclerview.widget.ListAdapter</strong> です。<code>&lt; &gt;</code> の中に、表示するデータの型 <code>Item</code> と、これから同じファイルの中に作る行の部品の型 <code>MyListAdapter.VH</code> を指定します。",
+      "translation": "Үүссэн <code>MyListAdapter.java</code> файл дахь <code>public class MyListAdapter {</code> гэсэн нэг мөрийг дараах зарлалаар солино уу. <code>ListAdapter</code> классыг <strong>androidx.recyclerview.widget.ListAdapter</strong>-аас импортолно. <code>&lt; &gt;</code> дотор харуулах өгөгдлийн төрөл <code>Item</code> болон удахгүй энэ файл дотор үүсгэх мөрийн бүрэлдэхүүний төрөл <code>MyListAdapter.VH</code>-г заана."
+    },
+    {
+      "source": "MyListAdapter.java のクラス宣言",
+      "translation": "MyListAdapter.java файлын классын зарлал"
+    },
+    {
+      "source": "<code>ListAdapter</code> が赤ければ、今その単語で <kbd>option</kbd> + <kbd>return</kbd> → <strong>Import class</strong> を選び、上のAndroidXの候補を確定します。<code>VH</code> とクラス宣言に残る赤い下線は、続けて行の型とメソッドをそろえると解消します。",
+      "translation": "<code>ListAdapter</code> улаан байвал тэр үгэн дээр <kbd>option</kbd> + <kbd>return</kbd> дарж <strong>Import class</strong>-ыг сонгоод, дээр заасан AndroidX классыг баталгаажуулна уу. Үргэлжлүүлэн мөрийн төрөл болон методуудыг бичихэд <code>VH</code> болон классын зарлалын доорх улаан зураас арилна."
+    },
+    {
+      "source": "行のタイトルとタップを受け持つ VH を書く",
+      "translation": "Мөрийн гарчиг болон товшилтыг хариуцах VH-г бичих"
+    },
+    {
+      "source": "カーソルを今書いた行の次に置き、外側のクラスの最後の <code>}</code> より手前に、次の <code>class VH</code> を書きます。これは画面のカード1枚を受け取り、そのカード内の <code>TextView</code> を <code>title</code> として覚えておく部品です。",
+      "translation": "Сая бичсэн мөрийн дараа курсороо тавиад гаднах классын сүүлийн <code>}</code>-ийн өмнө дараах <code>class VH</code>-г бичнэ үү. Энэ бүрэлдэхүүн дэлгэцийн нэг картыг хүлээн авч, тэр картын <code>TextView</code>-г <code>title</code> нэрээр хадгална."
+    },
+    {
+      "source": "MyListAdapter.java の中に置く VH",
+      "translation": "MyListAdapter.java дотор байрлуулах VH"
+    },
+    {
+      "source": "赤い型名があれば順に <strong>Import class</strong> で解決します。<code>RecyclerView</code> は <code>androidx.recyclerview.widget.RecyclerView</code>、<code>View</code> は <code>android.view.View</code>、<code>TextView</code> は <code>android.widget.TextView</code>、<code>Snackbar</code> は <code>com.google.android.material.snackbar.Snackbar</code> を選びます。",
+      "translation": "Улаан өнгөтэй төрлийн нэр байвал <strong>Import class</strong> ашиглан нэг нэгээр нь шийднэ үү. <code>RecyclerView</code>-д <code>androidx.recyclerview.widget.RecyclerView</code>, <code>View</code>-д <code>android.view.View</code>, <code>TextView</code>-д <code>android.widget.TextView</code>, <code>Snackbar</code>-д <code>com.google.android.material.snackbar.Snackbar</code>-г сонгоно уу."
+    },
+    {
+      "source": "タップ時の位置を <code>getBindingAdapterPosition()</code> で調べ、<code>getItem(position)</code> でその位置のデータを読みます。削除の直後など、位置が決まらなければ <code>return</code> で終わります。位置が取れれば、ふだんのボタンと同じ <code>setOnClickListener</code> の中で「ロボット1号を選択しました」と画面下に表示できます。",
+      "translation": "Товшсон үеийн байрлалыг <code>getBindingAdapterPosition()</code>-ээр олоод <code>getItem(position)</code>-оор тэр байрлалын өгөгдлийг уншина. Устгасны дараах агшин гэх мэт байрлал тодорхойгүй үед <code>return</code>-ээр дуусгана. Байрлалыг олбол ердийн товчтой адил <code>setOnClickListener</code> дотор дэлгэцийн доор 「ロボット1号を選択しました」 (1-р роботыг сонголоо) гэж харуулж болно."
+    },
+    {
+      "source": "比較の質問に答える2つのメソッドを作る",
+      "translation": "Харьцуулах асуултуудад хариулах хоёр метод үүсгэх"
+    },
+    {
+      "source": "<code>VH</code> を閉じる <code>}</code> の次、外側のクラスの中で <code>private static final DiffUtil.ItemCallback&lt;Item&gt; DIFF_CALLBACK = new DiffUtil.ItemCallback&lt;&gt;() {</code> と書き、次の行を <code>};</code> で閉じます。この内側に、前の一覧と次の一覧を比べるときの答えを書きます。",
+      "translation": "<code>VH</code>-г хаасан <code>}</code>-ийн дараа, гаднах класс дотор <code>private static final DiffUtil.ItemCallback&lt;Item&gt; DIFF_CALLBACK = new DiffUtil.ItemCallback&lt;&gt;() {</code> гэж бичээд дараагийн мөрөнд <code>};</code> гэж хаана уу. Энэ дотор өмнөх болон дараагийн жагсаалтыг харьцуулах үеийн хариуг бичнэ."
+    },
+    {
+      "source": "ここで <code>DiffUtil</code> が赤ければ、先にその名前で <strong>Import class</strong> → <code>androidx.recyclerview.widget.DiffUtil</code> を選びます。これでIDEが比較用のメソッドを候補に出せます。",
+      "translation": "Энд <code>DiffUtil</code> улаан байвал эхлээд тэр нэрэн дээр <strong>Import class</strong> → <code>androidx.recyclerview.widget.DiffUtil</code>-г сонгоно уу. Ингэснээр IDE харьцуулах методуудыг санал болгож чадна."
+    },
+    {
+      "source": "<code>new DiffUtil.ItemCallback&lt;&gt;() {</code> と <code>};</code> の間をクリックし、<strong>Code → Implement Methods</strong> を開きます。",
+      "translation": "<code>new DiffUtil.ItemCallback&lt;&gt;() {</code> болон <code>};</code> хоёрын хооронд дараад <strong>Code → Implement Methods</strong>-ийг нээнэ үү."
+    },
+    {
+      "source": "<code>areItemsTheSame</code> と <code>areContentsTheSame</code> を選んで <strong>OK</strong> を押します。すでに生成されている場合は、その2つを使います。",
+      "translation": "<code>areItemsTheSame</code> болон <code>areContentsTheSame</code>-г сонгоод <strong>OK</strong> дарна уу. Хэрэв аль хэдийн үүссэн бол тэр хоёр методыг ашиглана уу."
+    },
+    {
+      "source": "各メソッドの <code>{ }</code> の中を下の <code>return</code> 行にします。生成された引数の名前が違うときは、前のデータが <code>oldItem</code>、次のデータが <code>newItem</code> になるように、宣言と本文の名前をそろえます。",
+      "translation": "Метод бүрийн <code>{ }</code> доторх агуулгыг доорх <code>return</code> мөрөөр солино уу. Үүссэн параметрийн нэрс өөр байвал өмнөх өгөгдлийг <code>oldItem</code>, дараагийн өгөгдлийг <code>newItem</code> гэж нэрлэн зарлал болон методын доторх нэрсийг тааруулна уу."
+    },
+    {
+      "source": "MyListAdapter.java の DIFF_CALLBACK",
+      "translation": "MyListAdapter.java файлын DIFF_CALLBACK"
+    },
+    {
+      "source": "比較するメソッド",
+      "translation": "Харьцуулах метод"
+    },
+    {
+      "source": "ロボット1号のタイトルだけを変えたら",
+      "translation": "Зөвхөн 1-р роботын гарчгийг өөрчилбөл"
+    },
+    {
+      "source": "前のIDも次のIDも <code>1</code>。<strong>true</strong> なので同じロボットの行です。",
+      "translation": "Өмнөх болон дараагийн ID хоёулаа <code>1</code>. Хариу <strong>true</strong> тул энэ нь мөн тэр роботын мөр юм."
+    },
+    {
+      "source": "STEP 05の <code>equals</code> がIDとタイトルを比較します。「ロボット1号」から「更新しました ロボット1号」に変わると <strong>false</strong>。この行の表示を更新します。",
+      "translation": "STEP 05-д бичсэн <code>equals</code> нь ID болон гарчгийг харьцуулна. 「ロボット1号」 (1-р робот) нь 「更新しました ロボット1号」 (Шинэчилсэн 1-р робот) болж өөрчлөгдвөл хариу <strong>false</strong> байна. Энэ мөрийн харагдацыг шинэчилнэ."
+    },
+    {
+      "source": "<code>public class MyListAdapter … {</code> のすぐ下、<code>class VH</code> より上に次のコンストラクタを書きます。<code>super</code> で、いま作った比較方法を親クラス <code>ListAdapter</code> に渡します。",
+      "translation": "<code>public class MyListAdapter … {</code> мөрийн яг доор, <code>class VH</code>-ийн дээр дараах байгуулагчийг бичнэ үү. <code>super</code> ашиглан одоо бэлтгэсэн харьцуулах аргаа эцэг класс <code>ListAdapter</code>-д дамжуулна."
+    },
+    {
+      "source": "MyListAdapter.java のコンストラクタ",
+      "translation": "MyListAdapter.java файлын байгуулагч"
+    },
+    {
+      "source": "カードを作る処理と、カードに値を入れる処理を生成する",
+      "translation": "Карт үүсгэх болон картанд утга оруулах методуудыг үүсгэх"
+    },
+    {
+      "source": "今書いた <code>public MyListAdapter()</code> の閉じかっこと <code>class VH</code> の間にカーソルを置き、<strong>Code → Implement Methods</strong> を開きます。今度は <code>onCreateViewHolder</code> と <code>onBindViewHolder</code> を選んで <strong>OK</strong> を押します。2つの中身を次のとおりにします。",
+      "translation": "Сая бичсэн <code>public MyListAdapter()</code> байгуулагчийн хаалтын дараа, <code>class VH</code>-ийн өмнө курсороо тавиад <strong>Code → Implement Methods</strong>-ийг нээнэ үү. Энэ удаа <code>onCreateViewHolder</code> болон <code>onBindViewHolder</code>-г сонгоод <strong>OK</strong> дарна уу. Хоёр методын агуулгыг дараах байдлаар бичнэ үү."
+    },
+    {
+      "source": "MyListAdapter.java の行を作る・表示するメソッド",
+      "translation": "MyListAdapter.java файлд мөр үүсгэж, харуулах методууд"
+    },
+    {
+      "source": "<code>onCreateViewHolder</code> は、新しい行の入れ物が必要なときに <code>list_item.xml</code> を読み込み、カードを <code>VH</code> に渡します。<code>onBindViewHolder</code> は、その行に表示する位置の <code>Item</code> を取り出してタイトルを入れます。このように、データの値を画面の部品に割り当てることを <strong>bind（バインド）</strong> と呼びます。カードを別の位置で再利用したときも、現在のタイトルを表示できます。",
+      "translation": "<code>onCreateViewHolder</code> нь шинэ мөрийн агуулах бүрэлдэхүүн хэрэгтэй үед <code>list_item.xml</code>-г уншиж картыг <code>VH</code>-д дамжуулна. <code>onBindViewHolder</code> нь тухайн мөрийн байрлалд харгалзах <code>Item</code>-г авч гарчгийг нь оруулна. Өгөгдлийн утгыг дэлгэцийн бүрэлдэхүүнд ингэж оноохыг <strong>bind (холбох)</strong> гэдэг. Картыг өөр байрлалд дахин ашигласан ч тухайн үеийн гарчгийг харуулж чадна."
+    },
+    {
+      "source": "メソッドの候補が出ないとき",
+      "translation": "Методын санал гарахгүй байвал"
+    },
+    {
+      "source": "比較の2つを作るときは <code>DIFF_CALLBACK</code> の中、行の2つを作るときは <code>MyListAdapter</code> の直下にカーソルを置きます。<code>ListAdapter</code> のimport先と <code>MyListAdapter.VH</code> の綴りも確認しましょう。生成できない場合は、上の例から各メソッドの戻り値、名前、引数の型と名前、そして中身を該当の場所に入力できます。IDEが自動で付けた印はそのままにします。",
+      "translation": "Харьцуулах хоёр метод үүсгэхдээ <code>DIFF_CALLBACK</code> дотор, мөрийн хоёр метод үүсгэхдээ <code>MyListAdapter</code> классын үндсэн хэсэгт курсороо тавина уу. <code>ListAdapter</code>-ийн import эх үүсвэр болон <code>MyListAdapter.VH</code> гэж зөв бичсэнийг шалгана уу. Үүсгэж чадахгүй бол дээрх жишээнээс метод бүрийн буцаах төрөл, нэр, параметрийн төрөл болон нэр, мөн доторх кодыг тохирох байршилд оруулж болно. IDE автоматаар нэмсэн тэмдэглэгээг хэвээр үлдээнэ үү."
+    },
+    {
+      "source": "型名に赤い下線が残ったら、<kbd>option</kbd> + <kbd>return</kbd> → <strong>Import class</strong> で下の全体のimport欄と同じものを選びます。たとえば <code>DiffUtil</code> と <code>RecyclerView</code> は <code>androidx.recyclerview.widget</code>、<code>Snackbar</code> は <code>com.google.android.material.snackbar</code> にあります。候補が出なければ、該当する型のimport文を <code>package</code> 行とクラス宣言の間に書きます。",
+      "translation": "Төрлийн нэрийн доор улаан зураас үлдвэл <kbd>option</kbd> + <kbd>return</kbd> → <strong>Import class</strong> ашиглан доорх бүтэн кодын import хэсэгт байгаатай ижил классыг сонгоно уу. Жишээлбэл, <code>DiffUtil</code> болон <code>RecyclerView</code> нь <code>androidx.recyclerview.widget</code> дотор, <code>Snackbar</code> нь <code>com.google.android.material.snackbar</code> дотор байна. Сонголт гарахгүй бол тухайн төрлийн import өгүүлбэрийг <code>package</code> мөр болон классын зарлалын хооронд бичнэ үү."
+    },
+    {
+      "source": "MyListAdapter.java の全体で入力位置とimportを確認する",
+      "translation": "Бүтэн MyListAdapter.java файлаас код оруулах байршил болон import өгүүлбэрүүдийг шалгах"
+    },
+    {
+      "source": "MyListAdapter.java の型名の赤い下線が消えた。onBindViewHolder で、取得した Item のタイトルを title に渡している。",
+      "translation": "MyListAdapter.java файлын төрлийн нэр доорх улаан зураас арилсан. onBindViewHolder дотор авсан Item-ийн гарчгийг title-д дамжуулж байна."
+    },
+    {
+      "source": "次へ：3つのボタンを一覧につなぐ →",
+      "translation": "Дараах: Гурван товчийг жагсаалттай холбох →"
+    },
+    {
+      "source": "3つのボタンを一覧につなぐ",
+      "translation": "Гурван товчийг жагсаалттай холбох"
+    },
+    {
+      "source": "ここから編集するのは <code>Item.java</code> と同じ場所にある <strong>MainActivity.java</strong> です。最初は空の一覧を用意し、ボタンが押されたときにだけ中身を変えます。",
+      "translation": "Одооноос засварлах <strong>MainActivity.java</strong> файл <code>Item.java</code>-тай ижил байршилд байна. Эхлээд хоосон жагсаалт бэлтгэж, зөвхөн товч дарах үед агуулгыг нь өөрчилнө."
+    },
+    {
+      "source": "次の番号と、起動時の空の一覧を用意する",
+      "translation": "Дараагийн дугаар болон эхлэх үеийн хоосон жагсаалтыг бэлтгэх"
+    },
+    {
+      "source": "<code>public class MainActivity extends AppCompatActivity {</code> の直下、<code>@Override</code> より上に、次に使う番号を1行書きます。最初に追加するロボットのIDは <code>1</code> です。",
+      "translation": "<code>public class MainActivity extends AppCompatActivity {</code> мөрийн яг доор, <code>@Override</code>-ийн дээр дараагийн ашиглах дугаарыг нэг мөрөөр бичнэ үү. Хамгийн эхэнд нэмэх роботын ID нь <code>1</code> байна."
+    },
+    {
+      "source": "MainActivity.java のフィールド",
+      "translation": "MainActivity.java файлын талбар"
+    },
+    {
+      "source": "<code>onCreate</code> の中を見ます。ひな形にある <code>return insets;</code> の次の <code>});</code> が、余白を設定する処理の終わりです。<strong>その下、onCreate の閉じかっこより手前</strong>に次の処理を足します。",
+      "translation": "<code>onCreate</code> доторх кодыг харна уу. Загварт байгаа <code>return insets;</code>-ийн дараах <code>});</code> нь зай тохируулах үйлдлийн төгсгөл юм. <strong>Үүний доор, onCreate-ийн хаалтын өмнө</strong> дараах үйлдлүүдийг нэмнэ үү."
+    },
+    {
+      "source": "MainActivity.java の onCreate 内",
+      "translation": "MainActivity.java файлын onCreate метод дотор"
+    },
+    {
+      "source": "<code>new ArrayList&lt;Item&gt;()</code> は0件の一覧です。<code>setAdapter</code> でSTEP 06のアダプターを画面につなぎ、<code>LinearLayoutManager</code> で縦1列に並べます。STEP 04のプレビューにあった見本は <code>items</code> に入りません。",
+      "translation": "<code>new ArrayList&lt;Item&gt;()</code> нь 0 элементтэй жагсаалт юм. <code>setAdapter</code>-оор STEP 06-д хийсэн адаптерийг дэлгэцтэй холбож, <code>LinearLayoutManager</code>-аар мөрүүдийг нэг баганад босоо байрлуулна. STEP 04-ийн урьдчилсан харагдац дахь жишээнүүд <code>items</code> дотор орохгүй."
+    },
+    {
+      "source": "追加で1件増やす",
+      "translation": "Нэмэх үйлдлээр нэг робот нэмэх"
+    },
+    {
+      "source": "<code>recyclerView.setLayoutManager(…);</code> の次に、次のリスナーを書きます。1回押すと、IDが1でタイトルが「ロボット1号」の <code>Item</code> が <code>items</code> の末尾に入ります。次の追加に備えて <code>nextId</code> を1増やします。",
+      "translation": "<code>recyclerView.setLayoutManager(…);</code> мөрийн дараа доорх сонсогчийг бичнэ үү. Нэг удаа дарахад ID нь 1, гарчиг нь 「ロボット1号」 (1-р робот) байх <code>Item</code> элемент <code>items</code> жагсаалтын төгсгөлд нэмэгдэнэ. Дараагийн удаа нэмэхэд бэлдэж <code>nextId</code>-г 1-ээр өсгөнө."
+    },
+    {
+      "source": "MainActivity.java の追加ボタン",
+      "translation": "MainActivity.java файлын нэмэх товч"
+    },
+    {
+      "source": "<code>new ArrayList&lt;&gt;(items)</code> は、今の並びを別のリストに写して <code>submitList</code> に渡す書き方です。以後 <code>items</code> を編集しても、すでに渡したリストの並びは保たれます。中に入っている個々の <code>Item</code> は同じものを指します。",
+      "translation": "<code>new ArrayList&lt;&gt;(items)</code> нь одоогийн дарааллыг тусдаа жагсаалтад хуулж <code>submitList</code>-д дамжуулах бичиглэл юм. Дараа нь <code>items</code>-г өөрчилсөн ч өмнө нь дамжуулсан жагсаалтын дараалал хэвээр үлдэнэ. Харин доторх <code>Item</code> элемент бүр нь мөн л ижил объектыг заана."
+    },
+    {
+      "source": "更新で同じIDの1行を書き換える",
+      "translation": "Шинэчлэх үйлдлээр ижил ID-тай нэг мөрийг өөрчлөх"
+    },
+    {
+      "source": "<code>btnAdd</code> のリスナーを閉じる <code>});</code> の下に続けます。<code>index</code> は一覧の位置です。1件なら選ばれる位置は必ず <code>0</code> です。最初に追加した1号が残っている例では、そのロボットの <strong>IDは1</strong> です。",
+      "translation": "<code>btnAdd</code>-ийн сонсогчийг хаасан <code>});</code>-ийн доороос үргэлжлүүлнэ үү. <code>index</code> нь жагсаалт дахь байрлал юм. Нэг л элементтэй бол сонгогдох байрлал заавал <code>0</code> байна. Эхэлж нэмсэн 1-р робот жагсаалтад үлдсэн энэ жишээнд роботын <strong>ID нь 1</strong>."
+    },
+    {
+      "source": "MainActivity.java の更新ボタン",
+      "translation": "MainActivity.java файлын шинэчлэх товч"
+    },
+    {
+      "source": "<code>items.set(index, new Item(…))</code> は、この位置に同じIDの新しい <code>Item</code> を置きます。1号を初めて更新したときはタイトルが変わります。前に渡したリストには元のタイトルが残っています。更新後の並びを渡すと、アダプターはこの2件のタイトルを比べられます。<a1>更新前後の図</a1>で矢印をたどることもできます。複数件あるときは <code>nextInt(items.size())</code> が範囲内の位置を1つ選びます。",
+      "translation": "<code>items.set(index, new Item(…))</code> нь энэ байрлалд ижил ID-тай шинэ <code>Item</code> тавина. 1-р роботыг анх шинэчлэхэд гарчиг нь өөрчлөгдөнө. Өмнө нь дамжуулсан жагсаалтад анхны гарчиг үлдэнэ. Шинэчилсэн дарааллыг дамжуулахад адаптер энэ хоёр элементийн гарчгийг харьцуулж чадна. Мөн <a1>шинэчлэхийн өмнөх ба дараах зураг</a1> дээрх сумыг даган харж болно. Олон элементтэй үед <code>nextInt(items.size())</code> хүрээнд багтах нэг байрлалыг сонгоно."
+    },
+    {
+      "source": "削除で1件減らす",
+      "translation": "Устгах үйлдлээр нэг робот хасах"
+    },
+    {
+      "source": "<code>btnUpdate</code> のリスナーの <code>});</code> の下、まだ <code>onCreate</code> の中に書きます。<code>remove(index)</code> でその位置を取り除きます。最後の1件を消した場合、次に渡すのは0件のリストです。",
+      "translation": "<code>btnUpdate</code>-ийн сонсогчийн <code>});</code>-ийн доор, <code>onCreate</code> дотроо үргэлжлүүлэн бичнэ үү. <code>remove(index)</code> нь тухайн байрлалын элементийг хасна. Хэрэв сүүлчийн нэг элементийг устгавал дараа нь 0 элементтэй жагсаалт дамжуулна."
+    },
+    {
+      "source": "MainActivity.java の削除ボタン",
+      "translation": "MainActivity.java файлын устгах товч"
+    },
+    {
+      "source": "更新と削除で最初に <code>items.isEmpty()</code> を確かめるのは、0件のときには選べる位置がないからです。そのときは画面下に案内を出し、<code>return</code> でクリックの処理を終えます。",
+      "translation": "Шинэчлэх ба устгахдаа эхлээд <code>items.isEmpty()</code>-г шалгадаг. Учир нь 0 элементтэй үед сонгох байрлал байхгүй. Энэ үед дэлгэцийн доор мэдэгдэл харуулаад <code>return</code>-ээр товч дарах үйлдлийг дуусгана."
+    },
+    {
+      "source": "赤い型名があれば <kbd>option</kbd> + <kbd>return</kbd> → <strong>Import class</strong> を使います。<code>ArrayList</code> は <code>java.util</code>、<code>ThreadLocalRandom</code> は <code>java.util.concurrent</code>、<code>LinearLayoutManager</code> と <code>RecyclerView</code> は <code>androidx.recyclerview.widget</code> です。自動で入らないときは下の全体を開き、足りないimport文を <code>package</code> 行の下に書きます。",
+      "translation": "Төрлийн нэр улаан байвал <kbd>option</kbd> + <kbd>return</kbd> → <strong>Import class</strong> ашиглана уу. <code>ArrayList</code> нь <code>java.util</code> дотор, <code>ThreadLocalRandom</code> нь <code>java.util.concurrent</code> дотор, <code>LinearLayoutManager</code> болон <code>RecyclerView</code> нь <code>androidx.recyclerview.widget</code> дотор байна. Автоматаар нэмэгдэхгүй бол доорх бүтэн кодыг нээж, дутуу import өгүүлбэрийг <code>package</code> мөрийн доор бичнэ үү."
+    },
+    {
+      "source": "MainActivity.java の全体で入力位置とimportを確認する",
+      "translation": "Бүтэн MainActivity.java файлаас код оруулах байршил болон import өгүүлбэрүүдийг шалгах"
+    },
+    {
+      "source": "3つのクリック処理がそれぞれ onCreate の中に並び、add・set・remove のあとで新しいリストを渡している。",
+      "translation": "Товчны гурван үйлдлийг onCreate дотор дараалуулан бичиж, add, set, remove бүрийн дараа шинэ жагсаалт дамжуулж байна."
+    },
+    {
+      "source": "次へ：端末で追加・更新・削除を試す →",
+      "translation": "Дараах: Төхөөрөмж дээр нэмэх, шинэчлэх, устгахыг турших →"
+    },
+    {
+      "source": "端末で追加・更新・削除を試す",
+      "translation": "Төхөөрөмж дээр нэмэх, шинэчлэх, устгахыг турших"
+    },
+    {
+      "source": "Android Studioで実行構成 <strong>app</strong> と <strong>jec_26cm_android1_Pixel 9a</strong> を選び、<strong>Run ▶</strong> で起動します。前の実行で操作した場合は <strong>Stop ■</strong> してからRunし直すと、空の一覧と1号から始められます。下の実写はタップすると拡大できます。",
+      "translation": "Android Studio дахь ажиллуулах тохиргооноос <strong>app</strong> болон <strong>jec_26cm_android1_Pixel 9a</strong>-г сонгоод <strong>Run ▶</strong> дарж эхлүүлнэ үү. Өмнөх удаа ажиллуулахдаа товчнуудыг дарсан бол <strong>Stop ■</strong> дараад дахин Run дарахад хоосон жагсаалт, 1-р роботоос эхэлнэ. Доорх дэлгэцийн зургуудыг товшиж томруулж болно."
+    },
+    {
+      "source": "① 0件から1件にする",
+      "translation": "① 0 элементийг 1 болгох"
+    },
+    {
+      "source": "「追加」「更新」「削除」の下にカードがないことを確かめ、「追加」を<strong>1回だけ</strong>押します。ボタンの下に白いカードが1枚現れます。",
+      "translation": "「追加」 (Нэмэх), 「更新」 (Шинэчлэх), 「削除」 (Устгах) товчнуудын доор карт байхгүйг шалгаад 「追加」 (Нэмэх) товчийг <strong>зөвхөн нэг удаа</strong> дарна уу. Товчнуудын доор нэг цагаан карт гарна."
+    },
+    {
+      "source": "3つのボタンの下にカードがない",
+      "translation": "Гурван товчны доор карт алга"
+    },
+    {
+      "source": "起動直後は0件です。",
+      "translation": "Дөнгөж эхэлсний дараа 0 элементтэй байна."
+    },
+    {
+      "source": "削除ボタンの下に白いカードが1枚あり、ロボット1号と表示されている",
+      "translation": "「削除」 (Устгах) товчны доор нэг цагаан картан дээр 「ロボット1号」 (1-р робот) гэж харагдана"
+    },
+    {
+      "source": "「追加」の直後。1行目は「ロボット1号」です。",
+      "translation": "「追加」 (Нэмэх) товчийг дарсны дараах байдал. Эхний мөрөнд 「ロボット1号」 (1-р робот) гэж байна."
+    },
+    {
+      "source": "② 1号のカードをタップしてから「更新」を押す",
+      "translation": "② 1-р роботын картыг товшоод 「更新」 (Шинэчлэх) товчийг дарах"
+    },
+    {
+      "source": "「ロボット1号」と書かれた<strong>行</strong>をタップします。画面下部の短いメッセージ（Snackbar）を読みます。次に上の<strong>「更新」ボタン</strong>を押します。1件だけなら、選ばれるのは毎回1号です。",
+      "translation": "「ロボット1号」 (1-р робот) гэж бичсэн <strong>мөрийг</strong> товшино уу. Дэлгэцийн доод хэсэгт гарах богино мэдэгдлийг (Snackbar) уншина уу. Дараа нь дээд талын <strong>「更新」 (Шинэчлэх) товчийг</strong> дарна уу. Нэг л роботтой бол 1-р робот бүрд сонгогдоно."
+    },
+    {
+      "source": "1号のカードと、画面下部にロボット1号を選択しましたというメッセージ",
+      "translation": "1-р роботын карт болон дэлгэцийн доод хэсэгт харагдах 「ロボット1号を選択しました」 (1-р роботыг сонголоо) гэсэн мэдэгдэл"
+    },
+    {
+      "source": "行タップの直後。「ロボット1号を選択しました」が下部に出ます。",
+      "translation": "Мөрийг товшсоны дараа доод хэсэгт 「ロボット1号を選択しました」 (1-р роботыг сонголоо) гэж гарна."
+    },
+    {
+      "source": "カード1枚に更新しました ロボット1号と表示されている",
+      "translation": "Нэг картан дээр 「更新しました ロボット1号」 (Шинэчилсэн 1-р робот) гэж харагдана"
+    },
+    {
+      "source": "「更新」の直後。「更新しました ロボット1号」となり、カードは1枚です。",
+      "translation": "「更新」 (Шинэчлэх) товчийг дарсны дараах байдал. 「更新しました ロボット1号」 (Шинэчилсэн 1-р робот) гэж гарч, картын тоо нэг хэвээр байна."
+    },
+    {
+      "source": "③ 削除して空のときの動きも調べる",
+      "translation": "③ Устгаад жагсаалт хоосон үеийн үйлдлийг мөн шалгах"
+    },
+    {
+      "source": "「削除」を1回押します。カードが消えて、3つのボタンだけが残ります。",
+      "translation": "「削除」 (Устгах) товчийг нэг удаа дарна уу. Карт алга болж гурван товч л үлдэнэ."
+    },
+    {
+      "source": "削除操作後、3つのボタンは残り、1号のカードだけが消えた画面",
+      "translation": "Устгасны дараах дэлгэц. Гурван товч хэвээр үлдэж, зөвхөн 1-р роботын карт алга болсон байна"
+    },
+    {
+      "source": "「削除」の直後。ボタンの下にカードはありません。",
+      "translation": "「削除」 (Устгах) товчийг дарсны дараах байдал. Товчнуудын доор карт алга."
+    },
+    {
+      "source": "0件のまま「更新」を押します。案内が消えたら「削除」も押し、画面下部のメッセージの違いを読みます。どちらも0件のままです。",
+      "translation": "Жагсаалт 0 элементтэй хэвээр байхад 「更新」 (Шинэчлэх) товчийг дарна уу. Мэдэгдэл алга болсны дараа 「削除」 (Устгах) товчийг мөн дараад, дэлгэцийн доорх хоёр мэдэгдэл юугаараа ялгаатайг уншина уу. Аль ч үйлдлийн дараа 0 элементтэй хэвээр байна."
+    },
+    {
+      "source": "一覧が空の状態で、画面下部に更新するデータがありませんと表示されている",
+      "translation": "Жагсаалт хоосон бөгөөд дэлгэцийн доод хэсэгт 「更新するデータがありません」 (Шинэчлэх өгөгдөл алга) гэж гарсан байна"
+    },
+    {
+      "source": "0件で「更新」したときの案内です。",
+      "translation": "0 элементтэй үед 「更新」 (Шинэчлэх) товчийг дарахад гарах мэдэгдэл."
+    },
+    {
+      "source": "一覧が空の状態で、画面下部に削除するデータがありませんと表示されている",
+      "translation": "Жагсаалт хоосон бөгөөд дэлгэцийн доод хэсэгт 「削除するデータがありません」 (Устгах өгөгдөл алга) гэж гарсан байна"
+    },
+    {
+      "source": "0件で「削除」したときの案内です。",
+      "translation": "0 элементтэй үед 「削除」 (Устгах) товчийг дарахад гарах мэдэгдэл."
+    },
+    {
+      "source": "④ 番号と並び順を見分ける",
+      "translation": "④ Дугаар ба байрлах дарааллыг ялгах"
+    },
+    {
+      "source": "アプリを閉じずに「追加」を3回押します。先頭に現れるのは2号です。<code>nextId</code> は追加のたびに1つ進み、削除しても戻りません。",
+      "translation": "Аппыг хаалгүй 「追加」 (Нэмэх) товчийг гурван удаа дарна уу. Эхэнд нь 2-р робот гарна. <code>nextId</code> нэмэх бүрд нэгээр өсөж, устгасан ч буурахгүй."
+    },
+    {
+      "source": "ロボット2号、ロボット3号、ロボット4号の3行が上から順に並んでいる",
+      "translation": "「ロボット2号」 (2-р робот), 「ロボット3号」 (3-р робот), 「ロボット4号」 (4-р робот) гэсэн гурван мөр дээрээс доош дараалан байрлаж байна"
+    },
+    {
+      "source": "1号を削除したあとに追加した3件。2号がいちばん上にあります。",
+      "translation": "1-р роботыг устгасны дараа нэмсэн гурван робот. 2-р робот хамгийн дээр байна."
+    },
+    {
+      "source": "上から1番目の2号は、リストの位置 <code>0</code>、ロボットのIDは <code>2</code> です。ここで「更新」か「削除」を押すと、<code>ThreadLocalRandom</code> が現在の3件から位置を1つ選びます。直前にタップした行を選ぶ処理はありません。",
+      "translation": "Дээрээс эхний мөр дэх 2-р роботын жагсаалт дахь байрлал <code>0</code>, өөрийнх нь ID <code>2</code> юм. Энд 「更新」 (Шинэчлэх) эсвэл 「削除」 (Устгах) товчийг дарахад <code>ThreadLocalRandom</code> одоогийн гурван элементээс нэг байрлалыг сонгоно. Сая товшсон мөрийг сонгох үйлдэл байхгүй."
+    },
+    {
+      "source": "1号の行を追加・更新・削除し、0件ではボタンに応じた案内を読めた。",
+      "translation": "1-р роботын мөрийг нэмж, шинэчилж, устгаад, 0 элементтэй үед дарах товч бүрд тохирох мэдэгдлийг уншиж чадсан."
+    },
+    {
+      "source": "次へ：更新ボタンから1行の表示までをたどる →",
+      "translation": "Дараах: Шинэчлэх товчноос нэг мөрийн харагдац хүртэл мөрдөх →"
+    },
+    {
+      "source": "更新ボタンから1行の表示までをたどる",
+      "translation": "Шинэчлэх товчноос нэг мөрийн харагдац хүртэл мөрдөх"
+    },
+    {
+      "source": "1号を追加した直後に戻って考えます。「更新」を押してから、さきほどの新しいタイトルが表示されるまで、次の図を上から矢印の順に読んでみましょう。",
+      "translation": "1-р роботыг дөнгөж нэмсэн үеэ санаарай. 「更新」 (Шинэчлэх) товчийг дарснаас эхлээд саяын шинэ гарчиг харагдах хүртэл юу болдгийг дараах зургийн дээд талаас эхлэн сумны дарааллаар уншина уу."
+    },
+    {
+      "source": "MainActivity が作業用の ArrayList を編集する",
+      "translation": "MainActivity ажлын ArrayList-ийг өөрчилнө"
+    },
+    {
+      "source": "<code>items.set(index, new Item(id, …))</code><br>位置0に新しい1件を置きます。IDは1のまま、タイトルを「更新しました ロボット1号」にします。",
+      "translation": "<code>items.set(index, new Item(id, …))</code><br>Индекс нь 0 байх байрлалд нэг шинэ элемент тавина. ID нь 1 хэвээр, гарчиг нь 「更新しました ロボット1号」 (Шинэчилсэн 1-р робот) болно."
+    },
+    {
+      "source": "編集した一覧のコピーを送る",
+      "translation": "Өөрчилсөн жагсаалтын хуулбарыг илгээх"
+    },
+    {
+      "source": "<code>adapter.submitList(new ArrayList&lt;&gt;(items));</code><br>今の並びを別のリストに写して渡します。前回渡したリストには、元の1号が残っています。",
+      "translation": "<code>adapter.submitList(new ArrayList&lt;&gt;(items));</code><br>Одоогийн дарааллыг тусдаа жагсаалтад хуулж дамжуулна. Өмнөх удаа дамжуулсан жагсаалтад анхны 1-р робот хэвээр үлдсэн."
+    },
+    {
+      "source": "MyListAdapter が差を調べ、文字を行に設定する",
+      "translation": "MyListAdapter ялгааг шалгаад бичвэрийг мөрөнд онооно"
+    },
+    {
+      "source": "<strong>比較</strong>　AndroidXの <code>ListAdapter</code> が <code>DIFF_CALLBACK</code> で調べると、IDは同じ、タイトルは違うので、この行が更新対象です。",
+      "translation": "<strong>Харьцуулах</strong>　AndroidX-ийн <code>ListAdapter</code> нь <code>DIFF_CALLBACK</code> ашиглан шалгана. ID ижил, гарчиг өөр тул энэ мөрийг шинэчилнэ."
+    },
+    {
+      "source": "<strong>bind</strong>　<code>onBindViewHolder</code> が <code>getItem(position)</code> で今回の1件を取り、<code>holder.title.setText(item.getTitle())</code> で文字を入れます。",
+      "translation": "<strong>bind</strong>　<code>onBindViewHolder</code> нь <code>getItem(position)</code>-оор тухайн байрлал дахь одоогийн элементийг аваад <code>holder.title.setText(item.getTitle())</code> ашиглан бичвэрийг онооно."
+    },
+    {
+      "source": "RecyclerView に更新後の1行が見える",
+      "translation": "RecyclerView дотор шинэчлэгдсэн нэг мөр харагдана"
+    },
+    {
+      "source": "同じ位置の白いカードに「更新しました ロボット1号」と表示されます。行数は1件のままです。",
+      "translation": "Өмнөх байрлал дахь цагаан картанд 「更新しました ロボット1号」 (Шинэчилсэн 1-р робот) гэж харагдана. Мөрийн тоо нэг хэвээр байна."
+    },
+    {
+      "source": "データの流れを表す概念図。STEP 08の「更新」直後の実写と見比べましょう。",
+      "translation": "Өгөгдөл хэрхэн дамжихыг харуулсан бүдүүвч зураг. STEP 08-д 「更新」 (Шинэчлэх) товчийг дарсны дараах дэлгэцийн зурагтай харьцуулна уу."
+    },
+    {
+      "source": "前回と今回のリストは何を指す？",
+      "translation": "Өмнөх болон одоогийн жагсаалт юуг зааж байна вэ?"
+    },
+    {
+      "source": "1号だけがいるときに、初めて「更新」を押した場面です。左のリストの位置 <code>0</code> から矢印をたどり、右の <code>Item</code> に書かれたタイトルを読んでみましょう。",
+      "translation": "Зөвхөн 1-р робот байхад 「更新」 (Шинэчлэх) товчийг анх удаа дарсан үеийг харуулжээ. Зүүн талын жагсаалтын <code>0</code> байрлалаас сумыг дагаж, баруун талын <code>Item</code> дээрх гарчгийг уншина уу."
+    },
+    {
+      "source": "前回渡したリスト",
+      "translation": "Өмнө нь дамжуулсан жагсаалт"
+    },
+    {
+      "source": "位置 <code>0</code>",
+      "translation": "<code>0</code> байрлал"
+    },
+    {
+      "source": "元の <code>Item</code>",
+      "translation": "Анхны <code>Item</code>"
+    },
+    {
+      "source": "作業用リスト",
+      "translation": "Ажлын жагсаалт"
+    },
+    {
+      "source": "今回渡したコピー",
+      "translation": "Энэ удаа дамжуулсан хуулбар"
+    },
+    {
+      "source": "新しい <code>Item</code>",
+      "translation": "Шинэ <code>Item</code>"
+    },
+    {
+      "source": "上の矢印は元の <code>Item</code> を指します。下の2本は同じ新しい <code>Item</code> を指します。IDはどちらも1です。",
+      "translation": "Дээд талын сум анхны <code>Item</code>-ийг заана. Доорх хоёр сум нэг л шинэ <code>Item</code>-ийг заана. Хоёр объектын ID хоёулаа 1."
+    },
+    {
+      "source": "<code>items.set(…)</code> で、作業用リストの位置 <code>0</code> に新しい <code>Item</code> を置きます。次に <code>new ArrayList&lt;&gt;(items)</code> でリストをコピーすると、コピーの位置 <code>0</code> からも同じ <code>Item</code> を読めます。前回渡したリストには元のタイトルが残るので、<code>DiffUtil</code> は更新前後のタイトルを比べられます。",
+      "translation": "<code>items.set(…)</code>-ээр ажлын жагсаалтын <code>0</code> байрлалд шинэ <code>Item</code> тавина. Дараа нь <code>new ArrayList&lt;&gt;(items)</code>-өөр жагсаалтыг хуулахад хуулбарын <code>0</code> байрлалаас ч мөн тэр <code>Item</code>-г уншиж болно. Өмнө нь дамжуулсан жагсаалтад анхны гарчиг үлдэх тул <code>DiffUtil</code> шинэчлэхийн өмнөх болон дараах гарчгийг харьцуулж чадна."
+    },
+    {
+      "source": "もし元の <code>Item</code> のタイトルを直接書き換えたら、上の矢印をたどっても新しいタイトルが見えてしまいます。このアプリでは <code>Item</code> のIDとタイトルを作成時に決め、更新するたびに新しい <code>Item</code> を作ります。",
+      "translation": "Хэрэв анхны <code>Item</code>-ийн гарчгийг шууд өөрчилбөл дээд талын сумыг дагасан ч шинэ гарчиг л харагдана. Энэ аппд <code>Item</code>-ийн ID болон гарчгийг үүсгэх үед нь тогтоож, шинэчлэх бүрдээ шинэ <code>Item</code> үүсгэнэ."
+    },
+    {
+      "source": "DiffUtil が尋ねる2つのこと",
+      "translation": "DiffUtil-ийн асуух хоёр асуулт"
+    },
+    {
+      "source": "比較の順番",
+      "translation": "Харьцуулах дараалал"
+    },
+    {
+      "source": "1号を初めて更新したときの答え",
+      "translation": "1-р роботыг анх шинэчлэхэд гарах хариу"
+    },
+    {
+      "source": "① 同じロボット？<br><code>areItemsTheSame</code>",
+      "translation": "① Ижил робот уу?<br><code>areItemsTheSame</code>"
+    },
+    {
+      "source": "前と後の <code>getId()</code> はどちらも <code>1</code>。同じロボットです。",
+      "translation": "Өмнөх болон дараагийн <code>getId()</code>-ийн утга хоёулаа <code>1</code>. Энэ нь мөн тэр робот."
+    },
+    {
+      "source": "② 表示する内容も同じ？<br><code>areContentsTheSame</code>",
+      "translation": "② Харуулах агуулга нь бас ижил үү?<br><code>areContentsTheSame</code>"
+    },
+    {
+      "source": "<code>Item.equals</code> はIDとタイトルを比べます。今回はタイトルが違うので <code>false</code>。新しい文字を行に設定します。",
+      "translation": "<code>Item.equals</code> нь ID болон гарчгийг харьцуулна. Энэ удаа гарчиг өөр тул <code>false</code> буцаана. Мөрөнд шинэ бичвэр онооно."
+    },
+    {
+      "source": "1件のまま「更新」をもう一度押したらどうなるでしょう。今度も新しい <code>Item</code> を作りますが、IDも「更新しました ロボット1号」というタイトルも前回と同じです。内容の比較は <code>true</code> になり、見える文字は同じままです。",
+      "translation": "Нэг л робот байхад 「更新」 (Шинэчлэх) товчийг дахин дарвал яах вэ? Энэ удаа ч шинэ <code>Item</code> үүсгэх боловч ID болон 「更新しました ロボット1号」 (Шинэчилсэн 1-р робот) гэсэн гарчиг хоёулаа өмнөх удаагийнхтай ижил байна. Агуулгыг харьцуулахад <code>true</code> гарч, харагдах бичвэр хэвээр үлдэнэ."
+    },
+    {
+      "source": "空の一覧から、もう一度たどる",
+      "translation": "Хоосон жагсаалтаас эхлэн дахин мөрдөх"
+    },
+    {
+      "source": "最初は0件。どのボタンも、作業用リストを編集したらそのコピーを <code>submitList</code> に渡します。各操作の直後にどんな行が見えるか、表の右側を隠して確かめましょう。",
+      "translation": "Эхэндээ 0 элементтэй байна. Аль ч товчийг дарахад ажлын жагсаалтыг өөрчилсний дараа хуулбарыг нь <code>submitList</code>-д дамжуулна. Хүснэгтийн баруун хэсгийг халхалж, үйлдэл бүрийн дараа ямар мөр харагдахыг өөрөө шалгана уу."
+    },
+    {
+      "source": "ボタンと編集",
+      "translation": "Товч ба өөрчлөлт"
+    },
+    {
+      "source": "コピーに含まれるデータ",
+      "translation": "Хуулбар доторх өгөгдөл"
+    },
+    {
+      "source": "RecyclerViewの表示",
+      "translation": "RecyclerView дээр харагдах байдал"
+    },
+    {
+      "source": "追加 <code>add</code>",
+      "translation": "「追加」 (Нэмэх) <code>add</code>"
+    },
+    {
+      "source": "1件。ID 1、「ロボット1号」",
+      "translation": "Нэг элемент. ID 1, 「ロボット1号」 (1-р робот)"
+    },
+    {
+      "source": "0行 → 1行。新しいカードに「ロボット1号」",
+      "translation": "0 мөр → 1 мөр. Шинэ картан дээр 「ロボット1号」 (1-р робот)"
+    },
+    {
+      "source": "更新 <code>set</code>",
+      "translation": "「更新」 (Шинэчлэх) <code>set</code>"
+    },
+    {
+      "source": "1件。ID 1、「更新しました ロボット1号」",
+      "translation": "Нэг элемент. ID 1, 「更新しました ロボット1号」 (Шинэчилсэн 1-р робот)"
+    },
+    {
+      "source": "1行 → 1行。同じカードの文字が変わる",
+      "translation": "1 мөр → 1 мөр. Мөн тэр картын бичвэр өөрчлөгдөнө"
+    },
+    {
+      "source": "削除 <code>remove</code>",
+      "translation": "「削除」 (Устгах) <code>remove</code>"
+    },
+    {
+      "source": "0件。ID 1が一覧から消える",
+      "translation": "0 элемент. ID 1 жагсаалтаас алга болно"
+    },
+    {
+      "source": "1行 → 0行。ボタンの下は空",
+      "translation": "1 мөр → 0 мөр. Товчнуудын доорх хэсэг хоосон"
+    },
+    {
+      "source": "1号を例に、作業用リストを変える場所・前後を比べる場所・行の文字を設定する場所を指せる。",
+      "translation": "1-р роботын жишээгээр ажлын жагсаалтыг өөрчилдөг, өмнөх ба дараах төлөвийг харьцуулдаг, мөрийн бичвэрийг оноодог хэсгүүдийг зааж чадна."
+    },
+    {
+      "source": "見えていること",
+      "translation": "Ажиглагдсан зүйл"
+    },
+    {
+      "source": "確かめる場所",
+      "translation": "Шалгах газар"
+    },
+    {
+      "source": "プレビューには行があるのに、Runすると空",
+      "translation": "Урьдчилсан харагдацад мөрүүд байсан ч Run дарахад хоосон байна"
+    },
+    {
+      "source": "起動時は0件です。STEP 07まで書いてから「追加」を1回押します。増えなければ <code>setAdapter</code>、<code>setLayoutManager</code>、追加処理の <code>submitList</code> を順に確かめます。",
+      "translation": "Эхлэх үед 0 элементтэй байна. STEP 07-г дуустал бичээд 「追加」 (Нэмэх) товчийг нэг удаа дарна уу. Мөр нэмэгдэхгүй бол <code>setAdapter</code>, <code>setLayoutManager</code>, нэмэх үйлдлийн <code>submitList</code>-г дарааллаар нь шалгана уу."
+    },
+    {
+      "source": "ListAdapterやItemのエラーでRunできない",
+      "translation": "ListAdapter эсвэл Item-ийн алдаанаас болж Run ажиллахгүй байна"
+    },
+    {
+      "source": "STEP 05・06のファイルの先頭を照合します。<code>Item</code> と <code>MyListAdapter</code> は <code>MainActivity</code> と同じパッケージ、<code>ListAdapter</code> は <code>androidx.recyclerview.widget</code> のクラスです。",
+      "translation": "STEP 05, 06 дахь файлуудын эхний хэсгийг тулгаж шалгана уу. <code>Item</code> болон <code>MyListAdapter</code> нь <code>MainActivity</code>-тай ижил багцад байна. <code>ListAdapter</code> нь <code>androidx.recyclerview.widget</code> багцын класс юм."
+    },
+    {
+      "source": "更新したはずの文字が変わらない",
+      "translation": "Шинэчилсэн ч бичвэр өөрчлөгдөхгүй байна"
+    },
+    {
+      "source": "最初の1件を初めて更新したときの画面で比べます。<code>items.set</code> に同じIDの新しい <code>Item</code> を渡し、その後でリストのコピーを渡したかSTEP 07と照合します。",
+      "translation": "Эхний ганц роботыг анх удаа шинэчлэх үеийн дэлгэцтэй харьцуулна уу. <code>items.set</code>-д ижил ID-тай шинэ <code>Item</code> дамжуулаад дараа нь жагсаалтын хуулбарыг дамжуулсан эсэхээ STEP 07-той тулгаж шалгана уу."
+    },
+    {
+      "source": "まだ先へ進めないときは、開いているファイル名・STEP番号と、Buildに出る最初のエラーを先生に見せましょう。",
+      "translation": "Цааш үргэлжлүүлж чадахгүй хэвээр бол нээлттэй файлын нэр, STEP-ийн дугаар болон Build дээрх эхний алдааг багшдаа үзүүлнэ үү."
+    }
+  ]
+}

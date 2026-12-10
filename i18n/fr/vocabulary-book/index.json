@@ -911,8 +911,12 @@
       "translation": "Saisissez <code>apple</code> dans le champ 英単語 (mot anglais) et <code>りんご</code> (pomme) dans le champ 日本語 (japonais), puis appuyez sur <strong>追加する</strong> (Ajouter). Le mot apparaît dans la liste en dessous."
     },
     {
-      "source": "同じ <code>apple</code> をもう一度登録してみます。メッセージが出て、一覧は増えません。",
-      "translation": "Essayez d'enregistrer de nouveau <code>apple</code>. Un message apparaît et la liste n'augmente pas."
+      "source": "同じ方法で <code>study</code> と <code>勉強する</code>、続いて <code>library</code> と <code>図書館</code> を登録します。下の一覧に3件並びます。次のSTEPでこの3件を使います。",
+      "translation": "De la même façon, enregistrez <code>study</code> avec <code>勉強する</code> (étudier), puis <code>library</code> avec <code>図書館</code> (bibliothèque). La liste du bas contient maintenant trois entrées. Vous utiliserez ces trois entrées au prochain STEP."
+    },
+    {
+      "source": "<code>apple</code> と <code>りんご</code> をもう一度入力して <strong>追加する</strong> を押します。「すでに登録されている単語です」と出て、一覧は3件のままです。",
+      "translation": "Saisissez encore <code>apple</code> et <code>りんご</code> (pomme) et appuyez sur <strong>「追加する」 (Ajouter)</strong>. Le message 「すでに登録されている単語です」 (Ce mot est déjà enregistré) apparaît et la liste garde ses trois entrées."
     },
     {
       "source": "英単語にapple、日本語にringoを入れて追加するを押したときに、すでに登録されている単語ですのメッセージが出て、一覧が3行のままの画面",
@@ -963,8 +967,8 @@
       "translation": "<code>cardList.clear()</code>, puis <code>addAll</code>"
     },
     {
-      "source": "LiveDataは変わるたびに呼ばれる。<strong>clearを忘れると、戻ってくるたびに一覧が二重になる</strong>",
-      "translation": "Le traitement est appelé à chaque changement du LiveData. <strong>Si vous oubliez clear, la liste se double chaque fois que vous revenez à l'écran</strong>"
+      "source": "単語が増えると、LiveDataは<strong>登録ずみの単語をすべて</strong>届ける。前回の中身を <code>clear()</code> で空にしてから今回の一覧を入れると、同じ単語が重ならない",
+      "translation": "Quand un mot est ajouté, LiveData transmet <strong>tous les mots déjà enregistrés</strong>. Vider le contenu précédent avec <code>clear()</code> avant d'y insérer la nouvelle liste évite les doublons"
     },
     {
       "source": "<code>Snackbar.LENGTH_INDEFINITE</code> と <code>.setAction(\"単語を追加する\", v -&gt; { … })</code>",
@@ -1003,8 +1007,8 @@
       "translation": "Quand vous changez de carte, masque de nouveau la réponse"
     },
     {
-      "source": "<strong>単語帳画面へ</strong> を押します。1問目が出ます。<strong>前へ</strong> は押せません。",
-      "translation": "Appuyez sur <strong>単語帳画面へ</strong> (Ouvrir les cartes). La première question apparaît. <strong>前へ</strong> (Précédent) est désactivé."
+      "source": "<strong>単語帳画面へ</strong> を押します。STEP 05で登録した3件のうち、1問目が出ます。<strong>前へ</strong> は押せません。",
+      "translation": "Appuyez sur <strong>「単語帳画面へ」 (Ouvrir les fiches)</strong>. La première question parmi les trois entrées du STEP 05 apparaît. Le bouton <strong>「前へ」 (Précédent)</strong> est désactivé."
     },
     {
       "source": "<strong>答えを表示する</strong> を押すと日本語が出て、ボタンの文字が変わります。",
@@ -1015,8 +1019,8 @@
       "translation": "Appuyez sur <strong>次へ</strong> (Suivant) : la deuxième question apparaît et <strong>la réponse est de nouveau cachée</strong>."
     },
     {
-      "source": "最後のカードでは <strong>次へ</strong> が押せなくなります。",
-      "translation": "Sur la dernière carte, <strong>次へ</strong> (Suivant) est désactivé."
+      "source": "もう一度 <strong>次へ</strong> を押します。3問目が最後のカードなので、<strong>次へ</strong> が押せなくなります。",
+      "translation": "Appuyez encore une fois sur <strong>「次へ」 (Suivant)</strong>. La troisième question est la dernière fiche : <strong>「次へ」 (Suivant)</strong> est alors désactivé."
     },
     {
       "source": "次へを押したあと、2問目/全3問中とstudyが表示され、答えは隠れた状態に戻っているカード画面。前へと次へはどちらも押せる",
@@ -1143,28 +1147,32 @@
       "translation": "Exercices"
     },
     {
-      "source": "上から順に試します。<strong>予想 → 変更 → Run → 説明 → 元に戻す</strong>の順で行います。3つともコードを書き換えるので、<strong>1つ試すごとに元に戻してから</strong>次へ進みます。",
-      "translation": "Essayez les exercices de haut en bas, dans l'ordre <strong>Prévoir → Modifier → Run → Expliquer → Rétablir</strong>. Les trois exercices modifient le code : <strong>rétablissez-le après chaque essai</strong> avant de passer au suivant."
+      "source": "時間があれば、完成チェックで使った単語を残したまま試してみましょう。",
+      "translation": "S'il vous reste du temps, gardez les mots utilisés lors de la vérification finale pour essayer ces exercices."
     },
     {
-      "source": "<code>CardAddActivity</code> の <code>observe</code> の中を消してRunする。単語を追加したとき、一覧はどうなるか。<strong>確かめたら元に戻す。</strong>",
-      "translation": "Effacez le contenu d'<code>observe</code> dans <code>CardAddActivity</code>, puis utilisez Run. Que devient la liste lorsque vous ajoutez un mot ? <strong>Rétablissez le code après vérification.</strong>"
+      "source": "<strong>一覧の更新を確かめる。</strong><code>CardAddActivity</code> の <code>observe</code> の中身だけを一時的に消してRunします。「単語を追加する」画面で、まだ登録していない英単語と日本語を追加すると、下の一覧はどうなりますか。<strong>消したコードを元に戻してRun</strong>し、もう一度「単語を追加する」を開きます。さきほど登録した単語も一覧に出ることを確かめましょう。",
+      "translation": "<strong>Vérifiez la mise à jour de la liste.</strong> Retirez provisoirement uniquement le contenu de <code>observe</code> dans <code>CardAddActivity</code>, puis cliquez sur Run. Sur l'écran 「単語を追加する」 (Ajouter un mot), ajoutez un mot anglais inédit et son équivalent japonais. Qu'arrive-t-il à la liste du bas ? <strong>Rétablissez le code effacé et cliquez sur Run</strong>, puis rouvrez 「単語を追加する」 (Ajouter un mot). Vérifiez que le mot que vous venez d'enregistrer apparaît lui aussi."
     },
     {
-      "source": "<code>CardActivity</code> の <code>cardList.clear()</code> を消してRunする。単語を追加してカード画面に戻ると、全何問中になるか。<strong>確かめたら元に戻す。</strong>",
-      "translation": "Supprimez <code>cardList.clear()</code> dans <code>CardActivity</code>, puis utilisez Run. Quel nombre total de questions apparaît après l'ajout d'un mot et le retour aux cartes ? <strong>Rétablissez le code après vérification.</strong>"
+      "source": "<strong>カードの件数を数える。</strong>紙に、<code>cardList</code> に残っている2件（apple、study）を書きます。そこへLiveDataから3件（apple、study、library）が届いたとします。STEP 06②の <code>clear()</code> と <code>addAll(items)</code> の順に紙の一覧を更新すると、何件残りますか。次に最初の2件からやり直し、<code>addAll(items)</code> だけを行った場合の一覧と比べましょう。",
+      "translation": "<strong>Comptez les fiches.</strong> Notez sur papier les deux entrées restantes dans <code>cardList</code> (apple, study). Supposez que LiveData en transmette ensuite trois (apple, study, library). Mettez votre liste papier à jour en appliquant <code>clear()</code> puis <code>addAll(items)</code> comme au STEP 06②. Combien d'entrées reste-t-il ? Recommencez avec les deux premières et comparez avec la liste obtenue en appliquant uniquement <code>addAll(items)</code>."
     },
     {
-      "source": "<code>activity_card.xml</code> の <code>android:enabled=\"false\"</code> を2つとも消してRunし、単語が0件の状態で <strong>次へ</strong> を押すとどうなるか確かめる。<strong>確かめたら元に戻す。</strong>",
-      "translation": "Supprimez les deux <code>android:enabled=\"false\"</code> dans <code>activity_card.xml</code>, puis utilisez Run. Sans aucun mot enregistré, appuyez sur <strong>次へ</strong> (Suivant) pour observer le résultat. <strong>Rétablissez le code après vérification.</strong>"
+      "source": "<strong>0件のときのボタンを調べる。</strong>完成チェックで、最初の単語を登録する前は「次へ」を押せませんでした。STEP 06①の <code>activity_card.xml</code> で「前へ」「次へ」の初期状態を指定する行を探します。もし空のまま「次へ」を押せたら、STEP 06②の <code>cardIndex++</code> のあと、<code>cardList.get(cardIndex)</code> は何番の位置を読もうとするでしょうか。",
+      "translation": "<strong>Examinez les boutons lorsqu'il n'y a aucune fiche.</strong> Lors de la vérification finale, avant l'enregistrement du premier mot, il était impossible d'appuyer sur 「次へ」 (Suivant). Dans <code>activity_card.xml</code> du STEP 06①, trouvez les lignes qui définissent l'état initial de 「前へ」 (Précédent) et de 「次へ」 (Suivant). Si vous pouviez appuyer sur 「次へ」 (Suivant) avec une liste vide, après <code>cardIndex++</code> au STEP 06②, quelle position <code>cardList.get(cardIndex)</code> essaierait-il de lire ?"
     },
     {
-      "source": "完成版に戻してから確認",
-      "translation": "Vérifier après avoir rétabli la version terminée"
+      "source": "練習2・3の答えを確かめる",
+      "translation": "Vérifiez les réponses aux exercices 2 et 3"
     },
     {
-      "source": "練習1の <code>observe</code> の中、練習2の <code>cardList.clear()</code>、練習3の <code>android:enabled=\"false\"</code>（<code>btn_back</code> と <code>btn_next</code> の2つ）を元に戻します。戻したらRunして、単語を追加するとその場で「登録ずみの単語」に出ること、カード画面が「全2問中」のように追加した件数を数えること、単語が0件のときに「前へ」「次へ」が押せないことを確かめます。<strong>練習3を戻さないままだと、単語が0件のときに「次へ」を押すとアプリが終了します。</strong>",
-      "translation": "Rétablissez le contenu d'<code>observe</code> de l'exercice 1, <code>cardList.clear()</code> de l'exercice 2 et les deux <code>android:enabled=\"false\"</code> de l'exercice 3, pour <code>btn_back</code> et <code>btn_next</code>. Utilisez ensuite Run et vérifiez qu'un mot ajouté apparaît immédiatement sous 「登録ずみの単語」 (Mots enregistrés), que l'écran des cartes compte les mots ajoutés, par exemple 「全2問中」 (sur 2 questions), et que 「前へ」 (Précédent) et 「次へ」 (Suivant) sont désactivés sans aucun mot. <strong>Si vous ne rétablissez pas l'exercice 3, appuyer sur 「次へ」 (Suivant) sans aucun mot fait fermer l'application.</strong>"
+      "source": "練習2では、<code>clear()</code> で空にして3件を入れると、残るのは3件です。最初の2件の後ろにそのまま3件を足すと、appleとstudyが2回ずつ入り、合計5件です。",
+      "translation": "Dans l'exercice 2, si vous videz la liste avec <code>clear()</code> puis ajoutez trois entrées, il en reste trois. Si vous ajoutez directement ces trois entrées aux deux premières, apple et study apparaissent chacun deux fois, soit cinq entrées au total."
+    },
+    {
+      "source": "練習3では、2つのボタンに <code>android:enabled=\"false\"</code> があります。「次へ」を押せたとすると、初めは0の <code>cardIndex</code> が1になります。空のリストには位置1のカードがないので、取り出すとエラーになります。",
+      "translation": "Dans l'exercice 3, les deux boutons ont l'attribut <code>android:enabled=\"false\"</code>. Si vous pouviez appuyer sur 「次へ」 (Suivant), <code>cardIndex</code> passerait de 0 à 1. La liste vide n'a pas de fiche à la position 1 : essayer de la récupérer provoquerait une erreur."
     },
     {
       "source": "保存",
@@ -1191,8 +1199,8 @@
       "translation": "Les cases du manuel servent à votre propre suivi. Elles ne sont pas envoyées à l'enseignant. Vous pouvez imprimer avec <kbd>⌘ P</kbd>."
     },
     {
-      "source": "完成チェックの操作をすべて試して表のとおりの結果になり、練習1〜3で消したコードを元に戻した。",
-      "translation": "J'ai essayé toutes les opérations de la vérification finale, obtenu les résultats du tableau et rétabli le code supprimé dans les exercices 1 à 3."
+      "source": "完成チェックの表で、単語の登録・カード送り・保存を確かめた。練習1を試した場合は、コードを元に戻して一覧も確かめた。",
+      "translation": "J'ai vérifié l'enregistrement des mots, le passage d'une fiche à l'autre et la sauvegarde avec le tableau de vérification finale. Si j'ai essayé l'exercice 1, j'ai aussi rétabli le code et vérifié la liste."
     },
     {
       "source": "症状",

@@ -911,8 +911,12 @@
       "translation": "「英単語」（英文單字）輸入 <code>apple</code>，「日本語」（日文）輸入 <code>りんご</code>（蘋果），按 <strong>追加する</strong>（新增）。下方列表會增加。"
     },
     {
-      "source": "同じ <code>apple</code> をもう一度登録してみます。メッセージが出て、一覧は増えません。",
-      "translation": "嘗試再次登記相同的 <code>apple</code>。會出現訊息，列表不會增加。"
+      "source": "同じ方法で <code>study</code> と <code>勉強する</code>、続いて <code>library</code> と <code>図書館</code> を登録します。下の一覧に3件並びます。次のSTEPでこの3件を使います。",
+      "translation": "用同樣的方法登記 <code>study</code> 和 <code>勉強する</code>（學習），再登記 <code>library</code> 和 <code>図書館</code>（圖書館）。下方清單現在有三條。下一步將使用這三條資料。"
+    },
+    {
+      "source": "<code>apple</code> と <code>りんご</code> をもう一度入力して <strong>追加する</strong> を押します。「すでに登録されている単語です」と出て、一覧は3件のままです。",
+      "translation": "再次輸入 <code>apple</code> 和 <code>りんご</code>（蘋果），按 <strong>「追加する」（新增）</strong>。會顯示「すでに登録されている単語です」（這個單字已登記），清單仍有三條。"
     },
     {
       "source": "英単語にapple、日本語にringoを入れて追加するを押したときに、すでに登録されている単語ですのメッセージが出て、一覧が3行のままの画面",
@@ -963,8 +967,8 @@
       "translation": "先執行 <code>cardList.clear()</code>，再執行 <code>addAll</code>"
     },
     {
-      "source": "LiveDataは変わるたびに呼ばれる。<strong>clearを忘れると、戻ってくるたびに一覧が二重になる</strong>",
-      "translation": "LiveData 每次改變都會呼叫。<strong>忘記 clear 時，每次返回，列表都會重複</strong>"
+      "source": "単語が増えると、LiveDataは<strong>登録ずみの単語をすべて</strong>届ける。前回の中身を <code>clear()</code> で空にしてから今回の一覧を入れると、同じ単語が重ならない",
+      "translation": "新增單字後，LiveData會傳來<strong>所有已登記的單字</strong>。先用 <code>clear()</code> 清空上次的內容再放入這次的清單，同一個單字就不會重複"
     },
     {
       "source": "<code>Snackbar.LENGTH_INDEFINITE</code> と <code>.setAction(\"単語を追加する\", v -&gt; { … })</code>",
@@ -1003,8 +1007,8 @@
       "translation": "切換卡片後，把答案恢復為隱藏狀態"
     },
     {
-      "source": "<strong>単語帳画面へ</strong> を押します。1問目が出ます。<strong>前へ</strong> は押せません。",
-      "translation": "按 <strong>単語帳画面へ</strong>（前往單字簿畫面）。第一題會出現。<strong>前へ</strong>（上一題）不能按下。"
+      "source": "<strong>単語帳画面へ</strong> を押します。STEP 05で登録した3件のうち、1問目が出ます。<strong>前へ</strong> は押せません。",
+      "translation": "按 <strong>「単語帳画面へ」（前往單字簿畫面）</strong>。螢幕上會出現STEP 05登記的三條中的第一題。此時不能按 <strong>「前へ」（上一張）</strong>。"
     },
     {
       "source": "<strong>答えを表示する</strong> を押すと日本語が出て、ボタンの文字が変わります。",
@@ -1015,8 +1019,8 @@
       "translation": "按 <strong>次へ</strong>（下一題）後，會變成第二題，<strong>答案會再次隱藏</strong>。"
     },
     {
-      "source": "最後のカードでは <strong>次へ</strong> が押せなくなります。",
-      "translation": "在最後一張卡片，<strong>次へ</strong>（下一題）會變成不能按下。"
+      "source": "もう一度 <strong>次へ</strong> を押します。3問目が最後のカードなので、<strong>次へ</strong> が押せなくなります。",
+      "translation": "再按一次 <strong>「次へ」（下一張）</strong>。第三題是最後一張卡片，因此 <strong>「次へ」（下一張）</strong> 將無法再按。"
     },
     {
       "source": "次へを押したあと、2問目/全3問中とstudyが表示され、答えは隠れた状態に戻っているカード画面。前へと次へはどちらも押せる",
@@ -1143,28 +1147,32 @@
       "translation": "練習"
     },
     {
-      "source": "上から順に試します。<strong>予想 → 変更 → Run → 説明 → 元に戻す</strong>の順で行います。3つともコードを書き換えるので、<strong>1つ試すごとに元に戻してから</strong>次へ進みます。",
-      "translation": "由上至下按順序嘗試。依照<strong>預測 → 修改 → Run → 解釋 → 還原</strong>的順序進行。三項都會修改程式碼，所以<strong>每試完一項，都先還原</strong>才繼續下一項。"
+      "source": "時間があれば、完成チェックで使った単語を残したまま試してみましょう。",
+      "translation": "如果還有時間，保留完成檢查時用過的單字，再試試下方的練習。"
     },
     {
-      "source": "<code>CardAddActivity</code> の <code>observe</code> の中を消してRunする。単語を追加したとき、一覧はどうなるか。<strong>確かめたら元に戻す。</strong>",
-      "translation": "刪除 <code>CardAddActivity</code> 的 <code>observe</code> 內部內容，再 Run。新增單字時，列表會怎樣？<strong>確認後還原。</strong>"
+      "source": "<strong>一覧の更新を確かめる。</strong><code>CardAddActivity</code> の <code>observe</code> の中身だけを一時的に消してRunします。「単語を追加する」画面で、まだ登録していない英単語と日本語を追加すると、下の一覧はどうなりますか。<strong>消したコードを元に戻してRun</strong>し、もう一度「単語を追加する」を開きます。さきほど登録した単語も一覧に出ることを確かめましょう。",
+      "translation": "<strong>查看清單如何更新。</strong>暫時只刪除 <code>CardAddActivity</code> 的 <code>observe</code> 內部的程式碼，用Run執行。在「単語を追加する」（新增單字）畫面新增尚未登記的英文單字及日語意思，觀察下方清單會怎樣。<strong>恢復剛刪掉的程式碼並用Run執行</strong>，再開啟「単語を追加する」（新增單字），確認剛才登記的單字也出現在清單中。"
     },
     {
-      "source": "<code>CardActivity</code> の <code>cardList.clear()</code> を消してRunする。単語を追加してカード画面に戻ると、全何問中になるか。<strong>確かめたら元に戻す。</strong>",
-      "translation": "刪除 <code>CardActivity</code> 的 <code>cardList.clear()</code>，再 Run。新增單字後返回卡片畫面，會顯示共多少題？<strong>確認後還原。</strong>"
+      "source": "<strong>カードの件数を数える。</strong>紙に、<code>cardList</code> に残っている2件（apple、study）を書きます。そこへLiveDataから3件（apple、study、library）が届いたとします。STEP 06②の <code>clear()</code> と <code>addAll(items)</code> の順に紙の一覧を更新すると、何件残りますか。次に最初の2件からやり直し、<code>addAll(items)</code> だけを行った場合の一覧と比べましょう。",
+      "translation": "<strong>數一數有多少張卡片。</strong>在紙上寫下 <code>cardList</code> 中保留的兩條（apple、study）。假設此時LiveData傳來了三條（apple、study、library）。依照STEP 06②中先 <code>clear()</code> 後 <code>addAll(items)</code> 的順序更新紙上的清單，最終剩幾條？然後從最初的兩條重新開始，與只執行 <code>addAll(items)</code> 時的清單比較。"
     },
     {
-      "source": "<code>activity_card.xml</code> の <code>android:enabled=\"false\"</code> を2つとも消してRunし、単語が0件の状態で <strong>次へ</strong> を押すとどうなるか確かめる。<strong>確かめたら元に戻す。</strong>",
-      "translation": "刪除 <code>activity_card.xml</code> 的兩個 <code>android:enabled=\"false\"</code>，再 Run。確認沒有單字時按 <strong>次へ</strong>（下一題）會怎樣。<strong>確認後還原。</strong>"
+      "source": "<strong>0件のときのボタンを調べる。</strong>完成チェックで、最初の単語を登録する前は「次へ」を押せませんでした。STEP 06①の <code>activity_card.xml</code> で「前へ」「次へ」の初期状態を指定する行を探します。もし空のまま「次へ」を押せたら、STEP 06②の <code>cardIndex++</code> のあと、<code>cardList.get(cardIndex)</code> は何番の位置を読もうとするでしょうか。",
+      "translation": "<strong>檢查0條資料時的按鈕。</strong>完成檢查時，在登記第一個單字前無法按「次へ」（下一張）。在STEP 06①的 <code>activity_card.xml</code> 中找到設定「前へ」（上一張）和「次へ」（下一張）初始狀態的行。如果清單為空仍能按「次へ」（下一張），執行STEP 06②的 <code>cardIndex++</code> 後，<code>cardList.get(cardIndex)</code> 會嘗試讀取哪個位置？"
     },
     {
-      "source": "完成版に戻してから確認",
-      "translation": "還原至完成版後再確認"
+      "source": "練習2・3の答えを確かめる",
+      "translation": "核對練習2和3的答案"
     },
     {
-      "source": "練習1の <code>observe</code> の中、練習2の <code>cardList.clear()</code>、練習3の <code>android:enabled=\"false\"</code>（<code>btn_back</code> と <code>btn_next</code> の2つ）を元に戻します。戻したらRunして、単語を追加するとその場で「登録ずみの単語」に出ること、カード画面が「全2問中」のように追加した件数を数えること、単語が0件のときに「前へ」「次へ」が押せないことを確かめます。<strong>練習3を戻さないままだと、単語が0件のときに「次へ」を押すとアプリが終了します。</strong>",
-      "translation": "還原練習 1 的 <code>observe</code> 內部內容、練習 2 的 <code>cardList.clear()</code>，以及練習 3 的 <code>android:enabled=\"false\"</code>（<code>btn_back</code> 和 <code>btn_next</code> 兩處）。還原後 Run，確認新增單字會立即出現在「登録ずみの単語」（已登記的單字），卡片畫面會以「全2問中」（共 2 題）等方式計算新增筆數，以及沒有單字時不能按「前へ」（上一題）和「次へ」（下一題）。<strong>如果沒有還原練習 3，沒有單字時按「次へ」（下一題）會令應用程式結束。</strong>"
+      "source": "練習2では、<code>clear()</code> で空にして3件を入れると、残るのは3件です。最初の2件の後ろにそのまま3件を足すと、appleとstudyが2回ずつ入り、合計5件です。",
+      "translation": "練習2中，先用 <code>clear()</code> 清空再放入三條，最後就是三條。如果直接在最初兩條後加上三條，apple和study會各出現兩次，合計五條。"
+    },
+    {
+      "source": "練習3では、2つのボタンに <code>android:enabled=\"false\"</code> があります。「次へ」を押せたとすると、初めは0の <code>cardIndex</code> が1になります。空のリストには位置1のカードがないので、取り出すとエラーになります。",
+      "translation": "練習3中，兩個按鈕都設有 <code>android:enabled=\"false\"</code>。假如能按「次へ」（下一張），初始為0的 <code>cardIndex</code> 會變成1。空清單中沒有位置1的卡片，因此取出時會出錯。"
     },
     {
       "source": "保存",
@@ -1191,8 +1199,8 @@
       "translation": "教材的勾選供自己檢查，不會傳送給老師。可用 <kbd>⌘ P</kbd> 列印。"
     },
     {
-      "source": "完成チェックの操作をすべて試して表のとおりの結果になり、練習1〜3で消したコードを元に戻した。",
-      "translation": "已嘗試完成檢查的全部操作，結果與表格相同，並已把練習 1 至 3 刪除的程式碼還原。"
+      "source": "完成チェックの表で、単語の登録・カード送り・保存を確かめた。練習1を試した場合は、コードを元に戻して一覧も確かめた。",
+      "translation": "我已按完成檢查表核對登記單字、翻卡和儲存。如果做了練習1，我也已恢復程式碼並再次檢查清單。"
     },
     {
       "source": "症状",

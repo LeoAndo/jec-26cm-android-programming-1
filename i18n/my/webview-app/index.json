@@ -1615,8 +1615,8 @@
       "translation": "※1 AndroidManifest.xml တွင် ခန့်မှန်းဖော်ပြသည့် “back” ကို ကိုယ်တိုင် ဖွင့်ထားသော (<code>android:enableOnBackInvokedCallback=\"true\"</code>) app များကို ချန်လှပ်ထားသည်။<br>※2 အောက်ပါ “ယခင်လုပ်ဆောင်ပုံသို့ ပြန်ပြောင်းသည့် သတ်မှတ်ချက်” (<code>android:enableOnBackInvokedCallback=\"false\"</code>) ကို ရေးထားသော app များကို ချန်လှပ်ထားသည်။"
     },
     {
-      "source": "授業のプロジェクトは <code>app/build.gradle.kts</code> で <code>targetSdk = 36</code> です。教材撮影用の <strong>jec_26cm_android1_Pixel 9a</strong> はAndroid 17です。このため、<code>onKeyDown</code> の方法では前のページに戻れません。<code>OnBackPressedCallback</code> は、Android 15以前の端末でもそのまま動きます。",
-      "translation": "အတန်း၏ project သည် <code>app/build.gradle.kts</code> တွင် <code>targetSdk = 36</code> ဖြစ်သည်။ သင်ထောက်ကူပစ္စည်း ရိုက်ကူးရန်သုံးသော <strong>jec_26cm_android1_Pixel 9a</strong> သည် Android 17 ဖြစ်သည်။ ထို့ကြောင့် <code>onKeyDown</code> နည်းလမ်းဖြင့် ယခင်စာမျက်နှာသို့ ပြန်မသွားနိုင်ပါ။ <code>OnBackPressedCallback</code> သည် Android 15 နှင့်အောက် စက်များတွင်လည်း ဤအတိုင်း အလုပ်လုပ်သည်။"
+      "source": "自分のプロジェクトの <code>app/build.gradle.kts</code> を開いて、<code>targetSdk</code> の値を上の表と見比べましょう。授業で使うひな形では、Panda 2で作ると36、Quail 4で作ると37です。どちらも、教材撮影用の <strong>jec_26cm_android1_Pixel 9a</strong>（Android 17）では <code>onKeyDown</code> に戻るキーが届きません。<code>OnBackPressedCallback</code> は、Android 15以前の端末でもそのまま動きます。",
+      "translation": "မိမိ project ၏ <code>app/build.gradle.kts</code> ကို ဖွင့်၍ <code>targetSdk</code> ၏ တန်ဖိုးကို အထက်ရှိ ဇယားနှင့် ယှဉ်ကြည့်ပါ။ အတန်းတွင် သုံးသော ပုံစံနမူနာကို Panda 2 ဖြင့် ဖန်တီးလျှင် 36၊ Quail 4 ဖြင့် ဖန်တီးလျှင် 37 ဖြစ်သည်။ နှစ်မျိုးလုံးတွင် သင်ထောက်ကူပစ္စည်း ရိုက်ကူးရန်သုံးသော <strong>jec_26cm_android1_Pixel 9a</strong> (Android 17) ၌ နောက်ပြန်သွားသည့် key သည် <code>onKeyDown</code> သို့ မရောက်ပါ။ <code>OnBackPressedCallback</code> သည် Android 15 နှင့်အောက် စက်များတွင်လည်း ဤအတိုင်း အလုပ်လုပ်သည်။"
     },
     {
       "source": "なぜ変わったのか：予測型「戻る」",
@@ -1703,8 +1703,8 @@
       "translation": "STEP 8 ၏ ရှင်းလင်းချက်တွင် ပါသော <code>onKeyDown</code> method ကို <code>onCreateOptionsMenu</code> ၏ အပေါ် (onCreate ၏ အပြင်၊ MainActivity ၏ အတွင်း) တွင် ထည့်ပါ။ import သည် <code>android.view.KeyEvent</code> ဖြစ်သည်။ ထို့အပြင် <code>getOnBackPressedDispatcher().addCallback(this, backCallback);</code> လိုင်းကို <kbd>⌘ /</kbd> ဖြင့် comment အဖြစ် ပြောင်းပါ။ ⋮ ဖြင့် Yahoo!ニュース ကို ဖွင့်၍ သတင်းဆောင်းပါး link ကို နှိပ်ပြီးနောက် back လုပ်လျှင် မည်သို့ ဖြစ်မည်နည်း။"
     },
     {
-      "source": "前のページがあっても、ホーム画面に戻ります。targetSdk 36のアプリをAndroid 16以降のエミュレータで動かしているため、<code>onKeyDown</code> に <code>KEYCODE_BACK</code> が届きません。先生の指示でAndroid 15以前のエミュレータを使っている場合は、<code>onKeyDown</code> でも前のページに戻れます。結果が違う理由を、STEP 8の表で確かめましょう。確認後は <code>onKeyDown</code> のメソッドを削除し、<code>addCallback</code> の行のコメントを外します。使わなくなった <code>KeyEvent</code> のimportが残っていたら削除します。",
-      "translation": "ယခင်စာမျက်နှာ ရှိသော်လည်း home မျက်နှာပြင်သို့ ပြန်ရောက်သည်။ targetSdk 36 app ကို Android 16 နှင့်အထက် emulator တွင် run လုပ်နေသဖြင့် <code>onKeyDown</code> သို့ <code>KEYCODE_BACK</code> မရောက်ပါ။ ဆရာ၏ ညွှန်ကြားချက်ဖြင့် Android 15 နှင့်အောက် emulator ကို သုံးနေလျှင် <code>onKeyDown</code> ဖြင့်လည်း ယခင်စာမျက်နှာသို့ ပြန်သွားနိုင်သည်။ ရလဒ် ကွာခြားရသည့် အကြောင်းရင်းကို STEP 8 ၏ ဇယားတွင် စစ်ဆေးပါ။ စစ်ဆေးပြီးနောက် <code>onKeyDown</code> method ကို ဖျက်ပြီး <code>addCallback</code> လိုင်း၏ comment ကို ဖြုတ်ပါ။ မသုံးတော့သော <code>KeyEvent</code> ၏ import ကျန်နေလျှင် ဖျက်ပါ။"
+      "source": "授業のひな形（<code>targetSdk</code> が36以上）でAndroid 16以降のエミュレータを使うと、ホーム画面に戻ります。<code>onKeyDown</code> に <code>KEYCODE_BACK</code> が届かないためです。先生の指示でAndroid 15以前のエミュレータを使っている場合は、前のページに戻ります。自分の結果を<a1>STEP 8の表</a1>と見比べましょう。確認後は <code>onKeyDown</code> のメソッドを削除し、<code>addCallback</code> の行のコメントを外します。使わなくなった <code>KeyEvent</code> のimportが残っていたら削除します。",
+      "translation": "အတန်း၏ ပုံစံနမူနာ (<code>targetSdk</code> သည် 36 နှင့်အထက်) ကို Android 16 နှင့်အထက် emulator တွင် သုံးလျှင် home မျက်နှာပြင်သို့ ပြန်ရောက်သည်။ <code>onKeyDown</code> သို့ <code>KEYCODE_BACK</code> မရောက်သောကြောင့် ဖြစ်သည်။ ဆရာ၏ ညွှန်ကြားချက်ဖြင့် Android 15 နှင့်အောက် emulator ကို သုံးနေလျှင် ယခင်စာမျက်နှာသို့ ပြန်သွားမည်။ မိမိရလဒ်ကို <a1>STEP 8 ၏ ဇယား</a1>နှင့် ယှဉ်ကြည့်ပါ။ စစ်ဆေးပြီးနောက် <code>onKeyDown</code> method ကို ဖျက်ပြီး <code>addCallback</code> စာကြောင်း၏ comment ကို ဖြုတ်ပါ။ မသုံးတော့သော <code>KeyEvent</code> ၏ import ကျန်နေလျှင် ဖျက်ပါ။"
     },
     {
       "source": "完成版に戻してから確認",
@@ -1715,8 +1715,8 @@
       "translation": "လေ့ကျင့်ခန်း 1 ၏ JEC လိုင်း (<code>CHAT_GPT(...)</code> ၏ နောက်ဆုံးကို <code>;</code> သို့ ပြန်ပြောင်းပါ)၊ လေ့ကျင့်ခန်း 2 ၏ comment၊ လေ့ကျင့်ခန်း 3 ၏ <code>onKeyDown</code> နှင့် comment တို့ကို မူလအတိုင်း ပြန်ထားပါ။ menu တွင် item 4 ခု ရှိပြီး link မှ ရောက်သွားသော စာမျက်နှာမှ back လုပ်၍ ယခင်စာမျက်နှာသို့ ပြန်ရောက်ကြောင်းကို Run ဖြင့် စစ်ဆေးပါ။"
     },
     {
-      "source": "3つの練習を試して、メニューが5項目になること・リンクでChromeが開くこと・戻る操作でホーム画面に戻ることを確かめ、完成版のコードに戻した。",
-      "translation": "လေ့ကျင့်ခန်း 3 ခုကို စမ်းပြီး menu သည် item 5 ခု ဖြစ်လာခြင်း၊ link ဖြင့် Chrome ပွင့်လာခြင်း၊ back လုပ်၍ home မျက်နှာပြင်သို့ ပြန်ရောက်ခြင်းတို့ကို စစ်ဆေးကာ ပြီးစီးသောပုံစံ၏ code သို့ ပြန်ထားပြီးပြီ။"
+      "source": "メニューが5項目になることと、リンクでChromeが開くことを確かめた。練習3では、自分のエミュレータでどこに戻ったかを調べ、練習3の答えと照らし合わせた。最後に完成版のコードに戻した。",
+      "translation": "မီနူးတွင် item 5 ခု ရှိလာခြင်းနှင့် လင့်ခ်ဖြင့် Chrome ပွင့်ခြင်းတို့ကို စစ်ဆေးပြီးပြီ။ လေ့ကျင့်ခန်း 3 တွင် မိမိ emulator ၌ မည်သည့်နေရာသို့ ပြန်ရောက်သည်ကို စစ်ဆေး၍ လေ့ကျင့်ခန်း 3 ၏ အဖြေနှင့် တိုက်ကြည့်ပြီးပြီ။ နောက်ဆုံးတွင် code ကို အပြီးသတ်ပုံစံသို့ ပြန်ထားပြီးပြီ။"
     },
     {
       "source": "次へ：完成 →",

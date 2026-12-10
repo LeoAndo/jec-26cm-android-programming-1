@@ -139,8 +139,8 @@
       "translation": "Today's goal"
     },
     {
-      "source": "データを1件ずつ保存して、一覧に表示するアプリを作ります。保存したデータには <strong>id</strong> という番号が自動で付きます。その番号を指定すると、あとから<strong>書き換え</strong>たり<strong>削除</strong>したりできます。",
-      "translation": "Build an app that saves data one item at a time and shows it in a list. Each saved item automatically gets a number called an <strong>id</strong>. By specifying that number, you can <strong>update</strong> or <strong>delete</strong> the item later."
+      "source": "データを1件ずつ保存して、一覧に表示するアプリを作ります。番号を入力せずに保存すると、<strong>id</strong> という番号が自動で付きます。その番号を指定すると、あとから<strong>書き換え</strong>たり<strong>削除</strong>したりできます。",
+      "translation": "Build an app that saves records one at a time and displays them in a list. If you save without entering a number, a number called an <strong>id</strong> is assigned automatically. You can specify this number later to <strong>update</strong> or <strong>delete</strong> the record."
     },
     {
       "source": "id入力欄、タイトル入力欄、保存と削除のボタン、保存されているデータの見出しが並んだ画面。一覧は空",
@@ -631,12 +631,12 @@
       "translation": "Marks this class as <strong>one table</strong>. The class name, <code>Item</code>, becomes the table name"
     },
     {
-      "source": "この項目が<strong>行を見分ける番号</strong>。<code>autoGenerate = true</code> で、保存するたびに1・2・3…と自動で増える",
-      "translation": "This field is <strong>the number that identifies a row</strong>. With <code>autoGenerate = true</code>, it automatically increases to 1, 2, 3… as items are saved"
+      "source": "この項目が<strong>行を見分ける番号</strong>。<code>autoGenerate = true</code> で、idを指定せずに追加すると新しい番号が付く",
+      "translation": "This field is the <strong>number that identifies the row</strong>. With <code>autoGenerate = true</code>, adding a row without specifying an id assigns a new number"
     },
     {
-      "source": "自動で付く番号。画面の <code>edt_id</code> に入れるのはこの番号",
-      "translation": "The automatically assigned number. This is the number you enter in <code>edt_id</code> on the screen"
+      "source": "各行の番号。画面の <code>edt_id</code> に入れるのはこの番号",
+      "translation": "Each row's number. Enter this number in <code>edt_id</code> on the screen"
     },
     {
       "source": "保存したい文字。表の項目はこの2つだけ",
@@ -775,8 +775,8 @@
       "translation": "Why we use only <code>@Upsert</code>"
     },
     {
-      "source": "Roomには <code>@Insert</code>（追加）と <code>@Update</code>（書き換え）もあります。この授業では、2つを使い分ける判断を増やさないために <code>@Upsert</code> 1つにまとめています。idが空なら追加、idを入れたら書き換え、という<strong>画面の動きがそのままメソッド1つに対応</strong>します。",
-      "translation": "Room also has <code>@Insert</code> (add) and <code>@Update</code> (update). In this class, we use only <code>@Upsert</code> so you do not have to decide between them. Adding when the id field is empty and updating when an id is entered means <strong>the screen's behavior maps directly to one method</strong>."
+      "source": "Roomには <code>@Insert</code>（追加）と <code>@Update</code>（書き換え）もあります。この授業では、2つを使い分ける判断を増やさないために <code>@Upsert</code> 1つにまとめています。タイトルを入力して保存すると、id欄が空（または0）なら、新しい番号が付いて1行増えます。正のidを指定した場合は、<strong>同じidの行があればタイトルを書き換え、なければそのidで1行追加</strong>します。",
+      "translation": "Room also offers <code>@Insert</code> (insert) and <code>@Update</code> (update). In this class we use <code>@Upsert</code> so you do not have to decide between two operations. Enter a title and save it with the id field empty (or set to 0) to add a row with a new number. If you specify a positive id, <strong>the title is updated if that id already exists, or a row is added with that id if it does not</strong>."
     },
     {
       "source": "ItemDaoをInterfaceで作り、どのメソッドにも中身の <code>{ }</code> がないことを確認した。",

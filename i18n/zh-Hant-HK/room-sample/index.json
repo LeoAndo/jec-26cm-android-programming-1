@@ -139,8 +139,8 @@
       "translation": "今天的目標"
     },
     {
-      "source": "データを1件ずつ保存して、一覧に表示するアプリを作ります。保存したデータには <strong>id</strong> という番号が自動で付きます。その番号を指定すると、あとから<strong>書き換え</strong>たり<strong>削除</strong>したりできます。",
-      "translation": "製作一個逐筆儲存資料並顯示在列表中的應用程式。儲存的資料會自動附上稱為 <strong>id</strong> 的編號。指定該編號，就可以在之後<strong>修改</strong>或<strong>刪除</strong>資料。"
+      "source": "データを1件ずつ保存して、一覧に表示するアプリを作ります。番号を入力せずに保存すると、<strong>id</strong> という番号が自動で付きます。その番号を指定すると、あとから<strong>書き換え</strong>たり<strong>削除</strong>したりできます。",
+      "translation": "製作一個逐條儲存資料並以清單顯示的應用程式。儲存時如果沒有輸入編號，會自動分配一個名為 <strong>id</strong> 的編號。之後指定該編號，就可以<strong>改寫</strong>或<strong>刪除</strong>這條資料。"
     },
     {
       "source": "id入力欄、タイトル入力欄、保存と削除のボタン、保存されているデータの見出しが並んだ画面。一覧は空",
@@ -631,12 +631,12 @@
       "translation": "表示這個類別相當於<strong>一個資料表</strong>的標記。類別名稱 <code>Item</code> 直接成為資料表名稱"
     },
     {
-      "source": "この項目が<strong>行を見分ける番号</strong>。<code>autoGenerate = true</code> で、保存するたびに1・2・3…と自動で増える",
-      "translation": "這個項目是<strong>用來分辨各行的編號</strong>。設為 <code>autoGenerate = true</code> 後，每次儲存會自動增加為 1、2、3……"
+      "source": "この項目が<strong>行を見分ける番号</strong>。<code>autoGenerate = true</code> で、idを指定せずに追加すると新しい番号が付く",
+      "translation": "這一項是<strong>區分各行的編號</strong>。設為 <code>autoGenerate = true</code>，新增時如果沒有指定id，就會分配新編號"
     },
     {
-      "source": "自動で付く番号。画面の <code>edt_id</code> に入れるのはこの番号",
-      "translation": "自動加上的編號。畫面的 <code>edt_id</code> 就是輸入這個編號"
+      "source": "各行の番号。画面の <code>edt_id</code> に入れるのはこの番号",
+      "translation": "每一行的編號。在畫面的 <code>edt_id</code> 中輸入的就是這個編號"
     },
     {
       "source": "保存したい文字。表の項目はこの2つだけ",
@@ -775,8 +775,8 @@
       "translation": "為甚麼只使用 <code>@Upsert</code>"
     },
     {
-      "source": "Roomには <code>@Insert</code>（追加）と <code>@Update</code>（書き換え）もあります。この授業では、2つを使い分ける判断を増やさないために <code>@Upsert</code> 1つにまとめています。idが空なら追加、idを入れたら書き換え、という<strong>画面の動きがそのままメソッド1つに対応</strong>します。",
-      "translation": "Room 也有 <code>@Insert</code>（新增）和 <code>@Update</code>（修改）。這門課為了避免增加選擇兩者的判斷，所以統一使用 <code>@Upsert</code>。id 留空就新增、輸入 id 就修改，這種<strong>畫面上的行為直接對應一個方法</strong>。"
+      "source": "Roomには <code>@Insert</code>（追加）と <code>@Update</code>（書き換え）もあります。この授業では、2つを使い分ける判断を増やさないために <code>@Upsert</code> 1つにまとめています。タイトルを入力して保存すると、id欄が空（または0）なら、新しい番号が付いて1行増えます。正のidを指定した場合は、<strong>同じidの行があればタイトルを書き換え、なければそのidで1行追加</strong>します。",
+      "translation": "Room也有 <code>@Insert</code>（新增）和 <code>@Update</code>（改寫）。本課統一使用 <code>@Upsert</code>，以減少選取操作的判斷。輸入標題並儲存時，如果id欄為空（或為0），會新增一行並分配新編號。如果指定正數id，<strong>已有相同id的行就改寫標題，沒有就用該id新增一行</strong>。"
     },
     {
       "source": "ItemDaoをInterfaceで作り、どのメソッドにも中身の <code>{ }</code> がないことを確認した。",

@@ -911,8 +911,12 @@
       "translation": "Enter <code>apple</code> in the 英単語 (English word) field and <code>りんご</code> (apple) in the 日本語 (Japanese) field, then press <strong>追加する</strong> (Add). The word appears in the list below."
     },
     {
-      "source": "同じ <code>apple</code> をもう一度登録してみます。メッセージが出て、一覧は増えません。",
-      "translation": "Try adding the same <code>apple</code> again. A message appears, and no new row is added to the list."
+      "source": "同じ方法で <code>study</code> と <code>勉強する</code>、続いて <code>library</code> と <code>図書館</code> を登録します。下の一覧に3件並びます。次のSTEPでこの3件を使います。",
+      "translation": "In the same way, register <code>study</code> and <code>勉強する</code> (to study), then <code>library</code> and <code>図書館</code> (library). The list below now shows three entries. You will use all three in the next STEP."
+    },
+    {
+      "source": "<code>apple</code> と <code>りんご</code> をもう一度入力して <strong>追加する</strong> を押します。「すでに登録されている単語です」と出て、一覧は3件のままです。",
+      "translation": "Enter <code>apple</code> and <code>りんご</code> (apple) again and press <strong>追加する (Add)</strong>. The message 「すでに登録されている単語です」 (This word is already registered) appears, and the list still has three entries."
     },
     {
       "source": "英単語にapple、日本語にringoを入れて追加するを押したときに、すでに登録されている単語ですのメッセージが出て、一覧が3行のままの画面",
@@ -963,8 +967,8 @@
       "translation": "Call <code>cardList.clear()</code> before <code>addAll</code>"
     },
     {
-      "source": "LiveDataは変わるたびに呼ばれる。<strong>clearを忘れると、戻ってくるたびに一覧が二重になる</strong>",
-      "translation": "The LiveData observer is called each time the data changes. <strong>If you forget clear, the list is duplicated each time you return</strong>"
+      "source": "単語が増えると、LiveDataは<strong>登録ずみの単語をすべて</strong>届ける。前回の中身を <code>clear()</code> で空にしてから今回の一覧を入れると、同じ単語が重ならない",
+      "translation": "When a word is added, LiveData delivers <strong>all registered words</strong>. Clearing the previous contents with <code>clear()</code> before adding the current list prevents duplicate words"
     },
     {
       "source": "<code>Snackbar.LENGTH_INDEFINITE</code> と <code>.setAction(\"単語を追加する\", v -&gt; { … })</code>",
@@ -1003,8 +1007,8 @@
       "translation": "Hides the answer again when moving to another card"
     },
     {
-      "source": "<strong>単語帳画面へ</strong> を押します。1問目が出ます。<strong>前へ</strong> は押せません。",
-      "translation": "Press <strong>単語帳画面へ</strong> (Open vocabulary cards). The first question appears. <strong>前へ</strong> (Previous) is disabled."
+      "source": "<strong>単語帳画面へ</strong> を押します。STEP 05で登録した3件のうち、1問目が出ます。<strong>前へ</strong> は押せません。",
+      "translation": "Press <strong>単語帳画面へ (Go to the flashcards)</strong>. The first question from the three entries registered in STEP 05 appears. <strong>前へ (Previous)</strong> is disabled."
     },
     {
       "source": "<strong>答えを表示する</strong> を押すと日本語が出て、ボタンの文字が変わります。",
@@ -1015,8 +1019,8 @@
       "translation": "Press <strong>次へ</strong> (Next) to move to the second question. <strong>The answer is hidden again</strong>."
     },
     {
-      "source": "最後のカードでは <strong>次へ</strong> が押せなくなります。",
-      "translation": "On the last card, <strong>次へ</strong> (Next) becomes disabled."
+      "source": "もう一度 <strong>次へ</strong> を押します。3問目が最後のカードなので、<strong>次へ</strong> が押せなくなります。",
+      "translation": "Press <strong>次へ (Next)</strong> once more. The third question is the last card, so <strong>次へ (Next)</strong> is now disabled."
     },
     {
       "source": "次へを押したあと、2問目/全3問中とstudyが表示され、答えは隠れた状態に戻っているカード画面。前へと次へはどちらも押せる",
@@ -1143,28 +1147,32 @@
       "translation": "Exercises"
     },
     {
-      "source": "上から順に試します。<strong>予想 → 変更 → Run → 説明 → 元に戻す</strong>の順で行います。3つともコードを書き換えるので、<strong>1つ試すごとに元に戻してから</strong>次へ進みます。",
-      "translation": "Try these in order from top to bottom: <strong>Predict → Change → Run → Explain → Restore</strong>. All three exercises change the code, so <strong>restore the code after each exercise</strong> before moving to the next one."
+      "source": "時間があれば、完成チェックで使った単語を残したまま試してみましょう。",
+      "translation": "If you have time, keep the words from the final check and try these exercises."
     },
     {
-      "source": "<code>CardAddActivity</code> の <code>observe</code> の中を消してRunする。単語を追加したとき、一覧はどうなるか。<strong>確かめたら元に戻す。</strong>",
-      "translation": "Delete the contents of <code>observe</code> in <code>CardAddActivity</code> and Run. What happens to the list when you add a word? <strong>Restore the code after checking.</strong>"
+      "source": "<strong>一覧の更新を確かめる。</strong><code>CardAddActivity</code> の <code>observe</code> の中身だけを一時的に消してRunします。「単語を追加する」画面で、まだ登録していない英単語と日本語を追加すると、下の一覧はどうなりますか。<strong>消したコードを元に戻してRun</strong>し、もう一度「単語を追加する」を開きます。さきほど登録した単語も一覧に出ることを確かめましょう。",
+      "translation": "<strong>Check how the list updates.</strong> Temporarily remove only the contents of <code>observe</code> in <code>CardAddActivity</code>, then click Run. On 「単語を追加する」 (Add a word), add a new English word and its Japanese equivalent. What happens to the list below? <strong>Restore the code you removed and click Run</strong>, then reopen 「単語を追加する」 (Add a word). Check that the word you just registered also appears."
     },
     {
-      "source": "<code>CardActivity</code> の <code>cardList.clear()</code> を消してRunする。単語を追加してカード画面に戻ると、全何問中になるか。<strong>確かめたら元に戻す。</strong>",
-      "translation": "Delete <code>cardList.clear()</code> in <code>CardActivity</code> and Run. After adding a word and returning to the card screen, how many total questions are shown? <strong>Restore the code after checking.</strong>"
+      "source": "<strong>カードの件数を数える。</strong>紙に、<code>cardList</code> に残っている2件（apple、study）を書きます。そこへLiveDataから3件（apple、study、library）が届いたとします。STEP 06②の <code>clear()</code> と <code>addAll(items)</code> の順に紙の一覧を更新すると、何件残りますか。次に最初の2件からやり直し、<code>addAll(items)</code> だけを行った場合の一覧と比べましょう。",
+      "translation": "<strong>Count the cards.</strong> Write on paper the two entries left in <code>cardList</code> (apple, study). Suppose LiveData then delivers three entries (apple, study, library). Update your paper list by applying <code>clear()</code> followed by <code>addAll(items)</code> as in STEP 06②. How many entries remain? Start again with the original two and compare with the result of applying only <code>addAll(items)</code>."
     },
     {
-      "source": "<code>activity_card.xml</code> の <code>android:enabled=\"false\"</code> を2つとも消してRunし、単語が0件の状態で <strong>次へ</strong> を押すとどうなるか確かめる。<strong>確かめたら元に戻す。</strong>",
-      "translation": "Delete both instances of <code>android:enabled=\"false\"</code> in <code>activity_card.xml</code> and Run. Check what happens when you press <strong>次へ</strong> (Next) with no words saved. <strong>Restore the code after checking.</strong>"
+      "source": "<strong>0件のときのボタンを調べる。</strong>完成チェックで、最初の単語を登録する前は「次へ」を押せませんでした。STEP 06①の <code>activity_card.xml</code> で「前へ」「次へ」の初期状態を指定する行を探します。もし空のまま「次へ」を押せたら、STEP 06②の <code>cardIndex++</code> のあと、<code>cardList.get(cardIndex)</code> は何番の位置を読もうとするでしょうか。",
+      "translation": "<strong>Investigate the buttons when there are no cards.</strong> During the final check, you could not press 「次へ」 (Next) before registering the first word. Find the lines in <code>activity_card.xml</code> in STEP 06① that set the initial state of 「前へ」 (Previous) and 「次へ」 (Next). If you could press 「次へ」 (Next) with an empty list, which position would <code>cardList.get(cardIndex)</code> try to read after <code>cardIndex++</code> in STEP 06②?"
     },
     {
-      "source": "完成版に戻してから確認",
-      "translation": "Restore the finished version before checking"
+      "source": "練習2・3の答えを確かめる",
+      "translation": "Check the answers to exercises 2 and 3"
     },
     {
-      "source": "練習1の <code>observe</code> の中、練習2の <code>cardList.clear()</code>、練習3の <code>android:enabled=\"false\"</code>（<code>btn_back</code> と <code>btn_next</code> の2つ）を元に戻します。戻したらRunして、単語を追加するとその場で「登録ずみの単語」に出ること、カード画面が「全2問中」のように追加した件数を数えること、単語が0件のときに「前へ」「次へ」が押せないことを確かめます。<strong>練習3を戻さないままだと、単語が0件のときに「次へ」を押すとアプリが終了します。</strong>",
-      "translation": "Restore the contents of <code>observe</code> from exercise 1, <code>cardList.clear()</code> from exercise 2, and both instances of <code>android:enabled=\"false\"</code> (for <code>btn_back</code> and <code>btn_next</code>) from exercise 3. Then Run and check that added words immediately appear under 「登録ずみの単語」 (Saved words), that the card screen counts the words you added, such as 「全2問中」 (of 2 questions), and that 「前へ」 (Previous) and 「次へ」 (Next) are disabled when there are no words. <strong>If you do not restore the code from exercise 3, pressing 「次へ」 (Next) with no words saved will close the app.</strong>"
+      "source": "練習2では、<code>clear()</code> で空にして3件を入れると、残るのは3件です。最初の2件の後ろにそのまま3件を足すと、appleとstudyが2回ずつ入り、合計5件です。",
+      "translation": "In exercise 2, clearing with <code>clear()</code> and then adding three entries leaves three. If you simply append the three to the original two, apple and study each appear twice, for a total of five."
+    },
+    {
+      "source": "練習3では、2つのボタンに <code>android:enabled=\"false\"</code> があります。「次へ」を押せたとすると、初めは0の <code>cardIndex</code> が1になります。空のリストには位置1のカードがないので、取り出すとエラーになります。",
+      "translation": "In exercise 3, both buttons have <code>android:enabled=\"false\"</code>. If you could press 「次へ」 (Next), <code>cardIndex</code> would go from 0 to 1. An empty list has no card at position 1, so retrieving it causes an error."
     },
     {
       "source": "保存",
@@ -1191,8 +1199,8 @@
       "translation": "The checkboxes in the course materials are for your own use. They are not sent to the teacher. Press <kbd>⌘ P</kbd> to print."
     },
     {
-      "source": "完成チェックの操作をすべて試して表のとおりの結果になり、練習1〜3で消したコードを元に戻した。",
-      "translation": "I tried all the final-check operations and got the results shown in the table, and I restored the code deleted in exercises 1–3."
+      "source": "完成チェックの表で、単語の登録・カード送り・保存を確かめた。練習1を試した場合は、コードを元に戻して一覧も確かめた。",
+      "translation": "I checked word registration, moving between cards, and saving using the final checklist. If I tried exercise 1, I restored the code and checked the list again."
     },
     {
       "source": "症状",

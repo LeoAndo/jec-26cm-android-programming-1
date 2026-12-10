@@ -1615,8 +1615,8 @@
       "translation": "※1 Sauf pour les applications qui activent elles-mêmes le retour prédictif dans AndroidManifest.xml (<code>android:enableOnBackInvokedCallback=\"true\"</code>).<br>※2 Sauf pour les applications utilisant le réglage de retour à l'ancien comportement présenté ci-dessous (<code>android:enableOnBackInvokedCallback=\"false\"</code>)."
     },
     {
-      "source": "授業のプロジェクトは <code>app/build.gradle.kts</code> で <code>targetSdk = 36</code> です。教材撮影用の <strong>jec_26cm_android1_Pixel 9a</strong> はAndroid 17です。このため、<code>onKeyDown</code> の方法では前のページに戻れません。<code>OnBackPressedCallback</code> は、Android 15以前の端末でもそのまま動きます。",
-      "translation": "Le projet du cours utilise <code>targetSdk = 36</code> dans <code>app/build.gradle.kts</code>. L'émulateur <strong>jec_26cm_android1_Pixel 9a</strong> utilisé pour les captures du manuel est sous Android 17. La méthode <code>onKeyDown</code> ne permet donc pas de revenir à la page précédente. <code>OnBackPressedCallback</code> fonctionne aussi sans modification sur Android 15 et versions précédentes."
+      "source": "自分のプロジェクトの <code>app/build.gradle.kts</code> を開いて、<code>targetSdk</code> の値を上の表と見比べましょう。授業で使うひな形では、Panda 2で作ると36、Quail 4で作ると37です。どちらも、教材撮影用の <strong>jec_26cm_android1_Pixel 9a</strong>（Android 17）では <code>onKeyDown</code> に戻るキーが届きません。<code>OnBackPressedCallback</code> は、Android 15以前の端末でもそのまま動きます。",
+      "translation": "Ouvrez <code>app/build.gradle.kts</code> dans votre projet et comparez <code>targetSdk</code> au tableau ci-dessus. Avec le modèle du cours, Panda 2 utilise 36 et Quail 4 utilise 37. Dans les deux cas, sur le <strong>jec_26cm_android1_Pixel 9a</strong> (Android 17) utilisé pour les captures du manuel, <code>onKeyDown</code> ne reçoit pas la touche Retour. <code>OnBackPressedCallback</code> fonctionne aussi tel quel sur les appareils sous Android 15 ou antérieur."
     },
     {
       "source": "なぜ変わったのか：予測型「戻る」",
@@ -1703,8 +1703,8 @@
       "translation": "Ajoutez la méthode <code>onKeyDown</code> de l'explication de STEP 8 au-dessus de <code>onCreateOptionsMenu</code> (en dehors de onCreate, dans MainActivity). L'import est <code>android.view.KeyEvent</code>. Commentez aussi la ligne <code>getOnBackPressedDispatcher().addCallback(this, backCallback);</code> avec <kbd>⌘ /</kbd>. Que se passe-t-il si vous ouvrez Yahoo!ニュース (actualités Yahoo!) avec ⋮, suivez le lien d'un article puis effectuez un retour ?"
     },
     {
-      "source": "前のページがあっても、ホーム画面に戻ります。targetSdk 36のアプリをAndroid 16以降のエミュレータで動かしているため、<code>onKeyDown</code> に <code>KEYCODE_BACK</code> が届きません。先生の指示でAndroid 15以前のエミュレータを使っている場合は、<code>onKeyDown</code> でも前のページに戻れます。結果が違う理由を、STEP 8の表で確かめましょう。確認後は <code>onKeyDown</code> のメソッドを削除し、<code>addCallback</code> の行のコメントを外します。使わなくなった <code>KeyEvent</code> のimportが残っていたら削除します。",
-      "translation": "Vous revenez à l'écran d'accueil, même s'il existe une page précédente. L'application ciblant targetSdk 36 s'exécute dans un émulateur sous Android 16 ou une version suivante : <code>onKeyDown</code> ne reçoit donc pas <code>KEYCODE_BACK</code>. Si l'enseignant vous a demandé d'utiliser un émulateur sous Android 15 ou une version précédente, <code>onKeyDown</code> permet aussi de revenir à la page précédente. Vérifiez la raison de cette différence dans le tableau de STEP 8. Après vérification, supprimez la méthode <code>onKeyDown</code> et décommentez la ligne <code>addCallback</code>. Supprimez aussi l'import <code>KeyEvent</code> devenu inutile s'il reste présent."
+      "source": "授業のひな形（<code>targetSdk</code> が36以上）でAndroid 16以降のエミュレータを使うと、ホーム画面に戻ります。<code>onKeyDown</code> に <code>KEYCODE_BACK</code> が届かないためです。先生の指示でAndroid 15以前のエミュレータを使っている場合は、前のページに戻ります。自分の結果を<a1>STEP 8の表</a1>と見比べましょう。確認後は <code>onKeyDown</code> のメソッドを削除し、<code>addCallback</code> の行のコメントを外します。使わなくなった <code>KeyEvent</code> のimportが残っていたら削除します。",
+      "translation": "Avec le modèle du cours (<code>targetSdk</code> de 36 ou plus), un émulateur sous Android 16 ou ultérieur revient à l'écran d'accueil, car <code>onKeyDown</code> ne reçoit pas <code>KEYCODE_BACK</code>. Si votre enseignant vous fait utiliser un émulateur sous Android 15 ou antérieur, vous revenez à la page précédente. Comparez votre résultat au <a1>tableau du STEP 8</a1>. Après la vérification, supprimez la méthode <code>onKeyDown</code> et décommentez la ligne <code>addCallback</code>. Supprimez également l'import de <code>KeyEvent</code> s'il n'est plus utilisé."
     },
     {
       "source": "完成版に戻してから確認",
@@ -1715,8 +1715,8 @@
       "translation": "Annulez la ligne JEC de l'exercice 1 (remettez <code>;</code> à la fin de <code>CHAT_GPT(...)</code>), les commentaires de l'exercice 2, ainsi que <code>onKeyDown</code> et le commentaire de l'exercice 3. Avec Run, vérifiez que le menu contient quatre éléments et que le retour depuis un lien ramène à la page précédente."
     },
     {
-      "source": "3つの練習を試して、メニューが5項目になること・リンクでChromeが開くこと・戻る操作でホーム画面に戻ることを確かめ、完成版のコードに戻した。",
-      "translation": "J'ai essayé les trois exercices : le menu à cinq éléments, l'ouverture de Chrome par un lien et le retour à l'écran d'accueil. J'ai ensuite rétabli le code final."
+      "source": "メニューが5項目になることと、リンクでChromeが開くことを確かめた。練習3では、自分のエミュレータでどこに戻ったかを調べ、練習3の答えと照らし合わせた。最後に完成版のコードに戻した。",
+      "translation": "J'ai vérifié que le menu contient cinq options et que le lien ouvre Chrome. Pour l'exercice 3, j'ai observé où mon émulateur revenait et comparé le résultat à la réponse de l'exercice. Enfin, j'ai rétabli le code final."
     },
     {
       "source": "次へ：完成 →",
