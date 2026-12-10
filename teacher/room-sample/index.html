@@ -25,7 +25,7 @@
 <p>README「単元の範囲の決め方（全単元共通）」に沿って範囲を絞っています。新概念は <strong>Room</strong> 1つだけです。次の表は、Roomの一般的な入門コードから<strong>意図的に外したもの</strong>と、その理由です。学生から「ネットで見た書き方と違う」と質問が出たときの答えになります。</p>
 <table><thead><tr><th>外したもの</th><th>理由</th><th>授業での扱い</th></tr></thead><tbody>
 <tr><td><code>synchronized</code> によるDouble-checked locking</td><td>この単元は <code>allowMainThreadQueries()</code> で読み書きを画面と同じ流れに寄せており、<strong>競合する相手のスレッドが存在しない</strong>。ロックを入れても画面上は何も変わらず、基準2（利点を画面で体感できる形にする）を満たせない。</td><td>STEP 06の解説では「1つだけ作って使い回す」だけを扱う。質問が出たら「複数の流れから同時に触るときに必要になる」とだけ答える。</td></tr>
-<tr><td><code>@Insert</code> と <code>@Update</code></td><td>2つを使い分ける判断が増えるだけで、画面の動きは <code>@Upsert</code> 1つで説明しきれる。「idが空なら追加、入れたら書き換え」という画面の動きが、メソッド1つに対応する。</td><td>STEP 05の解説で、Roomには3つあることと、この授業では1つに絞っていることを明示する。</td></tr>
+<tr><td><code>@Insert</code> と <code>@Update</code></td><td>2つを使い分ける判断が増えるだけで、画面の動きは <code>@Upsert</code> 1つで説明しきれる。id欄が空または0なら自動採番で追加する。正のidを指定したときは、同じidの行があれば書き換え、なければそのidで追加する。</td><td>STEP 05の解説で、Roomには3つあることと、この授業では1つに絞っていることを明示する。</td></tr>
 <tr><td><code>LiveData</code></td><td>単一画面では、書いたあとに <code>setText</code> し直すのと見た目が変わらず、利点を体感できない。</td><td>A11VocabularyBookで、<strong>複数画面の同期</strong>という体感できる形にして導入する。</td></tr>
 <tr><td><code>@ColumnInfo(name = "...")</code></td><td>列名を別名にする必要がない。フィールド名がそのまま列名になるほうが、<code>@Query</code> のSQLとJavaのフィールドが1対1で読める。</td><td>扱わない。</td></tr>
 <tr><td>可変長引数（<code>insert(Item... items)</code>）</td><td>画面から渡すのは常に1件。可変長引数の記法を説明する必要が生じるだけ。</td><td>扱わない。</td></tr>
@@ -79,8 +79,8 @@
 <section><h2>6. 理解確認と支援</h2>
 <table><thead><tr><th>問い</th><th>期待する行動・答え</th></tr></thead><tbody>
 <tr><td><code>@Entity</code> / <code>@Dao</code> / <code>@Database</code> はそれぞれ何を表すか</td><td>表の形 / 読み書きの窓口 / データベース本体、と答える。3つがそろって初めて動くことを説明できる。</td></tr>
-<tr><td><code>internalId</code> はどこで決まるか</td><td><code>@PrimaryKey(autoGenerate = true)</code> により保存のたびにRoomが1・2・3…と付ける、と答える。自分で入力しないのに値が入る理由を説明できる。</td></tr>
-<tr><td><code>@Upsert</code> が「追加」になるのはどんなときか</td><td>idが入っていないとき（=0のとき）。idを入れると、その行を書き換える、と答える。</td></tr>
+<tr><td><code>internalId</code> はどこで決まるか</td><td><code>@PrimaryKey(autoGenerate = true)</code> により、id欄が空（または0）なら新しい番号が付く。正のidを指定するとその番号を使う、と答える。</td></tr>
+<tr><td><code>@Upsert</code> が「追加」になるのはどんなときか</td><td>id欄が空または0のときと、まだ登録されていない正のidを入れたとき。登録済みのidを入れると、その行のタイトルを書き換える、と答える。</td></tr>
 <tr><td><code>ItemDao</code> のメソッドに中身がないのはなぜか</td><td>ビルドのときにRoomが自動で作るため。<code>room-compiler</code> がその仕事をしている、と答える。</td></tr>
 <tr><td>保存したあとに <code>setText</code> し直しているのはなぜか</td><td>データベースに書いても画面は自動では変わらないため。「書いた」と「画面に出す」は別の仕事、と答える。</td></tr>
 <tr><td>A09のSharedPreferencesではできないことは何か</td><td>1件だけ書き換える・1件だけ消すこと。A09は一覧をまとめて1つの文字列で保存しているため、と答える。</td></tr>
