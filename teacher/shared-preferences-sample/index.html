@@ -20,7 +20,7 @@
 <tr><td><code>OnSharedPreferenceChangeListener</code>、<code>commit()</code>、<code>remove()</code> は<strong>扱わない</strong></td><td>リスナはライフサイクルと解除の話が必要で、主題が2つになる。<code>remove()</code> は <code>clear()</code> と考え方が同じ。範囲を保存・読み出し・初期値・削除の4つに絞る。</td><td><code>commit()</code> は教科書の解説（applyとcommitの違い）で表だけ示し、コードは書かせない。</td></tr>
 <tr><td>保存は <code>apply()</code> に統一する</td><td>実務で使うのは <code>apply()</code>。1つの単元で2つの書き方を出すと、どちらを使うべきか迷わせる。</td><td><code>clear()</code> の確定も <code>apply()</code> で統一している。</td></tr>
 <tr><td>キーは <code>private static final String</code> で<strong>MainActivityに置く</strong></td><td>この単元のクラスはMainActivityだけ。専用の定数クラスに分けると、使う側が1つしかないのに間接参照が増える。<code>private</code> に閉じられる利点もある。</td><td>複数の画面で共有する場合の置き場所は、質問が出たときだけ触れる。</td></tr>
-<tr><td>表示欄に <code>layout_weight="1"</code> を付ける</td><td><code>wrap_content</code> だと表示内容の長さでボタンの位置が上下に動き、押し間違える。ボタンを何度も押す教材のため。</td><td>STEP 02の解説で理由を扱う。「なぜweightを付けるのか」は設計の話として短く。</td></tr>
+<tr><td>表示欄に <code>layout_weight="1"</code> を付ける</td><td>縦向きのLinearLayoutの末尾にある表示欄に、4つのボタンを並べた残りの高さをすべて割り当てる。短い値も複数行のXMLもこの欄に表示する。</td><td>STEP 02の解説で理由を扱う。「なぜweightを付けるのか」は設計の話として短く。</td></tr>
 </tbody></table>
 <div class="note"><p class="box-title">完成コードを説明するときの注意</p><p><code>var</code>、ラムダ式、<code>Set.of()</code>、<code>Files.readAllBytes</code> の書き方は変えません。教科書で説明します。<code>readPrefsXml()</code> の <code>try</code>〜<code>catch (IOException e)</code> は「ファイルを読めなかったときに受け止める」とだけ説明し、例外処理の一般論には広げません。<code>getApplicationInfo().dataDir</code> は「このアプリ専用の場所」とだけ触れます。</p></div>
 </section>
@@ -63,7 +63,7 @@
 <tr><td>clearするとファイルはどうなるか</td><td>ファイルは残り、中身が <code>&lt;map /&gt;</code> になる、と答える。</td></tr>
 </tbody></table>
 <p>エラー時は「STEP番号・ファイル・最初の赤い行・操作順」を聞きます。この単元のLogcat検索は <code>package:jp.ac.jec.a08sharedpreferencessample level:ERROR</code> です（<a href="../../docs/common/logcat.html">共通資料：Logcat</a>）。</p>
-<p>よくある原因は、①<code>editor.apply()</code> を書き忘れた（何も保存されない）、②<code>currentValues()</code> や <code>readPrefsXml()</code> を <code>onCreate</code> の中に貼った（赤いエラーが大量に出る）、③<code>prefs = getSharedPreferences(...)</code> を <code>txtOutput.setText(currentValues());</code> より下に書いた（起動時にアプリが終了する）、④<code>R.id</code> の名前の取り違え（ボタンを押しても何も起きない）、⑤レイアウトの <code>txt_output</code> を <code>wrap_content</code> のままにした（ボタンの位置が動く）、の5つです。</p>
+<p>よくある原因は、①<code>editor.apply()</code> を書き忘れた（何も保存されない）、②<code>currentValues()</code> や <code>readPrefsXml()</code> を <code>onCreate</code> の中に貼った（赤いエラーが大量に出る）、③<code>prefs = getSharedPreferences(...)</code> を <code>txtOutput.setText(currentValues());</code> より下に書いた（起動時にアプリが終了する）、④<code>R.id</code> の名前の取り違え（ボタンを押しても何も起きない）、⑤レイアウトの <code>txt_output</code> に高さ <code>0dp</code> だけを指定し、<code>layout_weight="1"</code> を書き忘れた（表示欄の高さが0になり、結果が見えない）、の5つです。</p>
 <p>③はNullPointerExceptionで起動直後に終了します。画面に何も出ないため学生は原因をつかみにくいので、<strong>onCreateの中の行の順番</strong>を最初に確認させてください。</p>
 </section>
 

@@ -120,9 +120,9 @@
 <tr><td><code>android:id="@+id/main"</code></td><td>消しません。ひな形のJavaが <code>findViewById(R.id.main)</code> で使っています（A01と同じ）。</td></tr>
 <tr><td><code>btn_apply</code> / <code>btn_get</code> / <code>btn_clear</code> / <code>btn_xml</code></td><td>Javaから見つけるための名前。STEP 05以降で1つずつ使う。</td></tr>
 <tr><td><code>txt_output</code></td><td>結果を出す表示欄。最初は空です。</td></tr>
-<tr><td><code>layout_height="0dp"</code> と <code>layout_weight="1"</code></td><td>表示欄が<strong>残りの高さを全部使う</strong>という指定。表示する文字が長くても短くても大きさが変わらないので、上のボタンの位置がずれません。</td></tr>
+<tr><td><code>layout_height="0dp"</code> と <code>layout_weight="1"</code></td><td>4つのボタンを上から並べたあと、表示欄が<strong>残りの高さを全部使う</strong>という指定です。</td></tr>
 </tbody></table>
-<div class="note"><p class="box-title">なぜ表示欄にweightを付けるのか</p><p><code>layout_height="wrap_content"</code>（中身の分だけ）にすると、表示する文字が増えたときに表示欄が大きくなり、上のボタンが動いてしまいます。ボタンを何度も押す教材なので、押す場所が変わらないようにしています。</p></div>
+<div class="note"><p class="box-title">なぜ表示欄にweightを付けるのか</p><p><code>layout_height="wrap_content"</code> だけを指定すると、表示欄は文字の量に合わせた高さになります。この画面では、短い値を表示するときも、何行もあるXMLを表示するときも、ボタンの下の空き全体を結果の表示に使います。</p></div>
 <p>文字を直接書いたことによる <code>Hardcoded text</code> の警告は、これまでの単元と同様にそのまま進めます。</p>
 <h3>Runで確かめる</h3>
 <p>apply・get・clear・show app.xmlの4つのボタンが画面の上に縦に並べば成功です。押しても、まだ何も起きません。</p>
@@ -401,8 +401,7 @@
 <tr><td>show app.xmlで <code>(file not found)</code> と出る</td><td>まだ一度もapplyしていない状態。applyを押してから、もう一度show app.xmlを押す。</td></tr>
 <tr><td>clearしたのに <code>int_value = 0</code> と出る</td><td>正常です。データが消えたので、初期値の0が返っています（STEP 07）。</td></tr>
 <tr><td><code>string_set_value</code> の並びが画像と違う</td><td>正常です。<code>Set</code> は順番を約束しません。</td></tr>
-<tr><td>表示欄の文字が画面の下からはみ出す</td><td>activity_main.xmlの <code>txt_output</code> が <code>layout_height="0dp"</code> と <code>layout_weight="1"</code> になっているか確認する。</td></tr>
-<tr><td>ボタンを押すたびにボタンの位置が動く</td><td>同上。<code>wrap_content</code> のままだと、表示する文字の量で位置が変わる。</td></tr>
+<tr><td>4つのボタンは見えるのに、getを押しても結果が見えない</td><td>STEP 02のXMLで <code>txt_output</code> の高さを確認する。<code>layout_height="0dp"</code> だけだと表示欄の高さは0のままなので、<code>layout_weight="1"</code> も指定する。</td></tr>
 <tr><td>直したのに動きが変わらない</td><td>ウィンドウの保存先が <code>Documents/Android1/A08SharedPreferencesSample</code> か確認する。</td></tr>
 </tbody></table>
 <p>質問では「STEP番号・編集したファイル・最初の赤い行・押した順番」を伝えます。</p>
