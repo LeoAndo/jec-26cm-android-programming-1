@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="自分で描いた3枚の絵と紹介文を使い、読者がタップして開けるAndroidのミニ図鑑を作ります。">
+<meta name="description" content="自分で描いた3枚の絵と紹介文を使い、ユーザーがタップして開けるAndroidのミニ図鑑を作ります。">
 <title>A16 MiniGuide — 自分の絵でミニ図鑑を作ろう | Androidプログラミング1</title>
 <link rel="stylesheet" href="../assets/textbook.css"><script src="../assets/textbook.js" defer></script></head>
 <body class="textbook" data-progress-key="jec-android1-miniguide-v1"><a class="skip" href="#main">本文へ移動</a>
@@ -16,11 +16,11 @@
 <li><a href="#step-7">07　押した行の紹介文を開く</a></li>
 <li><a href="#step-8">08　自分の3作品を一覧に載せる</a></li>
 <li><a href="#step-9">09　1枚目の絵を図鑑のアイコンにする</a></li>
-<li><a href="#step-10">10　読者になって日本語と英語で開く</a></li></ol></nav>
+<li><a href="#step-10">10　多言語対応して日本語と英語で開く</a></li></ol></nav>
 <div class="progress"><span data-progress-label>0 / 11 ステップ確認済み</span><progress value="0" max="11" aria-label="学習の進み具合"></progress></div>
 <div class="resources"><a href="#help">困ったとき</a><a href="../hello-android/index.html">A01：HelloAndroid</a><a href="../calc-game/index.html">A02：CalcGame</a><a href="../rock-paper-scissors-game/index.html">A03：RockPaperScissorsGame</a><a href="../webview-app/index.html">A04：WebViewApp</a><a href="../bomb-game/index.html">A05：BombGame</a><a href="../screen-transition-sample/index.html">A06：ScreenTransitionSample</a><a href="../bill-splitter/index.html">A07：BillSplitter</a><a href="../shared-preferences-sample/index.html">A08：SharedPreferencesSample</a><a href="../memo-app/index.html">A09：MemoApp</a><a href="../room-sample/index.html">A10：RoomSample</a><a href="../vocabulary-book/index.html">A11：VocabularyBook</a><a href="../dialog-sample/index.html">A12：DialogSample</a><a href="../localization-sample/index.html">A13：LocalizationSample</a><a href="../icon-sketch/index.html">A14：IconSketch</a><a href="../recycler-view-sample/index.html">A15：RecyclerViewSample</a><span aria-current="page">A16：MiniGuide</span><a href="../common/setup.html?from=mini-guide">共通：はじめの準備</a><a href="../common/emulator.html?from=mini-guide">共通：エミュレータ</a><a href="../common/auto-import.html?from=mini-guide">共通：Auto Import</a><a href="../common/apk.html?from=mini-guide">共通：APKの提出</a><a href="../common/dev-tips.html?from=mini-guide">共通：開発Tips</a><a href="../common/other-versions.html?from=mini-guide">共通：Android Studioのバージョン</a><a href="../common/help.html?from=mini-guide">共通：困ったとき</a></div>
 </div></aside><main id="main"><div class="hero"><span class="unit">16</span><p class="eyebrow">MINI GUIDE</p>
-<h1>自分の絵でミニ図鑑を作ろう</h1><p class="lede">お気に入りを3つ選び、自分で絵を描いて図鑑に並べます。読者が絵をタップしたら、その作品に込めた一言を読めるようにしましょう。</p></div>
+<h1>自分の絵でミニ図鑑を作ろう</h1><p class="lede">お気に入りを3つ選び、自分で絵を描いて図鑑に並べます。ユーザーが絵をタップしたら、その作品に込めた一言を読めるようにしましょう。</p></div>
 <section id="step-0" aria-labelledby="title-0">
 <p class="step-meta">STEP 00</p><h2 id="title-0">図鑑の題材を決めよう</h2>
 <p>友だちが作った「パン図鑑」を開いたとします。メロンパンの絵が気になって、その行をタップすると、描いた人が好きな食べ方を読めます。「閉じる」を押せば、次のパンを選べます。今度は、自分が図鑑の作者になりましょう。</p>
@@ -304,7 +304,7 @@ public class GuideAdapter extends RecyclerView.Adapter&lt;GuideAdapter.VH&gt; {
 <tr><td>何行あるか</td><td><code>getItemCount()</code> が作品の数を返します。</td></tr>
 <tr><td>1行分の枠</td><td><code>onCreateViewHolder</code> が <code>list_item.xml</code> から行を作ります。<code>VH</code> はその行の画像と文字の部品を持ちます。</td></tr>
 <tr><td>その行に入れる作品</td><td><code>onBindViewHolder</code> が <code>entries[position]</code> を読み、画像と名前を設定します。先頭の行の <code>position</code> は <code>0</code> です。</td></tr>
-<tr><td>読者が行を押したとき</td><td>同じ <code>entry</code> の <code>getName()</code> と <code>getDescription()</code> で、タイトルと本文を用意します。閉じるボタンに <code>R.string.close</code> を指定し、最後の <code>alertDialogBuilder.show()</code> で画面に出します。</td></tr>
+<tr><td>ユーザーが行を押したとき</td><td>同じ <code>entry</code> の <code>getName()</code> と <code>getDescription()</code> で、タイトルと本文を用意します。閉じるボタンに <code>R.string.close</code> を指定し、最後の <code>alertDialogBuilder.show()</code> で画面に出します。</td></tr>
 </tbody></table>
 <div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-7"><span>画像を設定する行と、タップした作品の紹介文を設定する行を見つけた。</span></label></div>
 <div class="next"><a href="#step-8">次へ：自分の3作品を一覧に載せる →</a></div>
@@ -367,10 +367,10 @@ public class MainActivity extends AppCompatActivity {
 <p><strong>Run ▶</strong> を押し、起動後にエミュレータのホームへ戻ります。ホーム中央から上にスワイプしてアプリ一覧を開き、<code>A16MiniGuide</code> の絵をタップします。自分の図鑑が開いたら成功です。</p>
 <figure><a href="images/launcher-icon.png"><img src="images/launcher-icon.png" loading="lazy" alt="アプリ一覧に表示された、あんぱんの絵のA16MiniGuideアイコン"></a><figcaption>作例では、1枚目のあんぱんが図鑑の入口になります。</figcaption></figure>
 <div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-9"><span>アプリ一覧で自分が描いたアイコンを選び、図鑑を開けた。</span></label></div>
-<div class="next"><a href="#step-10">次へ：読者になって日本語と英語で開く →</a></div>
+<div class="next"><a href="#step-10">次へ：多言語対応して日本語と英語で開く →</a></div>
 </section>
 <section id="step-10" aria-labelledby="title-10">
-<p class="step-meta">STEP 10</p><h2 id="title-10">読者になって日本語と英語で開く</h2>
+<p class="step-meta">STEP 10</p><h2 id="title-10">多言語対応して日本語と英語で開く</h2>
 <p>まず、3件を1件ずつ開いてみましょう。タイトルと紹介文は目の前の絵に合っていますか。文字を1か所直したときは、もう一度 <strong>Run ▶</strong> で新しいアプリを開きます。</p>
 <ol><li>現在の端末言語の順番を控えます。エミュレータの画面上端から下へ2回スワイプし、歯車をタップします。<strong>設定 → システム → 言語と地域</strong> を開きます。</li>
 <li>優先言語に <strong>English (United States)</strong> がなければ <strong>言語を追加 → English → United States</strong> で加えます。すでに英語が先頭ならそのまま次へ進みます。英語が2番目以降にあるときは、英語の行の右端の <strong>︙ → 上に移動</strong> を先頭になるまで選び、確認で <strong>変更</strong> を押します。</li></ol>
