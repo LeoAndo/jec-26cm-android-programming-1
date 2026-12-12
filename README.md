@@ -34,6 +34,8 @@
 - [完成プロジェクト（A14IconSketch）](docs/icon-sketch/downloads/A14IconSketch.zip)
 - [RecyclerViewSample：ロボットの一覧に行を追加・更新・削除しよう](docs/recycler-view-sample/index.html)
 - [完成プロジェクト（A15RecyclerViewSample）](docs/recycler-view-sample/downloads/A15RecyclerViewSample.zip)
+- [MiniGuide：自分の絵で、読んでもらうミニ図鑑を作ろう](docs/mini-guide/index.html)
+- [完成プロジェクト（A16MiniGuide）](docs/mini-guide/downloads/A16MiniGuide.zip)
 - [共通資料：授業を始めるまでの準備（教材の受け取りから最初の実行まで）](docs/common/setup.html)
 - [共通資料：エミュレータの準備とアプリの実行](docs/common/emulator.html)
 - [共通資料：Auto Importの設定](docs/common/auto-import.html)
@@ -58,6 +60,7 @@
 - [教員用：LocalizationSampleの授業の進め方・確認項目](teacher/localization-sample/index.html)
 - [教員用：IconSketchの授業の進め方・確認項目](teacher/icon-sketch/index.html)
 - [教員用：RecyclerViewSampleの授業の進め方・確認項目](teacher/recycler-view-sample/index.html)
+- [教員用：MiniGuideの授業の進め方・確認項目](teacher/mini-guide/index.html)
 - [教員用：中間テスト対策問題集の内容確認と配布](teacher/midterm-practice/index.html)
 
 ### 開き方
@@ -74,7 +77,7 @@
 
 授業中は教員が指定した版を使います。授業ごとの案内には、教材の版を明記したDriveのZIPと、版が固定されたWeb教科書のURLを使ってください。更新版は別フォルダに展開し、学生自身のAndroid Studioプロジェクトは上書きしません。
 
-各単元で、学生自身が毎回Android Studioからプロジェクトを新規作成します。完成版は動作確認とコード比較の参考資料として使います。作成先は `/Users/ユーザ名/Documents/Android1/プロジェクト名` です。HelloAndroidは `A01HelloAndroid`、CalcGameは `A02CalcGame`、RockPaperScissorsGameは `A03RockPaperScissorsGame`、WebViewAppは `A04WebViewApp`、BombGameは `A05BombGame`、ScreenTransitionSampleは `A06ScreenTransitionSample`、BillSplitterは `A07BillSplitter`、SharedPreferencesSampleは `A08SharedPreferencesSample`、MemoAppは `A09MemoApp`、RoomSampleは `A10RoomSample`、VocabularyBookは `A11VocabularyBook`、DialogSampleは `A12DialogSample`、LocalizationSampleは `A13LocalizationSample`、IconSketchは `A14IconSketch`、RecyclerViewSampleは `A15RecyclerViewSample` として保存します。
+各単元で、学生自身が毎回Android Studioからプロジェクトを新規作成します。完成版は動作確認とコード比較の参考資料として使います。作成先は `/Users/ユーザ名/Documents/Android1/プロジェクト名` です。HelloAndroidは `A01HelloAndroid`、CalcGameは `A02CalcGame`、RockPaperScissorsGameは `A03RockPaperScissorsGame`、WebViewAppは `A04WebViewApp`、BombGameは `A05BombGame`、ScreenTransitionSampleは `A06ScreenTransitionSample`、BillSplitterは `A07BillSplitter`、SharedPreferencesSampleは `A08SharedPreferencesSample`、MemoAppは `A09MemoApp`、RoomSampleは `A10RoomSample`、VocabularyBookは `A11VocabularyBook`、DialogSampleは `A12DialogSample`、LocalizationSampleは `A13LocalizationSample`、IconSketchは `A14IconSketch`、RecyclerViewSampleは `A15RecyclerViewSample`、MiniGuideは `A16MiniGuide` として保存します。
 
 ### 教科書をWebで読む
 
@@ -150,8 +153,9 @@ Web版は、privateリポジトリの正式なGitHub Releasesに保存した教�
 | `A13LocalizationSample` | 端末の言語に合わせて日本語・英語の挨拶を表示し、タップすると同じTextViewにアプリ名を表示する演習 |
 | `A14IconSketch` | 自分の絵を透明PNGで保存し、アプリ一覧のランチャーアイコンに設定する演習 |
 | `A15RecyclerViewSample` | ロボットを1件追加・更新・削除し、RecyclerViewに表示される行の変化を確かめる演習 |
+| `A16MiniGuide` | 自分で描いた3枚の絵を図鑑に並べ、タップした作品の紹介文を読めるようにする演習 |
 
-教員用ガイドとステップごとの照合用コードは `teacher/hello-android`、`teacher/calc-game`、`teacher/rock-paper-scissors-game`、`teacher/webview-app`、`teacher/bomb-game`、`teacher/screen-transition-sample`、`teacher/bill-splitter`、`teacher/shared-preferences-sample`、`teacher/memo-app`、`teacher/room-sample`、`teacher/vocabulary-book`、`teacher/dialog-sample`、`teacher/localization-sample`、`teacher/icon-sketch`、`teacher/recycler-view-sample` にまとめています。完成版の見本は、配布物の `samples` フォルダに展開済みで入っています（`samples/A01HelloAndroid` / `A02CalcGame` / `A03RockPaperScissorsGame` / `A04WebViewApp` / `A05BombGame` / `A06ScreenTransitionSample` / `A07BillSplitter` / `A08SharedPreferencesSample` / `A09MemoApp` / `A10RoomSample` / `A11VocabularyBook` / `A12DialogSample` / `A13LocalizationSample` / `A14IconSketch` / `A15RecyclerViewSample`）。学生が自分で置き場所を作ったり、ZIPを展開したりする必要はありません。授業で作るプロジェクトは `Documents/Android1/A01HelloAndroid` / `A02CalcGame` / `A03RockPaperScissorsGame` / `A04WebViewApp` / `A05BombGame` / `A06ScreenTransitionSample` / `A07BillSplitter` / `A08SharedPreferencesSample` / `A09MemoApp` / `A10RoomSample` / `A11VocabularyBook` / `A12DialogSample` / `A13LocalizationSample` / `A14IconSketch` / `A15RecyclerViewSample` に置きます。
+教員用ガイドとステップごとの照合用コードは `teacher/hello-android`、`teacher/calc-game`、`teacher/rock-paper-scissors-game`、`teacher/webview-app`、`teacher/bomb-game`、`teacher/screen-transition-sample`、`teacher/bill-splitter`、`teacher/shared-preferences-sample`、`teacher/memo-app`、`teacher/room-sample`、`teacher/vocabulary-book`、`teacher/dialog-sample`、`teacher/localization-sample`、`teacher/icon-sketch`、`teacher/recycler-view-sample`、`teacher/mini-guide` にまとめています。完成版の見本は、配布物の `samples` フォルダに展開済みで入っています（`samples/A01HelloAndroid` / `A02CalcGame` / `A03RockPaperScissorsGame` / `A04WebViewApp` / `A05BombGame` / `A06ScreenTransitionSample` / `A07BillSplitter` / `A08SharedPreferencesSample` / `A09MemoApp` / `A10RoomSample` / `A11VocabularyBook` / `A12DialogSample` / `A13LocalizationSample` / `A14IconSketch` / `A15RecyclerViewSample` / `A16MiniGuide`）。学生が自分で置き場所を作ったり、ZIPを展開したりする必要はありません。授業で作るプロジェクトは `Documents/Android1/A01HelloAndroid` / `A02CalcGame` / `A03RockPaperScissorsGame` / `A04WebViewApp` / `A05BombGame` / `A06ScreenTransitionSample` / `A07BillSplitter` / `A08SharedPreferencesSample` / `A09MemoApp` / `A10RoomSample` / `A11VocabularyBook` / `A12DialogSample` / `A13LocalizationSample` / `A14IconSketch` / `A15RecyclerViewSample` / `A16MiniGuide` に置きます。
 
 ### 学生の提出APKを確認する（教員用）
 
@@ -227,9 +231,10 @@ python3 scripts/package-hello-android.py --project A12DialogSample --output docs
 python3 scripts/package-hello-android.py --project A13LocalizationSample --output docs/localization-sample/downloads/A13LocalizationSample.zip
 python3 scripts/package-hello-android.py --project A14IconSketch --output docs/icon-sketch/downloads/A14IconSketch.zip
 python3 scripts/package-hello-android.py --project A15RecyclerViewSample --output docs/recycler-view-sample/downloads/A15RecyclerViewSample.zip
+python3 scripts/package-hello-android.py --project A16MiniGuide --output docs/mini-guide/downloads/A16MiniGuide.zip
 ```
 
-学生用ZIPを作成するときは、A01〜A15の完成版ZIPを再生成し、HTMLのリンク確認も行います。
+学生用ZIPを作成するときは、A01〜A16の完成版ZIPを再生成し、HTMLのリンク確認も行います。
 
 ```sh
 python3 scripts/package-student-materials.py
