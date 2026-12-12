@@ -287,6 +287,62 @@
       "translation": "把英語文字寫在 <code>res/values-en/strings.xml</code> 中。資料夾名稱中的 <code>-en</code> 表示裏面的值用於英語。"
     },
     {
+      "source": "① 英語用のリソースフォルダを作る",
+      "translation": "① 建立英語資源資料夾"
+    },
+    {
+      "source": "Android Studio左のファイル一覧を <strong>Project</strong> 表示にし、自分の <code>A13LocalizationSample → app → src → main → res</code> を展開します。すでに <code>res</code> の直下に <code>values-en</code> がある場合は、そのフォルダを使って②に進みます。",
+      "translation": "將 Android Studio 左側的檔案清單切換到 <strong>Project</strong> 視圖，展開自己的 <code>A13LocalizationSample → app → src → main → res</code>。如果 <code>res</code> 直屬的下一層已經有 <code>values-en</code>，就使用這個資料夾，繼續做②。"
+    },
+    {
+      "source": "<code>res</code> を右クリックし、<strong>New → Android Resource Directory</strong> を選びます。",
+      "translation": "按滑鼠右鍵點選 <code>res</code>，選取 <strong>New → Android Resource Directory</strong>。"
+    },
+    {
+      "source": "Android StudioのProject表示でresを選び、Newの中のAndroid Resource Directoryにカーソルを合わせた画面",
+      "translation": "Android Studio 的 Project 視圖中已選取 res，游標停在 New 選單裏的 Android Resource Directory 上"
+    },
+    {
+      "source": "写真はA16で撮影した同じメニューです。A13でも <code>res</code> を右クリックします。<a1>拡大して見る</a1>",
+      "translation": "這張螢幕截圖是在 A16 中拍的，選單相同。在 A13 中也要按滑鼠右鍵點選 <code>res</code>。<a1>開啟大圖</a1>"
+    },
+    {
+      "source": "<strong>New Resource Directory</strong> が開きます。<strong>Resource type</strong> を <code>values</code> にし、左の <strong>Available qualifiers</strong> で <strong>Locale</strong> を選びます。中央の <strong>&gt;&gt;</strong> を押すと、言語を選べるようになります。",
+      "translation": "<strong>New Resource Directory</strong> 開啟後，將 <strong>Resource type</strong> 設為 <code>values</code>，在左側的 <strong>Available qualifiers</strong> 中選取 <strong>Locale</strong>。按一下中間的 <strong>&gt;&gt;</strong> 就可以選取語言。"
+    },
+    {
+      "source": "Resource typeがvaluesで、左側でLocaleを選択した状態。左右の欄の間に右向きのボタンがある",
+      "translation": "Resource type 為 values，左側已選取 Locale，兩欄之間有一個向右的按鈕"
+    },
+    {
+      "source": "まず左で <strong>Locale</strong> を選び、次に <strong>&gt;&gt;</strong> を押します。この時点では上の名前はまだ <code>values</code> です。<a1>拡大して見る</a1>",
+      "translation": "先選取左側的 <strong>Locale</strong>，再按一下 <strong>&gt;&gt;</strong>。這時上面的名稱還是 <code>values</code>。<a1>開啟大圖</a1>"
+    },
+    {
+      "source": "<strong>Language</strong> の一覧をクリックし、<code>en</code> と入力して候補を絞り、<strong>en: English</strong> を選びます。<strong>Specific Region Only</strong> は <strong>Any Region</strong> のままにします。一番上の <strong>Directory name</strong> が <code>values-en</code> に変わったら <strong>OK</strong> を押します。左の <code>res</code> の中で <code>values</code> と <code>values-en</code> が並んでいることを確かめます。",
+      "translation": "按一下 <strong>Language</strong> 清單，輸入 <code>en</code> 篩選候選項，選取 <strong>en: English</strong>。讓 <strong>Specific Region Only</strong> 保持為 <strong>Any Region</strong>。最上方的 <strong>Directory name</strong> 變成 <code>values-en</code> 後，按一下 <strong>OK</strong>。確認左側的 <code>res</code> 下並列顯示 <code>values</code> 和 <code>values-en</code>。"
+    },
+    {
+      "source": "New Resource Directoryでen: Englishを選び、地域欄にAny Region、上部のDirectory nameにvalues-enが表示されている",
+      "translation": "在 New Resource Directory 中選取 en: English 後，地區欄顯示 Any Region，頂部的 Directory name 顯示 values-en"
+    },
+    {
+      "source": "英語を選んだあとの画面です。地域が <strong>Any Region</strong> なら、地域を問わず使える英語のフォルダ <code>values-en</code> ができます。<a1>拡大して見る</a1>",
+      "translation": "這是選好英語後的畫面。地區選 <strong>Any Region</strong>，就會生成不區分地區的英語資料夾 <code>values-en</code>。<a1>開啟大圖</a1>"
+    },
+    {
+      "source": "② 英語用の strings.xml を用意する",
+      "translation": "② 準備英語版 strings.xml"
+    },
+    {
+      "source": "すでに <code>values-en/strings.xml</code> がある場合は手順2に進みます。初めて用意するときは、左のファイル一覧で <code>values/strings.xml</code> を1回クリックし、<kbd>⌘ C</kbd> を押します。次に <code>values-en</code> フォルダをクリックし、<kbd>⌘ V</kbd> を押します。コピーの確認画面が出たら、ファイル名が <code>strings.xml</code>、コピー先の末尾が <code>res/values-en</code> であることを確認して <strong>OK</strong> を押します。",
+      "translation": "如果已經有 <code>values-en/strings.xml</code>，請繼續操作步驟 2。第一次建立時，先按一下左側檔案清單中的 <code>values/strings.xml</code>，按 <kbd>⌘ C</kbd>，再按一下 <code>values-en</code> 資料夾並按 <kbd>⌘ V</kbd>。出現複製確認畫面後，確認檔案名為 <code>strings.xml</code>，目標路徑以 <code>res/values-en</code> 結尾，再按一下 <strong>OK</strong>。"
+    },
+    {
+      "source": "<code>values-en</code> 内の <code>strings.xml</code> を開き、<strong>この英語用ファイル</strong>の全体を次の内容にします。",
+      "translation": "開啟 <code>values-en</code> 中的 <code>strings.xml</code>，將<strong>這個英語檔案</strong>的全部內容改為如下內容。"
+    },
+    {
       "source": "英語の <code>res/values-en/strings.xml</code>",
       "translation": "英語使用的 <code>res/values-en/strings.xml</code>"
     },
