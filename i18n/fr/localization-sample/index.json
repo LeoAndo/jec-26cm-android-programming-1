@@ -287,20 +287,60 @@
       "translation": "Écrivez la phrase anglaise dans <code>res/values-en/strings.xml</code>. Dans le nom du dossier, <code>-en</code> indique que les valeurs sont destinées à l'anglais."
     },
     {
-      "source": "Finderで <kbd>⌘</kbd> + <kbd>Shift</kbd> + <kbd>G</kbd> を押し、<code>~/Documents/Android1/A13LocalizationSample/app/src/main/res</code> と入力してReturnを押します。別の場所に作った場合は、自分のプロジェクトの <code>app/src/main/res</code> を開きます。",
-      "translation": "Dans le Finder, appuyez sur <kbd>⌘</kbd> + <kbd>Shift</kbd> + <kbd>G</kbd>, saisissez <code>~/Documents/Android1/A13LocalizationSample/app/src/main/res</code> et appuyez sur Return. Si votre projet se trouve ailleurs, ouvrez son dossier <code>app/src/main/res</code>."
+      "source": "① 英語用のリソースフォルダを作る",
+      "translation": "① Créer le dossier de ressources pour l'anglais"
     },
     {
-      "source": "<kbd>⌘</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd> でフォルダを作り、名前を半角の <code>values-en</code> にします。<code>values</code> と横に並ぶ位置です。",
-      "translation": "Appuyez sur <kbd>⌘</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd> pour créer un dossier. Nommez-le <code>values-en</code> en caractères demi-chasse. Il doit se trouver au même niveau que <code>values</code>."
+      "source": "Android Studio左のファイル一覧を <strong>Project</strong> 表示にし、自分の <code>A13LocalizationSample → app → src → main → res</code> を展開します。すでに <code>res</code> の直下に <code>values-en</code> がある場合は、そのフォルダを使って②に進みます。",
+      "translation": "Dans la liste des fichiers à gauche d'Android Studio, sélectionnez la vue <strong>Project</strong> et dépliez <code>A13LocalizationSample → app → src → main → res</code> dans votre projet. Si <code>values-en</code> se trouve déjà directement sous <code>res</code>, utilisez ce dossier et passez à ②."
     },
     {
-      "source": "<code>values</code> の中の <code>strings.xml</code> を選び、<kbd>⌘ C</kbd>。今作った <code>values-en</code> を開いて <kbd>⌘ V</kbd> で複製します。",
-      "translation": "Dans <code>values</code>, sélectionnez <code>strings.xml</code> et appuyez sur <kbd>⌘ C</kbd>. Ouvrez le dossier <code>values-en</code> que vous venez de créer et appuyez sur <kbd>⌘ V</kbd> pour y copier le fichier."
+      "source": "<code>res</code> を右クリックし、<strong>New → Android Resource Directory</strong> を選びます。",
+      "translation": "Faites un clic droit sur <code>res</code> et choisissez <strong>New → Android Resource Directory</strong>."
     },
     {
-      "source": "Android Studioに戻ります。Project表示で <strong>values-en</strong> 内の <code>strings.xml</code> を開き、<strong>このファイルだけ</strong>を次の内容にします。",
-      "translation": "Revenez dans Android Studio. En mode Project, ouvrez <code>strings.xml</code> dans <strong>values-en</strong>. Remplacez le contenu de <strong>ce fichier uniquement</strong> par le texte suivant."
+      "source": "Android StudioのProject表示でresを選び、Newの中のAndroid Resource Directoryにカーソルを合わせた画面",
+      "translation": "Dans la vue Project d'Android Studio, res est sélectionné et le pointeur se trouve sur Android Resource Directory dans le menu New."
+    },
+    {
+      "source": "写真はA16で撮影した同じメニューです。A13でも <code>res</code> を右クリックします。<a1>拡大して見る</a1>",
+      "translation": "Cette capture prise dans A16 montre le même menu. Dans A13 aussi, faites un clic droit sur <code>res</code>. <a1>Ouvrir l'image en grand</a1>"
+    },
+    {
+      "source": "<strong>New Resource Directory</strong> が開きます。<strong>Resource type</strong> を <code>values</code> にし、左の <strong>Available qualifiers</strong> で <strong>Locale</strong> を選びます。中央の <strong>&gt;&gt;</strong> を押すと、言語を選べるようになります。",
+      "translation": "La fenêtre <strong>New Resource Directory</strong> s'ouvre. Réglez <strong>Resource type</strong> sur <code>values</code> et sélectionnez <strong>Locale</strong> dans la liste <strong>Available qualifiers</strong> à gauche. Cliquez sur <strong>&gt;&gt;</strong> au centre pour accéder au choix de la langue."
+    },
+    {
+      "source": "Resource typeがvaluesで、左側でLocaleを選択した状態。左右の欄の間に右向きのボタンがある",
+      "translation": "Resource type est réglé sur values et Locale est sélectionné à gauche. Un bouton orienté vers la droite se trouve entre les deux listes."
+    },
+    {
+      "source": "まず左で <strong>Locale</strong> を選び、次に <strong>&gt;&gt;</strong> を押します。この時点では上の名前はまだ <code>values</code> です。<a1>拡大して見る</a1>",
+      "translation": "Sélectionnez d'abord <strong>Locale</strong> à gauche, puis cliquez sur <strong>&gt;&gt;</strong>. À ce stade, le nom en haut est encore <code>values</code>. <a1>Ouvrir l'image en grand</a1>"
+    },
+    {
+      "source": "<strong>Language</strong> の一覧をクリックし、<code>en</code> と入力して候補を絞り、<strong>en: English</strong> を選びます。<strong>Specific Region Only</strong> は <strong>Any Region</strong> のままにします。一番上の <strong>Directory name</strong> が <code>values-en</code> に変わったら <strong>OK</strong> を押します。左の <code>res</code> の中で <code>values</code> と <code>values-en</code> が並んでいることを確かめます。",
+      "translation": "Cliquez dans la liste <strong>Language</strong>, saisissez <code>en</code> pour filtrer les choix et sélectionnez <strong>en: English</strong>. Laissez <strong>Specific Region Only</strong> sur <strong>Any Region</strong>. Quand <strong>Directory name</strong>, tout en haut, affiche <code>values-en</code>, cliquez sur <strong>OK</strong>. À gauche, vérifiez que <code>values</code> et <code>values-en</code> figurent côte à côte sous <code>res</code>."
+    },
+    {
+      "source": "New Resource Directoryでen: Englishを選び、地域欄にAny Region、上部のDirectory nameにvalues-enが表示されている",
+      "translation": "Dans New Resource Directory, en: English est sélectionné. Le champ de la région affiche Any Region et Directory name, en haut, affiche values-en."
+    },
+    {
+      "source": "英語を選んだあとの画面です。地域が <strong>Any Region</strong> なら、地域を問わず使える英語のフォルダ <code>values-en</code> ができます。<a1>拡大して見る</a1>",
+      "translation": "Écran après la sélection de l'anglais. Avec <strong>Any Region</strong>, le dossier <code>values-en</code> contient les ressources anglaises utilisables dans toutes les régions. <a1>Ouvrir l'image en grand</a1>"
+    },
+    {
+      "source": "② 英語用の strings.xml を用意する",
+      "translation": "② Préparer le fichier strings.xml pour l'anglais"
+    },
+    {
+      "source": "すでに <code>values-en/strings.xml</code> がある場合は手順2に進みます。初めて用意するときは、左のファイル一覧で <code>values/strings.xml</code> を1回クリックし、<kbd>⌘ C</kbd> を押します。次に <code>values-en</code> フォルダをクリックし、<kbd>⌘ V</kbd> を押します。コピーの確認画面が出たら、ファイル名が <code>strings.xml</code>、コピー先の末尾が <code>res/values-en</code> であることを確認して <strong>OK</strong> を押します。",
+      "translation": "Si <code>values-en/strings.xml</code> existe déjà, passez à l'étape 2. Sinon, cliquez une fois sur <code>values/strings.xml</code> dans la liste de gauche et appuyez sur <kbd>⌘ C</kbd>. Cliquez ensuite sur le dossier <code>values-en</code> et appuyez sur <kbd>⌘ V</kbd>. Dans la fenêtre de confirmation, vérifiez que le nom du fichier est <code>strings.xml</code> et que la destination se termine par <code>res/values-en</code>, puis cliquez sur <strong>OK</strong>."
+    },
+    {
+      "source": "<code>values-en</code> 内の <code>strings.xml</code> を開き、<strong>この英語用ファイル</strong>の全体を次の内容にします。",
+      "translation": "Dans <code>values-en</code>, ouvrez <code>strings.xml</code>. Remplacez tout le contenu de <strong>ce fichier destiné à l'anglais</strong> par le texte suivant."
     },
     {
       "source": "英語の <code>res/values-en/strings.xml</code>",

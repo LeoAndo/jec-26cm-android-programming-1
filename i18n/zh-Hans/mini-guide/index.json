@@ -1,0 +1,914 @@
+{
+  "source": "docs/mini-guide/index.html",
+  "language": "zh-Hans",
+  "entries": [
+    {
+      "source": "自分で描いた3枚の絵と紹介文を使い、ユーザーがタップして開けるAndroidのミニ図鑑を作ります。",
+      "translation": "用自己画的 3 幅图和写的介绍制作一本 Android 迷你图鉴，让用户轻点图片就能打开介绍。"
+    },
+    {
+      "source": "A16 MiniGuide — 自分の絵でミニ図鑑を作ろう | Androidプログラミング1",
+      "translation": "A16 MiniGuide — 用自己的画制作迷你图鉴 | Android编程1"
+    },
+    {
+      "source": "本文へ移動",
+      "translation": "跳转到正文"
+    },
+    {
+      "source": "JEC / Androidプログラミング1",
+      "translation": "JEC / Android编程1"
+    },
+    {
+      "source": "CONTENTS / 学習の順番",
+      "translation": "CONTENTS / 学习顺序"
+    },
+    {
+      "source": "学習ステップ",
+      "translation": "学习步骤"
+    },
+    {
+      "source": "00　図鑑の題材を決めよう",
+      "translation": "00　确定图鉴的主题"
+    },
+    {
+      "source": "01　Android Studioでプロジェクトを作って起動しよう",
+      "translation": "01　在 Android Studio 中创建并启动项目"
+    },
+    {
+      "source": "02　お絵描きツールで3枚描き、番号を付けて保存しよう",
+      "translation": "02　用绘图工具画 3 幅图并按编号保存"
+    },
+    {
+      "source": "03　自分のPNGをAndroid Studioのdrawableに入れよう",
+      "translation": "03　把自己的 PNG 放进 Android Studio 的 drawable"
+    },
+    {
+      "source": "04　図鑑の見出しと「閉じる」に日本語と英語を用意しよう",
+      "translation": "04　为图鉴标题和「閉じる」（关闭）准备日语和英语文本"
+    },
+    {
+      "source": "05　絵と名前を並べる行を作る",
+      "translation": "05　制作并排显示图画和名称的一行"
+    },
+    {
+      "source": "06　絵・名前・紹介文を1件にまとめる",
+      "translation": "06　把图画、名称和介绍合为一个条目"
+    },
+    {
+      "source": "07　押した行の紹介文を開く",
+      "translation": "07　打开所点行的介绍"
+    },
+    {
+      "source": "08　自分の3作品を一覧に載せる",
+      "translation": "08　把自己的 3 件作品放进列表"
+    },
+    {
+      "source": "09　1枚目の絵を図鑑のアイコンにする",
+      "translation": "09　把第一幅图用作图鉴的图标"
+    },
+    {
+      "source": "10　多言語対応して日本語と英語で開く",
+      "translation": "10　让图鉴支持多种语言，并分别用日语和英语打开"
+    },
+    {
+      "source": "0 / 11 ステップ確認済み",
+      "translation": "已检查0 / 11个步骤"
+    },
+    {
+      "source": "学習の進み具合",
+      "translation": "学习进度"
+    },
+    {
+      "source": "困ったとき",
+      "translation": "遇到问题时"
+    },
+    {
+      "source": "共通：はじめの準備",
+      "translation": "通用：初始准备"
+    },
+    {
+      "source": "共通：エミュレータ",
+      "translation": "通用：模拟器"
+    },
+    {
+      "source": "共通：Auto Import",
+      "translation": "通用：Auto Import"
+    },
+    {
+      "source": "共通：APKの提出",
+      "translation": "通用：提交APK"
+    },
+    {
+      "source": "共通：開発Tips",
+      "translation": "通用：开发技巧"
+    },
+    {
+      "source": "共通：Android Studioのバージョン",
+      "translation": "通用：Android Studio版本"
+    },
+    {
+      "source": "共通：困ったとき",
+      "translation": "通用：遇到问题时"
+    },
+    {
+      "source": "自分の絵でミニ図鑑を作ろう",
+      "translation": "用自己的画制作迷你图鉴"
+    },
+    {
+      "source": "お気に入りを3つ選び、自分で絵を描いて図鑑に並べます。絵をタップしたら、その作品に込めた一言を読めるようにしましょう。",
+      "translation": "选出自己喜欢的 3 样事物，亲手画下来，在图鉴里依次排好。让人轻点图片，就能读到你想通过这件作品说的一句话。"
+    },
+    {
+      "source": "図鑑の題材を決めよう",
+      "translation": "确定图鉴的主题"
+    },
+    {
+      "source": "友だちが作った「パン図鑑」を開いたとします。メロンパンの絵が気になって、その行をタップすると、描いた人が好きな食べ方を読めます。「閉じる」を押せば、次のパンを選べます。今度は、自分が図鑑の作者になりましょう。",
+      "translation": "想象一下，你打开了朋友制作的「パン図鑑」（面包图鉴）。看到感兴趣的蜜瓜面包，轻点那一行，就能读到画这幅图的人最喜欢怎么吃它。按「閉じる」（关闭）就能选择下一种面包。这次，换你来当图鉴的作者。"
+    },
+    {
+      "source": "パン図鑑の一覧。あんぱん・メロンパン・クロワッサンの3つの絵と名前が並んでいる",
+      "translation": "「パン図鑑」（面包图鉴）的列表里依次显示「あんぱん」（豆沙面包）、「メロンパン」（蜜瓜面包）和「クロワッサン」（羊角面包）的图画与名称"
+    },
+    {
+      "source": "図鑑を開いたところ。気になる絵の行を1つ選びます。",
+      "translation": "打开图鉴后的样子。选中一幅感兴趣的图所在的行。"
+    },
+    {
+      "source": "メロンパンの行をタップし、格子模様と好きな食べ方が書かれた紹介と閉じるボタンが表示されている",
+      "translation": "轻点「メロンパン」（蜜瓜面包）一行后，会看到讲述方格花纹和作者喜欢的吃法的介绍，以及「閉じる」（关闭）按钮"
+    },
+    {
+      "source": "2行目をタップしたところ。絵を見た後に、作者の一言を読めます。",
+      "translation": "轻点第二行之后的界面。看完图画，就能读到作者写的一句话。"
+    },
+    {
+      "source": "紙やメモに、<strong>図鑑のタイトルと、紹介したいものを3つ</strong>書きます。好きなパンでも、架空の生き物でも、家の近くで見つけた花でもかまいません。1件ずつ「絵で見分けられる特徴」と「タップした人に教えたいこと」を決めます。",
+      "translation": "在纸上或备忘录里写下<strong>图鉴的标题和你想介绍的 3 样事物</strong>。可以是你喜欢的面包、想象中的生物，或是在家附近发现的花。对每一样，都想一想“画出什么特征能让人认出它”和“想告诉轻点图片的人什么”。"
+    },
+    {
+      "source": "順番",
+      "translation": "顺序"
+    },
+    {
+      "source": "名前の例",
+      "translation": "名称示例"
+    },
+    {
+      "source": "絵に描く特徴",
+      "translation": "要画出的特征"
+    },
+    {
+      "source": "紹介文のヒント",
+      "translation": "写介绍的提示"
+    },
+    {
+      "source": "あんぱん",
+      "translation": "「あんぱん」（豆沙面包）"
+    },
+    {
+      "source": "丸い形と黒ごま",
+      "translation": "圆圆的外形和黑芝麻"
+    },
+    {
+      "source": "割ってみると、中に何がある？",
+      "translation": "掰开看看，里面有什么？"
+    },
+    {
+      "source": "メロンパン",
+      "translation": "「メロンパン」（蜜瓜面包）"
+    },
+    {
+      "source": "表面の格子模様",
+      "translation": "表面的方格花纹"
+    },
+    {
+      "source": "どこから食べるのが好き？",
+      "translation": "你喜欢从哪里开始吃？"
+    },
+    {
+      "source": "クロワッサン",
+      "translation": "「クロワッサン」（羊角面包）"
+    },
+    {
+      "source": "三日月の形と生地の層",
+      "translation": "新月般的形状和层层面皮"
+    },
+    {
+      "source": "どの部分を絵で見てほしい？",
+      "translation": "你想让人留意图里的哪个部分？"
+    },
+    {
+      "source": "たとえば「私はカリッとした端から食べるのが好きです。」のように、自分が気づいたことを一言添えましょう。決めた順番は、この後の画像ファイルの番号にも使います。",
+      "translation": "写一句你自己观察到的话，例如「私はカリッとした端から食べるのが好きです。」（我喜欢从酥脆的边缘开始吃）。这里定下的顺序也会用来给后面的图片文件编号。"
+    },
+    {
+      "source": "ここで止まって、確認",
+      "translation": "先停下来，检查一下"
+    },
+    {
+      "source": "自分の図鑑に載せたい3件の名前と、それぞれで伝えたいことを決めた。",
+      "translation": "已确定要放进图鉴的 3 个名称，以及每一个想表达什么。"
+    },
+    {
+      "source": "次へ：Android Studioでプロジェクトを作って起動しよう →",
+      "translation": "下一步：在 Android Studio 中创建并启动项目 →"
+    },
+    {
+      "source": "Android Studioでプロジェクトを作って起動しよう",
+      "translation": "在 Android Studio 中创建并启动项目"
+    },
+    {
+      "source": "MacでAndroid Studio Panda 2を開き、起動画面の <strong>New Project</strong> をクリックします。別のプロジェクトを開いているときは <strong>File → New → New Project</strong> から始めます。",
+      "translation": "在 Mac 上打开 Android Studio Panda 2，点击启动界面的 <strong>New Project</strong>。如果已经打开其他项目，就从 <strong>File → New → New Project</strong> 开始。"
+    },
+    {
+      "source": "Android Studioの起動画面。右上にあるNew Projectボタンが赤い枠で囲まれている",
+      "translation": "Android Studio 的启动界面，右上角的 New Project 按钮用红框圈出"
+    },
+    {
+      "source": "起動画面では、右上の赤枠のボタンからプロジェクトを作ります。",
+      "translation": "在启动界面，点击右上角红框中的按钮来创建项目。"
+    },
+    {
+      "source": "左で <strong>Phone and Tablet</strong>、中央で <strong>Empty Views Activity</strong> を選び、<strong>Next</strong> をクリックします。名前に <strong>Views</strong> が付くものを選ぶと、画面を編集するXMLファイルが用意されます。",
+      "translation": "在左侧选择 <strong>Phone and Tablet</strong>，在中间选择 <strong>Empty Views Activity</strong>，再点击 <strong>Next</strong>。选择名称里带有 <strong>Views</strong> 的模板，就会生成用于编辑界面的 XML 文件。"
+    },
+    {
+      "source": "テンプレート一覧。中央の列の2段目でEmpty Views Activityが選択され、右下にNextがある",
+      "translation": "模板列表。中间一列的第二行选中了 Empty Views Activity，右下角有 Next"
+    },
+    {
+      "source": "緑の見出しが付いた端末の絵が目印です。選択した名前に <strong>Views</strong> が入っているか読みます。",
+      "translation": "找一找顶部为绿色的设备图。检查所选名称中是否含有 <strong>Views</strong>。"
+    },
+    {
+      "source": "次の表を見て入力します。図鑑の題材に関係なく、プロジェクト名は全員共通です。",
+      "translation": "按下表输入。不论图鉴的主题是什么，所有人都使用相同的项目名。"
+    },
+    {
+      "source": "画面の項目",
+      "translation": "界面上的项目"
+    },
+    {
+      "source": "A16で設定する値",
+      "translation": "A16 中要设置的值"
+    },
+    {
+      "source": "<code>jp.ac.jec.a16miniguide</code>（すべて半角の小文字）",
+      "translation": "<code>jp.ac.jec.a16miniguide</code>（字母全部使用半角小写）"
+    },
+    {
+      "source": "<code>/Users/ユーザ名/Documents/Android1/A16MiniGuide</code>。自分のMacのユーザ名を使います。",
+      "translation": "<code>/Users/ユーザ名/Documents/Android1/A16MiniGuide</code>。将「ユーザ名」（用户名）换成你自己在 Mac 上的用户名。"
+    },
+    {
+      "source": "A16MiniGuideの新規作成画面。パッケージ名、保存先、Java、API 31、Kotlin DSLが表示されている",
+      "translation": "新建 A16MiniGuide 的界面，显示包名、保存位置、Java、API 31 和 Kotlin DSL"
+    },
+    {
+      "source": "<strong>Name</strong> が <code>A16MiniGuide</code>、<strong>Package name</strong> が <code>jp.ac.jec.a16miniguide</code> になっています。<strong>Save location</strong> の <code>/Users/</code> の次には、自分のMacのユーザ名が入ります（写真では伏せています）。",
+      "translation": "<strong>Name</strong> 是 <code>A16MiniGuide</code>，<strong>Package name</strong> 是 <code>jp.ac.jec.a16miniguide</code>。<strong>Save location</strong> 的 <code>/Users/</code> 后面是你在 Mac 上的用户名（截图中已遮住）。"
+    },
+    {
+      "source": "<strong>Finish</strong> を押して、初回のGradle同期が終わるまで待ちます。左端にファイル一覧が見えなければ <strong>View → Tool Windows → Project</strong> を選びます。一覧左上の表示を <strong>Project</strong> にすると、Macに保存されているフォルダと同じ順でたどれます。",
+      "translation": "点击 <strong>Finish</strong>，等待首次 Gradle 同步完成。如果最左侧没有文件列表，选择 <strong>View → Tool Windows → Project</strong>。在列表左上角将视图设为 <strong>Project</strong>，就能按 Mac 上的文件夹层级逐级查找。"
+    },
+    {
+      "source": "上部の実行構成が <strong>app</strong>、実行先が <strong>jec_26cm_android1_Pixel 9a</strong> であることを確かめて <strong>Run ▶</strong> を押します。エミュレータの中央に <strong>Hello World!</strong> が表示されるまで待ちます。",
+      "translation": "确认顶部的运行配置为 <strong>app</strong>，目标设备为 <strong>jec_26cm_android1_Pixel 9a</strong>，然后点击 <strong>Run ▶</strong>。等待模拟器中央显示 <strong>Hello World!</strong>。"
+    },
+    {
+      "source": "自分のA16MiniGuideを指定エミュレータで起動し、Hello World! を読めた。",
+      "translation": "已在指定模拟器上启动自己的 A16MiniGuide，并看到 Hello World!。"
+    },
+    {
+      "source": "次へ：お絵描きツールで3枚描き、番号を付けて保存しよう →",
+      "translation": "下一步：用绘图工具画 3 幅图并按编号保存 →"
+    },
+    {
+      "source": "お絵描きツールで3枚描き、番号を付けて保存しよう",
+      "translation": "用绘图工具画 3 幅图并按编号保存"
+    },
+    {
+      "source": "<strong>Android Studioを使っているMacのChrome</strong>でお絵描きします。この教科書をスマートフォンで読んでいる人は、MacでもA16の教科書を開き、下のボタンを押しましょう。保存したPNGをそのままMacのFinderから使えます。",
+      "translation": "请在<strong>使用 Android Studio 的 Mac 上打开 Chrome</strong> 来画图。如果你在手机上阅读教材，也请在 Mac 上打开 A16 的教材，再点击下面的按钮。这样就可以直接在 Mac 的 Finder 中使用保存的 PNG。"
+    },
+    {
+      "source": "Macでお絵描きツールを開く（別タブ）",
+      "translation": "在 Mac 上打开绘图工具（新标签页）"
+    },
+    {
+      "source": "白と灰色の市松模様の描画欄と、ペンの色、線の太さ、1つ戻す、PNGを保存の操作欄",
+      "translation": "白灰相间的棋盘格画布，旁边是画笔颜色、线条粗细、「1つ戻す」（撤销一笔）和「PNGを保存」（保存 PNG）等操作"
+    },
+    {
+      "source": "「アイコンの絵を描く」というツールを、図鑑の挿絵にも使えます。市松模様は透明な部分です。",
+      "translation": "制作图鉴插画时，也可以使用「アイコンの絵を描く」（绘制图标）这个工具。棋盘格表示透明的部分。"
+    },
+    {
+      "source": "STEP 00で決めた1件目を描きます。ペンの色と線の太さを選び、マウスやトラックパッドを押したまま動かします。中央に大きく描くと、一覧の小さな絵でも特徴が伝わります。線を引き直すには <strong>1つ戻す</strong> を押します。",
+      "translation": "画出你在 STEP 00 中确定的第一样事物。选好画笔颜色和线条粗细，按住鼠标或触控板拖动。在画布中央把图画大一些，这样即使在列表里缩小显示也能看出特征。想重新画一笔时，点击<strong>1つ戻す</strong>（撤销一笔）。"
+    },
+    {
+      "source": "<strong>PNGを保存</strong> をクリックします。Chromeのダウンロード履歴を開き、一番新しい <code>my-icon.png</code> のフォルダボタンからFinderに表示します。Chromeの標準の保存先は「ダウンロード」です。",
+      "translation": "点击<strong>PNGを保存</strong>（保存 PNG）。打开 Chrome 的下载记录，点击最新一个 <code>my-icon.png</code> 旁边的文件夹按钮，在 Finder 中查看。Chrome 默认保存到「ダウンロード」（下载）文件夹。"
+    },
+    {
+      "source": "そのPNGをFinderで選択し、<kbd>⌘ I</kbd> で「情報を見る」を開きます。「名前と拡張子」を展開し、名前の欄全体を選んで <code>entry_01.png</code> と入力し、Returnで確定します。<code>.png</code> が1回だけ付いていることを確認します。",
+      "translation": "在 Finder 中选中这个 PNG，按 <kbd>⌘ I</kbd> 打开「情報を見る」（显示简介）。展开「名前と拡張子」（名称与扩展名），选中名称栏的全部内容，输入 <code>entry_01.png</code>，按 Return 确认。确保 <code>.png</code> 只出现一次。"
+    },
+    {
+      "source": "Finderで画像を選んでスペースキーを押し、1枚目の絵が開くことを確かめます。もう一度スペースキーを押して閉じます。保存を確認したら<strong>教科書のタブに戻り、上のお絵描きツールのボタンをもう一度</strong>押します。新しいタブの白紙で2件目を描き、同じ手順で <code>entry_02.png</code> として保存します。",
+      "translation": "在 Finder 中选中图片并按空格键，确认打开的是第一幅图。再按一次空格键关闭。确认保存成功后，<strong>回到教材的标签页，再次点击上面的绘图工具按钮</strong>。在新标签页的空白画布上画第二幅图，按相同步骤保存为 <code>entry_02.png</code>。"
+    },
+    {
+      "source": "もう一度、教科書のボタンから白紙を開き、3件目を <code>entry_03.png</code> として保存します。3枚とも同じフォルダにそろえてください。",
+      "translation": "再次从教材的按钮打开空白画布，画出第三样事物并保存为 <code>entry_03.png</code>。把 3 幅图保存在同一个文件夹中。"
+    },
+    {
+      "source": "お絵描きツールでメロンパンを描いた作例。中央のパンに格子模様があり、右側にPNGを保存ボタンがある",
+      "translation": "用绘图工具画蜜瓜面包的示例。中央的面包带方格花纹，右侧是「PNGを保存」（保存 PNG）按钮"
+    },
+    {
+      "source": "作例の2枚目。パンを見分ける格子模様を描き、<strong>PNGを保存</strong> を押します。自分の図鑑では自分の2件目を描きます。",
+      "translation": "示例的第二幅图。画出可以辨认这种面包的方格花纹，再点击<strong>PNGを保存</strong>（保存 PNG）。在你自己的图鉴里，请画你选的第二样事物。"
+    },
+    {
+      "source": "Finderで3枚のPNGを順に開き、番号と絵が自分で決めた順番に対応していることを確かめた。",
+      "translation": "已在 Finder 中依次打开 3 张 PNG，确认编号和图画都符合自己定好的顺序。"
+    },
+    {
+      "source": "次へ：自分のPNGをAndroid Studioのdrawableに入れよう →",
+      "translation": "下一步：把自己的 PNG 放进 Android Studio 的 drawable →"
+    },
+    {
+      "source": "自分のPNGをAndroid Studioのdrawableに入れよう",
+      "translation": "把自己的 PNG 放进 Android Studio 的 drawable"
+    },
+    {
+      "source": "Finderで描いた絵を見つけても、まだアプリからは読めません。Androidが画像を探すフォルダ <code>drawable</code> に3枚をコピーしましょう。",
+      "translation": "在 Finder 中找到画好的图，应用还不能直接读取。把 3 幅图复制到 Android 查找图片的 <code>drawable</code> 文件夹中。"
+    },
+    {
+      "source": "Finderで <code>entry_01.png</code> を1枚選んで <kbd>⌘ C</kbd> を押します。",
+      "translation": "在 Finder 中只选中 <code>entry_01.png</code> 这一张图，按 <kbd>⌘ C</kbd>。"
+    },
+    {
+      "source": "Android Studioに戻り、左の <strong>Project</strong> 表示で <strong>A16MiniGuide → app → src → main → res</strong> と開きます。中の <strong>drawable</strong> フォルダの名前を1回クリックし、選択した状態で <kbd>⌘ V</kbd> を押します。",
+      "translation": "回到 Android Studio，在左侧的 <strong>Project</strong> 视图依次展开 <strong>A16MiniGuide → app → src → main → res</strong>。单击其中的 <strong>drawable</strong> 文件夹名，在选中它的状态下按 <kbd>⌘ V</kbd>。"
+    },
+    {
+      "source": "<strong>Copy</strong> 画面が出たら、<strong>New name</strong> が <code>entry_01.png</code>、<strong>To directory</strong> の末尾が <code>A16MiniGuide/app/src/main/res/drawable</code> であることを読んで <strong>OK</strong> を押します。",
+      "translation": "出现 <strong>Copy</strong> 界面时，确认 <strong>New name</strong> 是 <code>entry_01.png</code>，<strong>To directory</strong> 以 <code>A16MiniGuide/app/src/main/res/drawable</code> 结尾，然后点击 <strong>OK</strong>。"
+    },
+    {
+      "source": "Android Studioのコピー確認画面。entry_01.pngのコピー先にA16MiniGuideのdrawableが表示されている",
+      "translation": "Android Studio 的复制确认界面。entry_01.png 的目标位置是 A16MiniGuide 下的 drawable"
+    },
+    {
+      "source": "1枚目の <strong>New name</strong> は <code>entry_01.png</code> です。<strong>To directory</strong> の末尾が <code>A16MiniGuide/app/src/main/res/drawable</code> になっていることを確認します。",
+      "translation": "第一幅图的 <strong>New name</strong> 是 <code>entry_01.png</code>。确认 <strong>To directory</strong> 末尾为 <code>A16MiniGuide/app/src/main/res/drawable</code>。"
+    },
+    {
+      "source": "2枚目もFinderで <code>entry_02.png</code> を選んでコピーし、Android Studioで再度 <strong>drawable</strong> フォルダを選んで貼り付けます。3枚目の <code>entry_03.png</code> も同じように入れます。",
+      "translation": "复制第二幅图时，也先在 Finder 中选中并复制 <code>entry_02.png</code>，再到 Android Studio 中重新选中 <strong>drawable</strong> 文件夹并粘贴。用同样的方法放入第三幅图 <code>entry_03.png</code>。"
+    },
+    {
+      "source": "<strong>drawable</strong> の左の三角をクリックして中身を開き、3枚の名前を読みます。PNGをダブルクリックすると、Android Studioでも絵を確認できます。",
+      "translation": "点击 <strong>drawable</strong> 左侧的三角形，展开后查看 3 幅图的文件名。双击 PNG，在 Android Studio 中也可以查看图画。"
+    },
+    {
+      "source": "Android StudioのProject表示でdrawableが展開され、entry_01.png・entry_02.png・entry_03.pngが並んでいる",
+      "translation": "Android Studio 的 Project 视图中，已展开 drawable，列出了 entry_01.png、entry_02.png 和 entry_03.png"
+    },
+    {
+      "source": "<code>drawable</code> の下に <code>entry_01.png</code>、<code>entry_02.png</code>、<code>entry_03.png</code> の3枚が並べば、図鑑で使う絵がそろっています。",
+      "translation": "如果 <code>drawable</code> 下列出了 <code>entry_01.png</code>、<code>entry_02.png</code> 和 <code>entry_03.png</code>，图鉴要用的 3 幅图就备齐了。"
+    },
+    {
+      "source": "Android StudioでA16のdrawableを開き、3枚のファイル名と絵を確認できた。",
+      "translation": "已在 Android Studio 中打开 A16 的 drawable，并确认 3 个文件的名称和图画。"
+    },
+    {
+      "source": "次へ：図鑑の見出しと「閉じる」に日本語と英語を用意しよう →",
+      "translation": "下一步：为图鉴标题和「閉じる」（关闭）准备日语和英语文本 →"
+    },
+    {
+      "source": "図鑑の見出しと「閉じる」に日本語と英語を用意しよう",
+      "translation": "为图鉴标题和「閉じる」（关闭）准备日语和英语文本"
+    },
+    {
+      "source": "端末の言語に合わせて、図鑑の見出しと、紹介を読んだあとに押すボタンの言葉を変えます。既定の日本語を <code>values</code> に、英語を <code>values-en</code> に用意すると、Androidがどちらを表示するか選びます。",
+      "translation": "接下来，让图鉴的标题和读完介绍后按的按钮根据设备语言改变文字。在 <code>values</code> 中准备默认的日语文本，在 <code>values-en</code> 中准备英语文本，Android 就会选择要显示的那一种。"
+    },
+    {
+      "source": "日本語の表示を入力する",
+      "translation": "输入要显示的日语文本"
+    },
+    {
+      "source": "Android Studio左の <strong>Project</strong> 表示で <strong>app → src → main → res → values → strings.xml</strong> をダブルクリックします。",
+      "translation": "在 Android Studio 左侧的 <strong>Project</strong> 视图中，沿 <strong>app → src → main → res → values → strings.xml</strong> 找到文件并双击。"
+    },
+    {
+      "source": "ファイル全体を下の内容にします。<code>guide_title</code> に自分の図鑑のタイトルを入れます。パンを題材にした作例では <code>パン図鑑</code> です。<code>app_name</code> はアプリ一覧で見つける名前です。",
+      "translation": "把整个文件改为下面的内容。在 <code>guide_title</code> 中填写你自己的图鉴标题。以面包为主题的示例用的是 <code>パン図鑑</code>（面包图鉴）。<code>app_name</code> 是在应用列表里查找应用时看到的名称。"
+    },
+    {
+      "source": "日本語の見出しとボタン　<code>res/values/strings.xml</code>",
+      "translation": "日语的标题和按钮文字　<code>res/values/strings.xml</code>"
+    },
+    {
+      "source": "Android Studioで英語用のリソースディレクトリを作る",
+      "translation": "在 Android Studio 中创建英语资源目录"
+    },
+    {
+      "source": "Android Studio左上の表示を <strong>Project</strong> にします。<code>app/src/main/res</code> を開き、<code>values-en</code> がすでにある場合は、下の「英語用の strings.xml を作る」へ進みます。",
+      "translation": "将 Android Studio 左上方的视图切换为 <strong>Project</strong>。打开 <code>app/src/main/res</code>。如果已经有 <code>values-en</code>，请跳到下面的“创建英语版 strings.xml”。"
+    },
+    {
+      "source": "<code>res</code> の行を右クリックし、<strong>New → Android Resource Directory</strong> を選びます。トラックパッドではControlキーを押しながらクリックしてもメニューが開きます。",
+      "translation": "右键点击 <code>res</code> 这一行，选择 <strong>New → Android Resource Directory</strong>。使用触控板时，也可以按住 Control 键再点击来打开菜单。"
+    },
+    {
+      "source": "A16のProject表示でresを右クリックし、Newの中のAndroid Resource Directoryを選んだところ",
+      "translation": "在 A16 的 Project 视图中右键点击 res，然后在 New 下选择 Android Resource Directory"
+    },
+    {
+      "source": "右側のメニューで青く選ばれている <strong>Android Resource Directory</strong> をクリックします。写真はすでに <code>values-en</code> があるプロジェクトで入口を示しています。",
+      "translation": "点击右侧菜单中以蓝色选中的 <strong>Android Resource Directory</strong>。截图使用一个已经有 <code>values-en</code> 的项目来演示从哪里打开这个菜单。"
+    },
+    {
+      "source": "<strong>New Resource Directory</strong> の <strong>Resource type</strong> で <code>values</code> を選びます。左の <strong>Available qualifiers</strong> で <strong>Locale</strong> をクリックし、中央の <strong>&gt;&gt;</strong> を押します。右側で言語を指定できるようになります。",
+      "translation": "在 <strong>New Resource Directory</strong> 的 <strong>Resource type</strong> 中选择 <code>values</code>。点击左侧 <strong>Available qualifiers</strong> 中的 <strong>Locale</strong>，再点击中间的 <strong>&gt;&gt;</strong>，就可以在右侧指定语言。"
+    },
+    {
+      "source": "Resource typeがvaluesになり、左のLocaleが選択され、中央に右向きの二重矢印が見える",
+      "translation": "Resource type 已设为 values，左侧的 Locale 已选中，中间能看到向右的双箭头"
+    },
+    {
+      "source": "この時点の <strong>Directory name</strong> はまだ <code>values</code> です。<strong>Locale</strong> を右へ追加してから英語を選びます。",
+      "translation": "这时 <strong>Directory name</strong> 还是 <code>values</code>。先把 <strong>Locale</strong> 加到右侧，再选择英语。"
+    },
+    {
+      "source": "<strong>Language</strong> の一覧で <strong>en: English</strong> をクリックします。見つけにくいときは一覧をクリックして <kbd>en</kbd> と入力します。英語を使うどの地域にも同じ文を表示するため、右端の <strong>Specific Region Only</strong> は <strong>Any Region</strong> にします。上部の <strong>Directory name</strong> が <code>values-en</code> になったら <strong>OK</strong> をクリックします。",
+      "translation": "在 <strong>Language</strong> 列表中点击 <strong>en: English</strong>。如果不好找，点击列表后输入 <kbd>en</kbd>。为了在所有使用英语的地区显示相同的文字，把最右边的 <strong>Specific Region Only</strong> 设为 <strong>Any Region</strong>。上方的 <strong>Directory name</strong> 变成 <code>values-en</code> 后，点击 <strong>OK</strong>。"
+    },
+    {
+      "source": "New Resource Directoryでen: EnglishとAny Regionが選ばれ、上部のDirectory nameにvalues-enと表示されている",
+      "translation": "New Resource Directory 中已选择 en: English 和 Any Region，上方的 Directory name 显示 values-en"
+    },
+    {
+      "source": "<strong>en: English</strong> と <strong>Any Region</strong> を選んだ画面です。上端に <code>values-en</code> と出たら、右下の <strong>OK</strong> で作成します。",
+      "translation": "这是选好 <strong>en: English</strong> 和 <strong>Any Region</strong> 后的界面。最上面出现 <code>values-en</code> 后，点击右下角的 <strong>OK</strong> 创建目录。"
+    },
+    {
+      "source": "英語用の strings.xml を作る",
+      "translation": "创建英语版 strings.xml"
+    },
+    {
+      "source": "<code>values-en</code> にすでに <code>strings.xml</code> がある場合は、そのファイルを開いて手順2へ進みます。",
+      "translation": "如果 <code>values-en</code> 中已经有 <code>strings.xml</code>，打开这个文件，继续操作步骤 2。"
+    },
+    {
+      "source": "左のProject表示で <code>res/values/strings.xml</code> を選び、<kbd>⌘ C</kbd> でコピーします。次に <code>res/values-en</code> のフォルダ名をクリックし、<kbd>⌘ V</kbd> で貼り付けます。コピーの確認が出たら、ファイル名が <code>strings.xml</code>、コピー先の末尾が <code>res/values-en</code> であることを確かめて <strong>OK</strong> を押します。",
+      "translation": "在左侧的 Project 视图中选中 <code>res/values/strings.xml</code>，按 <kbd>⌘ C</kbd> 复制。接着点击 <code>res/values-en</code> 文件夹名，按 <kbd>⌘ V</kbd> 粘贴。出现复制确认界面后，确认文件名为 <code>strings.xml</code>，目标路径以 <code>res/values-en</code> 结尾，再点击 <strong>OK</strong>。"
+    },
+    {
+      "source": "<strong>values-en → strings.xml</strong> をダブルクリックし、この英語用ファイルの全体を下の内容にします。見出しには自分の題材の英語名を入れましょう。たとえば「花図鑑」なら <code>Flower Guide</code> です。",
+      "translation": "双击 <strong>values-en → strings.xml</strong>，把这个英语文件的全部内容改为下面所示的内容。在标题中输入自己所选主题的英文名称。例如，「花図鑑」（花卉图鉴）可以写成 <code>Flower Guide</code>。"
+    },
+    {
+      "source": "英語の見出しとボタン　<code>res/values-en/strings.xml</code>",
+      "translation": "英语的标题和按钮文字　<code>res/values-en/strings.xml</code>"
+    },
+    {
+      "source": "2つのファイルを開いて、<code>name=\"guide_title\"</code> と <code>name=\"close\"</code> がどちらにもあることを確かめましょう。この名前を同じにしておくと、Javaや画面のXMLから1つの名前で呼び出せます。項目の名前と自分で考えた紹介文は、あとでJavaに書きます。",
+      "translation": "打开两个文件，确认两边都有 <code>name=\"guide_title\"</code> 和 <code>name=\"close\"</code>。保持名称一致，就可以在 Java 或界面的 XML 中用同一个名称引用相应文字。各条目的名称和你自己想写的介绍，稍后再写进 Java。"
+    },
+    {
+      "source": "resの直下にvaluesとvalues-enが並び、2つのstrings.xmlに同じ名前で日英の文言を入力できた。",
+      "translation": "已在 res 下看到并列的 values 和 values-en，并在两个 strings.xml 中用相同的名称分别输入了日语和英语文本。"
+    },
+    {
+      "source": "次へ：絵と名前を並べる行を作る →",
+      "translation": "下一步：制作并排显示图画和名称的一行 →"
+    },
+    {
+      "source": "絵と名前を並べる行を作る",
+      "translation": "制作并排显示图画和名称的一行"
+    },
+    {
+      "source": "図鑑には3件ありますが、行の形を決めるXMLは1枚です。左に絵、右に名前を置きます。次に、この行を縦に並べる画面を作ります。",
+      "translation": "图鉴中有 3 个条目，但决定每行样式的 XML 只需一个。左边放图画，右边放名称。然后再制作把这些行竖着排列的界面。"
+    },
+    {
+      "source": "① 1行分のファイルを作る",
+      "translation": "① 创建表示一行的文件"
+    },
+    {
+      "source": "Android Studio左の <strong>Project</strong> 表示で <code>app/src/main/res/layout</code> を右クリックし、<strong>New → Layout Resource File</strong> を選びます。",
+      "translation": "在 Android Studio 左侧的 <strong>Project</strong> 视图中，右键点击 <code>app/src/main/res/layout</code>，选择 <strong>New → Layout Resource File</strong>。"
+    },
+    {
+      "source": "<strong>File name</strong> に <code>list_item</code>、<strong>Root element</strong> に <code>LinearLayout</code> を入力して <strong>OK</strong>。左の <code>layout</code> の中に、今ある <code>activity_main.xml</code> と新しい <code>list_item.xml</code> が並びます。",
+      "translation": "在 <strong>File name</strong> 中输入 <code>list_item</code>，在 <strong>Root element</strong> 中输入 <code>LinearLayout</code>，点击 <strong>OK</strong>。在左侧的 <code>layout</code> 内可以看到原有的 <code>activity_main.xml</code> 和新建的 <code>list_item.xml</code>。"
+    },
+    {
+      "source": "Panda 2でlayoutを右クリックし、Newの下のLayout Resource Fileを選んだ画面",
+      "translation": "在 Panda 2 中右键点击 layout，然后在 New 下选择 Layout Resource File 的界面"
+    },
+    {
+      "source": "A15と同じメニューです。右クリックする場所は layout です。",
+      "translation": "这个菜单和 A15 的相同。要右键点击的位置是 layout。"
+    },
+    {
+      "source": "layoutフォルダにactivity_main.xmlとlist_item.xmlが並んでいる",
+      "translation": "layout 文件夹中并列显示 activity_main.xml 和 list_item.xml"
+    },
+    {
+      "source": "2つのファイル名はA16でも同じです。先に list_item.xml を開きます。",
+      "translation": "A16 中这两个文件的名称也相同。先打开 list_item.xml。"
+    },
+    {
+      "source": "右上で <strong>Code</strong> を選び、<code>list_item.xml</code> の中身を次のXMLにします。<code>ImageView</code> が絵の枠、<code>TextView</code> が名前の枠です。",
+      "translation": "在右上角选择 <strong>Code</strong>，把 <code>list_item.xml</code> 的内容改为下面的 XML。<code>ImageView</code> 是用来放图的控件，<code>TextView</code> 是用来放名称的控件。"
+    },
+    {
+      "source": "<code>list_item.xml</code> の全体",
+      "translation": "完整的 <code>list_item.xml</code>"
+    },
+    {
+      "source": "<strong>Split</strong> に切り替え、1枚目に描いた絵が左、見本の「あんぱん」が右に見えることを確かめます。<code>tools:src</code> と <code>tools:text</code> は編集画面で試すための指定です。自分の項目名はSTEP 08で入れます。",
+      "translation": "切换到 <strong>Split</strong>，确认左侧是你画的第一幅图，右侧是示例名称「あんぱん」（豆沙面包）。<code>tools:src</code> 和 <code>tools:text</code> 是在编辑界面中预览用的设置。你自己选的条目名称将在 STEP 08 中填写。"
+    },
+    {
+      "source": "XMLエディタ右上の3つのアイコンのうち、左の横線のCodeが選択されている",
+      "translation": "XML 编辑器右上角有 3 个图标，最左边带横线的 Code 已选中"
+    },
+    {
+      "source": "XMLを入力する Code は左端、XMLとプレビューを並べる Split はその右隣です。",
+      "translation": "用于输入 XML 的 Code 在最左边，能同时查看 XML 和预览的 Split 就在它右边。"
+    },
+    {
+      "source": "② 画面に図鑑のタイトルと一覧を置く",
+      "translation": "② 在界面上放置图鉴标题和列表"
+    },
+    {
+      "source": "<code>app/src/main/res/layout/activity_main.xml</code> を開き、<strong>Code</strong> でファイル全体を次のXMLにします。<code>@string/guide_title</code> が図鑑のタイトル、<code>RecyclerView</code> がその下の一覧です。授業のPanda 2のひな形には必要なライブラリが含まれます。",
+      "translation": "打开 <code>app/src/main/res/layout/activity_main.xml</code>，选择 <strong>Code</strong>，把整个文件改为下面的 XML。<code>@string/guide_title</code> 是图鉴的标题，<code>RecyclerView</code> 是标题下方的列表。课堂上使用的 Panda 2 模板已包含所需的依赖库。"
+    },
+    {
+      "source": "<code>activity_main.xml</code> の全体",
+      "translation": "完整的 <code>activity_main.xml</code>"
+    },
+    {
+      "source": "<strong>Split</strong> では同じ見本の行が3つ並びます。ここで一度 <strong>Run ▶</strong>。端末にはタイトルが出て、その下は空いています。端末で各行に入れる絵と名前は、これからJavaで渡します。",
+      "translation": "<strong>Split</strong> 中会出现 3 行相同的示例。现在点击一次 <strong>Run ▶</strong>。设备上会显示标题，下方暂时空着。接下来要用 Java 为设备上的每一行传入图画和名称。"
+    },
+    {
+      "source": "行のプレビューに絵と文字があり、端末には自分の図鑑のタイトルが出た。",
+      "translation": "已在行的预览中看到图画和文字，并在设备上看到自己图鉴的标题。"
+    },
+    {
+      "source": "次へ：絵・名前・紹介文を1件にまとめる →",
+      "translation": "下一步：把图画、名称和介绍合为一个条目 →"
+    },
+    {
+      "source": "絵・名前・紹介文を1件にまとめる",
+      "translation": "把图画、名称和介绍合为一个条目"
+    },
+    {
+      "source": "一覧にメロンパンを表示したら、タップしたときにメロンパンの紹介が開いてほしいですね。1種類のパンについて、画像・名前・紹介文を一緒に持つためのクラスを作ります。",
+      "translation": "列表上显示的是蜜瓜面包，你一定希望轻点时打开的也是蜜瓜面包的介绍。我们来创建一个类，把一种面包的图片、名称和介绍保存在一起。"
+    },
+    {
+      "source": "左の <strong>Project</strong> 表示で <code>app/src/main/java</code> を展開します。<code>MainActivity</code> が入っている <code>jp.ac.jec.a16miniguide</code> を右クリックします。",
+      "translation": "在左侧的 <strong>Project</strong> 视图中展开 <code>app/src/main/java</code>。找到 <code>MainActivity</code> 所在的包 <code>jp.ac.jec.a16miniguide</code>，右键点击它。"
+    },
+    {
+      "source": "<strong>New → Java Class</strong> を選び、名前に <code>GuideEntry</code> と入力します。種類は <strong>Class</strong> のままReturnを押します。",
+      "translation": "选择 <strong>New → Java Class</strong>，在名称处输入 <code>GuideEntry</code>。类型保持为 <strong>Class</strong>，按 Return。"
+    },
+    {
+      "source": "Android StudioでパッケージのNewメニューからJava Classを選んだ画面",
+      "translation": "在 Android Studio 的包上打开 New 菜单，选择 Java Class 的界面"
+    },
+    {
+      "source": "クラスを追加するメニューの例です。A16では MainActivity と同じパッケージから開きます。",
+      "translation": "这是添加类的菜单示例。在 A16 中，要从 MainActivity 所在的包打开这个菜单。"
+    },
+    {
+      "source": "New Java Classの上部に名前の入力欄があり、その下にClassが選択されている",
+      "translation": "New Java Class 顶部是名称输入栏，下方已选中 Class"
+    },
+    {
+      "source": "名前の欄に GuideEntry と入力します。ファイルの拡張子はAndroid Studioが付けます。",
+      "translation": "在名称栏输入 GuideEntry。Android Studio 会自动加上文件扩展名。"
+    },
+    {
+      "source": "<code>GuideEntry.java</code> に次を入力します。先頭の <code>package</code> は1行です。<code>imageId</code> には、あとでAndroidが画像につけた番号を渡します。",
+      "translation": "在 <code>GuideEntry.java</code> 中输入以下内容。开头的 <code>package</code> 只占一行。稍后会把 Android 分配给图片的编号传给 <code>imageId</code>。"
+    },
+    {
+      "source": "<code>GuideEntry.java</code> の全体",
+      "translation": "完整的 <code>GuideEntry.java</code>"
+    },
+    {
+      "source": "たとえば <code>new GuideEntry(R.drawable.entry_02, \"メロンパン\", \"表面の格子模様を描きました。\")</code> と書くと、その3つが1組になります。<code>getImageId()</code>・<code>getName()</code>・<code>getDescription()</code> は、この1件から画像の番号・名前・紹介文をそれぞれ取り出すメソッドです。次のSTEPで一覧から呼び出します。",
+      "translation": "例如，写下 <code>new GuideEntry(R.drawable.entry_02, \"メロンパン\", \"表面の格子模様を描きました。\")</code> 就能把这 3 个值组成一组。<code>getImageId()</code>、<code>getName()</code> 和 <code>getDescription()</code> 是分别从这个条目中取出图片编号、名称和介绍的方法。下一个 STEP 会从列表中调用这些方法。"
+    },
+    {
+      "source": "自分のパッケージにGuideEntry.javaがあり、3つの値を受け取れる。",
+      "translation": "自己的包中已有 GuideEntry.java，并能接收 3 个值。"
+    },
+    {
+      "source": "次へ：押した行の紹介文を開く →",
+      "translation": "下一步：打开所点行的介绍 →"
+    },
+    {
+      "source": "押した行の紹介文を開く",
+      "translation": "打开所点行的介绍"
+    },
+    {
+      "source": "一覧には同じ形の行を何度も使います。何番目の絵と名前を入れ、押したときにどの紹介を開くかを <strong>アダプター</strong> に書きます。",
+      "translation": "列表会重复使用相同样式的行。要在<strong>适配器</strong>中写明每一行放哪一幅图和哪个名称，以及按下后打开哪段介绍。"
+    },
+    {
+      "source": "もう一度、<code>MainActivity</code> のあるパッケージを右クリックし、<strong>New → Java Class</strong> を選びます。名前に <code>GuideAdapter</code> と入力し、<strong>Class</strong> を選んでReturnを押します。",
+      "translation": "再次右键点击 <code>MainActivity</code> 所在的包，选择 <strong>New → Java Class</strong>。输入名称 <code>GuideAdapter</code>，选择 <strong>Class</strong>，按 Return。"
+    },
+    {
+      "source": "開いた <code>GuideAdapter.java</code> に、先頭の <code>package</code> から最後の閉じ波かっこまで入力します。<code>import</code> は使う部品の場所を示す行です。図鑑ではAndroidXの <code>RecyclerView</code> とMaterialの <code>MaterialAlertDialogBuilder</code> を使います。",
+      "translation": "在打开的 <code>GuideAdapter.java</code> 中，从最前面的 <code>package</code> 一直输入到最后一个右花括号。<code>import</code> 这些行指明所用组件的位置。图鉴会用到 AndroidX 的 <code>RecyclerView</code> 和 Material 的 <code>MaterialAlertDialogBuilder</code>。"
+    },
+    {
+      "source": "<code>GuideAdapter.java</code> の全体",
+      "translation": "完整的 <code>GuideAdapter.java</code>"
+    },
+    {
+      "source": "一覧が必要とするもの",
+      "translation": "列表需要什么"
+    },
+    {
+      "source": "コードが行うこと",
+      "translation": "代码做什么"
+    },
+    {
+      "source": "何行あるか",
+      "translation": "有多少行"
+    },
+    {
+      "source": "<code>getItemCount()</code> が作品の数を返します。",
+      "translation": "<code>getItemCount()</code> 返回作品数量。"
+    },
+    {
+      "source": "1行分の枠",
+      "translation": "一行的框架"
+    },
+    {
+      "source": "<code>onCreateViewHolder</code> が <code>list_item.xml</code> から行を作ります。<code>VH</code> はその行の画像と文字の部品を持ちます。",
+      "translation": "<code>onCreateViewHolder</code> 根据 <code>list_item.xml</code> 创建一行。<code>VH</code> 保存这一行用来显示图片和文字的控件。"
+    },
+    {
+      "source": "その行に入れる作品",
+      "translation": "这一行要显示的作品"
+    },
+    {
+      "source": "<code>onBindViewHolder</code> が <code>entries[position]</code> を読み、画像と名前を設定します。先頭の行の <code>position</code> は <code>0</code> です。",
+      "translation": "<code>onBindViewHolder</code> 读取 <code>entries[position]</code>，设置图片和名称。第一行的 <code>position</code> 是 <code>0</code>。"
+    },
+    {
+      "source": "行を押したとき",
+      "translation": "按下某一行时"
+    },
+    {
+      "source": "同じ <code>entry</code> の <code>getName()</code> と <code>getDescription()</code> で、タイトルと本文を用意します。閉じるボタンに <code>R.string.close</code> を指定し、最後の <code>alertDialogBuilder.show()</code> で画面に出します。",
+      "translation": "通过同一个 <code>entry</code> 的 <code>getName()</code> 和 <code>getDescription()</code> 准备标题和正文。为关闭按钮指定 <code>R.string.close</code>，最后用 <code>alertDialogBuilder.show()</code> 在界面上显示对话框。"
+    },
+    {
+      "source": "画像を設定する行と、タップした作品の紹介文を設定する行を見つけた。",
+      "translation": "已找到设置图片的代码行，以及设置被轻点作品的介绍文字的代码行。"
+    },
+    {
+      "source": "次へ：自分の3作品を一覧に載せる →",
+      "translation": "下一步：把自己的 3 件作品放进列表 →"
+    },
+    {
+      "source": "自分の3作品を一覧に載せる",
+      "translation": "把自己的 3 件作品放进列表"
+    },
+    {
+      "source": "<code>app/src/main/java/jp/ac/jec/a16miniguide/MainActivity.java</code> を開きます。下の例ではパンを並べています。<strong>3つの <code>new GuideEntry(...)</code> の名前と紹介文は、自分が描いたものに合わせて入力</strong>してください。画像の指定には拡張子を付けません。",
+      "translation": "打开 <code>app/src/main/java/jp/ac/jec/a16miniguide/MainActivity.java</code>。下面的示例列出的是几种面包。<strong>请根据你画的内容，为 3 个 <code>new GuideEntry(...)</code> 分别输入名称和介绍</strong>。指定图片时不加文件扩展名。"
+    },
+    {
+      "source": "<code>MainActivity.java</code> の全体",
+      "translation": "完整的 <code>MainActivity.java</code>"
+    },
+    {
+      "source": "1件の書き方は <strong>画像、名前、紹介文</strong> の順です。たとえば2枚目が夜の月なら、2行目を <code>new GuideEntry(R.drawable.entry_02, \"三日月\", \"細い光のそばに、小さな星を一つ描きました。\"),</code> にします。ダブルクォートとカンマを半角で入力します。",
+      "translation": "每个条目都按<strong>图片、名称、介绍</strong>的顺序填写。例如，若第二幅图画的是夜间的月亮，就把第二行写成 <code>new GuideEntry(R.drawable.entry_02, \"三日月\", \"細い光のそばに、小さな星を一つ描きました。\"),</code>。双引号和逗号使用半角字符。"
+    },
+    {
+      "source": "<strong>Run ▶</strong> を押します。上から1・2・3枚目の絵と名前を見比べ、真ん中の行をタップします。開いた紹介を読んで <strong>閉じる</strong> を押し、今度は別の行を開きます。次に読む人がその絵を見つけやすいように、紹介文の中に絵の特徴を一つ入れてみましょう。",
+      "translation": "点击 <strong>Run ▶</strong>。从上到下比较第 1、2、3 幅图和各自的名称，轻点中间一行。读完打开的介绍后，按 <strong>閉じる</strong>（关闭），再打开另一行。试着在介绍中写出图画的一个特征，让下一位读者容易找到它。"
+    },
+    {
+      "source": "3枚に自分の名前と絵が並び、別の行をタップすると、その作品の紹介文が開いた。",
+      "translation": "已列出自己画的 3 幅图和为它们起的名称，轻点不同行会打开对应作品的介绍。"
+    },
+    {
+      "source": "次へ：1枚目の絵を図鑑のアイコンにする →",
+      "translation": "下一步：把第一幅图用作图鉴的图标 →"
+    },
+    {
+      "source": "1枚目の絵を図鑑のアイコンにする",
+      "translation": "把第一幅图用作图鉴的图标"
+    },
+    {
+      "source": "一覧に置いた1枚目の絵を、ホームのアプリ一覧でも見つけられるようにします。ここで作るのは、図鑑を開く入口のアイコンです。",
+      "translation": "现在，让列表中的第一幅图也能在主屏幕的应用列表中找到。这里制作的是用来打开图鉴的图标。"
+    },
+    {
+      "source": "Android Studioで今開いているプロジェクト名が <code>A16MiniGuide</code> であることを確かめ、左のファイル一覧を <strong>Android</strong> 表示に切り替えます。<strong>app → res</strong> の <strong>res</strong> を右クリックして <strong>New → Image Asset</strong> を選びます。",
+      "translation": "确认 Android Studio 当前打开的项目名为 <code>A16MiniGuide</code>，将左侧文件列表切换到 <strong>Android</strong> 视图。右键点击 <strong>app → res</strong> 中的 <strong>res</strong>，选择 <strong>New → Image Asset</strong>。"
+    },
+    {
+      "source": "Android表示でappの下にあるresが選択されている",
+      "translation": "Android 视图中，已选中 app 下的 res"
+    },
+    {
+      "source": "この res の行から Image Asset を開きます。",
+      "translation": "从这个 res 所在的行打开 Image Asset。"
+    },
+    {
+      "source": "<strong>Icon type</strong> に <strong>Launcher Icons (Adaptive and Legacy)</strong>、<strong>Name</strong> に <code>ic_launcher</code> を指定します。<strong>Foreground Layer → Asset type → Image</strong> を選び、<strong>Path</strong> のフォルダボタンからSTEP 02で保存したフォルダにある <code>entry_01.png</code> を開きます。",
+      "translation": "将 <strong>Icon type</strong> 设为 <strong>Launcher Icons (Adaptive and Legacy)</strong>，<strong>Name</strong> 设为 <code>ic_launcher</code>。选择 <strong>Foreground Layer → Asset type → Image</strong>，用 <strong>Path</strong> 旁边的文件夹按钮，打开 STEP 02 保存图片的文件夹中的 <code>entry_01.png</code>。"
+    },
+    {
+      "source": "Configure Image Assetの最初の画面でLauncher Iconsとic_launcherが表示されている",
+      "translation": "Configure Image Asset 的第一个界面显示 Launcher Icons 和 ic_launcher"
+    },
+    {
+      "source": "最初に確認するのは上部の Icon type と Name です。",
+      "translation": "首先确认上方的 Icon type 和 Name。"
+    },
+    {
+      "source": "Foreground LayerでImageを選んだ状態のPath欄とフォルダボタン",
+      "translation": "在 Foreground Layer 选中 Image 后显示的 Path 栏和文件夹按钮"
+    },
+    {
+      "source": "フォルダボタンで自分の1枚目のPNGを選びます。",
+      "translation": "用文件夹按钮选择自己画的第一张 PNG。"
+    },
+    {
+      "source": "<strong>Background Layer → Asset type → Color</strong> で絵の見やすい色を選びます。パン図鑑の例は薄いクリーム色（<code>#FFF1C2</code>）です。右の丸い見本で絵が切れるときは <strong>Foreground Layer → Resize</strong> で小さくします。",
+      "translation": "在 <strong>Background Layer → Asset type → Color</strong> 中选择能让图画清楚显现的颜色。面包图鉴示例用的是浅奶油色（<code>#FFF1C2</code>）。如果右侧的圆形预览中有一部分图画被裁掉，在 <strong>Foreground Layer → Resize</strong> 中把它调小。"
+    },
+    {
+      "source": "<strong>Next</strong> をクリックすると <strong>Confirm Icon Path</strong> が開きます。<strong>Source set</strong> が <code>main</code> であることを確かめ、下の写真のように出力するアイコンを選んで絵を確認します。",
+      "translation": "点击 <strong>Next</strong> 会打开 <strong>Confirm Icon Path</strong>。确认 <strong>Source set</strong> 为 <code>main</code>，再像下图那样选择要输出的图标，检查图案。"
+    },
+    {
+      "source": "Confirm Icon Pathにmainの出力先とランチャーアイコンのファイルが並び、右にあんぱんのプレビューが表示されている",
+      "translation": "Confirm Icon Path 列出了 main 的输出位置和启动器图标文件，右侧是豆沙面包的预览"
+    },
+    {
+      "source": "左の <code>mipmap-xxxhdpi</code> の中で <code>ic_launcher.webp</code> を選ぶと、右にアイコンが表示されます。作例はクリーム色の背景にあんぱんです。自分の絵が見えたら右下の <strong>Finish</strong> を押します。",
+      "translation": "在左侧的 <code>mipmap-xxxhdpi</code> 中选中 <code>ic_launcher.webp</code>，右侧就会显示图标。示例是在奶油色背景上的豆沙面包。看到自己画的图后，点击右下角的 <strong>Finish</strong>。"
+    },
+    {
+      "source": "<strong>Run ▶</strong> を押し、起動後にエミュレータのホームへ戻ります。ホーム中央から上にスワイプしてアプリ一覧を開き、<code>A16MiniGuide</code> の絵をタップします。自分の図鑑が開いたら成功です。",
+      "translation": "点击 <strong>Run ▶</strong>，启动后回到模拟器的主屏幕。从主屏幕中央向上滑动，打开应用列表，轻点 <code>A16MiniGuide</code> 的图标。自己的图鉴打开就说明成功了。"
+    },
+    {
+      "source": "アプリ一覧に表示された、あんぱんの絵のA16MiniGuideアイコン",
+      "translation": "应用列表中显示的 A16MiniGuide 图标，上面是一幅豆沙面包的画"
+    },
+    {
+      "source": "作例では、1枚目のあんぱんが図鑑の入口になります。",
+      "translation": "在示例中，第一幅豆沙面包图就是打开图鉴的入口。"
+    },
+    {
+      "source": "アプリ一覧で自分が描いたアイコンを選び、図鑑を開けた。",
+      "translation": "已在应用列表中选中自己画的图标，并打开图鉴。"
+    },
+    {
+      "source": "次へ：多言語対応して日本語と英語で開く →",
+      "translation": "下一步：让图鉴支持多种语言，并分别用日语和英语打开 →"
+    },
+    {
+      "source": "多言語対応して日本語と英語で開く",
+      "translation": "让图鉴支持多种语言，并分别用日语和英语打开"
+    },
+    {
+      "source": "まず、3件を1件ずつ開いてみましょう。タイトルと紹介文は目の前の絵に合っていますか。文字を1か所直したときは、もう一度 <strong>Run ▶</strong> で新しいアプリを開きます。",
+      "translation": "先把 3 个条目逐一打开看看。标题和介绍都跟眼前的图画对应吗？如果修改了一处文字，再次点击 <strong>Run ▶</strong> 打开修改后的应用。"
+    },
+    {
+      "source": "現在の端末言語の順番を控えます。エミュレータの画面上端から下へ2回スワイプし、歯車をタップします。<strong>設定 → システム → 言語と地域</strong> を開きます。",
+      "translation": "记下设备当前的语言顺序。从模拟器屏幕顶部向下滑动两次，轻点齿轮。打开 <strong>設定 → システム → 言語と地域</strong>（设置 → 系统 → 语言和地区）。"
+    },
+    {
+      "source": "優先言語に <strong>English (United States)</strong> がなければ <strong>言語を追加 → English → United States</strong> で加えます。すでに英語が先頭ならそのまま次へ進みます。英語が2番目以降にあるときは、英語の行の右端の <strong>︙ → 上に移動</strong> を先頭になるまで選び、確認で <strong>変更</strong> を押します。",
+      "translation": "如果首选语言中没有 <strong>English (United States)</strong>，通过 <strong>言語を追加 → English → United States</strong>（添加语言 → English → United States）加入。如果英语已排在首位，就直接继续下一步。如果英语在第二位或更后面，在英语这一行的最右侧选择 <strong>︙ → 上に移動</strong>（向上移动），直到它排在首位，再在确认时按 <strong>変更</strong>（更改）。"
+    },
+    {
+      "source": "エミュレータの言語設定で英語の行のメニューが開き、上に移動が表示されている",
+      "translation": "模拟器的语言设置中，英语这一行的菜单已展开，可见「上に移動」（向上移动）"
+    },
+    {
+      "source": "英語の行の右にあるメニューから上に移動を選びます。",
+      "translation": "从英语这一行右侧的菜单中选择「上に移動」（向上移动）。"
+    },
+    {
+      "source": "図鑑を開き直します。見本のタイトルは <strong>Bread Guide</strong>、タップした行のボタンは <strong>Close</strong> です。自分が書いた作品名と紹介文は、英語の端末でも自分の言葉で読めます。",
+      "translation": "重新打开图鉴。示例的标题是 <strong>Bread Guide</strong>，轻点一行后显示的按钮是 <strong>Close</strong>。即使设备是英语，你写的作品名称和介绍仍然以自己的原话显示。"
+    },
+    {
+      "source": "<strong>Settings → System → Language &amp; region</strong> に戻ります。日本語が一覧になければ <strong>Add a language</strong> で <strong>日本語（日本）</strong> を追加します。日本語が2番目以降にあるときは、日本語の行の <strong>︙ → Move up</strong> を先頭になるまで選び、確認の <strong>Change</strong> を押します。図鑑を開き、日本語用のタイトルと「閉じる」を確かめます。最後に、授業の最初に控えた言語順に戻します。",
+      "translation": "回到 <strong>Settings → System → Language &amp; region</strong>。如果列表中没有日语，通过 <strong>Add a language</strong> 添加 <strong>日本語（日本）</strong>（日语〈日本〉）。如果日语在第二位或更后面，选择日语那一行的 <strong>︙ → Move up</strong>，直到它排在首位，再按 <strong>Change</strong> 确认。打开图鉴，确认日语标题和「閉じる」（关闭）按钮。最后恢复到上课时记下的语言顺序。"
+    },
+    {
+      "source": "英語の端末で見出しにBread Guide、3件の作品名は日本語で並ぶ",
+      "translation": "在设为英语的设备上，标题显示 Bread Guide，而 3 件作品的名称仍然用日语列出"
+    },
+    {
+      "source": "見出しは英語用に用意したタイトルです。",
+      "translation": "这里的标题是为英语准备的标题。"
+    },
+    {
+      "source": "メロンパンの日本語の紹介文の下に英語のCloseボタンが出ている",
+      "translation": "「メロンパン」（蜜瓜面包）的日语介绍下方显示英语的 Close 按钮"
+    },
+    {
+      "source": "同じメロンパンの紹介を開いたところ。閉じる操作の文字が英語に切り替わります。",
+      "translation": "打开同一幅蜜瓜面包图的介绍后，可以看到关闭按钮的文字已切换为英语。"
+    },
+    {
+      "source": "作品の完成チェック",
+      "translation": "检查作品是否完成"
+    },
+    {
+      "source": "自分が描いたアイコンから、テーマが伝わるタイトルの図鑑を開ける。",
+      "translation": "能够通过自己画的图标打开图鉴，并从标题看出主题。"
+    },
+    {
+      "source": "自分で描いた3枚の絵それぞれに名前が付き、どの行からも対応する紹介を読み、一覧へ戻れる。",
+      "translation": "自己画的 3 幅图都有各自的名称。点开任何一行，都能读到对应的介绍，并能回到列表。"
+    },
+    {
+      "source": "端末の言語に合わせ、図鑑のタイトルと閉じるボタンの文言が切り替わる。",
+      "translation": "图鉴标题和关闭按钮的文字会随设备语言切换。"
+    },
+    {
+      "source": "読む順番を変えても絵と紹介が合い、日本語と英語で図鑑を開けた。",
+      "translation": "已确认换个顺序阅读，图画和介绍仍然一一对应，而且能用日语和英语打开图鉴。"
+    },
+    {
+      "source": "絵が見つからない、または R.drawable.entry_01 が赤い",
+      "translation": "找不到图画，或 R.drawable.entry_01 显示为红色"
+    },
+    {
+      "source": "左のProject表示で <code>app/src/main/res/drawable</code> を開きます。ファイル名が半角小文字の <code>entry_01.png</code> か、拡張子が2回付いていないかをFinderの「情報を見る」の「名前と拡張子」で確かめます。Javaからは <code>R.drawable.entry_01</code> と書きます。",
+      "translation": "在左侧的 Project 视图中打开 <code>app/src/main/res/drawable</code>。在 Finder 的「情報を見る」（显示简介）中展开「名前と拡張子」（名称与扩展名），确认文件名是使用半角小写字母的 <code>entry_01.png</code>，而且扩展名没有出现两次。在 Java 中写作 <code>R.drawable.entry_01</code>。"
+    },
+    {
+      "source": "プレビューでは3行が同じ、または実行すると一覧が空になる",
+      "translation": "预览中 3 行都一样，或运行时列表为空"
+    },
+    {
+      "source": "プレビューの3行には同じ見本が表示されます。STEP 08のあとも端末の一覧が空なら、<code>MainActivity.java</code> の最後で <code>setLayoutManager</code> と <code>setAdapter</code> を呼び、アダプターの <code>getItemCount()</code> が <code>entries.length</code> を返すか確認します。",
+      "translation": "预览的 3 行显示的是同一个示例。如果做完 STEP 08，设备上的列表仍然为空，检查是否在 <code>MainActivity.java</code> 末尾调用了 <code>setLayoutManager</code> 和 <code>setAdapter</code>，并确认适配器的 <code>getItemCount()</code> 返回 <code>entries.length</code>。"
+    },
+    {
+      "source": "絵と紹介が食い違う",
+      "translation": "图画和介绍对不上"
+    },
+    {
+      "source": "間違う行が上から何番目かを確認します。STEP 08の同じ順番の <code>new GuideEntry(...)</code> で、絵の番号・名前・紹介文が1作品分そろうように直してRunします。",
+      "translation": "从上往下数，找出不对应的是第几行。找到 STEP 08 中同一顺序的 <code>new GuideEntry(...)</code>，将图片编号、名称和介绍改为同一件作品的内容，再按 Run。"
+    },
+    {
+      "source": "図鑑のタイトルに記号を使ったらXMLが赤くなった",
+      "translation": "图鉴标题中用了符号，XML 就显示为红色"
+    },
+    {
+      "source": "たとえば <code>Cats &amp; Dogs</code> と表示したいときは、<code>strings.xml</code> の文字列に <code>Cats &amp;amp; Dogs</code> と入力します。<code>Cats and Dogs</code> と書くこともできます。",
+      "translation": "例如，要显示 <code>Cats &amp; Dogs</code>，应在 <code>strings.xml</code> 的字符串中输入 <code>Cats &amp;amp; Dogs</code>。也可以写成 <code>Cats and Dogs</code>。"
+    },
+    {
+      "source": "英語にしてもタイトルや閉じるボタンが切り替わらない",
+      "translation": "切换成英语后，标题或关闭按钮的文字没有变化"
+    },
+    {
+      "source": "<code>values-en/strings.xml</code> が <code>values</code> と同じ階層にあり、両ファイルで <code>guide_title</code> と <code>close</code> の綴りが一致するかを確かめます。端末で英語を先頭にして図鑑を開き直します。",
+      "translation": "确认 <code>values-en/strings.xml</code> 所在的 values-en 文件夹与 <code>values</code> 处于同一层级，而且两份文件中的 <code>guide_title</code> 和 <code>close</code> 拼写一致。在设备上把英语移到首位，再重新打开图鉴。"
+    },
+    {
+      "source": "解決できないときは止まったSTEPと画面を先生に見せてください。",
+      "translation": "如果仍然无法解决，请让老师看一下你卡在哪个 STEP，以及当时的屏幕。"
+    }
+  ]
+}
