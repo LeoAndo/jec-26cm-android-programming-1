@@ -101,11 +101,18 @@
     &lt;string name=&quot;close&quot;&gt;閉じる&lt;/string&gt;
 &lt;/resources&gt;</code></pre>
 </details>
-<h3>英語用のフォルダとファイルを作る</h3>
-<ol><li>Finderで <kbd>⌘ Shift G</kbd> を押し、<code>~/Documents/Android1/A16MiniGuide/app/src/main/res</code> と入力してReturnを押します。作成時に別の保存先を選んだ人は、自分のA16の <code>app/src/main/res</code> を開きます。</li>
-<li><code>drawable</code> や <code>values</code> が並んでいる場所で <kbd>⌘ Shift N</kbd> を押し、新しいフォルダの名前に <code>values-en</code> と入力します。ハイフンも含めて半角です。</li>
-<li><code>values</code> の中の <code>strings.xml</code> を選び、<kbd>⌘ C</kbd> でコピーします。一つ上の <code>res</code> に戻り、今作った <code>values-en</code> を開いて <kbd>⌘ V</kbd> を押します。</li>
-<li>Android Studioに戻り、<strong>app → src → main → res → values-en → strings.xml</strong> を開きます。この<strong>英語用ファイル</strong>の全体を下の内容にします。見出しには自分の題材の英語名を入れましょう。たとえば「花図鑑」なら <code>Flower Guide</code> です。</li></ol>
+<h3>Android Studioで英語用のリソースディレクトリを作る</h3>
+<p>Android Studio左上の表示を <strong>Project</strong> にします。<code>app/src/main/res</code> を開き、<code>values-en</code> がすでにある場合は、下の「英語用の strings.xml を作る」へ進みます。</p>
+<ol><li><code>res</code> の行を右クリックし、<strong>New → Android Resource Directory</strong> を選びます。トラックパッドではControlキーを押しながらクリックしてもメニューが開きます。</li></ol>
+<figure><a href="images/resource-directory-menu.png"><img src="images/resource-directory-menu.png" width="1636" height="978" alt="A16のProject表示でresを右クリックし、Newの中のAndroid Resource Directoryを選んだところ" loading="lazy"></a><figcaption>右側のメニューで青く選ばれている <strong>Android Resource Directory</strong> をクリックします。写真はすでに <code>values-en</code> があるプロジェクトで入口を示しています。</figcaption></figure>
+<ol start="2"><li><strong>New Resource Directory</strong> の <strong>Resource type</strong> で <code>values</code> を選びます。左の <strong>Available qualifiers</strong> で <strong>Locale</strong> をクリックし、中央の <strong>&gt;&gt;</strong> を押します。右側で言語を指定できるようになります。</li></ol>
+<figure><a href="images/resource-directory-locale.png"><img src="images/resource-directory-locale.png" width="1654" height="988" alt="Resource typeがvaluesになり、左のLocaleが選択され、中央に右向きの二重矢印が見える" loading="lazy"></a><figcaption>この時点の <strong>Directory name</strong> はまだ <code>values</code> です。<strong>Locale</strong> を右へ追加してから英語を選びます。</figcaption></figure>
+<ol start="3"><li><strong>Language</strong> の一覧で <strong>en: English</strong> をクリックします。見つけにくいときは一覧をクリックして <kbd>en</kbd> と入力します。英語を使うどの地域にも同じ文を表示するため、右端の <strong>Specific Region Only</strong> は <strong>Any Region</strong> にします。上部の <strong>Directory name</strong> が <code>values-en</code> になったら <strong>OK</strong> をクリックします。</li></ol>
+<figure><a href="images/resource-directory-english.png"><img src="images/resource-directory-english.png" width="1648" height="974" alt="New Resource Directoryでen: EnglishとAny Regionが選ばれ、上部のDirectory nameにvalues-enと表示されている" loading="lazy"></a><figcaption><strong>en: English</strong> と <strong>Any Region</strong> を選んだ画面です。上端に <code>values-en</code> と出たら、右下の <strong>OK</strong> で作成します。</figcaption></figure>
+<h3>英語用の strings.xml を作る</h3>
+<p><code>values-en</code> にすでに <code>strings.xml</code> がある場合は、そのファイルを開いて手順2へ進みます。</p>
+<ol><li>左のProject表示で <code>res/values/strings.xml</code> を選び、<kbd>⌘ C</kbd> でコピーします。次に <code>res/values-en</code> のフォルダ名をクリックし、<kbd>⌘ V</kbd> で貼り付けます。コピーの確認が出たら、ファイル名が <code>strings.xml</code>、コピー先の末尾が <code>res/values-en</code> であることを確かめて <strong>OK</strong> を押します。</li>
+<li><strong>values-en → strings.xml</strong> をダブルクリックし、この英語用ファイルの全体を下の内容にします。見出しには自分の題材の英語名を入れましょう。たとえば「花図鑑」なら <code>Flower Guide</code> です。</li></ol>
 <details open><summary>英語の見出しとボタン　<code>res/values-en/strings.xml</code></summary>
 <pre id="code-en"><code>&lt;resources&gt;
     &lt;string name=&quot;guide_title&quot;&gt;Bread Guide&lt;/string&gt;
@@ -204,18 +211,30 @@
 <pre id="code-entry"><code>package jp.ac.jec.a16miniguide;
 
 public class GuideEntry {
-    final int imageId;
-    final String name;
-    final String description;
+    private final int imageId;
+    private final String name;
+    private final String description;
 
     public GuideEntry(int imageId, String name, String description) {
         this.imageId = imageId;
         this.name = name;
         this.description = description;
     }
+
+    public int getImageId() {
+        return imageId;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getDescription() {
+        return description;
+    }
 }</code></pre>
 </details>
-<p>たとえば <code>new GuideEntry(R.drawable.entry_02, "メロンパン", "表面の格子模様を描きました。")</code> と書くと、その3つが1組になります。作品ごとにクラスを作る手間が省けます。</p>
+<p>たとえば <code>new GuideEntry(R.drawable.entry_02, "メロンパン", "表面の格子模様を描きました。")</code> と書くと、その3つが1組になります。<code>getImageId()</code>・<code>getName()</code>・<code>getDescription()</code> は、この1件から画像の番号・名前・紹介文をそれぞれ取り出すメソッドです。次のSTEPで一覧から呼び出します。</p>
 <div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-6"><span>自分のパッケージにGuideEntry.javaがあり、3つの値を受け取れる。</span></label></div>
 <div class="next"><a href="#step-7">次へ：押した行の紹介文を開く →</a></div>
 </section>
@@ -253,13 +272,15 @@ public class GuideAdapter extends RecyclerView.Adapter&lt;GuideAdapter.VH&gt; {
     @Override
     public void onBindViewHolder(VH holder, int position) {
         var entry = entries[position];
-        holder.imgEntry.setImageResource(entry.imageId);
-        holder.txtName.setText(entry.name);
-        holder.itemView.setOnClickListener(v -&gt; new MaterialAlertDialogBuilder(v.getContext())
-                .setTitle(entry.name)
-                .setMessage(entry.description)
-                .setPositiveButton(R.string.close, null)
-                .show());
+        holder.imgEntry.setImageResource(entry.getImageId());
+        holder.txtName.setText(entry.getName());
+        holder.itemView.setOnClickListener(v -&gt; {
+            var alertDialogBuilder = new MaterialAlertDialogBuilder(v.getContext())
+                    .setTitle(entry.getName())
+                    .setMessage(entry.getDescription())
+                    .setPositiveButton(R.string.close, null);
+            alertDialogBuilder.show();
+        });
     }
 
     @Override
@@ -283,7 +304,7 @@ public class GuideAdapter extends RecyclerView.Adapter&lt;GuideAdapter.VH&gt; {
 <tr><td>何行あるか</td><td><code>getItemCount()</code> が作品の数を返します。</td></tr>
 <tr><td>1行分の枠</td><td><code>onCreateViewHolder</code> が <code>list_item.xml</code> から行を作ります。<code>VH</code> はその行の画像と文字の部品を持ちます。</td></tr>
 <tr><td>その行に入れる作品</td><td><code>onBindViewHolder</code> が <code>entries[position]</code> を読み、画像と名前を設定します。先頭の行の <code>position</code> は <code>0</code> です。</td></tr>
-<tr><td>読者が行を押したとき</td><td>同じ <code>entry</code> の名前と紹介文をダイアログに表示します。閉じるボタンの文字は <code>R.string.close</code> から読みます。</td></tr>
+<tr><td>読者が行を押したとき</td><td>同じ <code>entry</code> の <code>getName()</code> と <code>getDescription()</code> で、タイトルと本文を用意します。閉じるボタンに <code>R.string.close</code> を指定し、最後の <code>alertDialogBuilder.show()</code> で画面に出します。</td></tr>
 </tbody></table>
 <div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-7"><span>画像を設定する行と、タップした作品の紹介文を設定する行を見つけた。</span></label></div>
 <div class="next"><a href="#step-8">次へ：自分の3作品を一覧に載せる →</a></div>
