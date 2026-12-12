@@ -34,7 +34,7 @@
 - [完成プロジェクト（A14IconSketch）](docs/icon-sketch/downloads/A14IconSketch.zip)
 - [RecyclerViewSample：ロボットの一覧に行を追加・更新・削除しよう](docs/recycler-view-sample/index.html)
 - [完成プロジェクト（A15RecyclerViewSample）](docs/recycler-view-sample/downloads/A15RecyclerViewSample.zip)
-- [MiniGuide：自分の絵で、読んでもらうミニ図鑑を作ろう](docs/mini-guide/index.html)
+- [MiniGuide：自分の絵でパン図鑑を作ろう](docs/mini-guide/index.html)
 - [完成プロジェクト（A16MiniGuide）](docs/mini-guide/downloads/A16MiniGuide.zip)
 - [共通資料：授業を始めるまでの準備（教材の受け取りから最初の実行まで）](docs/common/setup.html)
 - [共通資料：エミュレータの準備とアプリの実行](docs/common/emulator.html)
@@ -71,7 +71,7 @@
 
 ### 学生への配布
 
-学生には、学校Driveに置いた教材ZIPをGoogle Classroomの「テキスト」で案内します。教員はGitHub ReleasesのAssetsから授業で使う版のZIPを取得し、下記のmaterialsフォルダへ保存します。ファイル名には `android1-student-materials-2026-09-19.zip` のように版の日付が入り、展開してできるフォルダも同じ名前になります。同じ日に作った版はZIPと展開後のフォルダが同名になります。Classroomには「はじめに.txt」の「教材の版」を末尾の英数字まで記載してください。学生は展開したフォルダ内の「はじめに.txt」と照合し、「書類」に同名のフォルダがある場合は新しいフォルダ名に版の末尾の英数字を付けてから移動します。展開後、はじめて授業を受ける学生は [共通資料：授業を始めるまでの準備](docs/common/setup.html) をブラウザで開き、上から順に準備します（同梱の `はじめに.txt` でも、単元一覧より前に案内しています）。日本語以外の言語で読むときは、展開してできたフォルダの `index.html` を開いて言語を選びます。準備が済んだら、授業で使う単元の `docs/hello-android/index.html`、`docs/calc-game/index.html`、`docs/rock-paper-scissors-game/index.html`、`docs/webview-app/index.html`、`docs/bomb-game/index.html`、`docs/screen-transition-sample/index.html`、`docs/bill-splitter/index.html`、`docs/shared-preferences-sample/index.html`、`docs/memo-app/index.html`、`docs/room-sample/index.html`、`docs/vocabulary-book/index.html`、`docs/dialog-sample/index.html`、`docs/localization-sample/index.html`、`docs/icon-sketch/index.html`、`docs/recycler-view-sample/index.html` のいずれかをブラウザで開きます。完成プロジェクトは、展開済みの見本として配布物の `samples` フォルダと、各単元の `docs/<単元>/downloads/` のZIPに入っています。ただし、教科書・共通資料・`はじめに.txt`・リリースノートからは案内しません（「授業用教科書の基本方針」10）。
+学生には、学校Driveに置いた教材ZIPをGoogle Classroomの「テキスト」で案内します。教員はGitHub ReleasesのAssetsから授業で使う版のZIPを取得し、下記のmaterialsフォルダへ保存します。ファイル名には `android1-student-materials-2026-09-19.zip` のように版の日付が入り、展開してできるフォルダも同じ名前になります。同じ日に作った版はZIPと展開後のフォルダが同名になります。Classroomには「はじめに.txt」の「教材の版」を末尾の英数字まで記載してください。学生は展開したフォルダ内の「はじめに.txt」と照合し、「書類」に同名のフォルダがある場合は新しいフォルダ名に版の末尾の英数字を付けてから移動します。展開後、はじめて授業を受ける学生は [共通資料：授業を始めるまでの準備](docs/common/setup.html) をブラウザで開き、上から順に準備します（同梱の `はじめに.txt` でも、単元一覧より前に案内しています）。日本語以外の言語で読むときは、展開してできたフォルダの `index.html` を開いて言語を選びます。準備が済んだら、授業で使う単元の `docs/hello-android/index.html`、`docs/calc-game/index.html`、`docs/rock-paper-scissors-game/index.html`、`docs/webview-app/index.html`、`docs/bomb-game/index.html`、`docs/screen-transition-sample/index.html`、`docs/bill-splitter/index.html`、`docs/shared-preferences-sample/index.html`、`docs/memo-app/index.html`、`docs/room-sample/index.html`、`docs/vocabulary-book/index.html`、`docs/dialog-sample/index.html`、`docs/localization-sample/index.html`、`docs/icon-sketch/index.html`、`docs/recycler-view-sample/index.html`、`docs/mini-guide/index.html` のいずれかをブラウザで開きます。完成プロジェクトは、展開済みの見本として配布物の `samples` フォルダと、各単元の `docs/<単元>/downloads/` のZIPに入っています。ただし、教科書・共通資料・`はじめに.txt`・リリースノートからは案内しません（「授業用教科書の基本方針」10）。
 
 学生用ZIPには `docs` 一式と、展開済みの完成プロジェクト（`samples`）、開き方・版情報を収録します。`teacher` フォルダと `Panda2JavaEmptyViewActivity` は収録しません。GitHubが自動で表示する **Source code (zip)** はリポジトリ全体のため、学生用ZIPには使いません。このリポジトリはprivateで運用し、GitHub Releasesは教員用の原本保管とWeb版の生成に使います。学生への配布のためにリポジトリのアクセス権を付与しません。
 
@@ -153,7 +153,7 @@ Web版は、privateリポジトリの正式なGitHub Releasesに保存した教�
 | `A13LocalizationSample` | 端末の言語に合わせて日本語・英語の挨拶を表示し、タップすると同じTextViewにアプリ名を表示する演習 |
 | `A14IconSketch` | 自分の絵を透明PNGで保存し、アプリ一覧のランチャーアイコンに設定する演習 |
 | `A15RecyclerViewSample` | ロボットを1件追加・更新・削除し、RecyclerViewに表示される行の変化を確かめる演習 |
-| `A16MiniGuide` | 自分で描いた3枚の絵を図鑑に並べ、タップした作品の紹介文を読めるようにする演習 |
+| `A16MiniGuide` | 好きなパンを3種類描いて図鑑に並べ、タップすると自分で書いた紹介文が開くアプリを作る演習 |
 
 教員用ガイドとステップごとの照合用コードは `teacher/hello-android`、`teacher/calc-game`、`teacher/rock-paper-scissors-game`、`teacher/webview-app`、`teacher/bomb-game`、`teacher/screen-transition-sample`、`teacher/bill-splitter`、`teacher/shared-preferences-sample`、`teacher/memo-app`、`teacher/room-sample`、`teacher/vocabulary-book`、`teacher/dialog-sample`、`teacher/localization-sample`、`teacher/icon-sketch`、`teacher/recycler-view-sample`、`teacher/mini-guide` にまとめています。完成版の見本は、配布物の `samples` フォルダに展開済みで入っています（`samples/A01HelloAndroid` / `A02CalcGame` / `A03RockPaperScissorsGame` / `A04WebViewApp` / `A05BombGame` / `A06ScreenTransitionSample` / `A07BillSplitter` / `A08SharedPreferencesSample` / `A09MemoApp` / `A10RoomSample` / `A11VocabularyBook` / `A12DialogSample` / `A13LocalizationSample` / `A14IconSketch` / `A15RecyclerViewSample` / `A16MiniGuide`）。学生が自分で置き場所を作ったり、ZIPを展開したりする必要はありません。授業で作るプロジェクトは `Documents/Android1/A01HelloAndroid` / `A02CalcGame` / `A03RockPaperScissorsGame` / `A04WebViewApp` / `A05BombGame` / `A06ScreenTransitionSample` / `A07BillSplitter` / `A08SharedPreferencesSample` / `A09MemoApp` / `A10RoomSample` / `A11VocabularyBook` / `A12DialogSample` / `A13LocalizationSample` / `A14IconSketch` / `A15RecyclerViewSample` / `A16MiniGuide` に置きます。
 
