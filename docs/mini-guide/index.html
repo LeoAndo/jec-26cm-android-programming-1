@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="自分で描いた3枚の絵と紹介文を使い、ユーザーがタップして開けるAndroidのミニ図鑑を作ります。">
+<title>A16 MiniGuide — 自分の絵でミニ図鑑を作ろう | Androidプログラミング1</title>
+<link rel="stylesheet" href="../assets/textbook.css"><script src="../assets/textbook.js" defer></script></head>
+<body class="textbook" data-progress-key="jec-android1-miniguide-v1"><a class="skip" href="#main">本文へ移動</a>
+<header class="topbar"><span class="brand">JEC / Androidプログラミング1</span><a href="../recycler-view-sample/index.html">A15 RecyclerViewSample</a></header>
+<div class="shell"><aside class="sidebar"><div class="sidebar-inner"><p class="eyebrow">CONTENTS / 学習の順番</p>
+<nav aria-label="学習ステップ"><ol><li><a href="#step-0">00　図鑑の題材を決めよう</a></li>
+<li><a href="#step-1">01　Android Studioでプロジェクトを作って起動しよう</a></li>
+<li><a href="#step-2">02　お絵描きツールで3枚描き、番号を付けて保存しよう</a></li>
+<li><a href="#step-3">03　自分のPNGをAndroid Studioのdrawableに入れよう</a></li>
+<li><a href="#step-4">04　図鑑の見出しと「閉じる」に日本語と英語を用意しよう</a></li>
+<li><a href="#step-5">05　絵と名前を並べる行を作る</a></li>
+<li><a href="#step-6">06　絵・名前・紹介文を1件にまとめる</a></li>
+<li><a href="#step-7">07　押した行の紹介文を開く</a></li>
+<li><a href="#step-8">08　自分の3作品を一覧に載せる</a></li>
+<li><a href="#step-9">09　1枚目の絵を図鑑のアイコンにする</a></li>
+<li><a href="#step-10">10　多言語対応して日本語と英語で開く</a></li></ol></nav>
+<div class="progress"><span data-progress-label>0 / 11 ステップ確認済み</span><progress value="0" max="11" aria-label="学習の進み具合"></progress></div>
+<div class="resources"><a href="#help">困ったとき</a><a href="../hello-android/index.html">A01：HelloAndroid</a><a href="../calc-game/index.html">A02：CalcGame</a><a href="../rock-paper-scissors-game/index.html">A03：RockPaperScissorsGame</a><a href="../webview-app/index.html">A04：WebViewApp</a><a href="../bomb-game/index.html">A05：BombGame</a><a href="../screen-transition-sample/index.html">A06：ScreenTransitionSample</a><a href="../bill-splitter/index.html">A07：BillSplitter</a><a href="../shared-preferences-sample/index.html">A08：SharedPreferencesSample</a><a href="../memo-app/index.html">A09：MemoApp</a><a href="../room-sample/index.html">A10：RoomSample</a><a href="../vocabulary-book/index.html">A11：VocabularyBook</a><a href="../dialog-sample/index.html">A12：DialogSample</a><a href="../localization-sample/index.html">A13：LocalizationSample</a><a href="../icon-sketch/index.html">A14：IconSketch</a><a href="../recycler-view-sample/index.html">A15：RecyclerViewSample</a><span aria-current="page">A16：MiniGuide</span><a href="../common/setup.html?from=mini-guide">共通：はじめの準備</a><a href="../common/emulator.html?from=mini-guide">共通：エミュレータ</a><a href="../common/auto-import.html?from=mini-guide">共通：Auto Import</a><a href="../common/apk.html?from=mini-guide">共通：APKの提出</a><a href="../common/dev-tips.html?from=mini-guide">共通：開発Tips</a><a href="../common/other-versions.html?from=mini-guide">共通：Android Studioのバージョン</a><a href="../common/help.html?from=mini-guide">共通：困ったとき</a></div>
+</div></aside><main id="main"><div class="hero"><span class="unit">16</span><p class="eyebrow">MINI GUIDE</p>
+<h1>自分の絵でミニ図鑑を作ろう</h1><p class="lede">お気に入りを3つ選び、自分で絵を描いて図鑑に並べます。絵をタップしたら、その作品に込めた一言を読めるようにしましょう。</p></div>
+<section id="step-0" aria-labelledby="title-0">
+<p class="step-meta">STEP 00</p><h2 id="title-0">図鑑の題材を決めよう</h2>
+<p>友だちが作った「パン図鑑」を開いたとします。メロンパンの絵が気になって、その行をタップすると、描いた人が好きな食べ方を読めます。「閉じる」を押せば、次のパンを選べます。今度は、自分が図鑑の作者になりましょう。</p>
+<div class="phones">
+<figure><a href="images/list-ja.png"><img src="images/list-ja.png" loading="lazy" alt="パン図鑑の一覧。あんぱん・メロンパン・クロワッサンの3つの絵と名前が並んでいる"></a><figcaption>図鑑を開いたところ。気になる絵の行を1つ選びます。</figcaption></figure>
+<figure><a href="images/detail-ja.png"><img src="images/detail-ja.png" loading="lazy" alt="メロンパンの行をタップし、格子模様と好きな食べ方が書かれた紹介と閉じるボタンが表示されている"></a><figcaption>2行目をタップしたところ。絵を見た後に、作者の一言を読めます。</figcaption></figure>
+</div>
+<p>紙やメモに、<strong>図鑑のタイトルと、紹介したいものを3つ</strong>書きます。好きなパンでも、架空の生き物でも、家の近くで見つけた花でもかまいません。1件ずつ「絵で見分けられる特徴」と「タップした人に教えたいこと」を決めます。</p>
+<table><thead><tr><th>順番</th><th>名前の例</th><th>絵に描く特徴</th><th>紹介文のヒント</th></tr></thead><tbody>
+<tr><td>1</td><td>あんぱん</td><td>丸い形と黒ごま</td><td>割ってみると、中に何がある？</td></tr>
+<tr><td>2</td><td>メロンパン</td><td>表面の格子模様</td><td>どこから食べるのが好き？</td></tr>
+<tr><td>3</td><td>クロワッサン</td><td>三日月の形と生地の層</td><td>どの部分を絵で見てほしい？</td></tr></tbody></table>
+<p>たとえば「私はカリッとした端から食べるのが好きです。」のように、自分が気づいたことを一言添えましょう。決めた順番は、この後の画像ファイルの番号にも使います。</p>
+<div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-0"><span>自分の図鑑に載せたい3件の名前と、それぞれで伝えたいことを決めた。</span></label></div>
+<div class="next"><a href="#step-1">次へ：Android Studioでプロジェクトを作って起動しよう →</a></div>
+</section>
+
+<section id="step-1" aria-labelledby="title-1">
+<p class="step-meta">STEP 01</p><h2 id="title-1">Android Studioでプロジェクトを作って起動しよう</h2>
+<ol><li>MacでAndroid Studio Panda 2を開き、起動画面の <strong>New Project</strong> をクリックします。別のプロジェクトを開いているときは <strong>File → New → New Project</strong> から始めます。</li></ol>
+<figure><a href="../hello-android/images/new-project.png"><img src="../hello-android/images/new-project.png" width="1614" height="662" loading="lazy" alt="Android Studioの起動画面。右上にあるNew Projectボタンが赤い枠で囲まれている"></a><figcaption>起動画面では、右上の赤枠のボタンからプロジェクトを作ります。</figcaption></figure>
+<ol start="2"><li>左で <strong>Phone and Tablet</strong>、中央で <strong>Empty Views Activity</strong> を選び、<strong>Next</strong> をクリックします。名前に <strong>Views</strong> が付くものを選ぶと、画面を編集するXMLファイルが用意されます。</li></ol>
+<figure><a href="../hello-android/images/empty-views-activity.png"><img src="../hello-android/images/empty-views-activity.png" width="1792" height="1350" loading="lazy" alt="テンプレート一覧。中央の列の2段目でEmpty Views Activityが選択され、右下にNextがある"></a><figcaption>緑の見出しが付いた端末の絵が目印です。選択した名前に <strong>Views</strong> が入っているか読みます。</figcaption></figure>
+<ol start="3"><li>次の表を見て入力します。図鑑の題材に関係なく、プロジェクト名は全員共通です。</li></ol>
+<table><thead><tr><th>画面の項目</th><th>A16で設定する値</th></tr></thead><tbody>
+<tr><td>Name</td><td><code>A16MiniGuide</code></td></tr>
+<tr><td>Package name</td><td><code>jp.ac.jec.a16miniguide</code>（すべて半角の小文字）</td></tr>
+<tr><td>Save location</td><td><code>/Users/ユーザ名/Documents/Android1/A16MiniGuide</code>。自分のMacのユーザ名を使います。</td></tr>
+<tr><td>Language</td><td><strong>Java</strong></td></tr>
+<tr><td>Minimum SDK</td><td><strong>API 31（Android 12.0）</strong></td></tr>
+<tr><td>Build configuration language</td><td><strong>Kotlin DSL（build.gradle.kts）</strong></td></tr></tbody></table>
+<figure><a href="images/project-settings.png"><img src="images/project-settings.png" width="1800" height="1358" loading="lazy" alt="A16MiniGuideの新規作成画面。パッケージ名、保存先、Java、API 31、Kotlin DSLが表示されている"></a><figcaption><strong>Name</strong> が <code>A16MiniGuide</code>、<strong>Package name</strong> が <code>jp.ac.jec.a16miniguide</code> になっています。<strong>Save location</strong> の <code>/Users/</code> の次には、自分のMacのユーザ名が入ります（写真では伏せています）。</figcaption></figure>
+<ol start="4"><li><strong>Finish</strong> を押して、初回のGradle同期が終わるまで待ちます。左端にファイル一覧が見えなければ <strong>View → Tool Windows → Project</strong> を選びます。一覧左上の表示を <strong>Project</strong> にすると、Macに保存されているフォルダと同じ順でたどれます。</li>
+<li>上部の実行構成が <strong>app</strong>、実行先が <strong>jec_26cm_android1_Pixel 9a</strong> であることを確かめて <strong>Run ▶</strong> を押します。エミュレータの中央に <strong>Hello World!</strong> が表示されるまで待ちます。</li></ol>
+<div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-1"><span>自分のA16MiniGuideを指定エミュレータで起動し、Hello World! を読めた。</span></label></div>
+<div class="next"><a href="#step-2">次へ：お絵描きツールで3枚描き、番号を付けて保存しよう →</a></div>
+</section>
+
+<section id="step-2" aria-labelledby="title-2">
+<p class="step-meta">STEP 02</p><h2 id="title-2">お絵描きツールで3枚描き、番号を付けて保存しよう</h2>
+<p><strong>Android Studioを使っているMacのChrome</strong>でお絵描きします。この教科書をスマートフォンで読んでいる人は、MacでもA16の教科書を開き、下のボタンを押しましょう。保存したPNGをそのままMacのFinderから使えます。</p>
+<p><a class="button-link" href="../icon-sketch/draw.html" target="_blank" rel="noopener">Macでお絵描きツールを開く（別タブ）</a></p>
+<figure><a href="../icon-sketch/images/draw-start.png"><img src="../icon-sketch/images/draw-start.png" loading="lazy" alt="白と灰色の市松模様の描画欄と、ペンの色、線の太さ、1つ戻す、PNGを保存の操作欄"></a><figcaption>「アイコンの絵を描く」というツールを、図鑑の挿絵にも使えます。市松模様は透明な部分です。</figcaption></figure>
+<ol><li>STEP 00で決めた1件目を描きます。ペンの色と線の太さを選び、マウスやトラックパッドを押したまま動かします。中央に大きく描くと、一覧の小さな絵でも特徴が伝わります。線を引き直すには <strong>1つ戻す</strong> を押します。</li>
+<li><strong>PNGを保存</strong> をクリックします。Chromeのダウンロード履歴を開き、一番新しい <code>my-icon.png</code> のフォルダボタンからFinderに表示します。Chromeの標準の保存先は「ダウンロード」です。</li>
+<li>そのPNGをFinderで選択し、<kbd>⌘ I</kbd> で「情報を見る」を開きます。「名前と拡張子」を展開し、名前の欄全体を選んで <code>entry_01.png</code> と入力し、Returnで確定します。<code>.png</code> が1回だけ付いていることを確認します。</li>
+<li>Finderで画像を選んでスペースキーを押し、1枚目の絵が開くことを確かめます。もう一度スペースキーを押して閉じます。保存を確認したら<strong>教科書のタブに戻り、上のお絵描きツールのボタンをもう一度</strong>押します。新しいタブの白紙で2件目を描き、同じ手順で <code>entry_02.png</code> として保存します。</li>
+<li>もう一度、教科書のボタンから白紙を開き、3件目を <code>entry_03.png</code> として保存します。3枚とも同じフォルダにそろえてください。</li></ol>
+<figure><a href="images/draw-bread.png"><img src="images/draw-bread.png" width="1100" height="830" loading="lazy" alt="お絵描きツールでメロンパンを描いた作例。中央のパンに格子模様があり、右側にPNGを保存ボタンがある"></a><figcaption>作例の2枚目。パンを見分ける格子模様を描き、<strong>PNGを保存</strong> を押します。自分の図鑑では自分の2件目を描きます。</figcaption></figure>
+<div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-2"><span>Finderで3枚のPNGを順に開き、番号と絵が自分で決めた順番に対応していることを確かめた。</span></label></div>
+<div class="next"><a href="#step-3">次へ：自分のPNGをAndroid Studioのdrawableに入れよう →</a></div>
+</section>
+
+<section id="step-3" aria-labelledby="title-3">
+<p class="step-meta">STEP 03</p><h2 id="title-3">自分のPNGをAndroid Studioのdrawableに入れよう</h2>
+<p>Finderで描いた絵を見つけても、まだアプリからは読めません。Androidが画像を探すフォルダ <code>drawable</code> に3枚をコピーしましょう。</p>
+<ol><li>Finderで <code>entry_01.png</code> を1枚選んで <kbd>⌘ C</kbd> を押します。</li>
+<li>Android Studioに戻り、左の <strong>Project</strong> 表示で <strong>A16MiniGuide → app → src → main → res</strong> と開きます。中の <strong>drawable</strong> フォルダの名前を1回クリックし、選択した状態で <kbd>⌘ V</kbd> を押します。</li>
+<li><strong>Copy</strong> 画面が出たら、<strong>New name</strong> が <code>entry_01.png</code>、<strong>To directory</strong> の末尾が <code>A16MiniGuide/app/src/main/res/drawable</code> であることを読んで <strong>OK</strong> を押します。</li></ol>
+<figure><a href="images/drawable-copy.png"><img src="images/drawable-copy.png" width="1272" height="275" loading="lazy" alt="Android Studioのコピー確認画面。entry_01.pngのコピー先にA16MiniGuideのdrawableが表示されている"></a><figcaption>1枚目の <strong>New name</strong> は <code>entry_01.png</code> です。<strong>To directory</strong> の末尾が <code>A16MiniGuide/app/src/main/res/drawable</code> になっていることを確認します。</figcaption></figure>
+<ol start="4"><li>2枚目もFinderで <code>entry_02.png</code> を選んでコピーし、Android Studioで再度 <strong>drawable</strong> フォルダを選んで貼り付けます。3枚目の <code>entry_03.png</code> も同じように入れます。</li>
+<li><strong>drawable</strong> の左の三角をクリックして中身を開き、3枚の名前を読みます。PNGをダブルクリックすると、Android Studioでも絵を確認できます。</li></ol>
+<figure><a href="images/drawable-files.png"><img src="images/drawable-files.png" width="600" height="730" loading="lazy" alt="Android StudioのProject表示でdrawableが展開され、entry_01.png・entry_02.png・entry_03.pngが並んでいる"></a><figcaption><code>drawable</code> の下に <code>entry_01.png</code>、<code>entry_02.png</code>、<code>entry_03.png</code> の3枚が並べば、図鑑で使う絵がそろっています。</figcaption></figure>
+<div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-3"><span>Android StudioでA16のdrawableを開き、3枚のファイル名と絵を確認できた。</span></label></div>
+<div class="next"><a href="#step-4">次へ：図鑑の見出しと「閉じる」に日本語と英語を用意しよう →</a></div>
+</section>
+
+<section id="step-4" aria-labelledby="title-4">
+<p class="step-meta">STEP 04</p><h2 id="title-4">図鑑の見出しと「閉じる」に日本語と英語を用意しよう</h2>
+<p>端末の言語に合わせて、図鑑の見出しと、紹介を読んだあとに押すボタンの言葉を変えます。既定の日本語を <code>values</code> に、英語を <code>values-en</code> に用意すると、Androidがどちらを表示するか選びます。</p>
+<h3>日本語の表示を入力する</h3>
+<ol><li>Android Studio左の <strong>Project</strong> 表示で <strong>app → src → main → res → values → strings.xml</strong> をダブルクリックします。</li>
+<li>ファイル全体を下の内容にします。<code>guide_title</code> に自分の図鑑のタイトルを入れます。パンを題材にした作例では <code>パン図鑑</code> です。<code>app_name</code> はアプリ一覧で見つける名前です。</li></ol>
+<details open><summary>日本語の見出しとボタン　<code>res/values/strings.xml</code></summary>
+<pre id="code-default"><code>&lt;resources&gt;
+    &lt;string name=&quot;app_name&quot; translatable=&quot;false&quot;&gt;A16MiniGuide&lt;/string&gt;
+    &lt;string name=&quot;guide_title&quot;&gt;パン図鑑&lt;/string&gt;
+    &lt;string name=&quot;close&quot;&gt;閉じる&lt;/string&gt;
+&lt;/resources&gt;</code></pre>
+</details>
+<h3>Android Studioで英語用のリソースディレクトリを作る</h3>
+<p>Android Studio左上の表示を <strong>Project</strong> にします。<code>app/src/main/res</code> を開き、<code>values-en</code> がすでにある場合は、下の「英語用の strings.xml を作る」へ進みます。</p>
+<ol><li><code>res</code> の行を右クリックし、<strong>New → Android Resource Directory</strong> を選びます。トラックパッドではControlキーを押しながらクリックしてもメニューが開きます。</li></ol>
+<figure><a href="images/resource-directory-menu.png"><img src="images/resource-directory-menu.png" width="1636" height="978" alt="A16のProject表示でresを右クリックし、Newの中のAndroid Resource Directoryを選んだところ" loading="lazy"></a><figcaption>右側のメニューで青く選ばれている <strong>Android Resource Directory</strong> をクリックします。写真はすでに <code>values-en</code> があるプロジェクトで入口を示しています。</figcaption></figure>
+<ol start="2"><li><strong>New Resource Directory</strong> の <strong>Resource type</strong> で <code>values</code> を選びます。左の <strong>Available qualifiers</strong> で <strong>Locale</strong> をクリックし、中央の <strong>&gt;&gt;</strong> を押します。右側で言語を指定できるようになります。</li></ol>
+<figure><a href="images/resource-directory-locale.png"><img src="images/resource-directory-locale.png" width="1654" height="988" alt="Resource typeがvaluesになり、左のLocaleが選択され、中央に右向きの二重矢印が見える" loading="lazy"></a><figcaption>この時点の <strong>Directory name</strong> はまだ <code>values</code> です。<strong>Locale</strong> を右へ追加してから英語を選びます。</figcaption></figure>
+<ol start="3"><li><strong>Language</strong> の一覧で <strong>en: English</strong> をクリックします。見つけにくいときは一覧をクリックして <kbd>en</kbd> と入力します。英語を使うどの地域にも同じ文を表示するため、右端の <strong>Specific Region Only</strong> は <strong>Any Region</strong> にします。上部の <strong>Directory name</strong> が <code>values-en</code> になったら <strong>OK</strong> をクリックします。</li></ol>
+<figure><a href="images/resource-directory-english.png"><img src="images/resource-directory-english.png" width="1648" height="974" alt="New Resource Directoryでen: EnglishとAny Regionが選ばれ、上部のDirectory nameにvalues-enと表示されている" loading="lazy"></a><figcaption><strong>en: English</strong> と <strong>Any Region</strong> を選んだ画面です。上端に <code>values-en</code> と出たら、右下の <strong>OK</strong> で作成します。</figcaption></figure>
+<h3>英語用の strings.xml を作る</h3>
+<p><code>values-en</code> にすでに <code>strings.xml</code> がある場合は、そのファイルを開いて手順2へ進みます。</p>
+<ol><li>左のProject表示で <code>res/values/strings.xml</code> を選び、<kbd>⌘ C</kbd> でコピーします。次に <code>res/values-en</code> のフォルダ名をクリックし、<kbd>⌘ V</kbd> で貼り付けます。コピーの確認が出たら、ファイル名が <code>strings.xml</code>、コピー先の末尾が <code>res/values-en</code> であることを確かめて <strong>OK</strong> を押します。</li>
+<li><strong>values-en → strings.xml</strong> をダブルクリックし、この英語用ファイルの全体を下の内容にします。見出しには自分の題材の英語名を入れましょう。たとえば「花図鑑」なら <code>Flower Guide</code> です。</li></ol>
+<details open><summary>英語の見出しとボタン　<code>res/values-en/strings.xml</code></summary>
+<pre id="code-en"><code>&lt;resources&gt;
+    &lt;string name=&quot;guide_title&quot;&gt;Bread Guide&lt;/string&gt;
+    &lt;string name=&quot;close&quot;&gt;Close&lt;/string&gt;
+&lt;/resources&gt;</code></pre>
+</details>
+<p>2つのファイルを開いて、<code>name="guide_title"</code> と <code>name="close"</code> がどちらにもあることを確かめましょう。この名前を同じにしておくと、Javaや画面のXMLから1つの名前で呼び出せます。項目の名前と自分で考えた紹介文は、あとでJavaに書きます。</p>
+<div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-4"><span>resの直下にvaluesとvalues-enが並び、2つのstrings.xmlに同じ名前で日英の文言を入力できた。</span></label></div>
+<div class="next"><a href="#step-5">次へ：絵と名前を並べる行を作る →</a></div>
+</section>
+
+<section id="step-5" aria-labelledby="title-5">
+<p class="step-meta">STEP 05</p><h2 id="title-5">絵と名前を並べる行を作る</h2>
+<p>図鑑には3件ありますが、行の形を決めるXMLは1枚です。左に絵、右に名前を置きます。次に、この行を縦に並べる画面を作ります。</p>
+<h3>① 1行分のファイルを作る</h3>
+<ol><li>Android Studio左の <strong>Project</strong> 表示で <code>app/src/main/res/layout</code> を右クリックし、<strong>New → Layout Resource File</strong> を選びます。</li>
+<li><strong>File name</strong> に <code>list_item</code>、<strong>Root element</strong> に <code>LinearLayout</code> を入力して <strong>OK</strong>。左の <code>layout</code> の中に、今ある <code>activity_main.xml</code> と新しい <code>list_item.xml</code> が並びます。</li></ol>
+<figure><a href="../recycler-view-sample/images/panda2-new-layout-menu.png"><img src="../recycler-view-sample/images/panda2-new-layout-menu.png" loading="lazy" alt="Panda 2でlayoutを右クリックし、Newの下のLayout Resource Fileを選んだ画面"></a><figcaption>A15と同じメニューです。右クリックする場所は layout です。</figcaption></figure>
+<figure><a href="../recycler-view-sample/images/panda2-layout-files.png"><img src="../recycler-view-sample/images/panda2-layout-files.png" loading="lazy" alt="layoutフォルダにactivity_main.xmlとlist_item.xmlが並んでいる"></a><figcaption>2つのファイル名はA16でも同じです。先に list_item.xml を開きます。</figcaption></figure>
+<p>右上で <strong>Code</strong> を選び、<code>list_item.xml</code> の中身を次のXMLにします。<code>ImageView</code> が絵の枠、<code>TextView</code> が名前の枠です。</p>
+<details open><summary><code>list_item.xml</code> の全体</summary>
+<pre id="code-row"><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+&lt;LinearLayout xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;
+    xmlns:tools=&quot;http://schemas.android.com/tools&quot;
+    android:layout_width=&quot;match_parent&quot;
+    android:layout_height=&quot;wrap_content&quot;
+    android:layout_marginBottom=&quot;8dp&quot;
+    android:background=&quot;?attr/colorSurfaceVariant&quot;
+    android:foreground=&quot;?attr/selectableItemBackground&quot;
+    android:gravity=&quot;center_vertical&quot;
+    android:orientation=&quot;horizontal&quot;&gt;
+
+    &lt;ImageView
+        android:id=&quot;@+id/img_entry&quot;
+        android:layout_width=&quot;80dp&quot;
+        android:layout_height=&quot;80dp&quot;
+        android:layout_margin=&quot;8dp&quot;
+        android:contentDescription=&quot;@null&quot;
+        android:scaleType=&quot;fitCenter&quot;
+        tools:src=&quot;@drawable/entry_01&quot; /&gt;
+
+    &lt;TextView
+        android:id=&quot;@+id/txt_name&quot;
+        android:layout_width=&quot;wrap_content&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:layout_marginEnd=&quot;12dp&quot;
+        android:textAppearance=&quot;?attr/textAppearanceTitleLarge&quot;
+        tools:text=&quot;あんぱん&quot; /&gt;
+
+&lt;/LinearLayout&gt;</code></pre>
+</details>
+<p><strong>Split</strong> に切り替え、1枚目に描いた絵が左、見本の「あんぱん」が右に見えることを確かめます。<code>tools:src</code> と <code>tools:text</code> は編集画面で試すための指定です。自分の項目名はSTEP 08で入れます。</p>
+<figure><a href="../hello-android/images/editor-code-view.png"><img src="../hello-android/images/editor-code-view.png" loading="lazy" alt="XMLエディタ右上の3つのアイコンのうち、左の横線のCodeが選択されている"></a><figcaption>XMLを入力する Code は左端、XMLとプレビューを並べる Split はその右隣です。</figcaption></figure>
+<h3>② 画面に図鑑のタイトルと一覧を置く</h3>
+<p><code>app/src/main/res/layout/activity_main.xml</code> を開き、<strong>Code</strong> でファイル全体を次のXMLにします。<code>@string/guide_title</code> が図鑑のタイトル、<code>RecyclerView</code> がその下の一覧です。授業のPanda 2のひな形には必要なライブラリが含まれます。</p>
+<details open><summary><code>activity_main.xml</code> の全体</summary>
+<pre id="code-screen"><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+&lt;LinearLayout xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;
+    xmlns:tools=&quot;http://schemas.android.com/tools&quot;
+    android:id=&quot;@+id/main&quot;
+    android:layout_width=&quot;match_parent&quot;
+    android:layout_height=&quot;match_parent&quot;
+    android:orientation=&quot;vertical&quot;
+    tools:context=&quot;.MainActivity&quot;&gt;
+
+    &lt;TextView
+        android:layout_width=&quot;wrap_content&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:layout_margin=&quot;16dp&quot;
+        android:text=&quot;@string/guide_title&quot;
+        android:textAppearance=&quot;?attr/textAppearanceHeadlineMedium&quot; /&gt;
+
+    &lt;androidx.recyclerview.widget.RecyclerView
+        android:id=&quot;@+id/recycler_view&quot;
+        android:layout_width=&quot;match_parent&quot;
+        android:layout_height=&quot;match_parent&quot;
+        android:layout_marginHorizontal=&quot;16dp&quot;
+        tools:itemCount=&quot;3&quot;
+        tools:listitem=&quot;@layout/list_item&quot; /&gt;
+
+&lt;/LinearLayout&gt;</code></pre>
+</details>
+<p><strong>Split</strong> では同じ見本の行が3つ並びます。ここで一度 <strong>Run ▶</strong>。端末にはタイトルが出て、その下は空いています。端末で各行に入れる絵と名前は、これからJavaで渡します。</p>
+<div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-5"><span>行のプレビューに絵と文字があり、端末には自分の図鑑のタイトルが出た。</span></label></div>
+<div class="next"><a href="#step-6">次へ：絵・名前・紹介文を1件にまとめる →</a></div>
+</section>
+<section id="step-6" aria-labelledby="title-6">
+<p class="step-meta">STEP 06</p><h2 id="title-6">絵・名前・紹介文を1件にまとめる</h2>
+<p>一覧にメロンパンを表示したら、タップしたときにメロンパンの紹介が開いてほしいですね。1種類のパンについて、画像・名前・紹介文を一緒に持つためのクラスを作ります。</p>
+<ol><li>左の <strong>Project</strong> 表示で <code>app/src/main/java</code> を展開します。<code>MainActivity</code> が入っている <code>jp.ac.jec.a16miniguide</code> を右クリックします。</li>
+<li><strong>New → Java Class</strong> を選び、名前に <code>GuideEntry</code> と入力します。種類は <strong>Class</strong> のままReturnを押します。</li></ol>
+<figure><a href="../recycler-view-sample/images/new-java-class-action.png"><img src="../recycler-view-sample/images/new-java-class-action.png" loading="lazy" alt="Android StudioでパッケージのNewメニューからJava Classを選んだ画面"></a><figcaption>クラスを追加するメニューの例です。A16では MainActivity と同じパッケージから開きます。</figcaption></figure>
+<figure><a href="../recycler-view-sample/images/panda2-new-java-class.png"><img src="../recycler-view-sample/images/panda2-new-java-class.png" loading="lazy" alt="New Java Classの上部に名前の入力欄があり、その下にClassが選択されている"></a><figcaption>名前の欄に GuideEntry と入力します。ファイルの拡張子はAndroid Studioが付けます。</figcaption></figure>
+<p><code>GuideEntry.java</code> に次を入力します。先頭の <code>package</code> は1行です。<code>imageId</code> には、あとでAndroidが画像につけた番号を渡します。</p>
+<details open><summary><code>GuideEntry.java</code> の全体</summary>
+<pre id="code-entry"><code>package jp.ac.jec.a16miniguide;
+
+public class GuideEntry {
+    private final int imageId;
+    private final String name;
+    private final String description;
+
+    public GuideEntry(int imageId, String name, String description) {
+        this.imageId = imageId;
+        this.name = name;
+        this.description = description;
+    }
+
+    public int getImageId() {
+        return imageId;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+}</code></pre>
+</details>
+<p>たとえば <code>new GuideEntry(R.drawable.entry_02, "メロンパン", "表面の格子模様を描きました。")</code> と書くと、その3つが1組になります。<code>getImageId()</code>・<code>getName()</code>・<code>getDescription()</code> は、この1件から画像の番号・名前・紹介文をそれぞれ取り出すメソッドです。次のSTEPで一覧から呼び出します。</p>
+<div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-6"><span>自分のパッケージにGuideEntry.javaがあり、3つの値を受け取れる。</span></label></div>
+<div class="next"><a href="#step-7">次へ：押した行の紹介文を開く →</a></div>
+</section>
+<section id="step-7" aria-labelledby="title-7">
+<p class="step-meta">STEP 07</p><h2 id="title-7">押した行の紹介文を開く</h2>
+<p>一覧には同じ形の行を何度も使います。何番目の絵と名前を入れ、押したときにどの紹介を開くかを <strong>アダプター</strong> に書きます。</p>
+<ol><li>もう一度、<code>MainActivity</code> のあるパッケージを右クリックし、<strong>New → Java Class</strong> を選びます。名前に <code>GuideAdapter</code> と入力し、<strong>Class</strong> を選んでReturnを押します。</li>
+<li>開いた <code>GuideAdapter.java</code> に、先頭の <code>package</code> から最後の閉じ波かっこまで入力します。<code>import</code> は使う部品の場所を示す行です。図鑑ではAndroidXの <code>RecyclerView</code> とMaterialの <code>MaterialAlertDialogBuilder</code> を使います。</li></ol>
+<details open><summary><code>GuideAdapter.java</code> の全体</summary>
+<pre id="code-adapter"><code>package jp.ac.jec.a16miniguide;
+
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.TextView;
+
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+
+public class GuideAdapter extends RecyclerView.Adapter&lt;GuideAdapter.VH&gt; {
+    private final GuideEntry[] entries;
+
+    public GuideAdapter(GuideEntry[] entries) {
+        this.entries = entries;
+    }
+
+    @Override
+    public VH onCreateViewHolder(ViewGroup parent, int viewType) {
+        var row = LayoutInflater.from(parent.getContext()).inflate(R.layout.list_item, parent, false);
+        return new VH(row);
+    }
+
+    @Override
+    public void onBindViewHolder(VH holder, int position) {
+        var entry = entries[position];
+        holder.imgEntry.setImageResource(entry.getImageId());
+        holder.txtName.setText(entry.getName());
+        holder.itemView.setOnClickListener(v -&gt; {
+            var alertDialogBuilder = new MaterialAlertDialogBuilder(v.getContext())
+                    .setTitle(entry.getName())
+                    .setMessage(entry.getDescription())
+                    .setPositiveButton(R.string.close, null);
+            alertDialogBuilder.show();
+        });
+    }
+
+    @Override
+    public int getItemCount() {
+        return entries.length;
+    }
+
+    static class VH extends RecyclerView.ViewHolder {
+        final ImageView imgEntry;
+        final TextView txtName;
+
+        VH(View row) {
+            super(row);
+            imgEntry = row.findViewById(R.id.img_entry);
+            txtName = row.findViewById(R.id.txt_name);
+        }
+    }
+}</code></pre>
+</details>
+<table><thead><tr><th>一覧が必要とするもの</th><th>コードが行うこと</th></tr></thead><tbody>
+<tr><td>何行あるか</td><td><code>getItemCount()</code> が作品の数を返します。</td></tr>
+<tr><td>1行分の枠</td><td><code>onCreateViewHolder</code> が <code>list_item.xml</code> から行を作ります。<code>VH</code> はその行の画像と文字の部品を持ちます。</td></tr>
+<tr><td>その行に入れる作品</td><td><code>onBindViewHolder</code> が <code>entries[position]</code> を読み、画像と名前を設定します。先頭の行の <code>position</code> は <code>0</code> です。</td></tr>
+<tr><td>行を押したとき</td><td>同じ <code>entry</code> の <code>getName()</code> と <code>getDescription()</code> で、タイトルと本文を用意します。閉じるボタンに <code>R.string.close</code> を指定し、最後の <code>alertDialogBuilder.show()</code> で画面に出します。</td></tr>
+</tbody></table>
+<div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-7"><span>画像を設定する行と、タップした作品の紹介文を設定する行を見つけた。</span></label></div>
+<div class="next"><a href="#step-8">次へ：自分の3作品を一覧に載せる →</a></div>
+</section>
+<section id="step-8" aria-labelledby="title-8">
+<p class="step-meta">STEP 08</p><h2 id="title-8">自分の3作品を一覧に載せる</h2>
+<p><code>app/src/main/java/jp/ac/jec/a16miniguide/MainActivity.java</code> を開きます。下の例ではパンを並べています。<strong>3つの <code>new GuideEntry(...)</code> の名前と紹介文は、自分が描いたものに合わせて入力</strong>してください。画像の指定には拡張子を付けません。</p>
+<details open><summary><code>MainActivity.java</code> の全体</summary>
+<pre id="code-main"><code>package jp.ac.jec.a16miniguide;
+
+import android.os.Bundle;
+
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+public class MainActivity extends AppCompatActivity {
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_main);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -&gt; {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
+
+        var recyclerView = (RecyclerView) findViewById(R.id.recycler_view);
+        var entries = new GuideEntry[] {
+                new GuideEntry(R.drawable.entry_01, &quot;あんぱん&quot;, &quot;てっぺんの黒ごまが目印。半分に割ると、あんこが顔を出します。&quot;),
+                new GuideEntry(R.drawable.entry_02, &quot;メロンパン&quot;, &quot;表面の格子模様を描きました。私はカリッとした端から食べるのが好きです。&quot;),
+                new GuideEntry(R.drawable.entry_03, &quot;クロワッサン&quot;, &quot;三日月のような形のパン。何層にも重なった生地を線で描きました。&quot;)
+        };
+        recyclerView.setLayoutManager(new LinearLayoutManager(this));
+        recyclerView.setAdapter(new GuideAdapter(entries));
+    }
+}</code></pre>
+</details>
+<p>1件の書き方は <strong>画像、名前、紹介文</strong> の順です。たとえば2枚目が夜の月なら、2行目を <code>new GuideEntry(R.drawable.entry_02, "三日月", "細い光のそばに、小さな星を一つ描きました。"),</code> にします。ダブルクォートとカンマを半角で入力します。</p>
+<p><strong>Run ▶</strong> を押します。上から1・2・3枚目の絵と名前を見比べ、真ん中の行をタップします。開いた紹介を読んで <strong>閉じる</strong> を押し、今度は別の行を開きます。次に読む人がその絵を見つけやすいように、紹介文の中に絵の特徴を一つ入れてみましょう。</p>
+<div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-8"><span>3枚に自分の名前と絵が並び、別の行をタップすると、その作品の紹介文が開いた。</span></label></div>
+<div class="next"><a href="#step-9">次へ：1枚目の絵を図鑑のアイコンにする →</a></div>
+</section>
+<section id="step-9" aria-labelledby="title-9">
+<p class="step-meta">STEP 09</p><h2 id="title-9">1枚目の絵を図鑑のアイコンにする</h2>
+<p>一覧に置いた1枚目の絵を、ホームのアプリ一覧でも見つけられるようにします。ここで作るのは、図鑑を開く入口のアイコンです。</p>
+<ol><li>Android Studioで今開いているプロジェクト名が <code>A16MiniGuide</code> であることを確かめ、左のファイル一覧を <strong>Android</strong> 表示に切り替えます。<strong>app → res</strong> の <strong>res</strong> を右クリックして <strong>New → Image Asset</strong> を選びます。</li></ol>
+<figure><a href="../icon-sketch/images/studio-res.png"><img src="../icon-sketch/images/studio-res.png" loading="lazy" alt="Android表示でappの下にあるresが選択されている"></a><figcaption>この res の行から Image Asset を開きます。</figcaption></figure>
+<ol start="2"><li><strong>Icon type</strong> に <strong>Launcher Icons (Adaptive and Legacy)</strong>、<strong>Name</strong> に <code>ic_launcher</code> を指定します。<strong>Foreground Layer → Asset type → Image</strong> を選び、<strong>Path</strong> のフォルダボタンからSTEP 02で保存したフォルダにある <code>entry_01.png</code> を開きます。</li></ol>
+<figure><a href="../icon-sketch/images/studio-asset-start.png"><img src="../icon-sketch/images/studio-asset-start.png" loading="lazy" alt="Configure Image Assetの最初の画面でLauncher Iconsとic_launcherが表示されている"></a><figcaption>最初に確認するのは上部の Icon type と Name です。</figcaption></figure>
+<figure><a href="../icon-sketch/images/studio-asset-path.png"><img src="../icon-sketch/images/studio-asset-path.png" loading="lazy" alt="Foreground LayerでImageを選んだ状態のPath欄とフォルダボタン"></a><figcaption>フォルダボタンで自分の1枚目のPNGを選びます。</figcaption></figure>
+<ol start="3"><li><strong>Background Layer → Asset type → Color</strong> で絵の見やすい色を選びます。パン図鑑の例は薄いクリーム色（<code>#FFF1C2</code>）です。右の丸い見本で絵が切れるときは <strong>Foreground Layer → Resize</strong> で小さくします。</li>
+<li><strong>Next</strong> をクリックすると <strong>Confirm Icon Path</strong> が開きます。<strong>Source set</strong> が <code>main</code> であることを確かめ、下の写真のように出力するアイコンを選んで絵を確認します。</li></ol>
+<figure><a href="images/icon-output.png"><img src="images/icon-output.png" width="2040" height="1418" loading="lazy" alt="Confirm Icon Pathにmainの出力先とランチャーアイコンのファイルが並び、右にあんぱんのプレビューが表示されている"></a><figcaption>左の <code>mipmap-xxxhdpi</code> の中で <code>ic_launcher.webp</code> を選ぶと、右にアイコンが表示されます。作例はクリーム色の背景にあんぱんです。自分の絵が見えたら右下の <strong>Finish</strong> を押します。</figcaption></figure>
+<p><strong>Run ▶</strong> を押し、起動後にエミュレータのホームへ戻ります。ホーム中央から上にスワイプしてアプリ一覧を開き、<code>A16MiniGuide</code> の絵をタップします。自分の図鑑が開いたら成功です。</p>
+<figure><a href="images/launcher-icon.png"><img src="images/launcher-icon.png" loading="lazy" alt="アプリ一覧に表示された、あんぱんの絵のA16MiniGuideアイコン"></a><figcaption>作例では、1枚目のあんぱんが図鑑の入口になります。</figcaption></figure>
+<div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-9"><span>アプリ一覧で自分が描いたアイコンを選び、図鑑を開けた。</span></label></div>
+<div class="next"><a href="#step-10">次へ：多言語対応して日本語と英語で開く →</a></div>
+</section>
+<section id="step-10" aria-labelledby="title-10">
+<p class="step-meta">STEP 10</p><h2 id="title-10">多言語対応して日本語と英語で開く</h2>
+<p>まず、3件を1件ずつ開いてみましょう。タイトルと紹介文は目の前の絵に合っていますか。文字を1か所直したときは、もう一度 <strong>Run ▶</strong> で新しいアプリを開きます。</p>
+<ol><li>現在の端末言語の順番を控えます。エミュレータの画面上端から下へ2回スワイプし、歯車をタップします。<strong>設定 → システム → 言語と地域</strong> を開きます。</li>
+<li>優先言語に <strong>English (United States)</strong> がなければ <strong>言語を追加 → English → United States</strong> で加えます。すでに英語が先頭ならそのまま次へ進みます。英語が2番目以降にあるときは、英語の行の右端の <strong>︙ → 上に移動</strong> を先頭になるまで選び、確認で <strong>変更</strong> を押します。</li></ol>
+<figure><a href="../localization-sample/images/move-language-up.png"><img src="../localization-sample/images/move-language-up.png" loading="lazy" alt="エミュレータの言語設定で英語の行のメニューが開き、上に移動が表示されている"></a><figcaption>英語の行の右にあるメニューから上に移動を選びます。</figcaption></figure>
+<ol start="3"><li>図鑑を開き直します。見本のタイトルは <strong>Bread Guide</strong>、タップした行のボタンは <strong>Close</strong> です。自分が書いた作品名と紹介文は、英語の端末でも自分の言葉で読めます。</li>
+<li><strong>Settings → System → Language &amp; region</strong> に戻ります。日本語が一覧になければ <strong>Add a language</strong> で <strong>日本語（日本）</strong> を追加します。日本語が2番目以降にあるときは、日本語の行の <strong>︙ → Move up</strong> を先頭になるまで選び、確認の <strong>Change</strong> を押します。図鑑を開き、日本語用のタイトルと「閉じる」を確かめます。最後に、授業の最初に控えた言語順に戻します。</li></ol>
+<div class="phones">
+<figure><a href="images/list-en.png"><img src="images/list-en.png" loading="lazy" alt="英語の端末で見出しにBread Guide、3件の作品名は日本語で並ぶ"></a><figcaption>見出しは英語用に用意したタイトルです。</figcaption></figure>
+<figure><a href="images/detail-en.png"><img src="images/detail-en.png" loading="lazy" alt="メロンパンの日本語の紹介文の下に英語のCloseボタンが出ている"></a><figcaption>同じメロンパンの紹介を開いたところ。閉じる操作の文字が英語に切り替わります。</figcaption></figure>
+</div>
+<div class="goal"><p class="box-title">作品の完成チェック</p><ul><li>自分が描いたアイコンから、テーマが伝わるタイトルの図鑑を開ける。</li><li>自分で描いた3枚の絵それぞれに名前が付き、どの行からも対応する紹介を読み、一覧へ戻れる。</li><li>端末の言語に合わせ、図鑑のタイトルと閉じるボタンの文言が切り替わる。</li></ul></div>
+<div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-10"><span>読む順番を変えても絵と紹介が合い、日本語と英語で図鑑を開けた。</span></label></div>
+</section>
+<section id="help"><h2>困ったとき</h2>
+<details class="help"><summary>絵が見つからない、または R.drawable.entry_01 が赤い</summary><p>左のProject表示で <code>app/src/main/res/drawable</code> を開きます。ファイル名が半角小文字の <code>entry_01.png</code> か、拡張子が2回付いていないかをFinderの「情報を見る」の「名前と拡張子」で確かめます。Javaからは <code>R.drawable.entry_01</code> と書きます。</p></details>
+<details class="help"><summary>プレビューでは3行が同じ、または実行すると一覧が空になる</summary><p>プレビューの3行には同じ見本が表示されます。STEP 08のあとも端末の一覧が空なら、<code>MainActivity.java</code> の最後で <code>setLayoutManager</code> と <code>setAdapter</code> を呼び、アダプターの <code>getItemCount()</code> が <code>entries.length</code> を返すか確認します。</p></details>
+<details class="help"><summary>絵と紹介が食い違う</summary><p>間違う行が上から何番目かを確認します。STEP 08の同じ順番の <code>new GuideEntry(...)</code> で、絵の番号・名前・紹介文が1作品分そろうように直してRunします。</p></details>
+<details class="help"><summary>図鑑のタイトルに記号を使ったらXMLが赤くなった</summary><p>たとえば <code>Cats &amp; Dogs</code> と表示したいときは、<code>strings.xml</code> の文字列に <code>Cats &amp;amp; Dogs</code> と入力します。<code>Cats and Dogs</code> と書くこともできます。</p></details>
+<details class="help"><summary>英語にしてもタイトルや閉じるボタンが切り替わらない</summary><p><code>values-en/strings.xml</code> が <code>values</code> と同じ階層にあり、両ファイルで <code>guide_title</code> と <code>close</code> の綴りが一致するかを確かめます。端末で英語を先頭にして図鑑を開き直します。</p></details>
+<p>解決できないときは止まったSTEPと画面を先生に見せてください。</p></section>
+</main></div></body></html>

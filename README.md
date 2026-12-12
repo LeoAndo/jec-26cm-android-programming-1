@@ -34,6 +34,8 @@
 - [完成プロジェクト（A14IconSketch）](docs/icon-sketch/downloads/A14IconSketch.zip)
 - [RecyclerViewSample：ロボットの一覧に行を追加・更新・削除しよう](docs/recycler-view-sample/index.html)
 - [完成プロジェクト（A15RecyclerViewSample）](docs/recycler-view-sample/downloads/A15RecyclerViewSample.zip)
+- [MiniGuide：自分の絵で、読んでもらうミニ図鑑を作ろう](docs/mini-guide/index.html)
+- [完成プロジェクト（A16MiniGuide）](docs/mini-guide/downloads/A16MiniGuide.zip)
 - [共通資料：授業を始めるまでの準備（教材の受け取りから最初の実行まで）](docs/common/setup.html)
 - [共通資料：エミュレータの準備とアプリの実行](docs/common/emulator.html)
 - [共通資料：Auto Importの設定](docs/common/auto-import.html)
@@ -58,6 +60,7 @@
 - [教員用：LocalizationSampleの授業の進め方・確認項目](teacher/localization-sample/index.html)
 - [教員用：IconSketchの授業の進め方・確認項目](teacher/icon-sketch/index.html)
 - [教員用：RecyclerViewSampleの授業の進め方・確認項目](teacher/recycler-view-sample/index.html)
+- [教員用：MiniGuideの授業の進め方・確認項目](teacher/mini-guide/index.html)
 - [教員用：中間テスト対策問題集の内容確認と配布](teacher/midterm-practice/index.html)
 
 ### 開き方
@@ -74,7 +77,7 @@
 
 授業中は教員が指定した版を使います。授業ごとの案内には、教材の版を明記したDriveのZIPと、版が固定されたWeb教科書のURLを使ってください。更新版は別フォルダに展開し、学生自身のAndroid Studioプロジェクトは上書きしません。
 
-各単元で、学生自身が毎回Android Studioからプロジェクトを新規作成します。完成版は動作確認とコード比較の参考資料として使います。作成先は `/Users/ユーザ名/Documents/Android1/プロジェクト名` です。HelloAndroidは `A01HelloAndroid`、CalcGameは `A02CalcGame`、RockPaperScissorsGameは `A03RockPaperScissorsGame`、WebViewAppは `A04WebViewApp`、BombGameは `A05BombGame`、ScreenTransitionSampleは `A06ScreenTransitionSample`、BillSplitterは `A07BillSplitter`、SharedPreferencesSampleは `A08SharedPreferencesSample`、MemoAppは `A09MemoApp`、RoomSampleは `A10RoomSample`、VocabularyBookは `A11VocabularyBook`、DialogSampleは `A12DialogSample`、LocalizationSampleは `A13LocalizationSample`、IconSketchは `A14IconSketch`、RecyclerViewSampleは `A15RecyclerViewSample` として保存します。
+各単元で、学生自身が毎回Android Studioからプロジェクトを新規作成します。完成版は動作確認とコード比較の参考資料として使います。作成先は `/Users/ユーザ名/Documents/Android1/プロジェクト名` です。HelloAndroidは `A01HelloAndroid`、CalcGameは `A02CalcGame`、RockPaperScissorsGameは `A03RockPaperScissorsGame`、WebViewAppは `A04WebViewApp`、BombGameは `A05BombGame`、ScreenTransitionSampleは `A06ScreenTransitionSample`、BillSplitterは `A07BillSplitter`、SharedPreferencesSampleは `A08SharedPreferencesSample`、MemoAppは `A09MemoApp`、RoomSampleは `A10RoomSample`、VocabularyBookは `A11VocabularyBook`、DialogSampleは `A12DialogSample`、LocalizationSampleは `A13LocalizationSample`、IconSketchは `A14IconSketch`、RecyclerViewSampleは `A15RecyclerViewSample`、MiniGuideは `A16MiniGuide` として保存します。
 
 ### 教科書をWebで読む
 
@@ -150,8 +153,9 @@ Web版は、privateリポジトリの正式なGitHub Releasesに保存した教�
 | `A13LocalizationSample` | 端末の言語に合わせて日本語・英語の挨拶を表示し、タップすると同じTextViewにアプリ名を表示する演習 |
 | `A14IconSketch` | 自分の絵を透明PNGで保存し、アプリ一覧のランチャーアイコンに設定する演習 |
 | `A15RecyclerViewSample` | ロボットを1件追加・更新・削除し、RecyclerViewに表示される行の変化を確かめる演習 |
+| `A16MiniGuide` | 自分で描いた3枚の絵を図鑑に並べ、タップした作品の紹介文を読めるようにする演習 |
 
-教員用ガイドとステップごとの照合用コードは `teacher/hello-android`、`teacher/calc-game`、`teacher/rock-paper-scissors-game`、`teacher/webview-app`、`teacher/bomb-game`、`teacher/screen-transition-sample`、`teacher/bill-splitter`、`teacher/shared-preferences-sample`、`teacher/memo-app`、`teacher/room-sample`、`teacher/vocabulary-book`、`teacher/dialog-sample`、`teacher/localization-sample`、`teacher/icon-sketch`、`teacher/recycler-view-sample` にまとめています。完成版の見本は、配布物の `samples` フォルダに展開済みで入っています（`samples/A01HelloAndroid` / `A02CalcGame` / `A03RockPaperScissorsGame` / `A04WebViewApp` / `A05BombGame` / `A06ScreenTransitionSample` / `A07BillSplitter` / `A08SharedPreferencesSample` / `A09MemoApp` / `A10RoomSample` / `A11VocabularyBook` / `A12DialogSample` / `A13LocalizationSample` / `A14IconSketch` / `A15RecyclerViewSample`）。学生が自分で置き場所を作ったり、ZIPを展開したりする必要はありません。授業で作るプロジェクトは `Documents/Android1/A01HelloAndroid` / `A02CalcGame` / `A03RockPaperScissorsGame` / `A04WebViewApp` / `A05BombGame` / `A06ScreenTransitionSample` / `A07BillSplitter` / `A08SharedPreferencesSample` / `A09MemoApp` / `A10RoomSample` / `A11VocabularyBook` / `A12DialogSample` / `A13LocalizationSample` / `A14IconSketch` / `A15RecyclerViewSample` に置きます。
+教員用ガイドとステップごとの照合用コードは `teacher/hello-android`、`teacher/calc-game`、`teacher/rock-paper-scissors-game`、`teacher/webview-app`、`teacher/bomb-game`、`teacher/screen-transition-sample`、`teacher/bill-splitter`、`teacher/shared-preferences-sample`、`teacher/memo-app`、`teacher/room-sample`、`teacher/vocabulary-book`、`teacher/dialog-sample`、`teacher/localization-sample`、`teacher/icon-sketch`、`teacher/recycler-view-sample`、`teacher/mini-guide` にまとめています。完成版の見本は、配布物の `samples` フォルダに展開済みで入っています（`samples/A01HelloAndroid` / `A02CalcGame` / `A03RockPaperScissorsGame` / `A04WebViewApp` / `A05BombGame` / `A06ScreenTransitionSample` / `A07BillSplitter` / `A08SharedPreferencesSample` / `A09MemoApp` / `A10RoomSample` / `A11VocabularyBook` / `A12DialogSample` / `A13LocalizationSample` / `A14IconSketch` / `A15RecyclerViewSample` / `A16MiniGuide`）。学生が自分で置き場所を作ったり、ZIPを展開したりする必要はありません。授業で作るプロジェクトは `Documents/Android1/A01HelloAndroid` / `A02CalcGame` / `A03RockPaperScissorsGame` / `A04WebViewApp` / `A05BombGame` / `A06ScreenTransitionSample` / `A07BillSplitter` / `A08SharedPreferencesSample` / `A09MemoApp` / `A10RoomSample` / `A11VocabularyBook` / `A12DialogSample` / `A13LocalizationSample` / `A14IconSketch` / `A15RecyclerViewSample` / `A16MiniGuide` に置きます。
 
 ### 学生の提出APKを確認する（教員用）
 
@@ -227,9 +231,10 @@ python3 scripts/package-hello-android.py --project A12DialogSample --output docs
 python3 scripts/package-hello-android.py --project A13LocalizationSample --output docs/localization-sample/downloads/A13LocalizationSample.zip
 python3 scripts/package-hello-android.py --project A14IconSketch --output docs/icon-sketch/downloads/A14IconSketch.zip
 python3 scripts/package-hello-android.py --project A15RecyclerViewSample --output docs/recycler-view-sample/downloads/A15RecyclerViewSample.zip
+python3 scripts/package-hello-android.py --project A16MiniGuide --output docs/mini-guide/downloads/A16MiniGuide.zip
 ```
 
-学生用ZIPを作成するときは、A01〜A15の完成版ZIPを再生成し、HTMLのリンク確認も行います。
+学生用ZIPを作成するときは、A01〜A16の完成版ZIPを再生成し、HTMLのリンク確認も行います。
 
 ```sh
 python3 scripts/package-student-materials.py
@@ -656,6 +661,7 @@ About Android Studioの画面は、macOSでは **Android Studio** メニュー �
 3. 教科書はhtml形式とする
 4. 各単元で利用する教科書で共有部分が発生したらベット共通資料という形で別htmlファイル化する。具体例：apkファイルの作成方法、エミュレータの設定手順など
 6. アプリのスクリーンショットは、教員の開発マシンの「jec_26cm_android1_Pixel 9a」エミュレータで撮る。Android Studioの操作は、メニューの入口が見つけにくい箇所や、似た選択肢から1つを選ぶ箇所に実際の画面を添える。既存画像の再利用時も、撮影記録や教員への確認でIDEの版と対象の操作を確かめる。基準はPanda 2 | 2025.3.2とし、別の版の画像を採用するときは、掲載ページと[共通資料の開発環境](docs/common/other-versions.html)に撮影版と操作の違いを同じPRで記す。画像の差し替え時も両方の記載を合わせる。
+   英語用の `values-en` を作る手順は、Android Studioで `res → New → Android Resource Directory` を開き、`Resource type` に `values`、`Locale` に地域を限定しない英語を指定する流れで説明する。メニューの入口と、英語を選んで `Directory name` が `values-en` になった画面を撮影し、操作のそばに載せる。
 7. **大半の学生は予習も復習もしないという前提で書く。** 学生が教科書を読むのは授業中が最初で、そのとき読むのはその単元を前から順にだけである。過去の単元を読み返していないのと同じように、先の単元もまだ読んでいない。判断基準は「予習も復習もしない学生が、その単元を前から順に読んで躓かないか」で、それを満たす構成であればよい。「家で読んでおいてください」のように、予習してきたことを当てにした導入は採らない。他単元を挙げてよいのは「これは初めてではない」と伝えるときだけで、**手順やコードをその単元に書かずに他単元へ送ってはいけない**。これは過去の単元へ送る場合（「A10と同じ手順です」）だけでなく、先の単元へ送る場合（「A11でも同じ形で書きます」）も同じ扱いとする。先の単元はまだ読んでいないので、学生にとって手がかりにならない。「A10と同じ手順です」と書いたら、その直後に手順とコードをすべて書く。学生に指示すること（チェックを入れない、ここには書かない、など）の理由も、その単元の中に書く。同じ単元の中の参照（別のSTEPを指す）は対象外とする。STEP 00の表の「学んだ単元」列と、サイドバーにある他単元へのリンクも対象外で、読み返したい学生や、別の単元を開きたい学生の導線として残す。サイドバーには全単元を並べるので、まだ読んでいない先の単元へのリンクも並ぶが、単元の一覧は本文ではなく導線である。1つも押さなくても、その単元は前から順に読むだけで進められるので、上の判断基準は崩れない。本文から先の単元へ送ってはいけないことは変わらない
 8. **問題が発生していない正常時に「先生に画面を見せる」「先生に説明する」観点は入れない。** 教科書の手順や各ステップの「ここで止まって、確認」の欄、コマの区切り、完成チェックの表において、学生側でトラブルが起きていない時に「先生に画面を見せる」「先生に説明する」といった観点・指示は設けない。チェック項目や確認は学生自身が画面や実行結果を見て自立して判断できる観点にする。先生に画面を見せたり相談したりするのは、エラーが出たとき、画面が期待と違うとき、困ったとき（トラブルシューティング時）のみとする。
 9. **プログラムコードのコピーボタンは設置しない。** コピーボタンがあると、コードの意味や構文を理解せずに貼り付けるだけで進めてしまい、学生が一度もプログラムを書かずに終わってしまうためである。学生自身が教科書を見ながらエディタに手入力してプログラミングし、文法やエラーに向き合う構成とする。**例外は1か所だけで、A07BillSplitterのSTEP 07に載せた `BillSplitter.java` の全体コードには、特例としてコピーボタンを付ける**（学生のフィードバック、#369）。長大で、学生が書かず、中身を読まなくてよい配布用コードであり、ボタンで写しても、自分で書いて身につける機会は減らないためである。特例のコードブロックは、`<pre>` に `data-copy-button` を付け、`config/teaching-materials.json` の `snippets` に `"copy_button": true` を書く。ボタンは `docs/assets/textbook.js` がその見出しにだけ作り、`scripts/check-teaching-materials.py` が、設定にないコードブロックへの指定を落とす。**この例外を、学生が自分で書くコードへ広げない。** 特例を増やすのは、オーナーが決めたときだけにし、先にこの項を直す。配布用コードは教科書に全文を載せ、完成プロジェクトからファイルを取り出させない（10）。
