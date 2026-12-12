@@ -6,7 +6,7 @@
 <body class="textbook" data-progress-key="jec-android1-miniguide-v1"><a class="skip" href="#main">本文へ移動</a>
 <header class="topbar"><span class="brand">JEC / Androidプログラミング1</span><a href="../recycler-view-sample/index.html">A15 RecyclerViewSample</a></header>
 <div class="shell"><aside class="sidebar"><div class="sidebar-inner"><p class="eyebrow">CONTENTS / 学習の順番</p>
-<nav aria-label="学習ステップ"><ol><li><a href="#step-0">00　読んでほしい相手を思い浮かべて、図鑑の題材を決めよう</a></li>
+<nav aria-label="学習ステップ"><ol><li><a href="#step-0">00　図鑑の題材を決めよう</a></li>
 <li><a href="#step-1">01　Android Studioでプロジェクトを作って起動しよう</a></li>
 <li><a href="#step-2">02　お絵描きツールで3枚描き、番号を付けて保存しよう</a></li>
 <li><a href="#step-3">03　自分のPNGをAndroid Studioのdrawableに入れよう</a></li>
@@ -22,7 +22,7 @@
 </div></aside><main id="main"><div class="hero"><span class="unit">16</span><p class="eyebrow">MINI GUIDE</p>
 <h1>自分の絵でミニ図鑑を作ろう</h1><p class="lede">お気に入りを3つ選び、自分で絵を描いて図鑑に並べます。読者が絵をタップしたら、その作品に込めた一言を読めるようにしましょう。</p></div>
 <section id="step-0" aria-labelledby="title-0">
-<p class="step-meta">STEP 00</p><h2 id="title-0">読んでほしい相手を思い浮かべて、図鑑の題材を決めよう</h2>
+<p class="step-meta">STEP 00</p><h2 id="title-0">図鑑の題材を決めよう</h2>
 <p>友だちが作った「パン図鑑」を開いたとします。メロンパンの絵が気になって、その行をタップすると、描いた人が好きな食べ方を読めます。「閉じる」を押せば、次のパンを選べます。今度は、自分が図鑑の作者になりましょう。</p>
 <div class="phones">
 <figure><a href="images/list-ja.png"><img src="images/list-ja.png" loading="lazy" alt="パン図鑑の一覧。あんぱん・メロンパン・クロワッサンの3つの絵と名前が並んでいる"></a><figcaption>図鑑を開いたところ。気になる絵の行を1つ選びます。</figcaption></figure>
@@ -52,7 +52,7 @@
 <tr><td>Language</td><td><strong>Java</strong></td></tr>
 <tr><td>Minimum SDK</td><td><strong>API 31（Android 12.0）</strong></td></tr>
 <tr><td>Build configuration language</td><td><strong>Kotlin DSL（build.gradle.kts）</strong></td></tr></tbody></table>
-<figure><a href="../recycler-view-sample/images/panda2-project-settings.png"><img src="../recycler-view-sample/images/panda2-project-settings.png" width="1690" height="1275" loading="lazy" alt="A15の新規作成画面。上半分に名前と保存先、下半分にJava、API 31、Kotlin DSLが並ぶ"></a><figcaption>A15で撮影した設定欄の位置です。今回は上の3欄に<strong>表のA16の値</strong>を入れます。Languageは上から4つ目です。</figcaption></figure>
+<figure><a href="images/project-settings.png"><img src="images/project-settings.png" width="1800" height="1358" loading="lazy" alt="A16MiniGuideの新規作成画面。パッケージ名、保存先、Java、API 31、Kotlin DSLが表示されている"></a><figcaption><strong>Name</strong> が <code>A16MiniGuide</code>、<strong>Package name</strong> が <code>jp.ac.jec.a16miniguide</code> になっています。<strong>Save location</strong> の <code>/Users/</code> の次には、自分のMacのユーザ名が入ります（写真では伏せています）。</figcaption></figure>
 <ol start="4"><li><strong>Finish</strong> を押して、初回のGradle同期が終わるまで待ちます。左端にファイル一覧が見えなければ <strong>View → Tool Windows → Project</strong> を選びます。一覧左上の表示を <strong>Project</strong> にすると、Macに保存されているフォルダと同じ順でたどれます。</li>
 <li>上部の実行構成が <strong>app</strong>、実行先が <strong>jec_26cm_android1_Pixel 9a</strong> であることを確かめて <strong>Run ▶</strong> を押します。エミュレータの中央に <strong>Hello World!</strong> が表示されるまで待ちます。</li></ol>
 <div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-1"><span>自分のA16MiniGuideを指定エミュレータで起動し、Hello World! を読めた。</span></label></div>
@@ -80,10 +80,10 @@
 <ol><li>Finderで <code>entry_01.png</code> を1枚選んで <kbd>⌘ C</kbd> を押します。</li>
 <li>Android Studioに戻り、左の <strong>Project</strong> 表示で <strong>A16MiniGuide → app → src → main → res</strong> と開きます。中の <strong>drawable</strong> フォルダの名前を1回クリックし、選択した状態で <kbd>⌘ V</kbd> を押します。</li>
 <li><strong>Copy</strong> 画面が出たら、<strong>New name</strong> が <code>entry_01.png</code>、<strong>To directory</strong> の末尾が <code>A16MiniGuide/app/src/main/res/drawable</code> であることを読んで <strong>OK</strong> を押します。</li></ol>
-<figure><a href="../memo-app/images/drawable-copy.png"><img src="../memo-app/images/drawable-copy.png" width="2058" height="792" loading="lazy" alt="A09のコピー画面。左でdrawableフォルダが選択され、ダイアログにNew nameとTo directoryの2欄がある"></a><figcaption>A09で撮影したコピー画面です。A16の1枚目では <strong>New name</strong> に <code>entry_01.png</code>、<strong>To directory</strong> に自分のA16の保存先が表示されます。</figcaption></figure>
+<figure><a href="images/drawable-copy.png"><img src="images/drawable-copy.png" width="1272" height="275" loading="lazy" alt="Android Studioのコピー確認画面。entry_01.pngのコピー先にA16MiniGuideのdrawableが表示されている"></a><figcaption>1枚目の <strong>New name</strong> は <code>entry_01.png</code> です。<strong>To directory</strong> の末尾が <code>A16MiniGuide/app/src/main/res/drawable</code> になっていることを確認します。</figcaption></figure>
 <ol start="4"><li>2枚目もFinderで <code>entry_02.png</code> を選んでコピーし、Android Studioで再度 <strong>drawable</strong> フォルダを選んで貼り付けます。3枚目の <code>entry_03.png</code> も同じように入れます。</li>
 <li><strong>drawable</strong> の左の三角をクリックして中身を開き、3枚の名前を読みます。PNGをダブルクリックすると、Android Studioでも絵を確認できます。</li></ol>
-<figure><a href="../memo-app/images/drawable-files.png"><img src="../memo-app/images/drawable-files.png" width="868" height="522" loading="lazy" alt="A09のファイル一覧。app、src、main、res、drawableを展開した先にPNGの名前が見える"></a><figcaption>PNGが並ぶ位置の見本です。作業中のA16では、この位置に <code>entry_01.png</code>、<code>entry_02.png</code>、<code>entry_03.png</code> の3つが並びます。</figcaption></figure>
+<figure><a href="images/drawable-files.png"><img src="images/drawable-files.png" width="600" height="730" loading="lazy" alt="Android StudioのProject表示でdrawableが展開され、entry_01.png・entry_02.png・entry_03.pngが並んでいる"></a><figcaption><code>drawable</code> の下に <code>entry_01.png</code>、<code>entry_02.png</code>、<code>entry_03.png</code> の3枚が並べば、図鑑で使う絵がそろっています。</figcaption></figure>
 <div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-3"><span>Android StudioでA16のdrawableを開き、3枚のファイル名と絵を確認できた。</span></label></div>
 <div class="next"><a href="#step-4">次へ：図鑑の見出しと「閉じる」に日本語と英語を用意しよう →</a></div>
 </section>
@@ -362,8 +362,8 @@ public class MainActivity extends AppCompatActivity {
 <figure><a href="../icon-sketch/images/studio-asset-start.png"><img src="../icon-sketch/images/studio-asset-start.png" loading="lazy" alt="Configure Image Assetの最初の画面でLauncher Iconsとic_launcherが表示されている"></a><figcaption>最初に確認するのは上部の Icon type と Name です。</figcaption></figure>
 <figure><a href="../icon-sketch/images/studio-asset-path.png"><img src="../icon-sketch/images/studio-asset-path.png" loading="lazy" alt="Foreground LayerでImageを選んだ状態のPath欄とフォルダボタン"></a><figcaption>フォルダボタンで自分の1枚目のPNGを選びます。</figcaption></figure>
 <ol start="3"><li><strong>Background Layer → Asset type → Color</strong> で絵の見やすい色を選びます。パン図鑑の例は薄いクリーム色（<code>#FFF1C2</code>）です。右の丸い見本で絵が切れるときは <strong>Foreground Layer → Resize</strong> で小さくします。</li>
-<li><strong>Next</strong> をクリックします。<strong>Source set</strong> が <code>main</code>、出力ファイルの一覧に <code>ic_launcher</code> があることを確かめ、<strong>Finish</strong> を押します。同じ <code>ic_launcher</code> のファイルを更新すると、アプリを開く絵が変わります。</li></ol>
-<figure><a href="../icon-sketch/images/studio-cat-output.png"><img src="../icon-sketch/images/studio-cat-output.png" loading="lazy" alt="Confirm Icon Pathに出力先とプレビュー、右下にFinishがある"></a><figcaption>写真はA14の猫の例です。右側は左で選んだファイルのプレビューです。出力先を確かめて Finish を押します。</figcaption></figure>
+<li><strong>Next</strong> をクリックすると <strong>Confirm Icon Path</strong> が開きます。<strong>Source set</strong> が <code>main</code> であることを確かめ、下の写真のように出力するアイコンを選んで絵を確認します。</li></ol>
+<figure><a href="images/icon-output.png"><img src="images/icon-output.png" width="2040" height="1418" loading="lazy" alt="Confirm Icon Pathにmainの出力先とランチャーアイコンのファイルが並び、右にあんぱんのプレビューが表示されている"></a><figcaption>左の <code>mipmap-xxxhdpi</code> の中で <code>ic_launcher.webp</code> を選ぶと、右にアイコンが表示されます。作例はクリーム色の背景にあんぱんです。自分の絵が見えたら右下の <strong>Finish</strong> を押します。</figcaption></figure>
 <p><strong>Run ▶</strong> を押し、起動後にエミュレータのホームへ戻ります。ホーム中央から上にスワイプしてアプリ一覧を開き、<code>A16MiniGuide</code> の絵をタップします。自分の図鑑が開いたら成功です。</p>
 <figure><a href="images/launcher-icon.png"><img src="images/launcher-icon.png" loading="lazy" alt="アプリ一覧に表示された、あんぱんの絵のA16MiniGuideアイコン"></a><figcaption>作例では、1枚目のあんぱんが図鑑の入口になります。</figcaption></figure>
 <div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-9"><span>アプリ一覧で自分が描いたアイコンを選び、図鑑を開けた。</span></label></div>
