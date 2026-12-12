@@ -26,13 +26,15 @@ public class GuideAdapter extends RecyclerView.Adapter<GuideAdapter.VH> {
     @Override
     public void onBindViewHolder(VH holder, int position) {
         var entry = entries[position];
-        holder.imgEntry.setImageResource(entry.imageId);
-        holder.txtName.setText(entry.name);
-        holder.itemView.setOnClickListener(v -> new MaterialAlertDialogBuilder(v.getContext())
-                .setTitle(entry.name)
-                .setMessage(entry.description)
-                .setPositiveButton(R.string.close, null)
-                .show());
+        holder.imgEntry.setImageResource(entry.getImageId());
+        holder.txtName.setText(entry.getName());
+        holder.itemView.setOnClickListener(v -> {
+            var alertDialogBuilder = new MaterialAlertDialogBuilder(v.getContext())
+                    .setTitle(entry.getName())
+                    .setMessage(entry.getDescription())
+                    .setPositiveButton(R.string.close, null);
+            alertDialogBuilder.show();
+        });
     }
 
     @Override
