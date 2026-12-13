@@ -20,7 +20,7 @@
 <div class="progress"><span data-progress-label>0 / 11 ステップ確認済み</span><progress value="0" max="11" aria-label="学習の進み具合"></progress></div>
 <div class="resources"><a href="#help">困ったとき</a><a href="../hello-android/index.html">A01：HelloAndroid</a><a href="../calc-game/index.html">A02：CalcGame</a><a href="../rock-paper-scissors-game/index.html">A03：RockPaperScissorsGame</a><a href="../webview-app/index.html">A04：WebViewApp</a><a href="../bomb-game/index.html">A05：BombGame</a><a href="../screen-transition-sample/index.html">A06：ScreenTransitionSample</a><a href="../bill-splitter/index.html">A07：BillSplitter</a><a href="../shared-preferences-sample/index.html">A08：SharedPreferencesSample</a><a href="../memo-app/index.html">A09：MemoApp</a><a href="../room-sample/index.html">A10：RoomSample</a><a href="../vocabulary-book/index.html">A11：VocabularyBook</a><a href="../dialog-sample/index.html">A12：DialogSample</a><a href="../localization-sample/index.html">A13：LocalizationSample</a><a href="../icon-sketch/index.html">A14：IconSketch</a><a href="../recycler-view-sample/index.html">A15：RecyclerViewSample</a><span aria-current="page">A16：MiniGuide</span><a href="../common/setup.html?from=mini-guide">共通：はじめの準備</a><a href="../common/emulator.html?from=mini-guide">共通：エミュレータ</a><a href="../common/auto-import.html?from=mini-guide">共通：Auto Import</a><a href="../common/apk.html?from=mini-guide">共通：APKの提出</a><a href="../common/dev-tips.html?from=mini-guide">共通：開発Tips</a><a href="../common/other-versions.html?from=mini-guide">共通：Android Studioのバージョン</a><a href="../common/help.html?from=mini-guide">共通：困ったとき</a></div>
 </div></aside><main id="main"><div class="hero"><span class="unit">16</span><p class="eyebrow">MINI GUIDE</p>
-<h1>自分の絵でパン図鑑を作ろう</h1><p class="lede">好きなパンを3種類選び、一つずつ自分で描いてパン図鑑に並べます。絵をタップすると、パンの特徴や好きな食べ方を自分の言葉で紹介できます。</p></div>
+<h1>自分の絵でパン図鑑を作ろう</h1><p class="lede">好きなパンを3種類選び、1つずつ自分で描いてパン図鑑に並べます。絵をタップすると、パンの特徴や好きな食べ方を自分の言葉で紹介できます。</p></div>
 <section id="step-0" aria-labelledby="title-0">
 <p class="step-meta">STEP 00</p><h2 id="title-0">図鑑に載せるパンを3種類選ぼう</h2>
 <p>友だちが作った「パン図鑑」を開いたとします。メロンパンの絵が気になって、その行をタップすると、描いた人が好きな食べ方を読めます。「閉じる」を押せば、次のパンを選べます。今度は、自分が図鑑の作者になりましょう。</p>
@@ -28,7 +28,7 @@
 <figure><a href="images/list-ja.png"><img src="images/list-ja.png" loading="lazy" alt="パン図鑑の一覧。あんぱん・メロンパン・クロワッサンの3つの絵と名前が並んでいる"></a><figcaption>図鑑を開いたところ。気になる絵の行を1つ選びます。</figcaption></figure>
 <figure><a href="images/detail-ja.png"><img src="images/detail-ja.png" loading="lazy" alt="メロンパンの行をタップし、格子模様と好きな食べ方が書かれた紹介と閉じるボタンが表示されている"></a><figcaption>2行目をタップしたところ。絵を見た後に、作者の一言を読めます。</figcaption></figure>
 </div>
-<p>紙やメモに、<strong>紹介したいパンを3種類</strong>書きます。下の表を参考に、それぞれのパンの「絵で見分けられる特徴」と「食べる人に教えたいこと」を一つずつ考えましょう。</p>
+<p>紙やメモに、<strong>紹介したいパンを3種類</strong>書きます。下の表を参考に、それぞれのパンの「絵で見分けられる特徴」と「食べる人に教えたいこと」を1つずつ考えましょう。</p>
 <table><thead><tr><th>順番</th><th>名前の例</th><th>絵に描く特徴</th><th>紹介文のヒント</th></tr></thead><tbody>
 <tr><td>1</td><td>あんぱん</td><td>丸い形と黒ごま</td><td>割ってみると、中に何がある？</td></tr>
 <tr><td>2</td><td>メロンパン</td><td>表面の格子模様</td><td>どこから食べるのが好き？</td></tr>
@@ -53,7 +53,7 @@
 <tr><td>Minimum SDK</td><td><strong>API 31（Android 12.0）</strong></td></tr>
 <tr><td>Build configuration language</td><td><strong>Kotlin DSL（build.gradle.kts）</strong></td></tr></tbody></table>
 <figure><a href="images/project-settings.png"><img src="images/project-settings.png" width="1800" height="1358" loading="lazy" alt="A16MiniGuideの新規作成画面。パッケージ名、保存先、Java、API 31、Kotlin DSLが表示されている"></a><figcaption><strong>Name</strong> が <code>A16MiniGuide</code>、<strong>Package name</strong> が <code>jp.ac.jec.a16miniguide</code> になっています。<strong>Save location</strong> の <code>/Users/</code> の次には、自分のMacのユーザ名が入ります（写真では伏せています）。</figcaption></figure>
-<ol start="4"><li><strong>Finish</strong> を押して、初回のGradle同期が終わるまで待ちます。左端にファイル一覧が見えなければ <strong>View → Tool Windows → Project</strong> を選びます。一覧左上の表示を <strong>Project</strong> にすると、Macに保存されているフォルダと同じ順でたどれます。</li>
+<ol start="4"><li><strong>Finish</strong> を押して、初回のGradle Syncが終わるまで待ちます。左端にファイル一覧が見えなければ <strong>View → Tool Windows → Project</strong> を選びます。一覧左上の表示を <strong>Project</strong> にすると、Macに保存されているフォルダと同じ順でたどれます。</li>
 <li>上部の実行構成が <strong>app</strong>、実行先が <strong>jec_26cm_android1_Pixel 9a</strong> であることを確かめて <strong>Run ▶</strong> を押します。エミュレータの中央に <strong>Hello World!</strong> が表示されるまで待ちます。</li></ol>
 <div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-1"><span>自分のA16MiniGuideを指定エミュレータで起動し、Hello World! を読めた。</span></label></div>
 <div class="next"><a href="#step-2">次へ：お絵描きツールで3枚描き、番号を付けて保存しよう →</a></div>
@@ -119,7 +119,7 @@
     &lt;string name=&quot;close&quot;&gt;Close&lt;/string&gt;
 &lt;/resources&gt;</code></pre>
 </details>
-<p>2つのファイルを開いて、<code>name="guide_title"</code> と <code>name="close"</code> がどちらにもあることを確かめましょう。この名前を同じにしておくと、Javaや画面のXMLから1つの名前で呼び出せます。項目の名前と自分で考えた紹介文は、あとでJavaに書きます。</p>
+<p>2つのファイルを開いて、<code>name="guide_title"</code> と <code>name="close"</code> がどちらにもあることを確かめましょう。それぞれの名前を両方のファイルで同じにしておくと、Javaや画面のXMLから同じ名前で呼び出せます。パンの名前と自分で考えた紹介文は、あとでJavaに書きます。</p>
 <div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-4"><span>resの直下にvaluesとvalues-enが並び、2つのstrings.xmlに同じ名前で日英の文言を入力できた。</span></label></div>
 <div class="next"><a href="#step-5">次へ：絵と名前を並べる行を作る →</a></div>
 </section>
@@ -349,7 +349,7 @@ public class MainActivity extends AppCompatActivity {
 }</code></pre>
 </details>
 <p>1件の書き方は <strong>画像、名前、紹介文</strong> の順です。たとえば2枚目にベーグルを描いたら、2行目を <code>new GuideEntry(R.drawable.entry_02, "ベーグル", "真ん中に穴がある丸いパンです。私は軽く焼いて食べます。"),</code> にします。ダブルクォートとカンマを半角で入力します。</p>
-<p><strong>Run ▶</strong> を押します。上から1・2・3枚目の絵と名前を見比べ、真ん中の行をタップします。開いた紹介を読んで <strong>閉じる</strong> を押し、今度は別の行を開きます。次に読む人がその絵を見つけやすいように、紹介文の中に絵の特徴を一つ入れてみましょう。</p>
+<p><strong>Run ▶</strong> を押します。上から1・2・3枚目の絵と名前を見比べ、中央の行をタップします。開いた紹介を読んで <strong>閉じる</strong> を押し、今度は別の行を開きます。次に読む人がその絵を見つけやすいように、紹介文の中に絵の特徴を1つ入れてみましょう。</p>
 <div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-8"><span>3種類のパンの絵と名前が並び、別の行をタップすると、そのパンの紹介文が開いた。</span></label></div>
 <div class="next"><a href="#step-9">次へ：1枚目の絵を図鑑のアイコンにする →</a></div>
 </section>
@@ -371,17 +371,17 @@ public class MainActivity extends AppCompatActivity {
 </section>
 <section id="step-10" aria-labelledby="title-10">
 <p class="step-meta">STEP 10</p><h2 id="title-10">多言語対応して日本語と英語で開く</h2>
-<p>まず、3種類のパンを一つずつ開いてみましょう。タイトルと紹介文は目の前の絵に合っていますか。文字を1か所直したときは、もう一度 <strong>Run ▶</strong> で新しいアプリを開きます。</p>
+<p>まず、3種類のパンを1つずつ開いてみましょう。タイトルと紹介文は目の前の絵に合っていますか。文字を1か所直したときは、もう一度 <strong>Run ▶</strong> で新しいアプリを開きます。</p>
 <ol><li>現在の端末言語の順番を控えます。エミュレータの画面上端から下へ2回スワイプし、歯車をタップします。<strong>設定 → システム → 言語と地域</strong> を開きます。</li>
-<li>優先言語に <strong>English (United States)</strong> がなければ <strong>言語を追加 → English → United States</strong> で加えます。すでに英語が先頭ならそのまま次へ進みます。英語が2番目以降にあるときは、英語の行の右端の <strong>︙ → 上に移動</strong> を先頭になるまで選び、確認で <strong>変更</strong> を押します。</li></ol>
+<li>優先言語に <strong>English (United States)</strong> がなければ <strong>言語を追加 → English → United States</strong> で加えます。すでに英語が先頭ならそのまま次へ進みます。英語が2番目以降にあるときは、英語の行の右端で <strong>︙ → 上に移動</strong> を選びます。英語が先頭に来るまで、この操作をくり返します。確認の画面で <strong>変更</strong> を押します。</li></ol>
 <figure><a href="../localization-sample/images/move-language-up.png"><img src="../localization-sample/images/move-language-up.png" loading="lazy" alt="エミュレータの言語設定で英語の行のメニューが開き、上に移動が表示されている"></a><figcaption>英語の行の右にあるメニューから上に移動を選びます。</figcaption></figure>
 <ol start="3"><li>図鑑を開き直します。見本のタイトルは <strong>Bread Guide</strong>、タップした行のボタンは <strong>Close</strong> です。パンの名前と紹介文は、英語の端末でも自分が入力した言葉で読めます。</li>
-<li><strong>Settings → System → Language &amp; region</strong> に戻ります。日本語が一覧になければ <strong>Add a language</strong> で <strong>日本語（日本）</strong> を追加します。日本語が2番目以降にあるときは、日本語の行の <strong>︙ → Move up</strong> を先頭になるまで選び、確認の <strong>Change</strong> を押します。図鑑を開き、日本語用のタイトルと「閉じる」を確かめます。最後に、授業の最初に控えた言語順に戻します。</li></ol>
+<li><strong>Settings → System → Language &amp; region</strong> に戻ります。日本語が一覧になければ <strong>Add a language</strong> で <strong>日本語（日本）</strong> を追加します。日本語が2番目以降にあるときは、日本語の行で <strong>︙ → Move up</strong> を選びます。日本語が先頭に来るまで、この操作をくり返します。確認の画面で <strong>Change</strong> を押します。図鑑を開き、日本語用のタイトルと「閉じる」を確かめます。最後に、授業の最初に控えた言語順に戻します。</li></ol>
 <div class="phones">
 <figure><a href="images/list-en.png"><img src="images/list-en.png" loading="lazy" alt="英語の端末で見出しにBread Guide、3種類のパンの名前は日本語で並ぶ"></a><figcaption>見出しは英語用に用意したタイトルです。</figcaption></figure>
 <figure><a href="images/detail-en.png"><img src="images/detail-en.png" loading="lazy" alt="メロンパンの日本語の紹介文の下に英語のCloseボタンが出ている"></a><figcaption>同じメロンパンの紹介を開いたところ。閉じる操作の文字が英語に切り替わります。</figcaption></figure>
 </div>
-<p>隣の人にパン図鑑を渡し、食べてみたいパンを一つ選んで読んでもらいましょう。どこを見て選んだのかを聞いて、絵の特徴や紹介文が伝わったか確かめます。</p>
+<p>隣の人にパン図鑑を渡し、食べてみたいパンを1つ選んで読んでもらいましょう。どこを見て選んだのかを聞いて、絵の特徴や紹介文が伝わったか確かめます。</p>
 <div class="goal"><p class="box-title">パン図鑑の完成チェック</p><ul><li>自分が描いたパンのアイコンからパン図鑑を開ける。</li><li>自分で描いた3種類のパンにそれぞれ名前が付き、どの行からも自分で書いた紹介文を読んで一覧へ戻れる。</li><li>端末の言語に合わせ、図鑑のタイトルと閉じるボタンの文言が切り替わる。</li></ul></div>
 <div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-10"><span>読む順番を変えても絵と紹介が合い、日本語と英語で図鑑を開けた。</span></label></div>
 </section>

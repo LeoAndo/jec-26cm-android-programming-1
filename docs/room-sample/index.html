@@ -56,7 +56,7 @@
 <section id="step-1" aria-labelledby="title-1">
 <p class="step-meta">STEP 01 · 目安 10分</p><h2 id="title-1">プロジェクトを作って実行</h2>
 <p>授業環境はMacと <strong>Android Studio Panda 2 | 2025.3.2</strong> です。A09までとは別のプロジェクトを作ります。</p>
-<div class="note"><p class="box-title">毎回、自分で新規作成します</p><p>作る場所は <code>Documents/Android1/A10RoomSample</code> です。授業の入力は自分で作ったプロジェクトに書きます。</p></div>
+<div class="note"><p class="box-title">毎回、自分で新規作成します</p><p>作る場所は <code>Documents/Android1/A10RoomSample</code> です。授業で書くコードは、自分で作ったプロジェクトに入力します。</p></div>
 <ol><li>Android Studioの <strong>New Project</strong> をクリックします。別のプロジェクトを開いているときは <strong>File → New → New Project</strong> を選びます。</li>
 <li><strong>Phone and Tablet → Empty Views Activity → Next</strong> の順に選びます。名前に <strong>Views</strong> があることを確認します。</li></ol>
 <figure><a href="images/empty-views-activity.png"><img src="images/empty-views-activity.png" width="1798" height="1352" loading="lazy" alt="テンプレート一覧でEmpty Views Activityが選択されている"></a><figcaption>Empty Views Activityを選択。Empty Activityとは別です。 <a href="images/empty-views-activity.png">画像を大きく開く</a></figcaption></figure>
@@ -69,7 +69,7 @@
 <tr><td>Minimum SDK</td><td>API 31 ("S"; Android 12.0)</td></tr>
 <tr><td>Build configuration language</td><td>Kotlin DSL (build.gradle.kts) [Recommended]</td></tr>
 </tbody></table>
-<figure><a href="images/project-settings.png"><img src="images/project-settings.png" width="1796" height="1362" loading="lazy" alt="A10RoomSampleの新規設定。パッケージjp.ac.jec.a10roomsample、Java、API 31、Kotlin DSL"></a><figcaption>入力後の画面。画像の保存先は先生の例です。自分の <code>Documents/Android1/A10RoomSample</code> に読み替えます。 <a href="images/project-settings.png">画像を大きく開く</a></figcaption></figure>
+<figure><a href="images/project-settings.png"><img src="images/project-settings.png" width="1796" height="1362" loading="lazy" alt="A10RoomSampleの新規設定。パッケージjp.ac.jec.a10roomsample、Java、API 31、Kotlin DSL"></a><figcaption>入力後の画面。画像に写っているプロジェクトの保存先は、先生の例です。自分の <code>Documents/Android1/A10RoomSample</code> に読み替えます。 <a href="images/project-settings.png">画像を大きく開く</a></figcaption></figure>
 <ol start="4"><li>Sync（歯車の読み込み）が終わるまで待ちます。</li><li>端末欄で <strong>jec_26cm_android1_Pixel 9a</strong> を選び、<strong>Run</strong>（▶）を押します。白い画面に <strong>Hello World!</strong> が出れば成功です。</li></ol>
 <p>エミュレータが出てこないときは<a href="../common/emulator.html?from=room-sample">共通資料：エミュレータ</a>を見ます。</p>
 <div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-1"><span>自分の保存先にA10RoomSampleを作り、Hello World!を表示できた。</span></label><p>できたらチェックします。困ったときはSTEP番号と画面を先生に見せましょう。</p></div>
@@ -256,7 +256,7 @@ android-application = { id = &quot;com.android.application&quot;, version.ref = 
 <h3>① クラスを作る</h3>
 <p>プロジェクト画面で <code>app/src/main/java/jp/ac/jec/a10roomsample</code> を右クリックし、<strong>New → Java Class</strong> を選びます。</p>
 <figure><a href="images/new-java-class-menu.png"><img src="images/new-java-class-menu.png" width="1538" height="822" loading="lazy" alt="パッケージを右クリックしてNewを開き、Java Classが選択されているメニュー"></a><figcaption>MainActivityと同じフォルダ（パッケージ）を右クリックします。 <a href="images/new-java-class-menu.png">画像を大きく開く</a></figcaption></figure>
-<p>名前に <code>Item</code> と入力し、下の一覧で <strong>Class</strong> を選んで <kbd>return</kbd> を押します。</p>
+<p>名前に <code>Item</code> と入力し、下の一覧で <strong>Class</strong> を選んで <kbd>Return</kbd> を押します。</p>
 <figure><a href="images/new-class-item.png"><img src="images/new-class-item.png" width="746" height="428" loading="lazy" alt="New Java Classのダイアログ。名前はItem、種類はClassが選択されている"></a><figcaption>種類は <strong>Class</strong> です。 <a href="images/new-class-item.png">画像を大きく開く</a></figcaption></figure>
 <h3>② 中身を書く</h3>
 <p>できた <code>Item.java</code> の中身を、すべて次のコードに置き換えます。</p>
@@ -313,11 +313,11 @@ public class Item {
 <h3 id="nonnull-import">よくあるトラブル：<code>Cannot resolve symbol 'NonNull'</code></h3>
 <p><code>@NonNull</code> に赤い波線が出たら、まず <code>Item.java</code> の上部に <code>import androidx.annotation.NonNull;</code> があるかを見ます。<code>import</code> は、同じ名前のクラスがある中から、どれを使うかを指定する行です。上のコードは、この行も含めて入力します。<strong>エラーを消すために <code>@NonNull</code> を削除しないでください。</strong></p>
 <ol>
-<li>赤い波線が付いた <code>NonNull</code> の文字にカーソルを置き、<kbd>⌥ option</kbd> ＋ <kbd>return</kbd> を押します。候補の <strong>Import class</strong> を選びます。画面に出ている <strong>Import class</strong> のリンクをクリックしても進められます。</li>
+<li>赤い波線が付いた <code>NonNull</code> の文字にカーソルを置き、<kbd>⌥ option</kbd> ＋ <kbd>Return</kbd> を押します。候補の <strong>Import class</strong> を選びます。画面に出ている <strong>Import class</strong> のリンクをクリックしても進められます。</li>
 </ol>
 <figure><a href="images/nonnull-import-error.png"><img src="images/nonnull-import-error.png" width="1030" height="970" loading="lazy" alt="Item.javaのNonNullに赤い波線が出て、Cannot resolve symbol 'NonNull' とImport classが表示されている"></a><figcaption>赤い <code>NonNull</code> から <strong>Import class</strong> を開きます。 <a href="images/nonnull-import-error.png">画像を大きく開く</a></figcaption></figure>
 <ol start="2">
-<li><strong>Class to Import</strong> が出たら、<strong><code>NonNull (androidx.annotation)</code></strong> を選んで <kbd>return</kbd> を押します。似た名前の <code>NonNull (of org.jspecify.annotations)</code> ではなく、教科書のコードと同じ <code>androidx.annotation</code> を選びます。候補が1つだけで、この一覧が出ないこともあります。</li>
+<li><strong>Class to Import</strong> が出たら、<strong><code>NonNull (androidx.annotation)</code></strong> を選んで <kbd>Return</kbd> を押します。似た名前の <code>NonNull (of org.jspecify.annotations)</code> ではなく、教科書のコードと同じ <code>androidx.annotation</code> を選びます。候補が1つだけで、この一覧が出ないこともあります。</li>
 </ol>
 <figure><a href="images/nonnull-import-choice.png"><img src="images/nonnull-import-choice.png" width="1734" height="466" loading="lazy" alt="Class to Importに2つのNonNullが並び、NonNull (androidx.annotation) が選択されている"></a><figcaption>選ぶのは <code>androidx.annotation</code> の <code>NonNull</code> です。右側のバージョン番号は手元の環境で異なることがあります。 <a href="images/nonnull-import-choice.png">画像を大きく開く</a></figcaption></figure>
 <ol start="3">
@@ -524,12 +524,12 @@ public class MainActivity extends AppCompatActivity {
 <li>続けて <code>BIKE</code>、<code>TRAIN</code> を保存。idが2・3と増えます。</li>
 <li>id欄に <code>2</code>、タイトルに <code>BICYCLE</code> を入れて <strong>保存</strong>。<strong>2行目だけ</strong>書き換わります。</li>
 <li>id欄に <code>3</code> を入れて <strong>削除</strong>。<strong>3行目だけ</strong>消えます。</li>
-<li>アプリを終了して開き直します。残っていれば成功です。終了するには、エミュレータでアプリ一覧（最近使ったアプリ）を開き、このアプリを上へスワイプします。アプリ一覧は、画面下の横棒を上へスワイプしてから止めると出ます。</li>
+<li>アプリを終了して開き直します。残っていれば成功です。終了するには、エミュレータで「最近使ったアプリ」の画面を開き、このアプリを上へスワイプします。この画面は、画面下の横棒を上へスワイプし、途中で止めてから離すと出ます。</li>
 </ol>
 <figure class="phone"><a href="images/app-error-empty.png"><img src="images/app-error-empty.png" width="1080" height="2424" loading="lazy" alt="タイトルを空にして保存を押したときに、画面下にタイトルを入力してくださいのメッセージが出ている画面"></a><figcaption>タイトルを空のまま保存すると、メッセージが出て保存されません。 <a href="images/app-error-empty.png">画像を大きく開く</a></figcaption></figure>
 <h3>完成チェック</h3>
 <p>上から順に操作します。保存したデータが残っているとidが1から始まらないので、アプリを消してから始めます。消し方は<a href="../common/emulator.html?from=room-sample#uninstall">共通資料：エミュレータ</a>の「アプリを消す」にあります。</p>
-<p><strong>アプリを終了する</strong>ときは、エミュレータでアプリ一覧（最近使ったアプリ）を開き、このアプリを上へスワイプします。アプリ一覧は、画面下の横棒を上へスワイプしてから止めると出ます。</p>
+<p><strong>アプリを終了する</strong>ときは、エミュレータで「最近使ったアプリ」の画面を開き、このアプリを上へスワイプします。この画面は、画面下の横棒を上へスワイプし、途中で止めてから離すと出ます。</p>
 <table><thead><tr><th>操作</th><th>確認する結果</th></tr></thead><tbody>
 <tr><td>アプリを消してから初回起動</td><td>一覧が空で表示される。</td></tr>
 <tr><td>何も入れずに「保存」</td><td>「タイトルを入力してください」が出て、一覧は増えない。</td></tr>

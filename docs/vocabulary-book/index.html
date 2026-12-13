@@ -58,7 +58,7 @@ txtItemList.setText(itemList(itemDao));   // 自分で出し直す</code></pre>
 <section id="step-1" aria-labelledby="title-1">
 <p class="step-meta">STEP 01 · 目安 10分</p><h2 id="title-1">プロジェクトを作って実行</h2>
 <p>授業環境はMacと <strong>Android Studio Panda 2 | 2025.3.2</strong> です。A10までとは別のプロジェクトを作ります。</p>
-<div class="note"><p class="box-title">毎回、自分で新規作成します</p><p>作る場所は <code>Documents/Android1/A11VocabularyBook</code> です。授業の入力は自分で作ったプロジェクトに書きます。</p></div>
+<div class="note"><p class="box-title">毎回、自分で新規作成します</p><p>作る場所は <code>Documents/Android1/A11VocabularyBook</code> です。授業で書くコードは、自分で作ったプロジェクトに入力します。</p></div>
 <ol><li>Android Studioの <strong>New Project</strong> をクリックします。別のプロジェクトを開いているときは <strong>File → New → New Project</strong> を選びます。</li>
 <li><strong>Phone and Tablet → Empty Views Activity → Next</strong> の順に選びます。名前に <strong>Views</strong> があることを確認します。</li></ol>
 <figure><a href="images/empty-views-activity.png"><img src="images/empty-views-activity.png" width="1794" height="1348" loading="lazy" alt="テンプレート一覧でEmpty Views Activityが選択されている"></a><figcaption>Empty Views Activityを選択。Empty Activityとは別です。 <a href="images/empty-views-activity.png">画像を大きく開く</a></figcaption></figure>
@@ -71,7 +71,7 @@ txtItemList.setText(itemList(itemDao));   // 自分で出し直す</code></pre>
 <tr><td>Minimum SDK</td><td>API 31 ("S"; Android 12.0)</td></tr>
 <tr><td>Build configuration language</td><td>Kotlin DSL (build.gradle.kts) [Recommended]</td></tr>
 </tbody></table>
-<figure><a href="images/project-settings.png"><img src="images/project-settings.png" width="1798" height="1358" loading="lazy" alt="A11VocabularyBookの新規設定。パッケージjp.ac.jec.a11vocabularybook、Java、API 31、Kotlin DSL"></a><figcaption>入力後の画面。画像の保存先は先生の例です。自分の <code>Documents/Android1/A11VocabularyBook</code> に読み替えます。 <a href="images/project-settings.png">画像を大きく開く</a></figcaption></figure>
+<figure><a href="images/project-settings.png"><img src="images/project-settings.png" width="1798" height="1358" loading="lazy" alt="A11VocabularyBookの新規設定。パッケージjp.ac.jec.a11vocabularybook、Java、API 31、Kotlin DSL"></a><figcaption>入力後の画面。画像に写っているプロジェクトの保存先は、先生の例です。自分の <code>Documents/Android1/A11VocabularyBook</code> に読み替えます。 <a href="images/project-settings.png">画像を大きく開く</a></figcaption></figure>
 <ol start="4"><li>Sync（歯車の読み込み）が終わるまで待ちます。</li><li>端末欄で <strong>jec_26cm_android1_Pixel 9a</strong> を選び、<strong>Run</strong>（▶）を押します。白い画面に <strong>Hello World!</strong> が出れば成功です。</li></ol>
 <p>エミュレータが出てこないときは<a href="../common/emulator.html?from=vocabulary-book">共通資料：エミュレータ</a>を見ます。</p>
 <div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-1"><span>自分の保存先にA11VocabularyBookを作り、Hello World!を表示できた。</span></label><p>できたらチェックします。困ったときはSTEP番号と画面を先生に見せましょう。</p></div>
@@ -142,7 +142,7 @@ android-application = { id = &quot;com.android.application&quot;, version.ref = 
 <ol>
 <li>左側のプロジェクト画面で <code>app → src → main → java → jp.ac.jec.a11vocabularybook</code>（<code>MainActivity</code> があるフォルダ）を右クリックし、<strong>New → Java Class</strong> を選びます。</li>
 <li><strong>New Java Class</strong> という小さなウィンドウが出ます。いちばん上の欄に、名前 <code>Item</code> を入力します。</li>
-<li>その下の一覧（<code>Class</code>・<code>Interface</code>・<code>Enum</code> …）で <strong>Class</strong> を選び、<kbd>return</kbd> を押します。</li>
+<li>その下の一覧（<code>Class</code>・<code>Interface</code>・<code>Enum</code> …）で <strong>Class</strong> を選び、<kbd>Return</kbd> を押します。</li>
 <li>できた <code>Item.java</code> の中身を、すべて次のコードに置き換えます。</li>
 </ol>
 <pre id="code-item"><code>package jp.ac.jec.a11vocabularybook;
@@ -779,7 +779,7 @@ public class MainActivity extends AppCompatActivity {
 }</code></pre>
 <h3>完成チェック</h3>
 <p>上から順に操作します。単語が1件もない状態から確かめるので、アプリを消してから始めます。消し方は<a href="../common/emulator.html?from=vocabulary-book#uninstall">共通資料：エミュレータ</a>の「アプリを消す」にあります。</p>
-<p>表の<strong>戻る操作</strong>は、画面の端から内側へのスワイプ、またはエミュレータの ◁ です。キーボードが出ているときは、1回目でキーボードが閉じるので、もう一度行います。<strong>アプリを終了する</strong>ときは、エミュレータでアプリ一覧（最近使ったアプリ）を開き、このアプリを上へスワイプします。アプリ一覧は、画面下の横棒を上へスワイプしてから止めると出ます。</p>
+<p>表の<strong>戻る操作</strong>は、画面の端から内側へのスワイプ、またはエミュレータの ◁ です。キーボードが出ているときは、1回目でキーボードが閉じるので、もう一度行います。<strong>アプリを終了する</strong>ときは、エミュレータで「最近使ったアプリ」の画面を開き、このアプリを上へスワイプします。この画面は、画面下の横棒を上へスワイプし、途中で止めてから離すと出ます。</p>
 <table><thead><tr><th>操作</th><th>確認する結果</th></tr></thead><tbody>
 <tr><td>アプリを消してから初回起動</td><td>ロゴ画像と、「単語帳画面へ」「単語を追加する」の2つのボタンが出る。</td></tr>
 <tr><td>「単語帳画面へ」→ メッセージの右の「単語を追加する」</td><td>「単語がありません」と出て、「前へ」「次へ」は押せない。「単語を追加する」を押すと、単語を追加する画面に切り替わる。「登録ずみの単語」の下は空。</td></tr>

@@ -24,8 +24,8 @@
 <p class="step-meta">STEP 00 · 目安 5分</p><h2 id="title-0">完成画面を比べる</h2>
 <p><strong>ローカライズ</strong>とは、使う人の言語や地域に合わせて表示を用意することです。今回は日本語と英語の挨拶を用意します。端末言語が違っても、文字を表示する部品（<code>TextView</code>）は1つです。</p>
 <div class="phones">
-<figure><a href="images/greeting-ja.png"><img src="images/greeting-ja.png" width="1080" height="2424" loading="lazy" alt="日本語に設定した端末の画面中央に「こんにちは、Android」と表示されている"></a><figcaption>日本語を選んだ端末。 <a href="images/greeting-ja.png">拡大して見る</a></figcaption></figure>
-<figure><a href="images/greeting-en.png"><img src="images/greeting-en.png" width="1080" height="2424" loading="lazy" alt="英語に設定した端末の同じ位置に「Hello, Android」と表示されている"></a><figcaption>英語を選んだ端末。 <a href="images/greeting-en.png">拡大して見る</a></figcaption></figure>
+<figure><a href="images/greeting-ja.png"><img src="images/greeting-ja.png" width="1080" height="2424" loading="lazy" alt="日本語に設定した端末の画面中央に「こんにちは、Android」と表示されている"></a><figcaption>日本語を選んだ端末。 <a href="images/greeting-ja.png">画像を大きく開く</a></figcaption></figure>
+<figure><a href="images/greeting-en.png"><img src="images/greeting-en.png" width="1080" height="2424" loading="lazy" alt="英語に設定した端末の同じ位置に「Hello, Android」と表示されている"></a><figcaption>英語を選んだ端末。 <a href="images/greeting-en.png">画像を大きく開く</a></figcaption></figure>
 </div>
 <div class="goal"><p class="box-title">今日のゴール</p><ol><li>日英の訳文を2つのファイルに書く。</li><li>XMLで名前を指定し、端末言語に応じた挨拶を表示する。</li><li>挨拶をタップし、Javaから同じTextViewにアプリ名を表示する。</li></ol></div>
 <div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-0"><span>2つの画面で変わるのは中央の挨拶だと確認した。</span></label></div>
@@ -34,7 +34,7 @@
 <p class="step-meta">STEP 01 · 目安 10分</p><h2 id="title-1">プロジェクトを作る</h2>
 <p>Android Studioで、自分の <code>Documents/Android1</code> に新しいプロジェクトを作ります。</p>
 <ol><li>起動画面で <strong>New Project</strong> をクリックします。すでにプロジェクトを開いている場合は <strong>File → New → New Project</strong> を選びます。</li><li><strong>Phone and Tablet → Empty Views Activity → Next</strong> と進みます。XMLで画面を作るため、名前に <strong>Views</strong> があるものを選びます。</li></ol>
-<figure><a href="../hello-android/images/empty-views-activity.png"><img src="../hello-android/images/empty-views-activity.png" width="1792" height="1350" loading="lazy" alt="テンプレート一覧でEmpty Views Activityを選んだ画面"></a><figcaption>選ぶテンプレートは Empty Views Activity。 <a href="../hello-android/images/empty-views-activity.png">拡大して見る</a></figcaption></figure>
+<figure><a href="../hello-android/images/empty-views-activity.png"><img src="../hello-android/images/empty-views-activity.png" width="1792" height="1350" loading="lazy" alt="テンプレート一覧でEmpty Views Activityを選んだ画面"></a><figcaption>選ぶテンプレートは Empty Views Activity。 <a href="../hello-android/images/empty-views-activity.png">画像を大きく開く</a></figcaption></figure>
 <table><thead><tr><th>項目</th><th>入力・選択する値</th></tr></thead><tbody>
 <tr><td>Name</td><td><code>A13LocalizationSample</code></td></tr>
 <tr><td>Package name</td><td><code>jp.ac.jec.a13localizationsample</code></td></tr>
@@ -66,11 +66,11 @@
 <h3>① 英語用のリソースフォルダを作る</h3>
 <p>Android Studio左のファイル一覧を <strong>Project</strong> 表示にし、自分の <code>A13LocalizationSample → app → src → main → res</code> を展開します。すでに <code>res</code> の直下に <code>values-en</code> がある場合は、そのフォルダを使って②に進みます。</p>
 <ol><li><code>res</code> を右クリックし、<strong>New → Android Resource Directory</strong> を選びます。</li></ol>
-<figure><a href="images/studio-resource-directory.png"><img src="images/studio-resource-directory.png" width="1636" height="978" loading="lazy" alt="Android StudioのProject表示でresを選び、Newの中のAndroid Resource Directoryにカーソルを合わせた画面"></a><figcaption>写真はA16で撮影した同じメニューです。A13でも <code>res</code> を右クリックします。<a href="images/studio-resource-directory.png">拡大して見る</a></figcaption></figure>
+<figure><a href="images/studio-resource-directory.png"><img src="images/studio-resource-directory.png" width="1636" height="978" loading="lazy" alt="Android StudioのProject表示でresを選び、Newの中のAndroid Resource Directoryにカーソルを合わせた画面"></a><figcaption>写真はA16で撮影した同じメニューです。A13でも <code>res</code> を右クリックします。<a href="images/studio-resource-directory.png">画像を大きく開く</a></figcaption></figure>
 <ol start="2"><li><strong>New Resource Directory</strong> が開きます。<strong>Resource type</strong> を <code>values</code> にし、左の <strong>Available qualifiers</strong> で <strong>Locale</strong> を選びます。中央の <strong>&gt;&gt;</strong> を押すと、言語を選べるようになります。</li></ol>
-<figure><a href="images/studio-locale-qualifier.png"><img src="images/studio-locale-qualifier.png" width="1654" height="988" loading="lazy" alt="Resource typeがvaluesで、左側でLocaleを選択した状態。左右の欄の間に右向きのボタンがある"></a><figcaption>まず左で <strong>Locale</strong> を選び、次に <strong>&gt;&gt;</strong> を押します。この時点では上の名前はまだ <code>values</code> です。<a href="images/studio-locale-qualifier.png">拡大して見る</a></figcaption></figure>
+<figure><a href="images/studio-locale-qualifier.png"><img src="images/studio-locale-qualifier.png" width="1654" height="988" loading="lazy" alt="Resource typeがvaluesで、左側でLocaleを選択した状態。左右の欄の間に右向きのボタンがある"></a><figcaption>まず左で <strong>Locale</strong> を選び、次に <strong>&gt;&gt;</strong> を押します。この時点では上の名前はまだ <code>values</code> です。<a href="images/studio-locale-qualifier.png">画像を大きく開く</a></figcaption></figure>
 <ol start="3"><li><strong>Language</strong> の一覧をクリックし、<code>en</code> と入力して候補を絞り、<strong>en: English</strong> を選びます。<strong>Specific Region Only</strong> は <strong>Any Region</strong> のままにします。一番上の <strong>Directory name</strong> が <code>values-en</code> に変わったら <strong>OK</strong> を押します。左の <code>res</code> の中で <code>values</code> と <code>values-en</code> が並んでいることを確かめます。</li></ol>
-<figure><a href="images/studio-english-region.png"><img src="images/studio-english-region.png" width="1648" height="974" loading="lazy" alt="New Resource Directoryでen: Englishを選び、地域欄にAny Region、上部のDirectory nameにvalues-enが表示されている"></a><figcaption>英語を選んだあとの画面です。地域が <strong>Any Region</strong> なら、地域を問わず使える英語のフォルダ <code>values-en</code> ができます。<a href="images/studio-english-region.png">拡大して見る</a></figcaption></figure>
+<figure><a href="images/studio-english-region.png"><img src="images/studio-english-region.png" width="1648" height="974" loading="lazy" alt="New Resource Directoryでen: Englishを選び、地域欄にAny Region、上部のDirectory nameにvalues-enが表示されている"></a><figcaption>英語を選んだあとの画面です。地域が <strong>Any Region</strong> なら、地域を問わず使える英語のフォルダ <code>values-en</code> ができます。<a href="images/studio-english-region.png">画像を大きく開く</a></figcaption></figure>
 <h3>② 英語用の strings.xml を用意する</h3>
 <ol><li>すでに <code>values-en/strings.xml</code> がある場合は手順2に進みます。初めて用意するときは、左のファイル一覧で <code>values/strings.xml</code> を1回クリックし、<kbd>⌘ C</kbd> を押します。次に <code>values-en</code> フォルダをクリックし、<kbd>⌘ V</kbd> を押します。コピーの確認画面が出たら、ファイル名が <code>strings.xml</code>、コピー先の末尾が <code>res/values-en</code> であることを確認して <strong>OK</strong> を押します。</li>
 <li><code>values-en</code> 内の <code>strings.xml</code> を開き、<strong>この英語用ファイル</strong>の全体を次の内容にします。</li></ol>
@@ -89,7 +89,7 @@
 <p class="step-meta">STEP 04 · 目安 10分</p><h2 id="title-4">XMLから挨拶を表示する</h2>
 <p>画面いっぱいのLinearLayoutの中央に、挨拶を表示するTextViewを1つ置きます。</p>
 <ol><li><code>app/src/main/res/layout/activity_main.xml</code> を開き、エディタ右上の <strong>Code</strong> を選びます。</li><li>もとのレイアウトをファイルの先頭から最後まで次のXMLに置き換えます。子の <code>TextView</code> の幅と高さを <code>wrap_content</code> にすると、文字に合わせて部品の大きさが決まります。</li></ol>
-<figure><a href="../hello-android/images/editor-code-view.png"><img src="../hello-android/images/editor-code-view.png" width="173" height="61" loading="lazy" alt="エディタ右上のCode表示を選ぶアイコン"></a><figcaption>Code表示でXMLを入力します。 <a href="../hello-android/images/editor-code-view.png">拡大して見る</a></figcaption></figure>
+<figure><a href="../hello-android/images/editor-code-view.png"><img src="../hello-android/images/editor-code-view.png" width="173" height="61" loading="lazy" alt="エディタ右上のCode表示を選ぶアイコン"></a><figcaption>Code表示でXMLを入力します。 <a href="../hello-android/images/editor-code-view.png">画像を大きく開く</a></figcaption></figure>
 <details open><summary><code>res/layout/activity_main.xml</code> 全体</summary>
 <pre id="code-layout"><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
 &lt;LinearLayout xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;
@@ -117,32 +117,32 @@
 <p>エミュレータの<strong>端末全体の言語</strong>を変えます。設定を変える前に、優先言語を上から順に控えておきましょう。最後にこの順序に戻します。</p>
 <h3>① 言語の一覧を開く</h3><ol><li>エミュレータの画面上端から下へ2回スワイプし、歯車をタップして<strong>設定</strong>を開きます。ホームのアプリ一覧から歯車の「設定」を開いても構いません。</li><li>下へスクロールし、<strong>システム → 言語と地域</strong>を開きます。英語表示のときは <strong>Settings → System → Language &amp; region</strong> です。</li></ol>
 <div class="phones">
-<figure><a href="images/settings-system.png"><img src="images/settings-system.png" width="1080" height="2424" loading="lazy" alt="設定の一覧に「システム」が見えている"></a><figcaption>設定の「システム」をタップ。 <a href="images/settings-system.png">拡大して見る</a></figcaption></figure>
-<figure><a href="images/system-language-region.png"><img src="images/system-language-region.png" width="1080" height="2424" loading="lazy" alt="システム画面の「言語と入力」に「言語と地域」がある"></a><figcaption>次に「言語と地域」をタップ。 <a href="images/system-language-region.png">拡大して見る</a></figcaption></figure>
+<figure><a href="images/settings-system.png"><img src="images/settings-system.png" width="1080" height="2424" loading="lazy" alt="設定の一覧に「システム」が見えている"></a><figcaption>設定の「システム」をタップ。 <a href="images/settings-system.png">画像を大きく開く</a></figcaption></figure>
+<figure><a href="images/system-language-region.png"><img src="images/system-language-region.png" width="1080" height="2424" loading="lazy" alt="システム画面の「言語と入力」に「言語と地域」がある"></a><figcaption>次に「言語と地域」をタップ。 <a href="images/system-language-region.png">画像を大きく開く</a></figcaption></figure>
 </div>
 <h3>② 英語を1番にする</h3><p>上部の<strong>優先言語</strong>を使います。一覧の1番が現在のシステム言語です。まず日本語を1番にしてアプリの日本語表示を見てから、次の操作で英語にします。英語から始める場合の操作は下の④を見てください。</p>
-<ol><li>優先言語の中に <strong>English (United States)</strong> を探します。英語がまだなければ、<strong>言語を追加</strong>をタップし、候補の <strong>English (United States)</strong> を選びます。候補にない場合は言語一覧で <strong>English</strong> を選び、地域の選択で <strong>United States</strong> を指定します。英語が2番に加わった段階では、表示はまだ日本語です。</li><li>英語が2番以降なら、その行の<strong>右端の︙</strong>をタップして<strong>上に移動</strong>を選びます。3番以降から移動する場合は、1番になるまでこの操作を繰り返します。先頭になったときに表示される確認で<strong>変更</strong>をタップします。</li></ol>
+<ol><li>優先言語の一覧で <strong>English (United States)</strong> を探します。英語がまだなければ、<strong>言語を追加</strong>をタップし、候補の <strong>English (United States)</strong> を選びます。候補にない場合は言語一覧で <strong>English</strong> を選び、地域の選択で <strong>United States</strong> を指定します。英語が2番に加わった段階では、表示はまだ日本語です。</li><li>英語が2番以降なら、その行の<strong>右端の︙</strong>をタップして<strong>上に移動</strong>を選びます。3番以降から移動する場合は、1番になるまでこの操作をくり返します。先頭になったときに表示される確認で<strong>変更</strong>をタップします。</li></ol>
 <div class="phones">
-<figure><a href="images/language-list-ja-only.png"><img src="images/language-list-ja-only.png" width="1080" height="2424" loading="lazy" alt="言語と地域の一覧には日本語だけがあり、その下に「言語を追加」ボタンがある"></a><figcaption>英語がまだ一覧にない場合は「言語を追加」。 <a href="images/language-list-ja-only.png">拡大して見る</a></figcaption></figure>
-<figure><a href="images/add-language-en.png"><img src="images/add-language-en.png" width="1080" height="2424" loading="lazy" alt="言語を追加する画面の候補にEnglish (United States)が表示されている"></a><figcaption>候補にある English (United States) を選べます。 <a href="images/add-language-en.png">拡大して見る</a></figcaption></figure>
+<figure><a href="images/language-list-ja-only.png"><img src="images/language-list-ja-only.png" width="1080" height="2424" loading="lazy" alt="言語と地域の一覧には日本語だけがあり、その下に「言語を追加」ボタンがある"></a><figcaption>英語がまだ一覧にない場合は「言語を追加」。 <a href="images/language-list-ja-only.png">画像を大きく開く</a></figcaption></figure>
+<figure><a href="images/add-language-en.png"><img src="images/add-language-en.png" width="1080" height="2424" loading="lazy" alt="言語を追加する画面の候補にEnglish (United States)が表示されている"></a><figcaption>候補にある English (United States) を選べます。 <a href="images/add-language-en.png">画像を大きく開く</a></figcaption></figure>
 </div>
 <details><summary>英語が候補にない場合の画面を見る</summary><div class="phones">
-<figure><a href="images/all-languages-english.png"><img src="images/all-languages-english.png" width="1080" height="2424" loading="lazy" alt="すべての言語の一覧にEnglishがある"></a><figcaption>「すべての言語」をスクロールし、Englishを選びます。 <a href="images/all-languages-english.png">拡大して見る</a></figcaption></figure>
-<figure><a href="images/english-region-us.png"><img src="images/english-region-us.png" width="1080" height="2424" loading="lazy" alt="地域の選択でUnited Statesが表示されている"></a><figcaption>地域は United States。優先言語の一覧に戻り、英語が加わります。 <a href="images/english-region-us.png">拡大して見る</a></figcaption></figure>
+<figure><a href="images/all-languages-english.png"><img src="images/all-languages-english.png" width="1080" height="2424" loading="lazy" alt="すべての言語の一覧にEnglishがある"></a><figcaption>「すべての言語」をスクロールし、Englishを選びます。 <a href="images/all-languages-english.png">画像を大きく開く</a></figcaption></figure>
+<figure><a href="images/english-region-us.png"><img src="images/english-region-us.png" width="1080" height="2424" loading="lazy" alt="地域の選択でUnited Statesが表示されている"></a><figcaption>地域は United States。優先言語の一覧に戻り、英語が加わります。 <a href="images/english-region-us.png">画像を大きく開く</a></figcaption></figure>
 </div></details>
 <div class="phones">
-<figure><a href="images/preferred-languages-ja.png"><img src="images/preferred-languages-ja.png" width="1080" height="2424" loading="lazy" alt="優先言語の1番が日本語、2番がEnglish。各言語の行の右端に編集メニューがある"></a><figcaption>2番のEnglishの右端にあるメニューを開きます。 <a href="images/preferred-languages-ja.png">拡大して見る</a></figcaption></figure>
-<figure><a href="images/move-language-up.png"><img src="images/move-language-up.png" width="1080" height="2424" loading="lazy" alt="英語の行のメニューが開き、「上に移動」「削除」の選択肢が表示された"></a><figcaption>「上に移動」を選びます。 <a href="images/move-language-up.png">拡大して見る</a></figcaption></figure>
+<figure><a href="images/preferred-languages-ja.png"><img src="images/preferred-languages-ja.png" width="1080" height="2424" loading="lazy" alt="優先言語の1番が日本語、2番がEnglish。各言語の行の右端に編集メニューがある"></a><figcaption>2番のEnglishの右端にあるメニューを開きます。 <a href="images/preferred-languages-ja.png">画像を大きく開く</a></figcaption></figure>
+<figure><a href="images/move-language-up.png"><img src="images/move-language-up.png" width="1080" height="2424" loading="lazy" alt="英語の行のメニューが開き、「上に移動」「削除」の選択肢が表示された"></a><figcaption>「上に移動」を選びます。 <a href="images/move-language-up.png">画像を大きく開く</a></figcaption></figure>
 </div>
 <div class="phones">
-<figure><a href="images/confirm-system-language.png"><img src="images/confirm-system-language.png" width="1080" height="2424" loading="lazy" alt="システムの言語をEnglishに変更するか確認するダイアログ"></a><figcaption>言語名を確認して「変更」。 <a href="images/confirm-system-language.png">拡大して見る</a></figcaption></figure>
-<figure><a href="images/preferred-languages-en.png"><img src="images/preferred-languages-en.png" width="1080" height="2424" loading="lazy" alt="英語になった設定でEnglishが1番、日本語が2番の言語一覧"></a><figcaption>Englishに「System language」が付きました。 <a href="images/preferred-languages-en.png">拡大して見る</a></figcaption></figure>
+<figure><a href="images/confirm-system-language.png"><img src="images/confirm-system-language.png" width="1080" height="2424" loading="lazy" alt="システムの言語をEnglishに変更するか確認するダイアログ"></a><figcaption>言語名を確認して「変更」。 <a href="images/confirm-system-language.png">画像を大きく開く</a></figcaption></figure>
+<figure><a href="images/preferred-languages-en.png"><img src="images/preferred-languages-en.png" width="1080" height="2424" loading="lazy" alt="英語になった設定でEnglishが1番、日本語が2番の言語一覧"></a><figcaption>Englishに「System language」が付きました。 <a href="images/preferred-languages-en.png">画像を大きく開く</a></figcaption></figure>
 </div>
 <h3>③ アプリに戻って英語を見る</h3><p>Android Studioの <strong>Run ▶</strong> を押して自分のアプリを開き直します。XMLやJavaを変えていないのに、中央の挨拶が <strong>Hello, Android</strong> になったことを確かめましょう。</p>
-<h3>④ 日本語に戻す</h3><p><strong>Settings → System → Language &amp; region</strong> を開きます。<strong>Preferred Languages</strong> で <strong>日本語 (日本)</strong> の行の右端の <strong>︙</strong> を開き、<strong>Move up</strong> をタップします。3番以降から戻す場合は、日本語が1番になるまで繰り返します。日本語が1番になるときの確認で <strong>Change</strong> を選びます。日本語が一覧にないときは <strong>Add a language</strong> から日本語を追加してください。日本語に戻ったら、アプリを開き直して中央の<strong>こんにちは、Android</strong>を確認します。</p>
+<h3>④ 日本語に戻す</h3><p><strong>Settings → System → Language &amp; region</strong> を開きます。<strong>Preferred Languages</strong> で <strong>日本語 (日本)</strong> の行の右端の <strong>︙</strong> を開き、<strong>Move up</strong> をタップします。3番以降から戻す場合は、日本語が1番になるまでくり返します。日本語が1番になるときの確認で <strong>Change</strong> を選びます。日本語が一覧にないときは <strong>Add a language</strong> から日本語を追加してください。日本語に戻ったら、アプリを開き直して中央の<strong>こんにちは、Android</strong>を確認します。</p>
 <div class="phones">
-<figure><a href="images/move-japanese-up.png"><img src="images/move-japanese-up.png" width="1080" height="2424" loading="lazy" alt="日本語の行のメニューに英語でMove upとRemoveが表示されている"></a><figcaption>日本語の行の右端を開き、Move up。 <a href="images/move-japanese-up.png">拡大して見る</a></figcaption></figure>
-<figure><a href="images/confirm-japanese.png"><img src="images/confirm-japanese.png" width="1080" height="2424" loading="lazy" alt="日本語に戻すかの英語のダイアログ。CancelとChangeがある"></a><figcaption>日本語に切り替える確認で Change。 <a href="images/confirm-japanese.png">拡大して見る</a></figcaption></figure>
+<figure><a href="images/move-japanese-up.png"><img src="images/move-japanese-up.png" width="1080" height="2424" loading="lazy" alt="日本語の行のメニューに英語でMove upとRemoveが表示されている"></a><figcaption>日本語の行の右端を開き、Move up。 <a href="images/move-japanese-up.png">画像を大きく開く</a></figcaption></figure>
+<figure><a href="images/confirm-japanese.png"><img src="images/confirm-japanese.png" width="1080" height="2424" loading="lazy" alt="日本語に戻すかの英語のダイアログ。CancelとChangeがある"></a><figcaption>日本語に切り替える確認で Change。 <a href="images/confirm-japanese.png">画像を大きく開く</a></figcaption></figure>
 </div>
 
 <div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-5"><span>端末言語を変えると同じ位置の挨拶が切り替わった。</span></label></div>
@@ -190,17 +190,17 @@ public class MainActivity extends AppCompatActivity {
 <ol><li><strong>Run ▶</strong> を押します。日本語の端末では <strong>こんにちは、Android</strong>、英語の端末では <strong>Hello, Android</strong> が中央に表示されます。</li>
 <li>中央の挨拶の文字をタップします。同じ位置に <strong>A13LocalizationSample</strong> が表示されます。STEP 05の手順でもう一方の言語に切り替え、<strong>Run ▶</strong> でアプリを起動し直して挨拶をタップします。<code>app_name</code> は両言語で共通なので、タップした後の文字は同じです。</li></ol>
 <div class="phones">
-<figure><a href="images/java-greeting-ja.png"><img src="images/java-greeting-ja.png" width="1080" height="2424" loading="lazy" alt="日本語の挨拶をタップした後、中央のTextViewにA13LocalizationSampleと表示された画面"></a><figcaption>日本語で「こんにちは、Android」をタップした後。 <a href="images/java-greeting-ja.png">拡大して見る</a></figcaption></figure>
-<figure><a href="images/java-greeting-en.png"><img src="images/java-greeting-en.png" width="1080" height="2424" loading="lazy" alt="英語の挨拶をタップした後、同じ位置にA13LocalizationSampleと表示された画面"></a><figcaption>英語で「Hello, Android」をタップした後。 <a href="images/java-greeting-en.png">拡大して見る</a></figcaption></figure>
+<figure><a href="images/java-greeting-ja.png"><img src="images/java-greeting-ja.png" width="1080" height="2424" loading="lazy" alt="日本語の挨拶をタップした後、中央のTextViewにA13LocalizationSampleと表示された画面"></a><figcaption>日本語で「こんにちは、Android」をタップした後。 <a href="images/java-greeting-ja.png">画像を大きく開く</a></figcaption></figure>
+<figure><a href="images/java-greeting-en.png"><img src="images/java-greeting-en.png" width="1080" height="2424" loading="lazy" alt="英語の挨拶をタップした後、同じ位置にA13LocalizationSampleと表示された画面"></a><figcaption>英語で「Hello, Android」をタップした後。 <a href="images/java-greeting-en.png">画像を大きく開く</a></figcaption></figure>
 </div>
 <div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-6"><span>日英それぞれの挨拶をタップし、同じTextViewにアプリ名を表示できた。</span></label></div>
 <div class="next"><a href="#step-7">次へ：文言を変えて確かめる →</a></div></section>
 <section id="step-7" aria-labelledby="title-7">
 <p class="step-meta">STEP 07 · 目安 10分</p><h2 id="title-7">文言を変えて確かめる</h2>
 <p>英語の訳を1件だけ変えます。最初に、日本語の画面も変わるか予想してください。</p>
-<ol><li><code>res/values-en/strings.xml</code> を開き、<code>hello_android</code> の値を <code>Good morning, Android</code> に変えます。<code>name</code> はそのままにします。</li>
+<ol><li><code>res/values-en/strings.xml</code> を開き、<code>hello_android</code> の値を <code>Good morning, Android</code> に変えます。<code>name="hello_android"</code> は変えず、タグの間にある英語の文言だけを書き換えます。</li>
 <li>端末言語を英語にして <strong>Run ▶</strong>。タップする前の挨拶が <strong>Good morning, Android</strong> に変わります。</li>
-<li>STEP 05の手順で日本語を最優先にし、<strong>Run ▶</strong> でアプリを起動し直します。タップする前の挨拶が <strong>こんにちは、Android</strong> のままなら、Androidが言語に応じて別々のファイルを選んだことを確認できました。</li>
+<li>STEP 05の手順で日本語を最優先にし、<strong>Run ▶</strong> でアプリを起動し直します。タップする前の挨拶が <strong>こんにちは、Android</strong> のままなら、英語の文言だけが変わったことを確認できます。</li>
 <li>英語の値を <code>Hello, Android</code> に戻し、端末の言語も授業開始時に控えた順序に戻します。<strong>Run ▶</strong> で修正を反映します。</li></ol>
 <div class="goal"><p class="box-title">完成チェック</p><ul><li>画面にはTextViewが1つあり、中央に挨拶が出る。</li><li>XMLは <code>@string/hello_android</code> から挨拶を表示し、タップするとJavaが <code>R.string.app_name</code> からアプリ名を表示する。</li><li>日本語の値は <code>values</code>、英語の値は <code>values-en</code> で見つけられる。</li></ul></div>
 <div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-7"><span>一方の訳だけを書き換え、表示の違いを確かめて元に戻せた。</span></label></div>

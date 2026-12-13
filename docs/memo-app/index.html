@@ -45,7 +45,7 @@
 <section id="step-1" aria-labelledby="title-1">
 <p class="step-meta">STEP 01 · 目安 10分</p><h2 id="title-1">プロジェクトを作って実行</h2>
 <p>授業環境はMacと <strong>Android Studio Panda 2 | 2025.3.2</strong> です。A08までとは別のプロジェクトを作ります。</p>
-<div class="note"><p class="box-title">毎回、自分で新規作成します</p><p>作る場所は <code>Documents/Android1/A09MemoApp</code> です。授業の入力は自分で作ったプロジェクトに書きます。</p></div>
+<div class="note"><p class="box-title">毎回、自分で新規作成します</p><p>作る場所は <code>Documents/Android1/A09MemoApp</code> です。授業で書くコードは、自分で作ったプロジェクトに入力します。</p></div>
 <ol><li>Android Studioの <strong>New Project</strong> をクリックします。別のプロジェクトを開いているときは <strong>File → New → New Project</strong> を選びます。</li>
 <li><strong>Phone and Tablet → Empty Views Activity → Next</strong> の順に選びます。名前に <strong>Views</strong> があることを確認します。</li></ol>
 <figure><a href="images/empty-views-activity.png"><img src="images/empty-views-activity.png" width="1804" height="1360" loading="lazy" alt="テンプレート一覧でEmpty Views Activityが選択されている"></a><figcaption>Empty Views Activityを選択。Empty Activityとは別です。 <a href="images/empty-views-activity.png">画像を大きく開く</a></figcaption></figure>
@@ -58,7 +58,7 @@
 <tr><td>Minimum SDK</td><td>API 31 ("S"; Android 12.0)</td></tr>
 <tr><td>Build configuration language</td><td>Kotlin DSL (build.gradle.kts) [Recommended]</td></tr>
 </tbody></table>
-<figure><a href="images/project-settings.png"><img src="images/project-settings.png" width="1794" height="1356" loading="lazy" alt="A09MemoAppの新規設定。パッケージjp.ac.jec.a09memoapp、Java、API 31、Kotlin DSL"></a><figcaption>入力後の画面。画像の保存先は先生の例です。自分の <code>Documents/Android1/A09MemoApp</code> に読み替えます。 <a href="images/project-settings.png">画像を大きく開く</a></figcaption></figure>
+<figure><a href="images/project-settings.png"><img src="images/project-settings.png" width="1794" height="1356" loading="lazy" alt="A09MemoAppの新規設定。パッケージjp.ac.jec.a09memoapp、Java、API 31、Kotlin DSL"></a><figcaption>入力後の画面。画像に写っているプロジェクトの保存先は、先生の例です。自分の <code>Documents/Android1/A09MemoApp</code> に読み替えます。 <a href="images/project-settings.png">画像を大きく開く</a></figcaption></figure>
 <ol start="4"><li>Sync（歯車の読み込み）が終わるまで待ちます。</li><li>端末欄で <strong>jec_26cm_android1_Pixel 9a</strong> を選び、<strong>Run</strong>（▶）を押します。白い画面に <strong>Hello World!</strong> が出れば成功です。</li></ol>
 <p>エミュレータが出てこないときは<a href="../common/emulator.html?from=memo-app">共通資料：エミュレータ</a>を見ます。</p>
 <div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-1"><span>自分の保存先にA09MemoAppを作り、Hello World!を表示できた。</span></label><p>できたらチェックします。困ったときはSTEP番号と画面を先生に見せましょう。</p></div>
@@ -150,7 +150,7 @@
 <h3>書いた内容の意味</h3>
 <table><thead><tr><th>書いたところ</th><th>意味</th></tr></thead><tbody>
 <tr><td><code>ImageView</code> の <code>@drawable/title_memo</code></td><td>STEP 02で置いた画像を表示する。</td></tr>
-<tr><td><code>txt_memo_list</code></td><td>メモの一覧。<code>background</code> で灰色にして、どこまでが一覧か分かるようにしている。</td></tr>
+<tr><td><code>txt_memo_list</code></td><td>メモの一覧。<code>background</code> で灰色にして、どこまでが一覧かわかるようにしている。</td></tr>
 <tr><td><code>ScrollView</code></td><td>中身がはみ出したときにスクロールできるようにする入れ物。メモが増えて画面に入りきらなくなっても、指でなぞれば続きを読める。A07の参加者一覧と同じ形。</td></tr>
 <tr><td><code>layout_height="0dp"</code> と <code>layout_weight="1"</code></td><td>一覧が<strong>残りの高さを全部使う</strong>という指定。ScrollViewのほうに付ける。メモが増えても減っても、入力欄とボタンの位置が変わらない。</td></tr>
 <tr><td><code>fillViewport="true"</code></td><td>中身が短いときでも、ScrollViewの高さいっぱいまで広げる。これがないと、メモが少ないときに灰色の背景が途中までしか広がらない。</td></tr>
@@ -174,7 +174,7 @@
 <div class="code-head">MainActivity.java · onCreateの中</div>
 <pre id="code-find-views" tabindex="0"><code>        var txtMemoList = (TextView) findViewById(R.id.txt_memo_list);
         var edtMemo = (EditText) findViewById(R.id.edt_memo);</code></pre>
-<p><code>TextView</code> と <code>EditText</code> が赤いときは <kbd>⌥ Enter</kbd> で <code>android.widget.TextView</code>、<code>android.widget.EditText</code> を選びます（<a href="../common/auto-import.html?from=memo-app">共通資料：Auto Import</a>）。</p>
+<p><code>TextView</code> と <code>EditText</code> が赤いときは <kbd>⌥ Option</kbd> + <kbd>Return</kbd> で <code>android.widget.TextView</code>、<code>android.widget.EditText</code> を選びます（<a href="../common/auto-import.html?from=memo-app">共通資料：Auto Import</a>）。</p>
 <h3>② 追加ボタンの処理を書く</h3>
 <div class="code-head">MainActivity.java · onCreateの中（①の下）</div>
 <pre id="code-add" tabindex="0"><code>        findViewById(R.id.btn_add).setOnClickListener(v -&gt; {
@@ -186,7 +186,7 @@
             txtMemoList.append(edtMemoStr + &quot;\n&quot;);
             edtMemo.setText(&quot;&quot;);
         });</code></pre>
-<p><code>Snackbar</code> が赤いときは <kbd>⌥ Enter</kbd> で <code>com.google.android.material.snackbar.Snackbar</code> を選びます。</p>
+<p><code>Snackbar</code> が赤いときは <kbd>⌥ Option</kbd> + <kbd>Return</kbd> で <code>com.google.android.material.snackbar.Snackbar</code> を選びます。</p>
 <h3>書いた内容の意味</h3>
 <table><thead><tr><th>行</th><th>意味</th></tr></thead><tbody>
 <tr><td><code>edtMemo.getText().toString()</code></td><td>入力欄の文字を取り出す。<code>getText()</code> の戻り値はそのままでは文字列として扱えないので <code>toString()</code> を付ける（A07と同じ）。</td></tr>
@@ -239,7 +239,7 @@
 <p>必要のないものを持たないほうが、コードは短く読みやすくなります。「<strong>判定が必要になったら、データを別に持つ</strong>」と覚えておきましょう。</p>
 <h3>Runで確かめる</h3>
 <ol><li>メモを2〜3件追加します。</li>
-<li>エミュレータで<strong>アプリ一覧（最近使ったアプリ）</strong>を開き、このアプリを上へスワイプして終了します。画面下の横棒を上へスワイプしてから止めると出ます。</li>
+<li>エミュレータで<strong>「最近使ったアプリ」の画面</strong>を開き、このアプリを上へスワイプして終了します。この画面は、画面下の横棒を上へスワイプし、途中で止めてから離すと出ます。</li>
 <li>もう一度アプリのアイコンから起動します。<strong>メモが残っていれば成功です。</strong></li></ol>
 <figure class="phone"><a href="images/app-added.png"><img src="images/app-added.png" width="1080" height="2424" loading="lazy" alt="メモ一覧に、牛乳を買う、レポートを出す、9時に集合の3行が表示されている画面"></a><figcaption>終了して開き直しても、この状態のままです。 <a href="images/app-added.png">画像を大きく開く</a></figcaption></figure>
 <div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-5"><span>終了して開き直してもメモが残った。</span></label><p>できたらチェックします。困ったときはSTEP番号と画面を先生に見せましょう。</p></div>
@@ -260,7 +260,7 @@
 <tr><td><code>edit.apply()</code></td><td>ここで確定する。これを忘れると消えない。</td></tr>
 <tr><td><code>txtMemoList.setText(&quot;&quot;)</code></td><td><strong>画面の表示も消す。</strong>保存を消しただけでは、画面に出ている文字はそのまま残る。</td></tr>
 </tbody></table>
-<div class="note"><p class="box-title">なぜ2つとも消すのか</p><p>保存されているデータ（ファイル）と、画面に表示している文字は<strong>別のもの</strong>です。<code>clear()</code> はファイルの中身を消すだけなので、画面は自分で消す必要があります。<code>setText(&quot;&quot;)</code> を書き忘れると、消したはずのメモが画面に残ったままになり、次に起動したときだけ消えている、という分かりにくい動きになります。</p></div>
+<div class="note"><p class="box-title">なぜ2つとも消すのか</p><p>保存されているデータ（ファイル）と、画面に表示している文字は<strong>別のもの</strong>です。<code>clear()</code> はファイルの中身を消すだけなので、画面は自分で消す必要があります。<code>setText(&quot;&quot;)</code> を書き忘れると、消したはずのメモが画面に残ったままになり、次に起動したときだけ消えている、というわかりにくい動きになります。</p></div>
 <h3>Runで確かめる</h3>
 <ol><li>メモを何件か追加します。</li><li><strong>データ削除</strong> を押します。一覧が空になれば成功です。</li><li>アプリを終了して開き直します。空のままなら、保存も消えています。</li></ol>
 <div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-6"><span>データ削除で一覧と保存の両方を消せた。</span></label><p>できたらチェックします。困ったときはSTEP番号と画面を先生に見せましょう。</p></div>
@@ -314,7 +314,7 @@
 </section>
 
 <section id="help"><h2>困ったとき</h2><table><thead><tr><th>困ったこと</th><th>最初に確認する場所</th></tr></thead><tbody>
-<tr><td><code>TextView</code>、<code>EditText</code>、<code>Snackbar</code> が赤い</td><td><kbd>⌥ Enter</kbd> で <code>android.widget.TextView</code>、<code>android.widget.EditText</code>、<code>com.google.android.material.snackbar.Snackbar</code> を選ぶ。</td></tr>
+<tr><td><code>TextView</code>、<code>EditText</code>、<code>Snackbar</code> が赤い</td><td><kbd>⌥ Option</kbd> + <kbd>Return</kbd> で <code>android.widget.TextView</code>、<code>android.widget.EditText</code>、<code>com.google.android.material.snackbar.Snackbar</code> を選ぶ。</td></tr>
 <tr><td><code>R.id.txt_memo_list</code> などが赤い</td><td>activity_main.xmlのidが <code>txt_memo_list</code> / <code>edt_memo</code> / <code>btn_add</code> / <code>btn_clear</code> か確認。<code>android:id="@+id/main"</code> を消していないかも見る。</td></tr>
 <tr><td><code>@drawable/title_memo</code> が赤い</td><td>STEP 02で <code>drawable</code> に置けているか、ファイル名が <code>title_memo.png</code> か確認する。</td></tr>
 <tr><td><code>prefs</code> が赤い（追加や削除の中）</td><td>STEP 05②の <code>var prefs = ...</code> を、ボタンの処理より<strong>上</strong>に書いたか確認する。</td></tr>

@@ -43,10 +43,10 @@
 <ol><li>自分のMacでアプリを起動（きどう）できる。</li><li>ボタンを押して、画面の文字を変えられる。</li><li>「1」でSnackbar、「2」でToastを表示できる。</li></ol>
 <p>「3」は、ボタンの見た目を比べるために置きます。押してもメッセージは出ません。</p>
 <h3>2コマで進めます（1コマ90分）</h3>
-<table><thead><tr><th>授業</th><th>進めるところ</th><th>できるようになること</th></tr></thead><tbody><tr><td>1コマ目</td><td>STEP 0〜4</td><td>プロジェクトを作り、ボタンで文字を変える。</td></tr><tr><td>2コマ目</td><td>STEP 5〜9</td><td>ログと短いメッセージを確認し、自分で少し変える。</td></tr></tbody></table>
+<table><thead><tr><th>授業</th><th>進めるところ</th><th>できるようになること</th></tr></thead><tbody><tr><td>1コマ目</td><td>STEP 00〜04</td><td>プロジェクトを作り、ボタンで文字を変える。</td></tr><tr><td>2コマ目</td><td>STEP 05〜09</td><td>ログと短いメッセージを確認し、自分で少し変える。</td></tr></tbody></table>
 <p>各コマに、操作をやり直す時間と、先生と一緒に確認する時間があります。</p>
-<p>この授業では、毎回、<strong>自分でAndroid Studioからプロジェクトを新規作成</strong>します。今回はSTEP 1から <code>A01HelloAndroid</code> を作ります。</p>
-<div class="note"><p class="box-title">この教科書の進め方</p><p>先生の説明を聞く → 小さい範囲を入力する → Runで動かす → チェックする。この順で進めます。家で予習していなくても始められます。</p><p>分からない言葉に印を付けましょう。「STEP 4の、varが分かりません」のように、ステップ番号と言葉だけでも質問できます。</p></div>
+<p>この授業では、毎回、<strong>自分でAndroid Studioからプロジェクトを新規作成</strong>します。今回はSTEP 01から <code>A01HelloAndroid</code> を作ります。</p>
+<div class="note"><p class="box-title">この教科書の進め方</p><p>先生の説明を聞く → 小さい範囲を入力する → Runで動かす → チェックする。この順で進めます。家で予習していなくても始められます。</p><p>わからない言葉に印を付けましょう。「STEP 04の、varがわかりません」のように、ステップ番号と言葉だけでも質問できます。</p></div>
 <h3>まず使う言葉</h3>
 <table><thead><tr><th>言葉・読み方</th><th>この授業での意味</th></tr></thead><tbody>
 <tr><td>プロジェクト</td><td>1つのアプリを作るためのファイルの集まり。</td></tr>
@@ -81,7 +81,7 @@
 </tbody></table>
 <figure><a href="images/project-settings.png"><img src="images/project-settings.png" width="1794" height="1352" alt="プロジェクト設定。名前A01HelloAndroid、パッケージjp.ac.jec.a01helloandroid、言語Java、Minimum SDKはAPI 31"></a><figcaption>画像のSave locationは先生の例です。学生は <code>/Users/ユーザ名/Documents/Android1/A01HelloAndroid</code> に読み替えます。 <a href="images/project-settings.png">画像を大きく開く</a></figcaption></figure>
 <div class="note"><p class="box-title">Finishを押す前に、保存先を確認</p><p>ユーザ名が <code>cmstudent</code> の場合は、<code>/Users/cmstudent/Documents/Android1/A01HelloAndroid</code> です。<code>ユーザ名</code> という文字をそのまま入力しません。</p><p>保存先の最後が <code>Documents/Android1/A01HelloAndroid</code> になっていることを確認します。すでに同名のプロジェクトがあるときは、先生に画面を見せます。</p></div>
-<ol start="6"><li><strong>Finish</strong>（完了）をクリックします。</li><li><strong>Gradle Sync</strong>（必要な設定や部品をそろえる処理）が終わるまで待ちます。下の進行表示が終わり、失敗を示す赤い表示がなければ次へ進みます。</li></ol>
+<ol start="6"><li><strong>Finish</strong>（完了）をクリックします。</li><li><strong>Gradle Sync</strong>（Gradleの同期。必要な設定や部品をそろえる処理）が終わるまで待ちます。下の進行表示が終わり、失敗を示す赤い表示がなければ次へ進みます。</li></ol>
 <div class="note"><p class="box-title">MainActivity.ktができたとき</p><p>この授業で開くのは <code>MainActivity.java</code> です。<code>.kt</code> しか見つからない場合は、先生に画面を見せてください。プロジェクトを作るときに、上の手順2で <strong>Empty Views Activity</strong> を、手順5の表で <strong>Java</strong> を選んだかどうかを、先生が確認します。どちらかが違っていたときは、先生といっしょにプロジェクトを作り直します。</p></div>
 <p>プロジェクトが開いたら、<a href="../common/auto-import.html?from=hello-android">共通資料：Auto Importの設定</a>を行います。この設定は、以降のJavaの入力で使います。</p>
 <div class="check"><p class="box-title">ここで止まって、確認（かくにん）</p><label><input type="checkbox" data-check="step-1"><span>プロジェクト名と保存先を確認し、MainActivity.javaを開いた。Auto Importも設定できた。</span></label><p>できたらチェックします。できないときは、この画面を先生に見せましょう。</p></div>
@@ -98,7 +98,7 @@
 <p>どちらも <code>app/src/main</code> の中です。<code>src/test</code> と <code>src/androidTest</code> は今回の編集場所ではありません。</p>
 <h3>② Runで動かす</h3>
 <ol><li><a href="../common/emulator.html?from=hello-android">共通資料：エミュレータの準備とアプリの実行</a> を開き、端末を起動します。</li><li>Android Studioの上部で実行するものを <strong>app</strong>、端末を <strong>jec_26cm_android1_Pixel 9a</strong> にします。</li><li>三角形の <strong>Run ▶</strong> をクリックします。</li><li>端末画面に <strong>Hello World!</strong> だけが出れば成功です。最初の起動は時間がかかることがあります。</li></ol>
-<figure class="phone"><a href="images/app-starter.png"><img src="images/app-starter.png" width="1080" height="2424" loading="lazy" alt="出発点の画面。中央にHello World!だけが表示されている"></a><figcaption>STEP 2の成功画面：まだボタンはありません。 <a href="images/app-starter.png">画像を大きく開く</a></figcaption></figure>
+<figure class="phone"><a href="images/app-starter.png"><img src="images/app-starter.png" width="1080" height="2424" loading="lazy" alt="出発点の画面。中央にHello World!だけが表示されている"></a><figcaption>STEP 02の成功画面：まだボタンはありません。 <a href="images/app-starter.png">画像を大きく開く</a></figcaption></figure>
 <div class="check"><p class="box-title">ここで止まって、確認（かくにん）</p><label><input type="checkbox" data-check="step-2"><span>変更前のアプリで、Hello World!だけを表示できた。</span></label><p>できたらチェックします。できないときは、この画面を先生に見せましょう。</p></div>
 <div class="next"><a href="#step-3">次へ：画面を作る →</a></div>
 
@@ -157,7 +157,7 @@
 <div class="note"><p class="box-title">入力のポイント</p><p><code>id/main</code> は、ひな形のJavaでも使っています。消さずに残します。記号は半角の <code>"</code>、<code>&lt;</code>、<code>&gt;</code> を使います。</p><p>文字を直接書くと <code>Hardcoded string</code> という警告が出る場合があります。この単元では文字を直接書きます。警告が出ていてもRunできるので、直さずにそのまま進みます。</p><p>赤いエラーが出てRunできないときは、警告とは別の問題です。赤くなっている最初の場所を、先生に見せてください。</p></div>
 <h3>④ Runで確かめる</h3>
 <p><strong>Run ▶</strong>。Hello World!の下にボタンが出ます。今は押しても文字が変わりません。動きは次のステップで付けます。</p>
-<figure class="phone"><a href="images/app-screen.png"><img src="images/app-screen.png" width="1080" height="2424" loading="lazy" alt="STEP 3の画面。中央にHello World!とテキストを変更するボタンが縦に並んでいる"></a><figcaption>STEP 3の成功画面：文字とボタンの2つが並びます。 <a href="images/app-screen.png">画像を大きく開く</a></figcaption></figure>
+<figure class="phone"><a href="images/app-screen.png"><img src="images/app-screen.png" width="1080" height="2424" loading="lazy" alt="STEP 3の画面。中央にHello World!とテキストを変更するボタンが縦に並んでいる"></a><figcaption>STEP 03の成功画面：文字とボタンの2つが並びます。 <a href="images/app-screen.png">画像を大きく開く</a></figcaption></figure>
 <div class="check"><p class="box-title">ここで止まって、確認（かくにん）</p><label><input type="checkbox" data-check="step-3"><span>Hello World!と、その下の「テキストを変更する」ボタンが中央に出た。</span></label><p>できたらチェックします。できないときは、この画面を先生に見せましょう。</p></div>
 <div class="next"><a href="#step-4">次へ：ボタンに動きを付ける →</a></div>
 
@@ -195,7 +195,7 @@ button.setOnClickListener(v -&gt; {
 <tr><td><code>(TextView)</code></td><td>見つけた部品を、文字の部品として扱う指定（キャスト）。</td></tr>
 <tr><td><code>var text = …;</code></td><td>見つけた部品を <code>text</code> という名前で使えるようにする。この名前を<strong>変数（へんすう）</strong>といいます。<code>var</code> は、右側から変数の型を決めます。</td></tr>
 <tr><td><code>setOnClickListener</code></td><td>ボタンが押されたときに行う処理を登録する。</td></tr>
-<tr><td><code>v -&gt; { … }</code></td><td>クリックされたら、波かっこの中を実行する書き方。<code>v</code> は押された部品です。この処理では使いませんが、STEP 7で使います。</td></tr>
+<tr><td><code>v -&gt; { … }</code></td><td>クリックされたら、波かっこの中を実行する書き方。<code>v</code> は押された部品です。この処理では使いませんが、STEP 07で使います。</td></tr>
 <tr><td><code>text.setText("Hello, Android!");</code></td><td><code>text</code> の表示文字を変える。<code>" "</code> の中が文字です。</td></tr>
 </tbody></table>
 <p><code>=</code> は右側の結果を左側の名前に入れる記号です。<code>;</code> は文の終わり。<code>( )</code> には必要な情報を渡し、<code>{ }</code> で処理の範囲を囲みます。</p>
@@ -203,7 +203,7 @@ button.setOnClickListener(v -&gt; {
 <h3>④ Runで確かめる</h3>
 <ol><li>Runします。</li><li>最初は <strong>Hello World!</strong> と表示されることを確認します。</li><li><strong>テキストを変更する</strong> を1回押します。</li><li><strong>Hello, Android!</strong> に変われば成功です。もう1回押しても、同じ文字が表示されます。</li></ol>
 <div class="check"><p class="box-title">ここで止まって、確認（かくにん）</p><label><input type="checkbox" data-check="step-4"><span>変更ボタンを押して、Hello World!をHello, Android!に変えられた。</span></label><p>できたらチェックします。できないときは、この画面を先生に見せましょう。</p></div>
-<div class="note"><p class="box-title">1コマ目はここまで</p><p>残りの時間で、Stop → Run → 変更ボタンを押す操作をもう一度行います。できたステップと困ったところをメモします。</p><p>2コマ目はこのプロジェクトを開き、文字変更を確認してからSTEP 5へ進みます。家での予習は必要ありません。</p></div>
+<div class="note"><p class="box-title">1コマ目はここまで</p><p>残りの時間で、Stop → Run → 変更ボタンを押す操作をもう一度行います。できたステップと困ったところをメモします。</p><p>2コマ目はこのプロジェクトを開き、文字変更を確認してからSTEP 05へ進みます。家での予習は必要ありません。</p></div>
 <div class="next"><a href="#step-5">2コマ目へ：Logcatで文字を確認する →</a></div>
 
 </section><section id="step-5" aria-labelledby="title-5">
@@ -212,9 +212,9 @@ button.setOnClickListener(v -&gt; {
 
 <p><strong>ログ</strong>は、開発者が動きを確認するための記録です。アプリの画面に出る文字とは別に、Android Studioの <strong>Logcat</strong>（ログキャット）で読みます。</p>
 <p class="file">変更するファイル：MainActivity.java</p>
-<h3>① STEP 4で追加した部分を置き換える</h3>
+<h3>① STEP 04で追加した部分を置き換える</h3>
 <p><code>var text = …</code> から、変更ボタンの処理の最後の <code>});</code> までを、次のコードに置き換えます。上のひな形と、下の2つの <code>}</code> は残します。</p>
-<div class="code-head">置き換え · STEP 4で追加した部分</div>
+<div class="code-head">置き換え · STEP 04で追加した部分</div>
 <pre id="code-log" tabindex="0"><code>var text = (TextView) findViewById(R.id.text);
 var button = (Button) findViewById(R.id.button);
 
@@ -282,9 +282,9 @@ button.setOnClickListener(v -&gt; {
 <h3>② 縦と横の違いを読む</h3>
 <table><thead><tr><th>設定</th><th>意味</th></tr></thead><tbody><tr><td><code>orientation="horizontal"</code></td><td>この入れ物の中の部品を横に並べる。</td></tr><tr><td><code>layout_marginHorizontal="12dp"</code></td><td>「2」のボタンの左右にすき間を作る。</td></tr><tr><td><code>OutlinedButton</code></td><td>枠線のあるボタン。</td></tr><tr><td><code>TonalButton</code></td><td>背景に色が付くボタン。</td></tr><tr><td><code>ElevatedButton</code></td><td>影が付くボタン。</td></tr></tbody></table>
 <p><code>style</code> の長い名前は、用意された見た目の名前です。今日は暗記せず、正しくコピーして見た目を比べます。</p>
-<details><summary>追加する場所が分からない：この時点のXML全体</summary>
+<details><summary>追加する場所がわからない：この時点のXML全体</summary>
 <p>下の内容で、この時点のXMLを確認できます。</p>
-<div class="code-head">activity_main.xml · STEP 6の全体</div>
+<div class="code-head">activity_main.xml · STEP 06の全体</div>
 <pre id="code-final-xml" tabindex="0"><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
 &lt;LinearLayout xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;
     xmlns:tools=&quot;http://schemas.android.com/tools&quot;
@@ -357,7 +357,7 @@ button.setOnClickListener(v -&gt; {
 <pre tabindex="0"><code>var btn1 = (Button) findViewById(R.id.btn1);
 var btn2 = (Button) findViewById(R.id.btn2);</code></pre>
 <h3>② 数字のボタンの動きを追加する</h3>
-<p>変更ボタンの <code>button.setOnClickListener</code> の閉じる <code>});</code> の<strong>下</strong>、<code>onCreate</code> の最後の <code>}</code> より<strong>上</strong>に追加します。変更ボタンの処理は残します。</p>
+<p>変更ボタンの <code>button.setOnClickListener</code> を閉じる <code>});</code> の<strong>下</strong>、<code>onCreate</code> を閉じる <code>}</code> の<strong>上</strong>に追加します。変更ボタンの処理は残します。</p>
 <div class="code-head">追加 · 変更ボタンの処理の下</div>
 <pre id="code-feedback" tabindex="0"><code>btn1.setOnClickListener(v -&gt; {
     var btn1Str = btn1.getText().toString();
@@ -417,7 +417,7 @@ btn2.setOnClickListener(v -&gt; {
 <tr><td>3を押す</td><td>メッセージは出ない。</td></tr>
 </tbody></table>
 <details><summary>完成したJava全体を確認する</summary>
-<p>ここまで入力したJavaを確認できます。XMLの全体は<a href="#code-final-xml">STEP 6の完成XML</a>です。package名は <code>jp.ac.jec.a01helloandroid</code> を使います。</p>
+<p>ここまで入力したJavaを確認できます。XMLの全体は<a href="#code-final-xml">STEP 06の完成XML</a>です。package名は <code>jp.ac.jec.a01helloandroid</code> を使います。</p>
 <div class="code-head">MainActivity.java · 完成コード</div>
 <pre id="code-final-java" tabindex="0"><code>package jp.ac.jec.a01helloandroid;
 
@@ -482,9 +482,9 @@ public class MainActivity extends AppCompatActivity {
 
 </section>
 <section id="help" aria-labelledby="help-title"><p class="step-meta">HELP · 困ったらここ</p><h2 id="help-title">止まった場所から、一緒に直す</h2>
-<p>赤くなっている最初の行を見ます。<strong>2分考えても分からなければ</strong>、先生に「ステップ番号・ファイル名・画面」を見せましょう。</p>
+<p>赤くなっている最初の行を見ます。<strong>2分考えてもわからなければ</strong>、先生に「ステップ番号・ファイル名・画面」を見せましょう。</p>
 <table><thead><tr><th>困ったこと</th><th>最初に確認すること</th></tr></thead><tbody>
-<tr><td>ファイルが見つからない</td><td>左上のプロジェクト名と、Project一覧の表示方法を確認。STEP 2の場所をたどる。</td></tr>
+<tr><td>ファイルが見つからない</td><td>左上のプロジェクト名と、Project一覧の表示方法を確認。STEP 02の場所をたどる。</td></tr>
 <tr><td>XMLが赤い</td><td><code>"</code> の閉じ忘れ、<code>/&gt;</code>、<code>&lt;/LinearLayout&gt;</code> を確認。Code表示で、最初の赤い場所を先生に見せる。</td></tr>
 <tr><td>TextView / Button / Log / Toast / Snackbarが赤い</td><td><a href="../common/auto-import.html?from=hello-android#trouble">共通資料：自動で追加されないとき</a>でAuto Importの設定と候補を確認する。</td></tr>
 <tr><td>R.id.text / btn1 / btn2が赤い</td><td>XMLのidとJavaの名前を一文字ずつ比較する。大文字と小文字も区別する。XMLのエラーを先に直す。</td></tr>
@@ -497,7 +497,7 @@ public class MainActivity extends AppCompatActivity {
 <tr><td>ログが見つからない</td><td><a href="../common/logcat.html?from=hello-android#trouble">共通資料の「ログが出ないとき」</a>へ。</td></tr>
 <tr><td>Runできない・端末がない</td><td><a href="../common/emulator.html?from=hello-android#trouble">共通資料の「動かないとき」</a>へ。エラー文を消さずに先生に見せる。</td></tr>
 </tbody></table>
-<p>一度にいくつも直すと、何が変わったか分かりにくくなります。1か所直して、もう一度Runしましょう。</p>
+<p>一度にいくつも直すと、何が変わったかわかりにくくなります。1か所直して、もう一度Runしましょう。</p>
 <p>エラーが解決しないときは、<a href="../common/help.html?from=hello-android">共通資料：困ったとき</a>の調べ方を試してください。それでも解決しないときは、STEP番号と画面を先生に見せましょう。</p></section>
 <section id="references"><h2>もっと知りたいとき</h2><p>授業はこの教科書だけで進められます。次の公式資料は、あとから調べたい人向けです。</p><ul>
 <li><a href="https://developer.android.com/studio/projects/create-project?hl=ja">Android Developers：プロジェクトを作成する</a></li>

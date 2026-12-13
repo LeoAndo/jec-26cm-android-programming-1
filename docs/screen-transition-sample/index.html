@@ -38,11 +38,11 @@ TestActivity  D  stringArrayValue: null</code></pre>
 <ol><li>2つ目の画面（Activity）を追加し、Intentで画面を切り替える。</li><li>putExtraで値を入れ、開いた画面でgetXxxExtraで取り出し、Logcatで確かめる。</li><li>キーの定数を受け取る側に置く理由と、実際によく使う渡し方を説明する。</li></ol>
 <h3>90分×2コマで進めます</h3>
 <table><thead><tr><th>授業</th><th>範囲</th><th>終了時にできること</th></tr></thead><tbody>
-<tr><td>1コマ目</td><td>STEP 0〜5</td><td>ボタンを並べて2つ目の画面を追加し、Test 1で切り替える。受け取った値をLogcatで見る。</td></tr>
-<tr><td>2コマ目</td><td>STEP 6〜9</td><td>startメソッドで値と配列を渡し、ミニ練習・完成チェックを行う。</td></tr>
+<tr><td>1コマ目</td><td>STEP 00〜05</td><td>ボタンを並べて2つ目の画面を追加し、Test 1で切り替える。受け取った値をLogcatで見る。</td></tr>
+<tr><td>2コマ目</td><td>STEP 06〜09</td><td>startメソッドで値と配列を渡し、ミニ練習・完成チェックを行う。</td></tr>
 </tbody></table>
 <p>各コマに再実行と個別確認の時間を含みます。予習は不要です。</p>
-<div class="note"><p class="box-title">毎回、自分で新規作成します</p><p>作る場所は <code>Documents/Android1/A06ScreenTransitionSample</code> です。授業の入力は自分で作ったプロジェクトに書きます。</p></div>
+<div class="note"><p class="box-title">毎回、自分で新規作成します</p><p>作る場所は <code>Documents/Android1/A06ScreenTransitionSample</code> です。授業で書くコードは、自分で作ったプロジェクトに入力します。</p></div>
 <h3>完成アプリの操作</h3>
 <table><thead><tr><th>操作</th><th>開く画面</th><th>渡すもの（Logcatに値が出る行）</th></tr></thead><tbody>
 <tr><td>起動</td><td>MainActivity</td><td>—</td></tr>
@@ -72,14 +72,14 @@ TestActivity  D  stringArrayValue: null</code></pre>
 <tr><td>Minimum SDK</td><td><strong>API 31（Android 12.0）</strong></td></tr>
 <tr><td>Build configuration language</td><td><strong>Kotlin DSL（build.gradle.kts）</strong></td></tr>
 </tbody></table>
-<figure><a href="images/project-settings.png"><img src="images/project-settings.png" width="1792" height="1354" loading="lazy" alt="A06ScreenTransitionSampleの新規設定。パッケージjp.ac.jec.a06screentransitionsample、Language Java、Minimum SDK API 31、Kotlin DSL"></a><figcaption>Nameを入力すると、Package nameは自動で決まります。画像の保存先は先生の例です。自分の <code>Documents/Android1/A06ScreenTransitionSample</code> に読み替えます。 <a href="images/project-settings.png">画像を大きく開く</a></figcaption></figure>
+<figure><a href="images/project-settings.png"><img src="images/project-settings.png" width="1792" height="1354" loading="lazy" alt="A06ScreenTransitionSampleの新規設定。パッケージjp.ac.jec.a06screentransitionsample、Language Java、Minimum SDK API 31、Kotlin DSL"></a><figcaption>Nameを入力すると、Package nameは自動で決まります。画像に写っているプロジェクトの保存先は、先生の例です。自分の <code>Documents/Android1/A06ScreenTransitionSample</code> に読み替えます。 <a href="images/project-settings.png">画像を大きく開く</a></figcaption></figure>
 <ol start="4"><li>Finderの <strong>移動 → ホーム</strong> で自分のユーザ名を確認します。書類（Documents）に <code>Android1</code> フォルダがなければ作ります。</li><li>表の値と保存先を確認し、<strong>Finish</strong> をクリックします。Save locationの最後が <code>Documents/Android1/A06ScreenTransitionSample</code> になっていることを確かめます。<code>ユーザ名</code> は自分の名前に置き換えます。</li><li><strong>Gradle Sync</strong> が完了するまで待ちます（初回は数分かかります）。</li><li><a href="../common/auto-import.html?from=screen-transition-sample">共通資料：Auto Import</a>のJava設定を確認します。</li></ol>
 <h3>この単元で使う場所</h3>
 <table><thead><tr><th>役割</th><th>Project表示で開く場所</th></tr></thead><tbody>
 <tr><td>画面（XML）</td><td><code>app/src/main/res/layout/activity_main.xml</code></td></tr>
 <tr><td>動き（Java）</td><td><code>app/src/main/java/jp/ac/jec/a06screentransitionsample/MainActivity.java</code></td></tr>
 <tr><td>画面の登録</td><td><code>app/src/main/AndroidManifest.xml</code></td></tr>
-<tr><td>STEP 3で増えるファイル</td><td><code>TestActivity.java</code>（MainActivityと同じ場所）、<code>activity_test.xml</code>（layout）</td></tr>
+<tr><td>STEP 03で増えるファイル</td><td><code>TestActivity.java</code>（MainActivityと同じ場所）、<code>activity_test.xml</code>（layout）</td></tr>
 </tbody></table>
 <p>左の一覧が見えないときは <strong>View → Tool Windows → Project</strong> を開きます。一覧の上の表示名が <strong>Project</strong> になっていることを確認します。パッケージのフォルダが <code>jp.ac.jec.a06screentransitionsample</code> とまとめて表示される場合もあります。</p>
 <h3>変更前に1回Runする</h3>
@@ -124,10 +124,10 @@ TestActivity  D  stringArrayValue: null</code></pre>
 
 &lt;/LinearLayout&gt;</code></pre>
 <table><thead><tr><th>指定</th><th>意味</th></tr></thead><tbody>
-<tr><td>LinearLayout</td><td>中の部品を1列に並べる入れ物。A01 STEP 3と同じ。</td></tr>
+<tr><td>LinearLayout</td><td>中の部品を1列に並べる入れ物。A01 STEP 03と同じ。</td></tr>
 <tr><td>android:orientation="vertical"</td><td>縦に並べる。</td></tr>
 <tr><td>android:gravity="center"</td><td>中の部品を画面の中央に集める。</td></tr>
-<tr><td>android:id="@+id/btn1"</td><td>Javaから見つけるための名前。btn1〜btn3をSTEP 4以降で使う。</td></tr>
+<tr><td>android:id="@+id/btn1"</td><td>Javaから見つけるための名前。btn1〜btn3をSTEP 04以降で使う。</td></tr>
 <tr><td>android:text="Test 1"</td><td>ボタンに表示する文字。</td></tr>
 <tr><td>android:layout_width="wrap_content"</td><td>文字に合わせた大きさにする。</td></tr>
 </tbody></table>
@@ -157,7 +157,7 @@ TestActivity  D  stringArrayValue: null</code></pre>
 <tr><td>Target Source Set</td><td><strong>main</strong></td></tr>
 </tbody></table>
 <figure><a href="images/new-activity-settings.png"><img src="images/new-activity-settings.png" width="1806" height="1362" loading="lazy" alt="New Android Activityの設定。Activity NameにTestActivity、Generate a Layout Fileにチェック、Layout Nameにactivity_test、Launcher Activityはチェックなし、Package nameにjp.ac.jec.a06screentransitionsample、Source LanguageにJava、Target Source Setにmain"></a><figcaption>Launcher Activityにはチェックを入れません。 <a href="images/new-activity-settings.png">画像を大きく開く</a></figcaption></figure>
-<div class="note"><p class="box-title">New → Java Classでは作りません</p><p>Java Classで作ると、画面のXMLと、次に見るAndroidManifest.xmlへの登録が作られません。登録がないと、STEP 4でTest 1を押したときにアプリが終了します。このSTEPでは必ず <strong>New → Activity</strong> を使います。</p></div>
+<div class="note"><p class="box-title">New → Java Classでは作りません</p><p>Java Classで作ると、画面のXMLと、次に見るAndroidManifest.xmlへの登録が作られません。登録がないと、STEP 04でTest 1を押したときにアプリが終了します。このSTEPでは必ず <strong>New → Activity</strong> を使います。</p></div>
 <h3>② 自動で作られた・変わった3つのファイルを見る</h3>
 <table><thead><tr><th>ファイル</th><th>できたこと</th></tr></thead><tbody>
 <tr><td>TestActivity.java</td><td>新しい画面を担当するクラス。中身はMainActivityのひな形と同じ形で、<code>setContentView(R.layout.activity_test)</code> でこの画面のXMLを指定している。</td></tr>
@@ -169,7 +169,7 @@ TestActivity  D  stringArrayValue: null</code></pre>
     android:name=&quot;.TestActivity&quot;
     android:exported=&quot;false&quot; /&gt;</code></pre>
 <table><thead><tr><th>指定</th><th>意味</th></tr></thead><tbody>
-<tr><td>&lt;activity&gt;</td><td>アプリの画面をAndroidに知らせる。A04 STEP 2で、インターネットの許可を書いたファイルと同じファイル。</td></tr>
+<tr><td>&lt;activity&gt;</td><td>アプリの画面をAndroidに知らせる。A04 STEP 02で、インターネットの許可を書いたファイルと同じファイル。</td></tr>
 <tr><td>android:name=".TestActivity"</td><td>登録するクラス。先頭の <code>.</code> は、パッケージ名 <code>jp.ac.jec.a06screentransitionsample</code> を省いた書き方。</td></tr>
 <tr><td>android:exported="false"</td><td>ほかのアプリからこの画面を開けないようにする。TestActivityは自分のアプリのMainActivityからだけ開く。</td></tr>
 <tr><td>MainActivityの &lt;intent-filter&gt;（MAINとLAUNCHER）</td><td>アプリ一覧のアイコンから最初に開く画面の印。Launcher Activityにチェックを入れなかったので、TestActivityには付かない。MainActivityはアイコンから開くため <code>exported="true"</code>。</td></tr>
@@ -222,7 +222,7 @@ TestActivity  D  stringArrayValue: null</code></pre>
 <p class="step-meta">STEP 04 · 目安 15分</p><h2 id="title-4">Test 1で画面を切り替える</h2>
 
 <p class="file">変更するファイル：MainActivity.java</p>
-<p><strong>Intent（インテント）</strong> は、「この画面を開きたい」というお願いをAndroidに伝える入れ物です。まずTest 1で、値を入れずに画面を切り替えます。STEP 5からは、この入れ物に値も入れて渡します。</p>
+<p><strong>Intent（インテント）</strong> は、「この画面を開きたい」というお願いをAndroidに伝える入れ物です。まずTest 1で、値を入れずに画面を切り替えます。STEP 05からは、この入れ物に値も入れて渡します。</p>
 <h3>① onCreateの中に追加</h3>
 <p>ひな形の <code>});</code>（<code>return insets;</code> の下）の下に、1行空けて追加します。</p>
 <div class="code-head">追加 · onCreateの中、ひな形の });の下</div>
@@ -232,20 +232,20 @@ TestActivity  D  stringArrayValue: null</code></pre>
 });</code></pre>
 <p>importは <code>android.content.Intent</code> です。</p>
 <table><thead><tr><th>コード</th><th>意味</th></tr></thead><tbody>
-<tr><td>findViewById(R.id.btn1).setOnClickListener(v -&gt; { … })</td><td>btn1を見つけて、押されたときの処理を登録する。あとで使わないので変数には入れず、見つけた部品に続けて書く。A02 STEP 4の <code>btnStart = findViewById(R.id.btn_start);</code> と同じで、<code>(Button)</code> のようなキャストはいらない。</td></tr>
-<tr><td>var intent = new Intent(this, TestActivity.class)</td><td>今の画面からTestActivityを開くためのIntentを作る。varは右側から型が決まる（A01 STEP 4）。</td></tr>
-<tr><td>this</td><td>今の画面のMainActivity。A01 STEP 7の <code>Toast.makeText(this, …)</code> と同じ。</td></tr>
+<tr><td>findViewById(R.id.btn1).setOnClickListener(v -&gt; { … })</td><td>btn1を見つけて、押されたときの処理を登録する。あとで使わないので変数には入れず、見つけた部品に続けて書く。A02 STEP 04の <code>btnStart = findViewById(R.id.btn_start);</code> と同じで、<code>(Button)</code> のようなキャストはいらない。</td></tr>
+<tr><td>var intent = new Intent(this, TestActivity.class)</td><td>今の画面からTestActivityを開くためのIntentを作る。varは右側から型が決まる（A01 STEP 04）。</td></tr>
+<tr><td>this</td><td>今の画面のMainActivity。A01 STEP 07の <code>Toast.makeText(this, …)</code> と同じ。</td></tr>
 <tr><td>TestActivity.class</td><td>TestActivityというクラスそのものを表す書き方。どの画面を開くかを指定する。</td></tr>
 <tr><td>startActivity(intent)</td><td>IntentをAndroidに渡して、画面を開いてもらう。</td></tr>
 </tbody></table>
 <h3>戻る操作で戻れるのはなぜ？</h3>
 <p>開いたTestActivityは、MainActivityの上に重なって表示されます。戻る操作をすると上のTestActivityが閉じ、下にあるMainActivityがまた見えます。</p>
-<p>A04 STEP 8では、WebViewの中のページを戻す処理を自分で書きました。画面（Activity）を戻す動きはAndroidが行うので、今回はコードを書きません。</p>
+<p>A04 STEP 08では、WebViewの中のページを戻す処理を自分で書きました。画面（Activity）を戻す動きはAndroidが行うので、今回はコードを書きません。</p>
 <p class="muted">仕様の確認：<a href="https://developer.android.com/guide/components/intents-filters">Intents and intent filters</a>、<a href="https://developer.android.com/guide/components/activities/tasks-and-back-stack">Tasks and the back stack</a>（Android公式）。</p>
 <h3>Runで確かめる</h3><ol><li>Test 1を押します。何もない画面に切り替われば成功です。</li><li>戻る操作（画面の端から内側へのスワイプ、またはエミュレータの ◁）をします。3つのボタンの画面に戻ります。</li><li>Test 1をもう一度押すと、また開きます。Test 2とTest 3はまだ何も起きません。</li></ol>
 <figure class="phone"><a href="images/app-test.png"><img src="images/app-test.png" width="1080" height="2424" loading="lazy" alt="Test 1で開いたTestActivity。何も表示されていない画面"></a><figcaption>Test 1で開いたTestActivity。何も置いていない画面です。 <a href="images/app-test.png">画像を大きく開く</a></figcaption></figure>
-<div class="note"><p class="box-title">Test 1でアプリが終了したとき</p><p>STEP 3を <strong>New → Java Class</strong> で作ると、AndroidManifest.xmlに登録されず、Test 1で終了します。<a href="#help">困ったとき</a>を見ます。</p></div>
-<details><summary>STEP 4のMainActivity.java全体で照合する</summary><div class="code-head">照合用 · MainActivity.java</div>
+<div class="note"><p class="box-title">Test 1でアプリが終了したとき</p><p>STEP 03で <code>TestActivity</code> を <strong>New → Java Class</strong> から作ると、<code>AndroidManifest.xml</code> に画面が登録されません。その状態で <strong>Test 1</strong> を押すと、アプリが終了します。<a href="#help">困ったとき</a>を見ます。</p></div>
+<details><summary>STEP 04のMainActivity.java全体で照合する</summary><div class="code-head">照合用 · MainActivity.java</div>
 <pre id="code-step4-main" tabindex="0"><code>package jp.ac.jec.a06screentransitionsample;
 
 import android.content.Intent;
@@ -304,8 +304,8 @@ public class MainActivity extends AppCompatActivity {
 <div class="code-head">追加 · public class TestActivity … { の下</div>
 <pre id="code-keys-single" tabindex="0"><code>private static final String EXTRA_KEY_INT_VALUE = &quot;intValue&quot;;
 private static final String EXTRA_KEY_STRING_VALUE = &quot;stringValue&quot;;</code></pre>
-<p>A05 STEP 7の <code>STATE_IGNITED</code> と同じ <code>private static final</code> の定数です。今回は数字ではなく、キーの文字列（String）を入れます。</p>
-<p>キーの定数は、値を受け取るTestActivityに書きます。値を取り出す <code>getIntExtra</code> などはTestActivityで使います。STEP 6で書く「値を入れる処理（startメソッド）」も、TestActivityに書きます。キーを使うのがTestActivityの中だけなので、A02 STEP 4で学んだ <code>private</code> を付けます。理由の続きは、<a href="#key-in-test-activity">STEP 6の解説</a>で確かめます。</p>
+<p>A05 STEP 07の <code>STATE_IGNITED</code> と同じ <code>private static final</code> の定数です。今回は数字ではなく、キーの文字列（String）を入れます。</p>
+<p>キーの定数は、値を受け取るTestActivityに書きます。値を取り出す <code>getIntExtra</code> などはTestActivityで使います。STEP 06で書く「値を入れる処理（startメソッド）」も、TestActivityに書きます。キーを使うのがTestActivityの中だけなので、A02 STEP 04で学んだ <code>private</code> を付けます。理由の続きは、<a href="#key-in-test-activity">STEP 06の解説</a>で確かめます。</p>
 <h3>② 受け取ってLogに出す（Bの場所）</h3>
 <p>onCreateの中の、ひな形の <code>});</code> の下に、1行空けて追加します。</p>
 <div class="code-head">追加 · onCreateの中、ひな形の });の下</div>
@@ -315,18 +315,18 @@ Log.d(&quot;TestActivity&quot;, &quot;intValue: &quot; + intValue);
 Log.d(&quot;TestActivity&quot;, &quot;stringValue: &quot; + stringValue);</code></pre>
 <p>importは <code>android.util.Log</code> です。</p>
 <table><thead><tr><th>コード</th><th>意味</th></tr></thead><tbody>
-<tr><td>getIntent()</td><td>この画面を開いたときのIntentを取り出す。Test 1なら、STEP 4でMainActivityが作ったIntent。</td></tr>
+<tr><td>getIntent()</td><td>この画面を開いたときのIntentを取り出す。Test 1なら、STEP 04でMainActivityが作ったIntent。</td></tr>
 <tr><td>getIntExtra(EXTRA_KEY_INT_VALUE, 0)</td><td>キー "intValue" のintを取り出す。入っていなければ、2つ目に書いた0を返す。</td></tr>
 <tr><td>getStringExtra(EXTRA_KEY_STRING_VALUE)</td><td>文字列を取り出す。既定値は書かず、入っていなければ null。</td></tr>
-<tr><td>Log.d("TestActivity", "intValue: " + intValue)</td><td>名前と値をつなげてLogcatに出す。A03 STEP 8・A05 STEP 5と同じ。タグはTestActivity。</td></tr>
+<tr><td>Log.d("TestActivity", "intValue: " + intValue)</td><td>名前と値をつなげてLogcatに出す。A03 STEP 08・A05 STEP 05と同じ。タグはTestActivity。</td></tr>
 </tbody></table>
 <p>2つ目に書いた値を <strong>既定値（きていち）</strong> と呼びます。キーが入っていないときに返る値です。<strong>null（ヌル）</strong> は、何も入っていないことを表す値です。</p>
-<table><thead><tr><th>型</th><th>入る値</th><th>STEP 6で送る値</th><th>入っていないとき</th></tr></thead><tbody>
+<table><thead><tr><th>型</th><th>入る値</th><th>STEP 06で送る値</th><th>入っていないとき</th></tr></thead><tbody>
 <tr><td>int</td><td>整数（A02）</td><td>1</td><td>0</td></tr>
 <tr><td>String</td><td>文字列（A01）</td><td>"2"</td><td>null</td></tr>
 </tbody></table>
 <div class="note"><p class="box-title">ほかの型も同じ形で取り出せます</p><p>Intentには <code>long</code> や <code>boolean</code> なども入れられます。取り出すメソッドの名前が <code>getLongExtra</code>、<code>getBooleanExtra</code> のように変わるだけで、<strong>使い方は同じ</strong>です。この単元では <code>int</code> と <code>String</code> の2つで仕組みを確かめます。</p></div>
-<p><code>var</code> は右側から型が決まります（A01 STEP 4）。<code>getIntExtra</code> なら intValue は int、<code>getStringExtra</code> なら stringValue は String です。</p>
+<p><code>var</code> は右側から型が決まります（A01 STEP 04）。<code>getIntExtra</code> なら intValue は int、<code>getStringExtra</code> なら stringValue は String です。</p>
 <h3>Runで確かめる</h3>
 <ol><li><a href="../common/logcat.html?from=screen-transition-sample">共通資料：Logcat</a>に従ってLogcatを開き、検索欄を次の文字にします。</li></ol>
 <div class="code-head">Logcatの検索欄 · ScreenTransitionSample用</div><pre tabindex="0"><code>package:jp.ac.jec.a06screentransitionsample tag:TestActivity level:DEBUG</code></pre>
@@ -335,7 +335,7 @@ Log.d(&quot;TestActivity&quot;, &quot;stringValue: &quot; + stringValue);</code>
 TestActivity  D  stringValue: null</code></pre>
 <p>Test 1はIntentに値を何も入れていません。そのため、2行とも既定値かnullになります。入っていなくてもエラーにはなりません。</p>
 <div class="note"><p class="box-title">VRI[TestActivity]の行が混ざるとき</p><p>検索欄の <code>tag:TestActivity</code> は、TestActivityを含むタグも表示します。そのため <code>VRI[TestActivity]</code> の行が混ざることがあります。読み飛ばして構いません。</p></div>
-<details><summary>STEP 5のTestActivity.java全体で照合する</summary><div class="code-head">照合用 · TestActivity.java</div>
+<details><summary>STEP 05のTestActivity.java全体で照合する</summary><div class="code-head">照合用 · TestActivity.java</div>
 <pre id="code-step5-test" tabindex="0"><code>package jp.ac.jec.a06screentransitionsample;
 
 import android.os.Bundle;
@@ -378,8 +378,8 @@ public class TestActivity extends AppCompatActivity {
 <p class="file">変更するファイル：TestActivity.java、MainActivity.java</p>
 <p>前回のアプリをRunして、Test 1のLogcatを確認してから始めます。このSTEPでは、値をIntentに入れて画面を開くメソッドを、開かれる側のTestActivityに作ります。</p>
 <h3>① starterテンプレートで形を作る（Cの場所）</h3>
-<ol><li>TestActivity.javaで、onCreateを閉じる <code>}</code>（クラスの最後の <code>}</code> の1つ上の行。①の図の（C）の場所）の行末をクリックし、<kbd>Enter</kbd> を2回押します。</li><li><code>starter</code> と入力します。候補に <strong>starter</strong>（Creates a static start(...) helper method to start an Activity）が出たら <kbd>Enter</kbd> を押します。</li><li>入力欄に色が付いた状態でコードができます。<kbd>Esc</kbd> を押して入力を終わります。</li></ol>
-<figure><a href="images/starter-template.png"><img src="images/starter-template.png" width="1724" height="1144" loading="lazy" alt="TestActivity.javaのonCreateの下でstarteと入力し、候補の先頭にstarterのテンプレートが表示されている"></a><figcaption>onCreateの外で <code>starter</code> と入力します。途中まで打つと候補が出ます。画像はテンプレートの候補だけを示すため、STEP 5で追加したキーの定数は写っていません。行番号は自分の画面と違って構いません。 <a href="images/starter-template.png">画像を大きく開く</a></figcaption></figure>
+<ol><li>TestActivity.javaで、onCreateを閉じる <code>}</code>（クラスの最後の <code>}</code> の1つ上の行。①の図の（C）の場所）の行末をクリックし、<kbd>Return</kbd> を2回押します。</li><li><code>starter</code> と入力します。候補に <strong>starter</strong>（Creates a static start(...) helper method to start an Activity）が出たら <kbd>Return</kbd> を押します。</li><li>入力欄に色が付いた状態でコードができます。<kbd>Esc</kbd> を押して入力を終わります。</li></ol>
+<figure><a href="images/starter-template.png"><img src="images/starter-template.png" width="1724" height="1144" loading="lazy" alt="TestActivity.javaのonCreateの下でstarteと入力し、候補の先頭にstarterのテンプレートが表示されている"></a><figcaption>onCreateの外で <code>starter</code> と入力します。途中まで打つと候補が出ます。画像はテンプレートの候補だけを示すため、STEP 05で追加したキーの定数は写っていません。行番号は自分の画面と違って構いません。 <a href="images/starter-template.png">画像を大きく開く</a></figcaption></figure>
 <p>次のコードができます。この枠は<strong>入力しません</strong>。</p>
 <pre tabindex="0"><code>public static void start(Context context) {
     Intent starter = new Intent(context, TestActivity.class);
@@ -406,26 +406,26 @@ static void start(Context context, int intValue, String stringValue) {
 <table><thead><tr><th>テンプレート</th><th>教科書</th><th>理由</th></tr></thead><tbody>
 <tr><td>public static void start</td><td>static void start</td><td>publicを付けなくても、同じ場所（パッケージ）のMainActivityから呼べる。</td></tr>
 <tr><td>(Context context)</td><td>(Context context, int intValue, String stringValue)</td><td>渡したい2つの値を受け取れるようにする。</td></tr>
-<tr><td>Intent starter =</td><td>var intent =</td><td>varはA01 STEP 4で学んだ書き方。変数の名前をintentにした。</td></tr>
+<tr><td>Intent starter =</td><td>var intent =</td><td>varはA01 STEP 04で学んだ書き方。変数の名前をintentにした。</td></tr>
 <tr><td>starter.putExtra();</td><td>intent.putExtra(EXTRA_KEY_INT_VALUE, intValue); など2行</td><td>キーと値の組で入れる。</td></tr>
 <tr><td>context.startActivity(starter);</td><td>context.startActivity(intent);</td><td>変数の名前だけが違う。</td></tr>
 </tbody></table>
 <table><thead><tr><th>コード</th><th>意味</th></tr></thead><tbody>
-<tr><td>static void start(…)</td><td>クラス名を付けて <code>TestActivity.start(…)</code> と呼べるメソッド。staticはA05 STEP 7の定数と同じで「クラスで1つ」の意味。<code>Log.d(…)</code>（A01 STEP 5）も同じ呼び方。</td></tr>
+<tr><td>static void start(…)</td><td>クラス名を付けて <code>TestActivity.start(…)</code> と呼べるメソッド。staticはA05 STEP 07の定数と同じで「クラスで1つ」の意味。<code>Log.d(…)</code>（A01 STEP 05）も同じ呼び方。</td></tr>
 <tr><td>Context context</td><td>画面（Activity）などを受け取るための型。MainActivityから <code>this</code> を渡すと、ここに入る。</td></tr>
 <tr><td>int intValue など</td><td><strong>引数（ひきすう）</strong>。メソッドを呼ぶときに ( ) の中で渡した値を、順番に受け取る変数。</td></tr>
-<tr><td>new Intent(context, TestActivity.class)</td><td>STEP 4と同じ。<code>this</code> の代わりに、受け取ったcontextを使う。</td></tr>
-<tr><td>intent.putExtra(EXTRA_KEY_INT_VALUE, intValue)</td><td>キーと値の組をIntentに入れる。STEP 5のgetIntExtraと同じキーで取り出せる。</td></tr>
+<tr><td>new Intent(context, TestActivity.class)</td><td>STEP 04と同じ。<code>this</code> の代わりに、受け取ったcontextを使う。</td></tr>
+<tr><td>intent.putExtra(EXTRA_KEY_INT_VALUE, intValue)</td><td>キーと値の組をIntentに入れる。STEP 05のgetIntExtraと同じキーで取り出せる。</td></tr>
 <tr><td>context.startActivity(intent)</td><td>渡された画面（MainActivity）からTestActivityを開く。</td></tr>
 </tbody></table>
 <h3>③ btn1を、いま作ったstartにそろえる</h3>
-<p>STEP 4で書いた <strong>btn1の処理</strong>を、値を渡さないほうの <code>start</code> を使う形に置き換えます。</p>
+<p>STEP 04で書いた <strong>btn1の処理</strong>を、値を渡さないほうの <code>start</code> を使う形に置き換えます。</p>
 <div class="code-head">置き換え · btn1の処理</div>
 <pre id="code-btn1-start" tabindex="0"><code>findViewById(R.id.btn1).setOnClickListener(v -&gt; {
     TestActivity.start(this);
 });</code></pre>
 <p>置き換えると <code>MainActivity.java</code> の中から <code>new Intent(...)</code> がなくなります。<strong>ファイルの上のほうにある <code>import android.content.Intent;</code> が灰色になる</strong>ので、その行を消します。使っていないimportが残っていても動きますが、読む人が「Intentを使っているのか」と探すことになります。</p>
-<div class="note"><p class="box-title">画面を開く書き方は1つにそろえます</p><p>STEP 4では <code>new Intent(...)</code> と <code>startActivity(...)</code> を直接書きました。いちばん素の形で、何が起きているかが見えるからです。<code>start</code> を作ったあとは、<strong>開かれる側（TestActivity）が自分の開き方を持つ</strong>ほうが読みやすくなります。渡す値が増えても、呼び出し側は <code>TestActivity.start(...)</code> のままで済みます。A07のBillSplitterでも同じ形が出てきます。</p></div>
+<div class="note"><p class="box-title">画面を開く書き方は1つにそろえます</p><p>STEP 04では <code>new Intent(...)</code> と <code>startActivity(...)</code> を直接書きました。いちばん素の形で、何が起きているかが見えるからです。<code>start</code> を作ったあとは、<strong>開かれる側（TestActivity）が自分の開き方を持つ</strong>ほうが読みやすくなります。渡す値が増えても、呼び出し側は <code>TestActivity.start(...)</code> のままで済みます。A07のBillSplitterでも同じ形が出てきます。</p></div>
 <h3>④ btn2で値を渡す</h3>
 <p>MainActivity.javaの、btn1の処理の <code>});</code> の下に、1行空けて追加します。</p>
 <div class="code-head">追加 · btn1の処理の });の下</div>
@@ -448,17 +448,17 @@ TestActivity  D  stringValue: 2</code></pre>
 <div class="flow" aria-label="値が渡る道すじ"><strong>MainActivity：TestActivity.start(this, 1, "2")</strong><span>→</span><strong>TestActivity.start：putExtra(EXTRA_KEY_INT_VALUE, intValue)</strong><span>→ Intent →</span><strong>TestActivity.onCreate：getIntExtra(EXTRA_KEY_INT_VALUE, 0)</strong></div>
 <table><thead><tr><th>理由</th><th>説明</th></tr></thead><tbody>
 <tr><td>① キーを使うのはTestActivityの中だけ</td><td>入れるputExtra（start）と、取り出すgetXxxExtra（onCreate）が、どちらもTestActivityにある。だからprivateでTestActivityの中に置ける。</td></tr>
-<tr><td>② キーの文字を書くのは1か所</td><td>"intValue" と書くのは定数の行だけ。入れる側と取り出す側で綴りがずれない。A04 STEP 5の「enumを使うメリット」と同じ考え方。</td></tr>
+<tr><td>② キーの文字を書くのは1か所</td><td>"intValue" と書くのは定数の行だけ。入れる側と取り出す側で綴りがずれない。A04 STEP 05の「enumを使うメリット」と同じ考え方。</td></tr>
 <tr><td>③ 開く側はキーを知らなくてよい</td><td>MainActivityはstartに値を渡すだけ。どんなキーで入れるかは、受け取るTestActivityが決める。</td></tr>
-<tr><td>④ 渡す値の型と順番をstartが決める</td><td>型や数が違うと、Runの前に赤いエラーで気付ける（STEP 8 練習3）。</td></tr>
+<tr><td>④ 渡す値の型と順番をstartが決める</td><td>型や数が違うと、Runの前に赤いエラーで気付ける（STEP 08 練習3）。</td></tr>
 </tbody></table>
 <p>もしキーを定数にせず、送る側と受け取る側に直接書くと、次のようになります。この枠は<strong>入力しません</strong>。</p>
 <pre tabindex="0"><code>// MainActivity（送る側）
 intent.putExtra(&quot;intValue&quot;, 1);
 // TestActivity（受け取る側）
 var intValue = getIntent().getIntExtra(&quot;intvalue&quot;, 0);</code></pre>
-<p>受け取る側の <code>v</code> が小文字になっていても、赤いエラーにはなりません。<code>intValue: 0</code> と出るだけで、間違いに気付きにくくなります（STEP 8 練習2で試します）。Android Studioのstarterテンプレートも、開かれる側のクラスの中にstartを作ります。</p>
-<details><summary>STEP 6のTestActivity.java全体で照合する</summary><div class="code-head">照合用 · TestActivity.java</div>
+<p>受け取る側の <code>v</code> が小文字になっていても、赤いエラーにはなりません。<code>intValue: 0</code> と出るだけで、間違いに気付きにくくなります（STEP 08 練習2で試します）。Android Studioのstarterテンプレートも、開かれる側のクラスの中にstartを作ります。</p>
+<details><summary>STEP 06のTestActivity.java全体で照合する</summary><div class="code-head">照合用 · TestActivity.java</div>
 <pre id="code-step6-test" tabindex="0"><code>package jp.ac.jec.a06screentransitionsample;
 
 import android.content.Context;
@@ -513,7 +513,7 @@ public class TestActivity extends AppCompatActivity {
 <p class="step-meta">STEP 07 · 目安 10分</p><h2 id="title-7">配列を渡す</h2>
 
 <p class="file">変更するファイル：TestActivity.java、MainActivity.java</p>
-<p>値を1つずつではなく、<strong>まとめて</strong>渡します。STEP 5・6と同じ流れです。<strong>定数 → 受け取り → start → ボタン</strong>の順に追加します。</p>
+<p>値を1つずつではなく、<strong>まとめて</strong>渡します。STEP 05・06と同じ流れです。<strong>定数 → 受け取り → start → ボタン</strong>の順に追加します。</p>
 <h3>① キーの定数を追加する（Aの場所）</h3>
 <p><code>EXTRA_KEY_STRING_VALUE</code> の行の下に追加します。</p>
 <div class="code-head">追加 · EXTRA_KEY_STRING_VALUE の行の下</div>
@@ -523,7 +523,7 @@ public class TestActivity extends AppCompatActivity {
 <div class="code-head">追加 · 受け取りとLog.dにそれぞれ1行</div>
 <pre id="code-receive-array" tabindex="0"><code>var stringArrayValue = getIntent().getStringArrayExtra(EXTRA_KEY_STRING_ARRAY_VALUE);
 Log.d(&quot;TestActivity&quot;, &quot;stringArrayValue: &quot; + Arrays.toString(stringArrayValue));</code></pre>
-<p>importは <code>java.util.Arrays</code> です（A05 STEP 5と同じ）。</p>
+<p>importは <code>java.util.Arrays</code> です（A05 STEP 05と同じ）。</p>
 <h3>③ 3つ目のstartを追加する（Cの場所）</h3>
 <p>2つ目のstartの最後の <code>}</code> の下（クラスの最後の <code>}</code> の上）に、1行空けて追加します。</p>
 <div class="code-head">追加 · 2つ目のstartの } の下</div>
@@ -539,7 +539,7 @@ Log.d(&quot;TestActivity&quot;, &quot;stringArrayValue: &quot; + Arrays.toString
     TestActivity.start(this, new String[]{&quot;3&quot;, &quot;4&quot;, &quot;5&quot;});
 });</code></pre>
 <table><thead><tr><th>コード</th><th>意味</th></tr></thead><tbody>
-<tr><td>String[] stringArrayValue</td><td>Stringの配列（A05 STEP 5）。中に入る型が違うだけで、<code>int[]</code> なども同じ書き方。</td></tr>
+<tr><td>String[] stringArrayValue</td><td>Stringの配列（A05 STEP 05）。中に入る型が違うだけで、<code>int[]</code> なども同じ書き方。</td></tr>
 <tr><td>new String[]{"3", "4", "5"}</td><td>その場で3つ入りの配列を作って渡す。</td></tr>
 <tr><td>getStringArrayExtra(EXTRA_KEY_STRING_ARRAY_VALUE)</td><td>配列を取り出す。既定値は書かず、入っていなければ null。</td></tr>
 <tr><td>Arrays.toString(stringArrayValue)</td><td>配列の中身を [3, 4, 5] の形の文字にする。nullなら null と出す。</td></tr>
@@ -550,7 +550,7 @@ Log.d(&quot;TestActivity&quot;, &quot;stringArrayValue: &quot; + Arrays.toString
 TestActivity  D  stringValue: null
 TestActivity  D  stringArrayValue: [3, 4, 5]</code></pre>
 <p>前半の2行は、Test 3では送っていないので既定値です。Test 1とTest 2では、<code>stringArrayValue</code> が null になります。</p>
-<details><summary>STEP 7のTestActivity.java全体で照合する</summary><div class="code-head">照合用 · TestActivity.java</div>
+<details><summary>STEP 07のTestActivity.java全体で照合する</summary><div class="code-head">照合用 · TestActivity.java</div>
 <pre id="code-step7-test" tabindex="0"><code>package jp.ac.jec.a06screentransitionsample;
 
 import android.content.Context;
@@ -641,7 +641,7 @@ public class TestActivity extends AppCompatActivity {
 <tr><td>Test 2</td><td>start（1つずつの値）</td><td>intとStringを1つずつ</td><td>intValue、stringValue</td></tr>
 <tr><td>Test 3</td><td>start（配列）</td><td>Stringの配列を1つ</td><td>stringArrayValue</td></tr>
 </tbody></table>
-<div class="note"><p class="box-title">押したボタンごとのLogcat</p><p>3行のうち、押したボタンで送った行だけに値が出ます。それぞれの出力は、STEP 5・6・7の「読むところの例」と同じです。</p>
+<div class="note"><p class="box-title">押したボタンごとのLogcat</p><p>3行のうち、押したボタンで送った行だけに値が出ます。それぞれの出力は、STEP 05・06・07の「読むところの例」と同じです。</p>
 <table><thead><tr><th>押したボタン</th><th>intValue</th><th>stringValue</th><th>stringArrayValue</th></tr></thead><tbody>
 <tr><td>Test 1</td><td>0</td><td>null</td><td>null</td></tr>
 <tr><td>Test 2</td><td>1</td><td>2</td><td>null</td></tr>
@@ -674,13 +674,13 @@ public class TestActivity extends AppCompatActivity {
 </section>
 <section id="help"><h2>困ったとき</h2><table><thead><tr><th>困ったこと</th><th>最初に確認する場所</th></tr></thead><tbody>
 <tr><td>R.id.btn1などが赤い</td><td>activity_main.xmlのidがbtn1〜btn3か確認。<code>android:id="@+id/main"</code> を消していないかも見る。</td></tr>
-<tr><td>MainActivityのTestActivityが赤い</td><td>STEP 3でTestActivityを作ったか、綴りと場所（MainActivity.javaと同じ場所）を確認。</td></tr>
+<tr><td>MainActivityのTestActivityが赤い</td><td>STEP 03でTestActivityを作ったか、綴りと場所（MainActivity.javaと同じ場所）を確認。</td></tr>
 <tr><td>start(…)が赤い（MainActivity）</td><td>そのSTEPのstartをTestActivityに追加したか確認。値の順番と型（<code>"2"</code> の囲み方）を見比べる。</td></tr>
 <tr><td>startを追加したら、赤いエラーがたくさん出る</td><td>startをonCreateの中に入れていないか確認。onCreateの最後の } の下、クラスの最後の } の上に置く。</td></tr>
-<tr><td>Log、Arraysが赤い</td><td><kbd>⌥ Enter</kbd> で android.util.Log、java.util.Arrays を選ぶ。</td></tr>
-<tr><td>starterの候補が出ない</td><td>onCreateの中ではなく、メソッドの外で入力しているか確認。出なくても、STEP 6②のコードを貼り付ければ同じ。</td></tr>
+<tr><td>Log、Arraysが赤い</td><td><kbd>⌥ Option</kbd> + <kbd>Return</kbd> で android.util.Log、java.util.Arrays を選ぶ。</td></tr>
+<tr><td>starterの候補が出ない</td><td>onCreateの中ではなく、メソッドの外で入力しているか確認。出なくても、STEP 06②のコードを貼り付ければ同じ。</td></tr>
 <tr><td>Test 1を押すとアプリが終了する</td><td>Logcatを <code>level:ERROR</code> にして ActivityNotFoundException か確認。AndroidManifest.xmlに <code>android:name=".TestActivity"</code> の &lt;activity&gt; があるか確認する。New → Java Classで作ると登録されない。</td></tr>
-<tr><td>アプリ一覧のアイコンが2つある（Runすると何もない画面から始まることがある）</td><td>STEP 3でLauncher Activityにチェックを入れた可能性がある。TestActivityの &lt;activity&gt; から &lt;intent-filter&gt; を消し、exportedをfalseにする（STEP 3の照合用Manifestと同じ形）。</td></tr>
+<tr><td>アプリ一覧のアイコンが2つある（Runすると何もない画面から始まることがある）</td><td>STEP 03でLauncher Activityにチェックを入れた可能性がある。TestActivityの &lt;activity&gt; から &lt;intent-filter&gt; を消し、exportedをfalseにする（STEP 03の照合用Manifestと同じ形）。</td></tr>
 <tr><td>Testボタンを押しても何も起きない</td><td>そのボタンの処理を追加したか、R.idの番号（btn3にbtn2と書いていないか）を確認。</td></tr>
 <tr><td>Logcatに何も出ない</td><td>検索欄のtagがTestActivityか確認（tag:MainActivityのままでは出ない）。ログはTestActivityが開いたときに出るので、Testボタンを押す。</td></tr>
 <tr><td>送ったはずの値が 0・null・空白になる</td><td>startのputExtraとonCreateのgetXxxExtraが、同じ EXTRA_KEY_… を使っているか確認。押したボタンも確認する。</td></tr>

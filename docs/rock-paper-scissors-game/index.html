@@ -36,13 +36,13 @@
 <p>手の番号は <strong>0：グー、1：チョキ、2：パー</strong> です。CPUの手は毎回ランダムに決まるため、画像と違う結果になっても構いません。</p>
 <h3>90分×3コマで進めます</h3>
 <table><thead><tr><th>授業</th><th>範囲</th><th>終了時にできること</th></tr></thead><tbody>
-<tr><td>1コマ目</td><td>STEP 0〜4</td><td>画像を追加し、ゲームの画面を作る。</td></tr>
-<tr><td>2コマ目</td><td>STEP 5〜7</td><td>手を選び、CPUの手を出し、次の戦いへ戻せることを確かめる。</td></tr>
-<tr><td>3コマ目</td><td>STEP 8〜10</td><td>勝敗と連勝数を表示し、ミニ練習・動作確認を行う。</td></tr>
+<tr><td>1コマ目</td><td>STEP 00〜04</td><td>画像を追加し、ゲームの画面を作る。</td></tr>
+<tr><td>2コマ目</td><td>STEP 05〜07</td><td>手を選び、CPUの手を出し、次の戦いへ戻せることを確かめる。</td></tr>
+<tr><td>3コマ目</td><td>STEP 08〜10</td><td>勝敗と連勝数を表示し、ミニ練習・動作確認を行う。</td></tr>
 </tbody></table>
 
 <p>各コマに再実行と個別確認の時間を含みます。予習は不要です。</p>
-<div class="note"><p class="box-title">毎回、自分で新規作成します</p><p>作る場所は <code>Documents/Android1/A03RockPaperScissorsGame</code> です。STEP 2で使う画像は、教材のフォルダに入っています。STEP 2でFinderからコピーします。</p></div>
+<div class="note"><p class="box-title">毎回、自分で新規作成します</p><p>作る場所は <code>Documents/Android1/A03RockPaperScissorsGame</code> です。STEP 02で使う画像は、教材のフォルダに入っています。STEP 02でFinderからコピーします。</p></div>
 
 <h3>完成アプリの操作</h3><table><thead><tr><th>状態</th><th>手の画像</th><th>勝負！</th><th>次の戦いへ</th><th>CPUの手</th></tr></thead><tbody>
 <tr><td>起動直後・次の戦いへの後</td><td>押せる</td><td>押せない</td><td>押せない</td><td>表示しない</td></tr>
@@ -72,7 +72,7 @@
 <tr><td>Minimum SDK</td><td><strong>API 31（Android 12.0）</strong></td></tr>
 <tr><td>Build configuration language</td><td><strong>Kotlin DSL（build.gradle.kts）</strong></td></tr>
 </tbody></table>
-<figure><a href="images/project-settings.png"><img src="images/project-settings.png" width="1722" height="1044" loading="lazy" alt="A03RockPaperScissorsGameの新規設定。パッケージjp.ac.jec.a03rockpaperscissorsgame、Java、API 31"></a><figcaption>画像の保存先は先生の例です。自分のDocuments/Android1/A03RockPaperScissorsGameに読み替えます。 <a href="images/project-settings.png">画像を大きく開く</a></figcaption></figure>
+<figure><a href="images/project-settings.png"><img src="images/project-settings.png" width="1722" height="1044" loading="lazy" alt="A03RockPaperScissorsGameの新規設定。パッケージjp.ac.jec.a03rockpaperscissorsgame、Java、API 31"></a><figcaption>画像に写っているプロジェクトの保存先は、先生の例です。自分のDocuments/Android1/A03RockPaperScissorsGameに読み替えます。 <a href="images/project-settings.png">画像を大きく開く</a></figcaption></figure>
 
 <ol start="3"><li>Finderの <strong>移動 → ホーム</strong> で自分のユーザ名を確認します。書類（Documents）に <code>Android1</code> フォルダがなければ作ります。</li><li>表の値と保存先を確認し、<strong>Finish</strong> をクリックします。<code>ユーザ名</code> は自分の名前に置き換えます。</li><li><strong>Gradle Sync</strong> が完了するまで待ちます。</li><li><a href="../common/auto-import.html?from=rock-paper-scissors-game">共通資料：Auto Import</a>のJava設定を確認します。</li></ol>
 <h3>この単元で使う場所</h3>
@@ -180,7 +180,7 @@
 &lt;/LinearLayout&gt;</code></pre>
 <table><thead><tr><th>新しい指定</th><th>意味</th></tr></thead><tbody>
 <tr><td>ImageView（イメージビュー）</td><td>画像を表示する部品。</td></tr>
-<tr><td>android:src="@drawable/rock"</td><td>STEP 2で追加した <code>rock.png</code> を表示する。<code>.png</code> は書かない。</td></tr>
+<tr><td>android:src="@drawable/rock"</td><td>STEP 02で追加した <code>rock.png</code> を表示する。<code>.png</code> は書かない。</td></tr>
 <tr><td>android:contentDescription="@null"</td><td>画面読み上げ用の説明文。この単元では説明文を付けない指定にして、警告を出さないようにする。</td></tr>
 <tr><td>style="@style/TextAppearance.Material3.BodyLarge"</td><td>Material 3の「大きめの本文」の文字スタイルを使う。</td></tr>
 <tr><td>android:layout_width="0dp" と android:layout_weight="1"</td><td>横幅を比率で分ける。3つとも1なので、横幅を3等分する。</td></tr>
@@ -191,7 +191,7 @@
 <div class="note"><p class="box-title">手の画像が画面の端まで表示されます</p><p>ひな形のJavaにある <code>v.setPadding(...)</code> が、一番外側の部品の余白を実行時に置き換えます。そのため、手の画像が画面の端まで表示されます。教材では、このひな形をそのまま使います。余白を付けたいときは<a href="../common/dev-tips.html?from=rock-paper-scissors-game#margin">共通資料：開発Tips</a>のA章を見ましょう。</p></div>
 
 <h3>Runで確かめる</h3><p>タイトル画像、「じゃんけんの手を選んでください」、グー・チョキ・パーの画像が上から表示されれば成功です。まだ画像を押しても何も起きません。</p>
-<p><code>@drawable/rock</code> などが赤いときは、STEP 2の画像の場所とファイル名を確認します。文字を直接書いたことによる <code>Hardcoded text</code> の警告は、A01・A02と同様に授業ではそのまま進めます。</p>
+<p><code>@drawable/rock</code> などが赤いときは、STEP 02の画像の場所とファイル名を確認します。文字を直接書いたことによる <code>Hardcoded text</code> の警告は、A01・A02と同様に授業ではそのまま進めます。</p>
 <div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-3"><span>タイトル・メッセージ・3つの手が表示され、layout_weightで横幅を3等分していることを確認した。</span></label><p>できたらチェックします。困ったときはSTEP番号と画面を先生に見せましょう。</p></div>
 <div class="next"><a href="#step-4">次へ：ボタンとCPUの手の場所 →</a></div>
 </section>
@@ -199,7 +199,7 @@
 <p class="step-meta">STEP 04 · 目安 15分</p><h2 id="title-4">ボタンとCPUの手の場所</h2>
 
 <p class="file">変更するファイル：activity_main.xml</p>
-<p>下半分に、2つのボタンとCPUの手を表示する場所を作ります。XMLの<strong>最後の <code>&lt;/LinearLayout&gt;</code> の直前</strong>に追加します。STEP 3のタイトルや手の画像は残します。</p>
+<p>下半分に、2つのボタンとCPUの手を表示する場所を作ります。XMLの<strong>最後の <code>&lt;/LinearLayout&gt;</code> の直前</strong>に追加します。STEP 03のタイトルや手の画像は残します。</p>
 <div class="code-head">追加 · 最後の閉じタグの直前</div>
 <pre id="code-layout-bottom" tabindex="0"><code>&lt;LinearLayout
     android:layout_width=&quot;match_parent&quot;
@@ -283,7 +283,7 @@ var imageViews = new ImageView[]{
 </tbody></table>
 
 <p>配列の番号は0から始まります。<code>{ }</code> に書いた順番で、<code>imageViews[0]</code> がグー、<code>imageViews[1]</code> がチョキ、<code>imageViews[2]</code> がパーです。この番号が、そのまま手の番号になります。</p>
-<p>Auto Importで <code>android.widget.ImageView</code> と <code>android.widget.TextView</code> を追加します。赤字が残るときは名前にカーソルを置いて <kbd>⌥ Enter</kbd> で候補を確認します。<code>txtMessage</code> などが灰色で表示されるのは、まだ使っていないためです。</p>
+<p>Auto Importで <code>android.widget.ImageView</code> と <code>android.widget.TextView</code> を追加します。赤字が残るときは名前にカーソルを置いて <kbd>⌥ Option</kbd> + <kbd>Return</kbd> で候補を確認します。<code>txtMessage</code> などが灰色で表示されるのは、まだ使っていないためです。</p>
 <h3>③ 3つの画像にクリック処理を付ける</h3>
 <p>②で追加した配列の <code>};</code> の下に追加します。</p>
 <div class="code-head">追加 · 配列imageViewsの下</div>
@@ -306,7 +306,7 @@ var imageViews = new ImageView[]{
 <tr><td>for (var imageView : imageViews)</td><td>配列から画像を1つずつ取り出し、クリック処理を登録する。A02の数字ボタンと同じ拡張for文。</td></tr>
 <tr><td>v</td><td>押された画像。</td></tr>
 <tr><td>btnStart.setEnabled(true)</td><td>手を選んだので、勝負！を押せるようにする。</td></tr>
-<tr><td>for (var i = 0; i &lt; imageViews.length; i++)</td><td><code>i</code> を0・1・2と変えながら繰り返す。<code>imageViews.length</code> は配列の数（3）。</td></tr>
+<tr><td>for (var i = 0; i &lt; imageViews.length; i++)</td><td><code>i</code> を0・1・2と変えながらくり返す。<code>imageViews.length</code> は、配列に入っている要素の数（この例では3）。</td></tr>
 <tr><td>imageViews[i] == v</td><td>i番目の画像が、押された画像と同じ部品かを比べる。</td></tr>
 <tr><td>v.setBackgroundColor(Color.RED)</td><td>押された画像の背景を赤にする。</td></tr>
 <tr><td>selectedHand = i</td><td>押された画像の番号をフィールドに覚える。</td></tr>
@@ -319,7 +319,7 @@ var imageViews = new ImageView[]{
 <tr><td>i = 0（グー）</td><td>false</td><td>グーの背景を消す。</td></tr>
 <tr><td>i = 1（チョキ）</td><td>true</td><td>チョキの背景を赤にし、<code>selectedHand</code> を1にする。</td></tr>
 <tr><td>i = 2（パー）</td><td>false</td><td>パーの背景を消す。</td></tr>
-<tr><td>i = 3</td><td>（条件 3 &lt; 3 がfalse）</td><td>繰り返しを終える。</td></tr>
+<tr><td>i = 3</td><td>（条件 3 &lt; 3 がfalse）</td><td>くり返しを終える。</td></tr>
 </tbody></table>
 
 <p>外側の拡張for文は画面を作るときに3回実行され、3つの画像に同じ処理を登録します。内側の番号付きfor文は、<strong>画像を押したとき</strong>に実行されます。</p>
@@ -332,8 +332,8 @@ var imageViews = new ImageView[]{
 <p class="step-meta">STEP 06 · 目安 20分</p><h2 id="title-6">CPUの手を出す</h2>
 
 <p class="file">変更するファイル：MainActivity.java</p>
-<p>勝負！を押したら、手を選べないようにしてから、CPUの手をランダムに決めて表示します。勝ち負けの判定はSTEP 8で追加します。</p>
-<p>STEP 5の3つの画像の処理を閉じる、<strong>拡張for文の最後の <code>}</code></strong> の下に追加します。<code>onCreate</code> を閉じる <code>}</code> より上です。</p>
+<p>勝負！を押したら、手を選べないようにしてから、CPUの手をランダムに決めて表示します。勝ち負けの判定はSTEP 08で追加します。</p>
+<p>STEP 05の3つの画像の処理を閉じる、<strong>拡張for文の最後の <code>}</code></strong> の下に追加します。<code>onCreate</code> を閉じる <code>}</code> より上です。</p>
 <div class="code-head">追加 · 画像のfor文の下</div>
 <pre id="code-start" tabindex="0"><code>btnStart.setOnClickListener(v -&gt; {
     for (var item : imageViews) {
@@ -357,7 +357,7 @@ var imageViews = new ImageView[]{
 <tr><td>imgCpu.setImageResource(item[cpu])</td><td>選ばれた番号の画像を表示する。<code>cpu</code> が1なら <code>scissors.png</code>。</td></tr>
 </tbody></table>
 
-<p>A02の <code>nextInt(1, 10)</code> は1〜9でした。今回の <code>nextInt(3)</code> は0から始まるので、配列の番号にそのまま使えます。画像idの配列も、STEP 5の <code>imageViews</code> と同じ <strong>グー → チョキ → パー</strong> の順番です。</p>
+<p>A02の <code>nextInt(1, 10)</code> は1〜9でした。今回の <code>nextInt(3)</code> は0から始まるので、配列の番号にそのまま使えます。画像idの配列も、STEP 05の <code>imageViews</code> と同じ <strong>グー → チョキ → パー</strong> の順番です。</p>
 <div class="note"><p class="box-title">2つのitemは別の変数</p><p>for文の <code>(var item : imageViews)</code> の <code>item</code> は、for文の <code>{ }</code> の中だけで使える名前です。for文の下の <code>var item = new int[]{...}</code> は、画像idの配列を入れる別の変数です。</p></div>
 <h3>Runで確かめる</h3><ol><li>手を選んで勝負！を押すと、「CPUの手」の下に画像が出ます。</li><li>勝負！は押せなくなり、次の戦いへが押せるようになります。</li><li>手の画像を押しても、赤い背景は動きません。</li><li>メッセージはまだ変わりません。次の戦いへを押しても、まだ何も起きません。</li></ol>
 <p>もう一度試すときは、<strong>Run ▶</strong> でアプリを起動し直します。何回か試し、CPUの手が変わることを確認します。</p>
@@ -370,7 +370,7 @@ var imageViews = new ImageView[]{
 
 <p class="file">変更するファイル：MainActivity.java</p>
 <p>次の戦いへを押したら、起動直後と同じ表示に戻し、もう一度手を選べるようにします。</p>
-<p>STEP 5の画像のfor文の最後の <code>}</code> の下、STEP 6で追加した <code>btnStart.setOnClickListener(v -&gt; {</code> の行の<strong>上</strong>に追加します。完成版と同じ順番にするためです。</p>
+<p>STEP 05の画像のfor文の最後の <code>}</code> の下、STEP 06で追加した <code>btnStart.setOnClickListener(v -&gt; {</code> の行の<strong>上</strong>に追加します。完成版と同じ順番にするためです。</p>
 <div class="code-head">追加 · 勝負！の処理の上</div>
 <pre id="code-next" tabindex="0"><code>btnNext.setOnClickListener(v -&gt; {
     for (var imageView : imageViews) {
@@ -391,8 +391,8 @@ var imageViews = new ImageView[]{
 </tbody></table>
 
 <p>ここでは <code>selectedHand</code> を-1に戻していません。手を選ぶまで勝負！を押せないため、前の番号が勝負に使われることはありません。</p>
-<h3>Runで確かめる</h3><ol><li>手を選ぶ → 勝負！ → 次の戦いへ の順に押します。</li><li>赤い背景とCPUの手が消え、2つのボタンが押せない状態に戻ります。</li><li>もう一度、別の手を選んで勝負！できます。2〜3回くり返します。</li></ol>
-<div class="note"><p class="box-title">2コマ目はここまで</p><p>もう一度Runします。次回はRunして、選ぶ → 勝負！ → 次の戦いへ をくり返せることを確かめてからSTEP 8へ進みます。</p></div>
+<h3>Runで確かめる</h3><ol><li>手を選ぶ → 勝負！ → 次の戦いへ の順に押します。</li><li>赤い背景とCPUの手が消え、2つのボタンが押せない状態に戻ります。</li><li>もう一度、別の手を選んで <strong>勝負！</strong> を押せます。2〜3回くり返します。</li></ol>
+<div class="note"><p class="box-title">2コマ目はここまで</p><p>もう一度Runします。次回はRunして、選ぶ → 勝負！ → 次の戦いへ をくり返せることを確かめてからSTEP 08へ進みます。</p></div>
 <div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-7"><span>次の戦いへで起動直後と同じ表示に戻り、何度も勝負できることを確認した。</span></label><p>できたらチェックします。困ったときはSTEP番号と画面を先生に見せましょう。</p></div>
 <div class="next"><a href="#step-8">次へ：勝ち負けと連勝数 →</a></div>
 </section>
@@ -402,7 +402,7 @@ var imageViews = new ImageView[]{
 <p class="file">変更するファイル：MainActivity.java</p>
 <p>最後に、選んだ手とCPUの手を比べて結果を表示します。勝ち続けた回数も数えます。</p>
 <h3>① 連勝数のフィールドを追加</h3>
-<p>STEP 5で追加した <code>private int selectedHand = -1; ...</code> の<strong>すぐ下</strong>に追加します。</p>
+<p>STEP 05で追加した <code>private int selectedHand = -1; ...</code> の<strong>すぐ下</strong>に追加します。</p>
 <div class="code-head">追加 · selectedHandの下</div>
 <pre id="code-field-win" tabindex="0"><code>private int winCount;</code></pre>
 
@@ -455,7 +455,7 @@ switch (result) {
 <div class="code-head">Logcatの検索欄 · RockPaperScissorsGame用</div><pre tabindex="0"><code>package:jp.ac.jec.a03rockpaperscissorsgame tag:MainActivity level:DEBUG</code></pre>
 <ol start="2"><li>何回か勝負します。画面の結果と、ログの番号が上の表と同じか確かめます。</li><li>勝ったあとに次の戦いへを押し、もう一度勝つと「2連勝中！」になります。</li><li>引き分けか負けのあとに勝つと、「1連勝中！」から数え直します。</li></ol>
 <div class="code-head">読むところの例 · グーでCPUがチョキのとき</div><pre tabindex="0"><code>MainActivity  D  selectedHandIndex: 0, cpu: 1, result: 2</code></pre>
-<div class="note"><p class="box-title">連勝は運で決まります</p><p>CPUの手はランダムなので、すぐに2連勝できるとは限りません。確実に確かめる方法はSTEP 9の練習1で試します。</p></div>
+<div class="note"><p class="box-title">連勝は運で決まります</p><p>CPUの手はランダムなので、すぐに2連勝できるとは限りません。確実に確かめる方法はSTEP 09の練習1で試します。</p></div>
 <div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-8"><span>勝ち・負け・引き分けの表示とログの番号が表と一致し、勝つたびに連勝数が増えることを確認した。</span></label><p>できたらチェックします。困ったときはSTEP番号と画面を先生に見せましょう。</p></div>
 <div class="next"><a href="#step-9">次へ：ミニ練習 →</a></div>
 </section>
@@ -463,10 +463,10 @@ switch (result) {
 <p class="step-meta">STEP 09 · 目安 20分</p><h2 id="title-9">ミニ練習</h2>
 
 <p>まず勝敗が表示されるところまで完成させます。そのあと、次の小変更を1つずつ試します。<strong>予想 → 変更 → Run → 説明 → 元に戻す</strong>の順で行います。</p>
-<div class="task"><p class="box-title">練習1：CPUの手を固定して表を確かめる</p><p>勝負！の処理の <code>var cpu = ThreadLocalRandom.current().nextInt(3);</code> の行を <code>var cpu = 0;</code> に変えます。CPUはいつもグーです。グー・チョキ・パーで勝負すると、それぞれどの結果になるか予想してから試します。最後に、<strong>Run ▶ で起動し直してから</strong>（連勝数0から）、パーで勝負！ → 結果を見る → 次の戦いへ を3回くり返します。3回目の勝負！のあと、何連勝中と表示されるでしょうか。</p><details><summary>試したあとに答えを見る</summary><p>グーは引き分け、チョキは負け、パーは勝ちです。起動し直してからパーで3回続けて勝つと、3回目の勝負！のあとに「3連勝中！」と表示されます。起動し直さずに続けると、直前の勝ちも数に入ります。途中でグーかチョキを選ぶと0に戻ります。確認後は <code>ThreadLocalRandom.current().nextInt(3)</code> に戻します。</p></details></div>
+<div class="task"><p class="box-title">練習1：CPUの手を固定して表を確かめる</p><p>勝負！の処理の <code>var cpu = ThreadLocalRandom.current().nextInt(3);</code> の行を <code>var cpu = 0;</code> に変えます。CPUはいつもグーです。グー・チョキ・パーで勝負すると、それぞれどの結果になるか予想してから試します。最後に、<strong>Run ▶ で起動し直してから</strong>（連勝数0から）、パーで勝負！ → 結果を見る → 次の戦いへ を3回くり返します。3回目に <strong>勝負！</strong> を押したあと、表示される連勝数はいくつでしょうか。</p><details><summary>試したあとに答えを見る</summary><p>グーは引き分け、チョキは負け、パーは勝ちです。起動し直してからパーで3回続けて勝つと、3回目の勝負！のあとに「3連勝中！」と表示されます。起動し直さずに続けると、直前の勝ちも数に入ります。途中でグーかチョキを選ぶと0に戻ります。確認後は <code>ThreadLocalRandom.current().nextInt(3)</code> に戻します。</p></details></div>
 <div class="task"><p class="box-title">練習2：「+ 3」を消すとどうなる？</p><p>練習1の行を <code>var cpu = 2;</code>（CPUはいつもパー）にし、計算式を <code>(selectedHand - cpu) % 3</code> に変えます。グーで勝負すると、画面とLogcatの <code>result</code> はどうなるでしょうか。</p><details><summary>試したあとに答えを見る</summary><p><code>(0 - 2) % 3</code> は −2 です。0・1・2のどのcaseにも当てはまらないため、メッセージは「じゃんけんの手を選んでください」のまま変わりません。Logcatには <code>result: -2</code> と出ます。マイナスにならないよう3を足している、と説明できれば十分です。確認後は <code>+ 3</code> と乱数の行を元に戻します。</p></details></div>
 <div class="task"><p class="box-title">練習3：状態を説明する</p><p>勝負！のあとに手の画像を押しても選び直せないのは、どの行のおかげですか。次の戦いへのあとに、また選べるようになるのはどの行ですか。連勝数が0に戻る行も指さしましょう。</p><details><summary>説明したあとに答えを見る</summary><p>勝負！の処理の <code>item.setClickable(false)</code> で押せなくし、次の戦いへの処理の <code>imageView.setClickable(true)</code> で戻します。連勝数は、switch文の <code>case 0</code> と <code>case 1</code> にある <code>winCount = 0</code> で0に戻ります。</p></details></div>
-<div class="note"><p class="box-title">完成版に戻してから確認</p><p>練習1・2の乱数の行と <code>+ 3</code> を元に戻します。Auto Importの設定により、使わなくなった <code>ThreadLocalRandom</code> のimportが消えることがあります。戻したあとに赤字になったら、<kbd>⌥ Enter</kbd> でimportを追加します。</p></div>
+<div class="note"><p class="box-title">完成版に戻してから確認</p><p>練習1・2の乱数の行と <code>+ 3</code> を元に戻します。Auto Importの設定により、使わなくなった <code>ThreadLocalRandom</code> のimportが消えることがあります。戻したあとに赤字になったら、<kbd>⌥ Option</kbd> + <kbd>Return</kbd> でimportを追加します。</p></div>
 <div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-9"><span>CPUの手を固定して表の結果と「3連勝中！」の表示を確かめ、+ 3を消すとLogcatに result: -2 が出ることも確かめて、完成版に戻した。</span></label><p>できたらチェックします。困ったときはSTEP番号と画面を先生に見せましょう。</p></div>
 <div class="next"><a href="#step-10">次へ：完成 →</a></div>
 </section>
@@ -497,19 +497,19 @@ switch (result) {
 <tr><td>貼り付けたのに画像が見つからない</td><td>Copy画面のTo directoryを確認。別のプロジェクトや別のフォルダに貼っていないか、Project表示で探す。</td></tr>
 <tr><td>R.idが赤い</td><td>XMLのidが一致するか確認。img_rock、btn_start、img_cpuなど。最初のXMLエラーを直してビルドする。</td></tr>
 <tr><td>起動時に終了する</td><td>setContentViewがfindViewByIdより先か、id/mainを残したかを確認。Logcatで最初の例外を見る。</td></tr>
-<tr><td>Colorが赤字になる</td><td><code>android.graphics.Color</code> をimportする。<kbd>⌥ Enter</kbd> で候補を確認する。</td></tr>
-<tr><td>手を押しても赤くならない</td><td>STEP 5の外側のfor文でsetOnClickListenerしているか確認。<code>v.setBackgroundColor(Color.RED)</code> がifの中、<code>setBackground(null)</code> がelseの中にあり、入れ替わっていないか確認。</td></tr>
+<tr><td>Colorが赤字になる</td><td><code>android.graphics.Color</code> をimportする。<kbd>⌥ Option</kbd> + <kbd>Return</kbd> で候補を確認する。</td></tr>
+<tr><td>手を押しても赤くならない</td><td>STEP 05の外側のfor文でsetOnClickListenerしているか確認。<code>v.setBackgroundColor(Color.RED)</code> がifの中、<code>setBackground(null)</code> がelseの中にあり、入れ替わっていないか確認。</td></tr>
 <tr><td>赤い手が2つになる</td><td>内側のfor文のelseにある <code>setBackground(null)</code> を確認。</td></tr>
-<tr><td>勝負！が押せない</td><td>手を選んだか確認。STEP 5の <code>btnStart.setEnabled(true)</code> を確認。</td></tr>
-<tr><td>CPUの手が出ない</td><td>STEP 6の <code>setVisibility(View.VISIBLE)</code> と <code>setImageResource</code> を確認。</td></tr>
+<tr><td>勝負！が押せない</td><td>手を選んだか確認。STEP 05の <code>btnStart.setEnabled(true)</code> を確認。</td></tr>
+<tr><td>CPUの手が出ない</td><td>STEP 06の <code>setVisibility(View.VISIBLE)</code> と <code>setImageResource</code> を確認。</td></tr>
 <tr><td>勝ち負けが逆になる</td><td>imageViewsと画像idの配列が、どちらもグー・チョキ・パーの順か確認。計算式が <code>selectedHand - cpu</code> の順か確認。</td></tr>
-<tr><td>メッセージが変わらない</td><td>計算式の <code>+ 3</code>、caseの番号、STEP 8のコードが勝負！の処理の中にあるかを確認。</td></tr>
-<tr><td>連勝数が増えない・変数をlambdaで変更できない</td><td>selectedHand（STEP 5）とwinCount（STEP 8）をonCreate内で宣言していないか確認。どちらもonCreateの外のフィールドにする。</td></tr>
-<tr><td>次の戦いへのあと手を選べない</td><td>STEP 7の <code>setClickable(true)</code> を確認。</td></tr>
+<tr><td>メッセージが変わらない</td><td>計算式の <code>+ 3</code>、caseの番号、STEP 08のコードが勝負！の処理の中にあるかを確認。</td></tr>
+<tr><td>連勝数が増えない・変数をlambdaで変更できない</td><td>selectedHand（STEP 05）とwinCount（STEP 08）をonCreate内で宣言していないか確認。どちらもonCreateの外のフィールドにする。</td></tr>
+<tr><td>次の戦いへのあと手を選べない</td><td>STEP 07の <code>setClickable(true)</code> を確認。</td></tr>
 <tr><td>画面の下が見えない</td><td>エミュレータを縦向きにする。この単元では横向きの表示を扱わない。</td></tr>
 </tbody></table>
 
-<p><a href="../common/logcat.html?from=rock-paper-scissors-game">共通資料：Logcat</a>を使います。今回のパッケージは <code>jp.ac.jec.a03rockpaperscissorsgame</code> です。エラーを見るときは、STEP 8で入れた <code>tag:MainActivity</code> と <code>level:DEBUG</code> を消して、<code>package:jp.ac.jec.a03rockpaperscissorsgame level:ERROR</code> に置き換えます。A01・A02用のパッケージ名も残さないようにします。</p>
+<p><a href="../common/logcat.html?from=rock-paper-scissors-game">共通資料：Logcat</a>を使います。今回のパッケージは <code>jp.ac.jec.a03rockpaperscissorsgame</code> です。エラーを見るときは、STEP 08で入れた <code>tag:MainActivity</code> と <code>level:DEBUG</code> を消して、<code>package:jp.ac.jec.a03rockpaperscissorsgame level:ERROR</code> に置き換えます。A01・A02用のパッケージ名も残さないようにします。</p>
 <p>質問では「STEP番号・編集したファイル・最初の赤い行・押した順番」を伝えます。</p>
 <p>エラーが解決しないときは、<a href="../common/help.html?from=rock-paper-scissors-game">共通資料：困ったとき</a>の調べ方を試してください。それでも解決しないときは、STEP番号と画面を先生に見せましょう。</p></section>
 <footer class="footer"><p>Androidプログラミング1 · A03RockPaperScissorsGame / 本文・画像・操作機能はオフラインで利用できます。Android Studioの初回準備・ビルドと公式資料の閲覧にはネット接続が必要です。</p><p>画像は授業用の提供資料を使用。CPUの手・勝敗・連勝数は操作によって変わります。</p></footer>
