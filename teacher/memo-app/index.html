@@ -18,9 +18,9 @@
 <tr><td>タイトル画像は別に配布せず、<strong>教材のフォルダからFinderでコピー</strong>させる。ダウンロードボタンにはしない</td><td>以前は「先生から配られる」とだけ書いてあり、教員が別にファイルを配らないと学生が先に進めなかった。そこで同じ画像を <code>docs/memo-app/downloads/</code> に置き、教科書のボタンからダウンロードさせた（issue #123）。ところが、教科書をファイルとして開いていると（<code>file://</code>）、ブラウザは <code>download</code> の指定を無視するので、ボタンを押しても保存されず、画像がブラウザに表示されるだけだった。学生は教材のフォルダをすでに「書類」へ展開しているので、そこを開いてコピーさせるほうが確実で、ブラウザの種類にも左右されない（issue #192）。置いた画像が完成プロジェクトの画像とバイト単位で一致することと、教科書のSTEP 02に置き場所とファイル名が書いてあることを <code>python3 scripts/check-teaching-materials.py</code> が検査するので、二重管理でずれる心配はない。完成プロジェクトの画像を差し替えたら、<code>cp A09MemoApp/app/src/main/res/drawable/title_memo.png docs/memo-app/downloads/</code> で置き直す。</td><td>STEP 02に入る前に、教材のフォルダを「書類」へ移動できているか確認する。フォルダ名の日付は配った回で変わるので、教科書には日付を書いていない。「今日はこの日付のものを使います」と口頭で指定する。<code>downloads</code> には完成プロジェクトのZIPも入っているが、STEP 02では選ばせない。Copyダイアログの画像（<code>drawable-copy.png</code>）は撮り直していない。<strong>Copy file</strong> のうしろに写っているコピー元は先生の保存先で、学生の画面では教材のフォルダの中の場所が出る。確認させるのは New name と To directory で、どちらもコピー元には左右されない。</td></tr>
 <tr><td>メモ一覧を <code>ArrayList</code> ではなく<strong>TextViewの表示文字列として保存</strong>する</td><td>A07で <code>ArrayList</code> を使ったのは重複チェックと人数チェックのため。A09には判定がなく、<code>ArrayList</code> にすると保存時の <code>String.join</code> と復元時の <code>split</code> が増えるだけで、学習項目も増える。「空文字を <code>split</code> すると要素1個の配列が返る」という初学者が確実に踏む罠も抱える。</td><td>STEP 05の解説「なぜArrayListを使わないのか」でA07と表で比較する。<strong>この説明を飛ばすと「単元ごとに書き方が違う」とだけ受け取られる。</strong></td></tr>
 <tr><td><strong>保存なし（STEP 04）→ 保存あり（STEP 05）</strong>の順で作る</td><td>先に画面の中だけで動かすと、<code>append</code> の働きに集中できる。保存を足したときの変化（終了しても残る）が体験として際立つ。</td><td>STEP 04の最後に「いま終了すると消えます」と明示し、実際に試させてからSTEP 05へ進む。</td></tr>
-<tr><td>キーは <code>private static final String</code> にまとめる</td><td>A08のSTEP 09練習3で「直書きは打ち間違えても赤いエラーにならない」を実演させている。直後の単元で直書きに戻ると方針がぶれる。</td><td>STEP 05①で、A08と同じ形だと一言添える。</td></tr>
+<tr><td>キーは <code>private static final String</code> にまとめる</td><td>A08と同じく、保存と読み出しで同じ定数を使うと、キーの文字を打ち間違えるのを防げる。</td><td>STEP 05①で、A08と同じ形だと一言添える。</td></tr>
 <tr><td>一覧を囲む <code>ScrollView</code> に <code>layout_height="0dp"</code> と <code>layout_weight="1"</code> を付ける</td><td><code>lines</code> による固定高だと、画面サイズによって余白が大きく残ったり足りなくなったりする。メモの増減でボタンの位置が動かない利点もある。</td><td>STEP 03の表で理由を短く扱う。</td></tr>
-<tr><td>「データ削除」で<strong>保存と画面の両方</strong>を消す</td><td>片方だけ消すと、画面には残るが再起動すると消えている、というわかりにくい状態になる。保存と表示が別物だと気づかせる良い教材。</td><td>STEP 06の解説とSTEP 07練習3で扱う。</td></tr>
+<tr><td>「データ削除」で<strong>保存と画面の両方</strong>を消す</td><td>片方だけ消すと、画面には残るが再起動すると消えている、というわかりにくい状態になる。保存と表示が別物だと気づかせる良い教材。</td><td>STEP 06の解説とSTEP 07の完成チェックで扱う。</td></tr>
 </tbody></table>
 <div class="note"><p class="box-title">完成コードを説明するときの注意</p><p><code>var</code>、ラムダ式、<code>findViewById</code> の明示キャスト、<code>Snackbar</code> の書き方は変えません。単元をまたいで同じ形にそろえるためです（READMEの「完成コードの書き方（全単元共通）」）。</p></div>
 </section>
@@ -29,9 +29,9 @@
 <table><thead><tr><th>時間配分</th><th>終了時の確認</th></tr></thead><tbody>
 <tr><td>STEP 00：5分、STEP 01：10分、STEP 02：10分、STEP 03：15分、STEP 04：20分、STEP 05：15分、STEP 06：5分、STEP 07：10分</td><td>メモを追加でき、アプリを終了して開き直しても残る。データ削除で一覧と保存の両方が消える。</td></tr>
 </tbody></table>
-<p>STEP 04が最も時間を使います。<code>append</code> と <code>setText</code> の違い、<code>return;</code> の役割、<code>+ "\n"</code> の3点でつまずきが出ます。STEP 07の練習1・2はこの3点の確認になっているので、時間が足りないときはSTEP 04の説明を短くして練習に回すほうが定着します。</p>
+<p>STEP 04が最も時間を使います。<code>append</code> と <code>setText</code> の違い、<code>return;</code> の役割、<code>+ "\n"</code> の3点でつまずきが出ます。STEP 07のミニ練習では改行を外し、続けて追加した2件のメモがつながって表示されることを確かめます。</p>
 <p>STEP 05は、<code>var prefs = ...</code> を<strong>ボタンの処理より上に書く</strong>必要があります。下に書くとリスナの中から見えず赤いエラーになります。板書か画面で位置を示してください。</p>
-<p>時間が余ったら、「5. 理解確認と支援」の問いを口頭で回すか、練習3（データ削除から <code>setText("")</code> を消す）まで試させます。</p>
+<p>ミニ練習のあと、改行を足す行を元に戻してRunします。時間が余ったら「5. 理解確認と支援」の問いを使います。</p>
 </section>
 
 <section><h2>4. STEPごとの照合コード</h2>

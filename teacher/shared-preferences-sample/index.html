@@ -28,12 +28,12 @@
 <section><h2>3. 90分×2コマの進行</h2>
 <table><thead><tr><th>コマ</th><th>時間配分</th><th>終了時の確認</th></tr></thead><tbody>
 <tr><td>1コマ目</td><td>STEP 00：5分、STEP 01：15分、STEP 02：15分、STEP 03：10分、STEP 04：20分、STEP 05：20分、個別支援：5分</td><td>applyを押すと6行の値が変わる。押す前は初期値が出ることを説明できる。</td></tr>
-<tr><td>2コマ目</td><td>再開：5分、STEP 06：15分、STEP 07：10分、STEP 08：20分、STEP 09：15分、STEP 10：15分、個別支援：10分</td><td>終了して開き直しても値が残る。app.xmlの中身を表示でき、clearで <code>&lt;map /&gt;</code> になることを確かめられる。</td></tr>
+<tr><td>2コマ目</td><td>再開：5分、STEP 06：15分、STEP 07：10分、STEP 08：20分、STEP 09：5分、STEP 10：15分、個別支援：20分</td><td>終了して開き直しても値が残る。app.xmlの中身を表示でき、clearで <code>&lt;map /&gt;</code> になることを確かめられる。</td></tr>
 </tbody></table>
 <p>STEP 04は、<strong>まだ何も保存していない状態で読み出す</strong>ことに意味があります。ここを飛ばしてSTEP 05のapplyを先に押させると、初期値を見る機会がなくなります。順番どおり進めさせてください。</p>
 <p>STEP 06は、この単元でいちばん大事な確認です。<strong>アプリの終了は「最近使ったアプリ」から上へスワイプ</strong>で行わせます。戻る操作（◁）だけでは終了しないことがあり、「残った」ように見えて確認になりません。全員が終了→起動を2回できたことを確かめてから次へ進みます。</p>
 <p>STEP 08は、<code>readPrefsXml()</code> を <code>onCreate</code> の中に貼ってしまう誤りが起きやすい工程です（A06・A07と同じ）。「onCreateの最後の <code>}</code> の下」を板書か画面で示します。まだ一度もapplyしていない端末では <code>(file not found)</code> が出ます。これは正常で、ファイルは<strong>最初のapplyのときに作られる</strong>ことを説明する機会になります。</p>
-<p>時間が足りない場合は、STEP 09のミニ練習を口頭の問いかけに切り替えます。練習2（初期値を <code>-1</code> に変える）だけは、STEP 04の理解確認に直結するため残すことを勧めます。</p>
+<p>STEP 09では <code>getInt</code> の初期値を <code>-1</code> に変えます。clearのあとは初期値の <code>-1</code>、applyのあとは保存した <code>1</code> が出ることを確認し、初期値を <code>0</code> に戻してSTEP 10へ進みます。</p>
 </section>
 
 <section><h2>4. STEPごとの照合コード</h2>
@@ -56,7 +56,7 @@
 <tr><td><code>edit()</code> → <code>putInt</code> → <code>apply()</code> のうち、どれを忘れると保存されないか</td><td><code>apply()</code>。putだけでは保存されない、と答える。<code>edit()</code> を忘れた場合はコンパイルできない。</td></tr>
 <tr><td><code>getInt(INT_VALUE, 0)</code> の <code>0</code> はいつ使われるか</td><td>そのキーのデータが保存されていないときだけ、と答える。保存されていればその値が返る。</td></tr>
 <tr><td>画面に <code>int_value = 0</code> と出ているとき、0が保存されているか</td><td>画面だけでは判別できない、と答える。show app.xmlで <code>&lt;int name="int_value" ...&gt;</code> があるかを見ればわかる。</td></tr>
-<tr><td>キーを定数にまとめているのはなぜか</td><td>保存と読み出しで同じ文字を使う必要があり、直接書くと打ち間違えても赤いエラーにならないため、と答える（STEP 09練習3）。</td></tr>
+<tr><td>キーを定数にまとめているのはなぜか</td><td>保存と読み出しで同じ文字を使う必要があり、直接書くと打ち間違えても赤いエラーにならないため、と答える。</td></tr>
 <tr><td><code>FILE_NAME = "app"</code> はどこに現れるか</td><td>保存先が <code>shared_prefs/app.xml</code> になる、と答える。show app.xmlのパスで確かめられる。</td></tr>
 <tr><td><code>MODE_PRIVATE</code> の意味は</td><td>このアプリだけが読み書きできる、と答える。</td></tr>
 <tr><td><code>SharedPreferences</code> にパスワードを保存してはいけないのはなぜか</td><td>中身が暗号化されていないただのXMLファイルだから、と答える。STEP 08で実際に中身を見ていることを根拠にできる。</td></tr>

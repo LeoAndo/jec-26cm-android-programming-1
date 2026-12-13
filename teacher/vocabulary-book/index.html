@@ -24,9 +24,9 @@
 <p>README「単元の範囲の決め方（全単元共通）」に沿って、新概念を <code>LiveData</code> 1つに絞っています。</p>
 <table><thead><tr><th>方針</th><th>理由</th><th>授業での扱い</th></tr></thead><tbody>
 <tr><td><strong><code>allowMainThreadQueries()</code> を残し、別スレッドは扱わない</strong></td><td>A10で「別スレッドを意識しない構成」にした方針をこの単元でも使う。スレッドを入れると、この単元の新概念が <code>LiveData</code> とワーカースレッドの2つになり、基準1を超える。</td><td>質問が出たら「実務では別スレッドで行う。Androidプログラミング2以降で扱う」とだけ答える。</td></tr>
-<tr><td><strong>単語追加画面に「登録ずみの単語」を置く</strong></td><td><code>LiveData</code> の利点は、画面上の変化として見せないと伝わらない（基準2）。追加した瞬間に一覧が変わり、登録ボタンの処理からは一覧の <code>setText</code> を呼んでいない、という対比が要る。</td><td>STEP 05の解説と、STEP 07の練習1（<code>observe</code> の中を消す）で扱う。<strong>この対比を飛ばすと「なぜ <code>LiveData</code> なのか」が残らない。</strong></td></tr>
+<tr><td><strong>単語追加画面に「登録ずみの単語」を置く</strong></td><td><code>LiveData</code> の利点は、画面上の変化として見せないと伝わらない（基準2）。追加した瞬間に一覧が変わり、登録ボタンの処理からは一覧の <code>setText</code> を呼んでいない、という対比が要る。</td><td>STEP 05で登録ボタンの処理と <code>observe</code> の中身を見比べ、STEP 07の完成チェックで単語の追加直後に一覧が変わることを確かめる。<strong>この対比を飛ばすと「なぜ <code>LiveData</code> なのか」が残らない。</strong></td></tr>
 <tr><td>画面を開く処理を <code>start(Context)</code> に寄せる</td><td>A07 <code>BillSplitActivity.start(...)</code> と同じ形。開かれる側が自分の開き方を持つので、あとでEXTRAを足すときも呼び出し側を直さずに済む。</td><td>STEP 05③で、<code>start</code> の各行の意味を表で確認する（A07 STEP 06①の表と同じ文面）。A07と同じ形だと一言添える。</td></tr>
-<tr><td><code>btn_back</code> / <code>btn_next</code> を <code>enabled="false"</code> から始める</td><td><code>LiveData</code> は<strong>あとから</strong>データを届ける。届く前に押せると空のリストに触れて落ちる。非同期に届くという性質が、そのままUIの初期状態に効く例。</td><td>STEP 06①で理由を短く扱う。練習3では、完成チェックで0件のときに押せなかったボタンを思い出し、押せた場合に読む位置をコードで追う。</td></tr>
+<tr><td><code>btn_back</code> / <code>btn_next</code> を <code>enabled="false"</code> から始める</td><td><code>LiveData</code> は<strong>あとから</strong>データを届ける。届く前に押せると空のリストに触れて落ちる。非同期に届くという性質が、そのままUIの初期状態に効く例。</td><td>STEP 06①で理由を短く扱う。STEP 07の完成チェックで、最初の1件を登録する前は「前へ」「次へ」を押せないことを確かめる。</td></tr>
 <tr><td><code>CardActivity</code> の6つのViewをフィールドにする</td><td><code>updateCardView()</code> は「次へ」「戻る」とLiveDataの通知のたびに呼ばれる。ここで <code>findViewById</code> を呼ぶと、同じidを何度も探し直すことになる（READMEの「Viewの取得」2）。A02CalcGameの <code>txtMessage</code> と同じ直し方。</td><td>STEP 06②で「<code>onCreate</code> の外からも使うViewはフィールド」とA02を振り返る。フィールドが6つに増えるので、役割は表でまとめて読ませる。</td></tr>
 <tr><td>タイトル画像は別に配布せず、<strong>教材のフォルダからFinderでコピー</strong>させる。ダウンロードボタンにはしない</td><td>以前は「先生から配られる」とだけ書いてあり、教員が別にファイルを配らないと学生が先に進めなかった。そこで同じ画像を <code>docs/vocabulary-book/downloads/</code> に置き、教科書のボタンからダウンロードさせた（issue #123）。ところが、教科書をファイルとして開いていると（<code>file://</code>）、ブラウザは <code>download</code> の指定を無視するので、ボタンを押しても保存されず、画像がブラウザに表示されるだけだった。学生は教材のフォルダをすでに「書類」へ展開しているので、そこを開いてコピーさせるほうが確実で、ブラウザの種類にも左右されない（issue #192）。置いた画像が完成プロジェクトの画像とバイト単位で一致することと、教科書のSTEP 02に置き場所とファイル名が書いてあることを <code>python3 scripts/check-teaching-materials.py</code> が検査するので、二重管理でずれる心配はない。完成プロジェクトの画像を差し替えたら、<code>cp A11VocabularyBook/app/src/main/res/drawable/logoeng.png docs/vocabulary-book/downloads/</code> で置き直す。</td><td>STEP 02に入る前に、教材のフォルダを「書類」へ移動できているか確認する。フォルダ名の日付は配った回で変わるので、教科書には日付を書いていない。「今日はこの日付のものを使います」と口頭で指定する。<code>downloads</code> には完成プロジェクトのZIPも入っているが、STEP 02では選ばせない。Copyダイアログの画像（<code>drawable-copy.png</code>）は撮り直していない。<strong>Copy file</strong> のうしろに写っているコピー元は先生の保存先で、学生の画面では教材のフォルダの中の場所が出る。確認させるのは New name と To directory で、どちらもコピー元には左右されない。</td></tr>
 <tr><td>Roomの準備と3つのファイルは、<strong>A10を開かなくても進められる</strong>ように書く</td><td>学生は過去の単元を読み返さない（README「授業用教科書の基本方針」7）。STEP 02の追記する3行と <code>[plugins]</code> の確かめ方、STEP 03の <code>New → Java Class</code> の手順、アノテーションの意味は、A11の中に書く。ただし新概念は <code>LiveData</code> 1つのままにするため、<strong>意味は表の1行ずつにとどめる。</strong>A10の解説（<code>@Upsert</code> だけにした理由、シングルトンの説明）と、クラス作成のスクリーンショットは持ってこない。</td><td>STEP 02・03は「A10でもやった」と声をかけてよいが、A10の教科書は開かせない。時間をかけるのはSTEP 03②の <code>LiveData</code> の行。</td></tr>
@@ -43,8 +43,8 @@
 </tbody></table>
 <p><strong>STEP 05が山場です。</strong>Activityの追加（<code>New → Activity</code>）、LiveDataの <code>observe</code>、重複チェックの3つが同時に出ます。<code>New → Java Class</code> で作って <code>AndroidManifest.xml</code> に登録されず、ボタンを押した瞬間にアプリが終了する事故が毎回起きます。A06・A07で同じ注意をしていますが、ここでも机間指導で作り方を確認してください。</p>
 <p><strong>STEP 04でボタンを「まだ何もしない」状態にしているのは意図的です。</strong>先にメニュー画面を出しておくと、STEP 05・06で画面が増えるたびにRunして確かめられます。各STEPの終わりで必ずビルドが通る順番にしてあります。</p>
-<p><strong>STEP 07の15分は、完成チェックの表（8行）と保存までの時間です。練習1〜3は含めていません。</strong>この表は、アプリを消したところから始めて、単語を2件（日本語入力あり）追加し、3つの画面を行き来して、アプリを終了して開き直すまでを確かめます。操作だけで5分では終わりません。STEPの合計は100分になり、90分には収まりません。<strong>90分で終える回は、完成チェックの表までを全員に行わせ、練習は時間が余ったときに回してください。</strong></p>
-<p>時間が余ったら、STEP 07の練習1〜3を回します。練習1（<code>observe</code> の中を消す）と練習2（紙で <code>clear()</code> の有無を比べる）は、この単元の要点そのものです。STEP 06の解説を短くしてでも、この2つは試させるほうが定着します。</p>
+<p><strong>STEP 07の15分は、完成チェックの表（8行）と保存までの時間です。ミニ練習は時間が余ったときに行います。</strong>この表は、アプリを消したところから始めて、単語を2件（日本語入力あり）追加し、3つの画面を行き来して、アプリを終了して開き直すまでを確かめます。操作だけで5分では終わりません。STEPの合計は100分になり、90分には収まりません。<strong>90分で終える回は、完成チェックと保存を優先します。</strong></p>
+<p>ミニ練習では、<code>cardList</code> に2件あるところから、LiveDataで全3件が届く場面を紙でたどります。<code>clear()</code> で前の2件を取り除く理由を確かめます。</p>
 </section>
 
 <section><h2>4. STEPごとの照合コード</h2>
@@ -86,7 +86,7 @@
 </section>
 
 <section><h2>7. 到達度</h2>
-<ul><li>3つの画面を行き来できる。</li><li>英単語と日本語を登録でき、空のときと同じ英単語のときにメッセージが出ることを再現できる。</li><li>登録した単語がカード画面に出る。カードを送ると答えが隠れた状態に戻ることを確かめられる。</li><li>単語を追加したときに一覧が自動で変わる理由を、<code>LiveData</code> という言葉を使って説明できる。A10で <code>setText</code> を書いていたことと対比できる。</li><li>アプリを完全に終了して開き直しても単語が残ることを確かめられる。</li><li>STEP 07の練習1を行ったら、<code>observe</code> の中身を元に戻してRunし、追加した単語が一覧に出ることを確認する。練習2・3では、リストの件数と0件時のボタンの初期状態を説明できる。</li></ul>
+<ul><li>3つの画面を行き来できる。</li><li>英単語と日本語を登録でき、空のときと同じ英単語のときにメッセージが出ることを再現できる。</li><li>登録した単語がカード画面に出る。カードを送ると答えが隠れた状態に戻ることを確かめられる。</li><li>単語を追加したときに一覧が自動で変わる理由を、<code>LiveData</code> という言葉を使って説明できる。A10で <code>setText</code> を書いていたことと対比できる。</li><li>アプリを完全に終了して開き直しても単語が残ることを確かめられる。</li></ul>
 </section>
 
 <section><h2>8. 教材の保守と確認</h2>
