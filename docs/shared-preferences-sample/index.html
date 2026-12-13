@@ -49,7 +49,7 @@
 <section id="step-1" aria-labelledby="title-1">
 <p class="step-meta">STEP 01 · 目安 15分</p><h2 id="title-1">プロジェクトを作って実行</h2>
 <p>授業環境はMacと <strong>Android Studio Panda 2 | 2025.3.2</strong> です。A07までとは別のプロジェクトを作ります。</p>
-<div class="note"><p class="box-title">毎回、自分で新規作成します</p><p>作る場所は <code>Documents/Android1/A08SharedPreferencesSample</code> です。授業の入力は自分で作ったプロジェクトに書きます。</p></div>
+<div class="note"><p class="box-title">毎回、自分で新規作成します</p><p>作る場所は <code>Documents/Android1/A08SharedPreferencesSample</code> です。授業で書くコードは、自分で作ったプロジェクトに入力します。</p></div>
 <ol><li>Android Studioの <strong>New Project</strong> をクリックします。別のプロジェクトを開いているときは <strong>File → New → New Project</strong> を選びます。</li></ol>
 <ol start="2"><li><strong>Phone and Tablet → Empty Views Activity → Next</strong> の順に選びます。名前に <strong>Views</strong> があることを確認します。</li></ol>
 <figure><a href="images/empty-views-activity.png"><img src="images/empty-views-activity.png" width="1800" height="1358" loading="lazy" alt="テンプレート一覧でEmpty Views Activityが選択されている"></a><figcaption>Empty Views Activityを選択。Empty Activityとは別です。 <a href="images/empty-views-activity.png">画像を大きく開く</a></figcaption></figure>
@@ -149,7 +149,7 @@
 <div class="code-head">MainActivity.java · onCreateの中（いちばん下）</div>
 <pre id="code-get-prefs" tabindex="0"><code>        // ファイル名を指定して、SharedPreferencesを取得する.
         prefs = getSharedPreferences(FILE_NAME, MODE_PRIVATE);</code></pre>
-<p><code>SharedPreferences</code> が赤いときは <kbd>⌥ Enter</kbd> で <code>android.content.SharedPreferences</code> を選びます（<a href="../common/auto-import.html?from=shared-preferences-sample">共通資料：Auto Import</a>）。</p>
+<p><code>SharedPreferences</code> が赤いときは <kbd>⌥ Option</kbd> + <kbd>Return</kbd> で <code>android.content.SharedPreferences</code> を選びます（<a href="../common/auto-import.html?from=shared-preferences-sample">共通資料：Auto Import</a>）。</p>
 <h3>書いた内容の意味</h3>
 <table><thead><tr><th>書いたところ</th><th>意味</th></tr></thead><tbody>
 <tr><td><code>FILE_NAME = "app"</code></td><td>保存先のファイル名。このあと <code>app.xml</code> というファイルができます。</td></tr>
@@ -181,7 +181,7 @@
                 + LONG_VALUE + &quot; = &quot; + prefs.getLong(LONG_VALUE, 0) + &quot;\n&quot;
                 + STRING_SET_VALUE + &quot; = &quot; + prefs.getStringSet(STRING_SET_VALUE, Set.of());
     }</code></pre>
-<p><code>Set</code> が赤いときは <kbd>⌥ Enter</kbd> で <code>java.util.Set</code> を選びます。</p>
+<p><code>Set</code> が赤いときは <kbd>⌥ Option</kbd> + <kbd>Return</kbd> で <code>java.util.Set</code> を選びます。</p>
 <h3>② onCreateで表示欄に出す</h3>
 <p><code>prefs = getSharedPreferences(...)</code> の行の<strong>上</strong>に表示欄を受け取る行を、<strong>下</strong>に表示する行を追加します。</p>
 <div class="code-head">MainActivity.java · onCreateの中</div>
@@ -260,7 +260,7 @@
 <h3>② アプリを完全に終了して、開き直す</h3>
 <ol>
 <li>applyを押して、値が保存された状態にします。</li>
-<li>エミュレータで<strong>アプリ一覧（最近使ったアプリ）</strong>を開き、このアプリを上へスワイプして終了します。画面下の横棒を上へスワイプしてから止めると出ます。</li>
+<li>エミュレータで<strong>「最近使ったアプリ」の画面</strong>を開き、このアプリを上へスワイプして終了します。この画面は、画面下の横棒を上へスワイプし、途中で止めてから離すと出ます。</li>
 <li>もう一度アプリのアイコンから起動します。</li>
 </ol>
 <p>起動した時点で、<strong>applyで保存した値がそのまま表示されていれば成功です</strong>。getを押しても同じ値が出ます。</p>
@@ -312,7 +312,7 @@
             return &quot;read error: &quot; + e;
         }
     }</code></pre>
-<p><code>File</code>・<code>Files</code>・<code>StandardCharsets</code>・<code>IOException</code> が赤いときは <kbd>⌥ Enter</kbd> で <code>java.io.File</code>、<code>java.nio.file.Files</code>、<code>java.nio.charset.StandardCharsets</code>、<code>java.io.IOException</code> を選びます。</p>
+<p><code>File</code>・<code>Files</code>・<code>StandardCharsets</code>・<code>IOException</code> が赤いときは <kbd>⌥ Option</kbd> + <kbd>Return</kbd> で <code>java.io.File</code>、<code>java.nio.file.Files</code>、<code>java.nio.charset.StandardCharsets</code>、<code>java.io.IOException</code> を選びます。</p>
 <h3>② show app.xmlボタンの処理を追加する</h3>
 <p>clearの処理（<code>});</code> まで）の<strong>下</strong>に追加します。これでonCreateは完成です。</p>
 <div class="code-head">MainActivity.java · onCreateの中</div>
@@ -389,8 +389,8 @@
 </section>
 
 <section id="help"><h2>困ったとき</h2><table><thead><tr><th>困ったこと</th><th>最初に確認する場所</th></tr></thead><tbody>
-<tr><td><code>SharedPreferences</code> が赤い</td><td><kbd>⌥ Enter</kbd> で <code>android.content.SharedPreferences</code> を選ぶ。</td></tr>
-<tr><td><code>Set</code>、<code>File</code>、<code>Files</code>、<code>StandardCharsets</code>、<code>IOException</code>、<code>TextView</code> が赤い</td><td><kbd>⌥ Enter</kbd> で <code>java.util.Set</code>、<code>java.io.File</code>、<code>java.nio.file.Files</code>、<code>java.nio.charset.StandardCharsets</code>、<code>java.io.IOException</code>、<code>android.widget.TextView</code> を選ぶ。</td></tr>
+<tr><td><code>SharedPreferences</code> が赤い</td><td><kbd>⌥ Option</kbd> + <kbd>Return</kbd> で <code>android.content.SharedPreferences</code> を選ぶ。</td></tr>
+<tr><td><code>Set</code>、<code>File</code>、<code>Files</code>、<code>StandardCharsets</code>、<code>IOException</code>、<code>TextView</code> が赤い</td><td><kbd>⌥ Option</kbd> + <kbd>Return</kbd> で <code>java.util.Set</code>、<code>java.io.File</code>、<code>java.nio.file.Files</code>、<code>java.nio.charset.StandardCharsets</code>、<code>java.io.IOException</code>、<code>android.widget.TextView</code> を選ぶ。</td></tr>
 <tr><td><code>R.id.btn_apply</code> などが赤い</td><td>activity_main.xmlのidが <code>btn_apply</code> / <code>btn_get</code> / <code>btn_clear</code> / <code>btn_xml</code> / <code>txt_output</code> か確認。<code>android:id="@+id/main"</code> を消していないかも見る。</td></tr>
 <tr><td><code>currentValues()</code> や <code>readPrefsXml()</code> を追加したら、赤いエラーがたくさん出る</td><td>onCreateの中に入れていないか確認。onCreateの最後の <code>}</code> の下、クラスの最後の <code>}</code> の上に置く。</td></tr>
 <tr><td><code>prefs</code> が赤い、またはnullでアプリが終了する</td><td>STEP 03の <code>prefs = getSharedPreferences(FILE_NAME, MODE_PRIVATE);</code> を書いたか、<code>txtOutput.setText(currentValues());</code> より<strong>上</strong>にあるか確認する。</td></tr>

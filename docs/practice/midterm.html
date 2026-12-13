@@ -58,7 +58,7 @@ code { font-family: ui-monospace, monospace; font-size: .9em; overflow-wrap: any
 <h2 id="setup-title">A01〜A10の復習</h2>
 <ul class="facts"><li>4択（ア〜エ）</li><li>20問 × 5点</li><li>何度でも挑戦</li></ul>
 <p>試験予定：<strong>2026年12月2日（水）2限</strong>。対面・60分で行います。範囲はA01〜A10 RoomSampleまでの全内容です。</p>
-<p>基本コードの40問です。コードの空欄をうめる20問と、コードの説明を選ぶ20問があります。1回は空欄10問・説明10問です。20の基本事項から1問ずつ出し、問題と選択肢の順番を変えます。</p>
+<p>基本コードの40問です。コードの空欄をうめる20問と、コードの説明を選ぶ20問があります。1回につき、空欄をうめる問題と説明を選ぶ問題を10問ずつ出します。20の基本事項から1問ずつ出し、問題と選択肢の順番を変えます。</p>
 <p>授業内容を復習するための練習問題です。本番と同じ問題・単元配分になるとは限りません。1回の20問だけで全内容を確認できるわけではありません。</p>
 <fieldset class="mode"><legend>練習の進め方</legend>
 <label><input type="radio" name="mode" value="untimed" checked="checked">時間制限なし — 調べながら復習する</label>
@@ -86,7 +86,7 @@ code { font-family: ui-monospace, monospace; font-size: .9em; overflow-wrap: any
 </section>
 <details id="catalog"><summary>全40問の正答・解説を見る</summary>
 <p>出題されなかった問題も復習できます。教員が問題の内容を確認するときにも使えます。選択肢の表示順は、練習画面では毎回変わります。</p>
-<p>「復習する場所」は教材ZIPのdocsフォルダからの場所と見出しIDです。このHTMLだけで解答と解説を読めます。</p>
+<p>「復習する場所」には、教材ZIP内の <code>docs</code> フォルダからたどるファイル名と、見出しのIDを載せています。このHTMLだけで解答と解説を読めます。</p>
 <div id="question-bank">
 <article data-unit="A01" data-id="B01" data-group="layout" data-kind="blank">
 <h3>B01 · 画面に使うXML</h3>
@@ -197,7 +197,7 @@ var empty = text.isEmpty();</code></pre>
 <p class="source">復習する場所：<code>calc-game/index.html#step-7</code></p>
 </article>
 <article data-unit="A03" data-id="B10" data-group="loop" data-kind="blank">
-<h3>B10 · 回数を決めて繰り返す</h3>
+<h3>B10 · 回数を決めてくり返す</h3>
 <p class="prompt"><code>i</code>が0、1、2の3回だけ、中の処理を実行します。【①】に入る条件はどれですか。</p>
 <pre class="question-code"><code>for (var i = 0; 【①】; i++) {
     txtState.setText(&quot;確認中&quot;);
@@ -206,7 +206,7 @@ var empty = text.isEmpty();</code></pre>
 <li><code>i &gt; 3</code></li>
 <li><code>i == 3</code></li>
 <li><code>i &lt; 0</code></li></ol>
-<div class="explanation"><p>正答：<strong><code>i &lt; 3</code></strong></p><p>最初は0です。<code>i &lt; 3</code>の間は繰り返し、<code>i++</code>で1ずつ増えます。0、1、2の3回です。</p></div>
+<div class="explanation"><p>正答：<strong><code>i &lt; 3</code></strong></p><p>最初は0です。<code>i &lt; 3</code>の間はくり返し、<code>i++</code>で1ずつ増えます。0、1、2の3回です。</p></div>
 <p class="source">復習する場所：<code>rock-paper-scissors-game/index.html#step-5</code></p>
 </article>
 <article data-unit="A01" data-id="B11" data-group="create" data-kind="blank">
@@ -442,16 +442,16 @@ if (ready) {
 <p class="source">復習する場所：<code>calc-game/index.html#step-7</code></p>
 </article>
 <article data-unit="A03" data-id="E10" data-group="loop" data-kind="explain">
-<h3>E10 · 回数を決めて繰り返す</h3>
-<p class="prompt">この繰り返しで、<code>i</code>が最初に3になるとどうなりますか。</p>
+<h3>E10 · 回数を決めてくり返す</h3>
+<p class="prompt">このくり返しで、<code>i</code>が最初に3になるとどうなりますか。</p>
 <pre class="question-code"><code>for (var i = 0; i &lt; 3; i++) {
     txtState.setText(&quot;確認中&quot;);
 }</code></pre>
-<ol class="options"><li data-correct="true">条件が<code>false</code>になり、繰り返しを終える</li>
-<li><code>i</code>が0に戻り、もう一度繰り返す</li>
+<ol class="options"><li data-correct="true">条件が<code>false</code>になり、くり返しを終える</li>
+<li><code>i</code>が0に戻り、もう一度くり返す</li>
 <li>中の処理を必ずあと3回行う</li>
-<li>条件を見ずに、ずっと繰り返す</li></ol>
-<div class="explanation"><p>正答：<strong>条件が<code>false</code>になり、繰り返しを終える</strong></p><p><code>i</code>が3になると、<code>i &lt; 3</code>は<code>false</code>です。中の処理を行わず、繰り返しの後へ進みます。</p></div>
+<li>条件を見ずに、ずっとくり返す</li></ol>
+<div class="explanation"><p>正答：<strong>条件が<code>false</code>になり、くり返しを終える</strong></p><p><code>i</code>が3になると、<code>i &lt; 3</code>は<code>false</code>です。中の処理を行わず、くり返しの後へ進みます。</p></div>
 <p class="source">復習する場所：<code>rock-paper-scissors-game/index.html#step-5</code></p>
 </article>
 <article data-unit="A01" data-id="E11" data-group="create" data-kind="explain">

@@ -187,7 +187,7 @@
 
 &lt;/LinearLayout&gt;</code></pre>
 <h3>プレビューでボタンと行の見本を確かめる</h3>
-<p>右側に「追加」「更新」「削除」のボタンが上から順に並び、その下に「ロボット1号」の見本が繰り返し表示されます。<code>tools:listitem="@layout/list_item"</code> が1件分のXMLを選び、<code>tools:itemCount="20"</code> が見本の件数を指定しています。プレビューには画面に収まる分が見えます。</p>
+<p>右側に「追加」「更新」「削除」のボタンが上から順に並び、その下に「ロボット1号」の見本がくり返し表示されます。<code>tools:listitem="@layout/list_item"</code> が1件分のXMLを選び、<code>tools:itemCount="20"</code> が見本の件数を指定しています。プレビューには画面に収まる分が見えます。</p>
 <figure class="preview-rows"><strong>プレビューの見本（模式図）</strong>
 <ul><li>ロボット1号</li><li>ロボット1号</li><li>ロボット1号</li></ul>
 <figcaption>ボタンの下の最初の3行を抜き出した図です。同じ文字が並ぶのは、すべての見本が行XMLの <code>tools:text</code> を使うからです。</figcaption></figure>
@@ -203,8 +203,8 @@
 <h3>MainActivity と同じ場所に Item.java を作る</h3>
 <p>左側のファイル一覧を <strong>Project</strong> 表示にします。<code>app → src → main → java</code> を開き、<code>MainActivity</code> が入っている <code>jp.ac.jec.a15recyclerviewsample</code> を右クリックして <strong>New → Java Class</strong> を選びます。</p>
 <figure><a href="images/new-java-class-action.png"><img src="images/new-java-class-action.png" width="936" height="72" loading="lazy" alt="パッケージを右クリックしたメニュー。左でNew、右でJava Classが選ばれている"></a><figcaption><strong>New</strong> にポインタを合わせると、右側のメニューに <strong>Java Class</strong> が出ます。</figcaption></figure>
-<p>名前欄に <code>Item</code> と入力し、下の <strong>Class</strong> を選んで <kbd>return</kbd> を押します。作成された <code>Item.java</code> の先頭に <code>package jp.ac.jec.a15recyclerviewsample;</code> があることを確認します。</p>
-<figure><a href="../room-sample/images/new-class-item.png"><img src="../room-sample/images/new-class-item.png" width="746" height="428" loading="lazy" alt="New Java Classの名前欄にItemが入り、種類の一覧でClassを選択した画面"></a><figcaption>この入力はA15でも同じです。名前は <code>Item</code>、種類は <strong>Class</strong> です。 <a href="../room-sample/images/new-class-item.png">拡大して見る</a></figcaption></figure>
+<p>名前欄に <code>Item</code> と入力し、下の <strong>Class</strong> を選んで <kbd>Return</kbd> を押します。作成された <code>Item.java</code> の先頭に <code>package jp.ac.jec.a15recyclerviewsample;</code> があることを確認します。</p>
+<figure><a href="../room-sample/images/new-class-item.png"><img src="../room-sample/images/new-class-item.png" width="746" height="428" loading="lazy" alt="New Java Classの名前欄にItemが入り、種類の一覧でClassを選択した画面"></a><figcaption>この入力はA15でも同じです。名前は <code>Item</code>、種類は <strong>Class</strong> です。 <a href="../room-sample/images/new-class-item.png">画像を大きく開く</a></figcaption></figure>
 <h3>番号とタイトルを入れ、読み出せるようにする</h3>
 <p><code>public class Item {</code> のすぐ下に次の2行を書きます。<code>final</code> を付けると、作ったあとの <code>Item</code> は同じ番号とタイトルを持ち続けます。</p>
 <div class="code-head">Item.java のフィールド</div>
@@ -225,7 +225,7 @@ public String getTitle() {
     return title;
 }</code></pre></details>
 <h3>2件の中身を比べるメソッドをそろえる</h3>
-<ol><li><code>Item.java</code> のエディタで、最後のゲッター <code>getTitle()</code> を閉じる <code>}</code> と、クラスを閉じる最後の <code>}</code> の間に空行を作り、そこにカーソルを置きます。</li><li><kbd>⌘</kbd> + <kbd>N</kbd>（command + N）を押します。<strong>Generate</strong> の一覧から <strong>equals() and hashCode()</strong> を選び、<kbd>return</kbd> を押します。<strong>New</strong> が開いた場合は <kbd>esc</kbd> で閉じて、Javaの本文をクリックしてから押し直します。</li></ol>
+<ol><li><code>Item.java</code> のエディタで、最後のゲッター <code>getTitle()</code> を閉じる <code>}</code> と、クラスを閉じる最後の <code>}</code> の間に空行を作り、そこにカーソルを置きます。</li><li><kbd>⌘</kbd> + <kbd>N</kbd>（command + N）を押します。<strong>Generate</strong> の一覧から <strong>equals() and hashCode()</strong> を選び、<kbd>Return</kbd> を押します。<strong>New</strong> が開いた場合は <kbd>esc</kbd> で閉じて、Javaの本文をクリックしてから押し直します。</li></ol>
 <figure><a href="images/panda2-generate-equals.png"><img src="images/panda2-generate-equals.png" width="436" height="608" loading="lazy" alt="⌘Nで開いたGenerateメニューで、Getterのすぐ下のequals() and hashCode()が青く選択されている"></a><figcaption><code>Item.java</code> で開いた <strong>Generate</strong> メニュー。<strong>Getter</strong> のすぐ下が、今回選ぶ項目です。</figcaption></figure>
 <ol start="3"><li>最初の画面で <code>java.util.Objects</code> を使うテンプレートと <strong>getClass() comparison expression</strong> を確認します。<strong>Use getters when available</strong> はチェックを外した状態で、<strong>Next</strong> を押します。</li></ol>
 <figure><a href="images/panda2-equals-template.png"><img src="images/panda2-equals-template.png" width="852" height="530" loading="lazy" alt="Generate equals() and hashCode()の最初の画面。getClass() comparison expressionが選択され、右下にNextがある"></a><figcaption>この設定なら、下のコードと同じように <code>getClass()</code> でクラスを比べます。</figcaption></figure>
@@ -245,7 +245,7 @@ public boolean equals(Object o) {
 public int hashCode() {
     return Objects.hash(id, title);
 }</code></pre>
-<p><code>Objects</code> が赤い場合はその単語にカーソルを置き、<kbd>option</kbd> + <kbd>return</kbd> で <strong>Import class</strong> を選び、<code>java.util.Objects</code> を指定します。候補が出なければ、先頭の <code>package</code> 行と <code>public class Item</code> の間に <code>import java.util.Objects;</code> を1行書きます。</p>
+<p><code>Objects</code> が赤い場合はその単語にカーソルを置き、<kbd>⌥ Option</kbd> + <kbd>Return</kbd> で <strong>Import class</strong> を選び、<code>java.util.Objects</code> を指定します。候補が出なければ、先頭の <code>package</code> 行と <code>public class Item</code> の間に <code>import java.util.Objects;</code> を1行書きます。</p>
 <details><summary>Item.java の全体で入力位置とimportを確認する</summary>
 <pre id="code-item"><code>package jp.ac.jec.a15recyclerviewsample;
 
@@ -286,13 +286,13 @@ public class Item {
 <p class="step-meta">STEP 06</p><h2 id="title-6">行を作って表示する MyListAdapter を作る</h2>
 <p><code>list_item.xml</code> はカードの形、<code>Item</code> はそのカードに入れたいデータです。2つをつなぐ <code>MyListAdapter</code> に、「どんな行を作るか」「そこに何を表示するか」「前とどこが違うか」を書きます。</p>
 <h3>Java Class を1つ作る</h3>
-<p><code>app/src/main/java</code> にある <code>jp.ac.jec.a15recyclerviewsample</code> を右クリックし、<strong>New → Java Class</strong> を選びます。今回は名前に <code>MyListAdapter</code> と入力し、<strong>Class</strong> を選んで <kbd>return</kbd> を押します。</p>
+<p><code>app/src/main/java</code> にある <code>jp.ac.jec.a15recyclerviewsample</code> を右クリックし、<strong>New → Java Class</strong> を選びます。今回は名前に <code>MyListAdapter</code> と入力し、<strong>Class</strong> を選んで <kbd>Return</kbd> を押します。</p>
 <figure><a href="images/panda2-new-java-class.png"><img src="images/panda2-new-java-class.png" width="686" height="406" loading="lazy" alt="A15で開いたNew Java Class。上にName欄、すぐ下に選択済みのClassがある"></a><figcaption>入力前の画面です。上の <strong>Name</strong> に <code>MyListAdapter</code> と入力します。下の <strong>Class</strong> は選んだままでかまいません。</figcaption></figure>
 <figure><a href="images/panda2-adapter-created.png"><img src="images/panda2-adapter-created.png" width="716" height="253" loading="lazy" alt="JavaエディタにA15のpackage宣言とpublic class MyListAdapterのひな形が表示されている"></a><figcaption>ファイルが開いたら、先頭のパッケージ名が <code>jp.ac.jec.a15recyclerviewsample</code>、クラス名が <code>MyListAdapter</code> になっていることを確認します。</figcaption></figure>
 <p>作成された <code>MyListAdapter.java</code> の <code>public class MyListAdapter {</code> の1行を次の宣言にします。<code>ListAdapter</code> のimport先は <strong>androidx.recyclerview.widget.ListAdapter</strong> です。<code>&lt; &gt;</code> の中に、表示するデータの型 <code>Item</code> と、これから同じファイルの中に作る行の部品の型 <code>MyListAdapter.VH</code> を指定します。</p>
 <div class="code-head">MyListAdapter.java のクラス宣言</div>
 <pre><code>public class MyListAdapter extends ListAdapter&lt;Item, MyListAdapter.VH&gt; {</code></pre>
-<p><code>ListAdapter</code> が赤ければ、今その単語で <kbd>option</kbd> + <kbd>return</kbd> → <strong>Import class</strong> を選び、上のAndroidXの候補を確定します。<code>VH</code> とクラス宣言に残る赤い下線は、続けて行の型とメソッドをそろえると解消します。</p>
+<p><code>ListAdapter</code> が赤ければ、今その単語で <kbd>⌥ Option</kbd> + <kbd>Return</kbd> → <strong>Import class</strong> を選び、上のAndroidXの候補を確定します。<code>VH</code> とクラス宣言に残る赤い下線は、続けて行の型とメソッドをそろえると解消します。</p>
 <h3>行のタイトルとタップを受け持つ VH を書く</h3>
 <p>カーソルを今書いた行の次に置き、外側のクラスの最後の <code>}</code> より手前に、次の <code>class VH</code> を書きます。これは画面のカード1枚を受け取り、そのカード内の <code>TextView</code> を <code>title</code> として覚えておく部品です。</p>
 <div class="code-head">MyListAdapter.java の中に置く VH</div>
@@ -357,7 +357,7 @@ public void onBindViewHolder(@NonNull VH holder, int position) {
 }</code></pre>
 <p><code>onCreateViewHolder</code> は、新しい行の入れ物が必要なときに <code>list_item.xml</code> を読み込み、カードを <code>VH</code> に渡します。<code>onBindViewHolder</code> は、その行に表示する位置の <code>Item</code> を取り出してタイトルを入れます。このように、データの値を画面の部品に割り当てることを <strong>bind（バインド）</strong> と呼びます。カードを別の位置で再利用したときも、現在のタイトルを表示できます。</p>
 <details><summary>メソッドの候補が出ないとき</summary><p>比較の2つを作るときは <code>DIFF_CALLBACK</code> の中、行の2つを作るときは <code>MyListAdapter</code> の直下にカーソルを置きます。<code>ListAdapter</code> のimport先と <code>MyListAdapter.VH</code> の綴りも確認しましょう。生成できない場合は、上の例から各メソッドの戻り値、名前、引数の型と名前、そして中身を該当の場所に入力できます。IDEが自動で付けた印はそのままにします。</p></details>
-<p>型名に赤い下線が残ったら、<kbd>option</kbd> + <kbd>return</kbd> → <strong>Import class</strong> で下の全体のimport欄と同じものを選びます。たとえば <code>DiffUtil</code> と <code>RecyclerView</code> は <code>androidx.recyclerview.widget</code>、<code>Snackbar</code> は <code>com.google.android.material.snackbar</code> にあります。候補が出なければ、該当する型のimport文を <code>package</code> 行とクラス宣言の間に書きます。</p>
+<p>型名に赤い下線が残ったら、<kbd>⌥ Option</kbd> + <kbd>Return</kbd> → <strong>Import class</strong> で下の全体のimport欄と同じものを選びます。たとえば <code>DiffUtil</code> と <code>RecyclerView</code> は <code>androidx.recyclerview.widget</code>、<code>Snackbar</code> は <code>com.google.android.material.snackbar</code> にあります。候補が出なければ、該当する型のimport文を <code>package</code> 行とクラス宣言の間に書きます。</p>
 <details><summary>MyListAdapter.java の全体で入力位置とimportを確認する</summary>
 <pre id="code-adapter"><code>package jp.ac.jec.a15recyclerviewsample;
 
@@ -485,7 +485,7 @@ recyclerView.setLayoutManager(new LinearLayoutManager(this));</code></pre>
     adapter.submitList(new ArrayList&lt;&gt;(items));
 });</code></pre>
 <p>更新と削除で最初に <code>items.isEmpty()</code> を確かめるのは、0件のときには選べる位置がないからです。そのときは画面下に案内を出し、<code>return</code> でクリックの処理を終えます。</p>
-<p>赤い型名があれば <kbd>option</kbd> + <kbd>return</kbd> → <strong>Import class</strong> を使います。<code>ArrayList</code> は <code>java.util</code>、<code>ThreadLocalRandom</code> は <code>java.util.concurrent</code>、<code>LinearLayoutManager</code> と <code>RecyclerView</code> は <code>androidx.recyclerview.widget</code> です。自動で入らないときは下の全体を開き、足りないimport文を <code>package</code> 行の下に書きます。</p>
+<p>赤い型名があれば <kbd>⌥ Option</kbd> + <kbd>Return</kbd> → <strong>Import class</strong> を使います。<code>ArrayList</code> は <code>java.util</code>、<code>ThreadLocalRandom</code> は <code>java.util.concurrent</code>、<code>LinearLayoutManager</code> と <code>RecyclerView</code> は <code>androidx.recyclerview.widget</code> です。自動で入らないときは下の全体を開き、足りないimport文を <code>package</code> 行の下に書きます。</p>
 <details><summary>MainActivity.java の全体で入力位置とimportを確認する</summary>
 <pre id="code-main"><code>package jp.ac.jec.a15recyclerviewsample;
 

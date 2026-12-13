@@ -23,7 +23,7 @@
 <section><h2>実演とつまずきへの対応</h2><ul>
 <li>「メモの保存を確認」で、学生にダイアログと背後の画面を見分けてもらいます。見出しの「タイトル」は <code>setTitle</code>、下の質問は <code>setMessage</code> と対応します。クリック処理内の <code>alertDialog.show();</code> で、設定した内容が表示されます。先に「保存」、次に「キャンセル」を押し、別々のリスナーで結果が出ることを実演します。「戻る」で閉じるとどちらのリスナーも通りません。</li>
 <li>「メモの色を選ぶ」で、まずハンドルを下にドラッグします。いったん元の画面に戻ってから、再度開いて「アオ」「オレンジ」をそれぞれ選ぶと比較できます。「アオ」のボタンはXMLの文言、押した後の「青を選びました」はJavaの文言です。シートの外側タップとAndroidの「戻る」も選択せずに閉じる操作です。</li>
-<li>メッセージが読めない場合は繰り返して押し、閉じた瞬間の画面下を見てもらいます。前回の表示が消えてから下ドラッグの実演を始めます。</li>
+<li>メッセージが読めない場合はくり返して押し、閉じた瞬間の画面下を見てもらいます。前回の表示が消えてから下ドラッグの実演を始めます。</li>
 <li>View探索のエラーは、どのレイアウトにボタンがいるかを先に質問します。シートのボタンは <code>sheet.setContentView</code> でレイアウトを設定後、<code>sheet.requireViewById</code> で取得します。シートを閉じたあとのSnackbarにはメイン画面のボタンを渡します。</li></ul></section>
 <section><h2>画像と教材の確認</h2><p>STEP 04の新規作成メニューはA15で使用しているAndroid Studio Panda 2の実写です。上の「Layout Resource File」を選び、次の画面でA12のファイル名 <code>sheet_color</code> を入力します。アプリの画像は指定のPixel 9aで撮影したホーム、確認、保存、キャンセル、ハンドル付きシート、青、オレンジの7場面です。シートの構成や文言を変えたら、その画面と直後のSnackbarを対にして照合してください。教材は初回起動から最後の比較まで、学生と同じ順に確認します。</p><p>アプリを直したときは該当するSTEPの照合コードと教科書を更新し、<code>python3 scripts/package-hello-android.py --project A12DialogSample --output docs/dialog-sample/downloads/A12DialogSample.zip</code> でZIPを作り直します。</p></section>
 <footer class="footer"><a href="../../docs/dialog-sample/index.html">A12 学生用教科書へ</a></footer></main></body></html>
