@@ -154,7 +154,7 @@
 <table><thead><tr><th>書いたところ</th><th>意味</th></tr></thead><tbody>
 <tr><td><code>FILE_NAME = "app"</code></td><td>保存先のファイル名。このあと <code>app.xml</code> というファイルができます。</td></tr>
 <tr><td><code>INT_VALUE = "int_value"</code> など6つ</td><td>値に付ける名前（<strong>キー</strong>）。保存するときと読み出すときに同じものを使います。</td></tr>
-<tr><td><code>private static final String</code></td><td>キーの文字を1か所にまとめる書き方。打ち間違えを防げます（STEP 09の練習3で確かめます）。</td></tr>
+<tr><td><code>private static final String</code></td><td>キーの文字を1か所にまとめる書き方。打ち間違えを防げます。</td></tr>
 <tr><td><code>MODE_PRIVATE</code></td><td>このアプリだけが読み書きできる、という指定。ほかのアプリからは見えません。</td></tr>
 <tr><td><code>prefs</code></td><td>読み書きの入口。onCreateの外のメソッドからも使うので、フィールドにしています。</td></tr>
 </tbody></table>
@@ -203,7 +203,7 @@
 <tr><td><code>getLong</code></td><td><code>0</code></td><td><code>long_value = 0</code></td></tr>
 <tr><td><code>getStringSet</code></td><td><code>Set.of()</code>（空の集まり）</td><td><code>string_set_value = []</code></td></tr>
 </tbody></table>
-<p>初期値は自分で決められます。STEP 09の練習2で変えてみます。</p>
+<p>初期値は自分で決められます。STEP 09のミニ練習で変えてみます。</p>
 <h3>Runで確かめる</h3>
 <p>起動しただけで、6行が表示されれば成功です。まだ保存していないので、すべて初期値です。</p>
 <figure class="phone"><a href="images/app-initial.png"><img src="images/app-initial.png" width="1080" height="2424" loading="lazy" alt="4つのボタンの下に、int_value = 0、string_value =、boolean_value = false、float_value = 0.0、long_value = 0、string_set_value = [] と表示されている画面"></a><figcaption>データがないときの表示。すべて渡した初期値です。 <a href="images/app-initial.png">画像を大きく開く</a></figcaption></figure>
@@ -345,25 +345,12 @@
 <div class="next"><a href="#step-9">次へ：ミニ練習 →</a></div></section>
 
 <section id="step-9" aria-labelledby="title-9">
-<p class="step-meta">STEP 09 · 目安 15分</p><h2 id="title-9">ミニ練習</h2>
-<p>まずSTEP 08まで完成させます。そのあと、次の小変更を1つずつ試します。<strong>予想 → 変更 → Run → 説明 → 元に戻す</strong>の順で行います。</p>
-<div class="task"><p class="box-title">練習1：保存する値を変える</p><p>applyの処理の2行を、次のように変えます。</p>
-<div class="code-head">練習1 · 変更後の2行</div>
-<pre id="code-practice-values" tabindex="0"><code>            editor.putInt(INT_VALUE, 100);
-            editor.putString(STRING_VALUE, &quot;Android&quot;);</code></pre>
-<p>applyを押したあと、show app.xmlを押すと、XMLのどこが変わるでしょうか。予想してから試します。</p>
-<details><summary>試したあとに答えを見る</summary><p><code>&lt;int name="int_value" value="100" /&gt;</code> と <code>&lt;string name="string_value"&gt;Android&lt;/string&gt;</code> の2つが変わり、ほかの4つは同じです。キーは変えていないので、同じ名前の値が上書きされます。確認後は <code>1</code> と <code>"Hello"</code> に戻します。</p></details></div>
-<div class="task"><p class="box-title">練習2：初期値を変える</p><p><code>currentValues()</code> の1行目を、次のように変えます（第2引数が <code>-1</code> です）。</p>
-<div class="code-head">練習2 · 変更後の行</div>
-<pre id="code-practice-default" tabindex="0"><code>        return INT_VALUE + &quot; = &quot; + prefs.getInt(INT_VALUE, -1) + &quot;\n&quot;</code></pre>
-<p>clearを押したあと、<code>int_value</code> は何と表示されるでしょうか。applyを押したあとはどうでしょうか。予想してから試します。</p>
-<details><summary>試したあとに答えを見る</summary><p>clearのあとは <code>int_value = -1</code>、applyのあとは <code>int_value = 1</code> です。初期値は<strong>データがないときだけ</strong>使われ、保存されていればその値が返ります。「0だから保存されていない」とは限らないこと、逆に「0が保存されている」こともあることを説明できれば十分です。確認後は <code>0</code> に戻します。</p></details></div>
-<div class="task"><p class="box-title">練習3：キーを直接書いて、打ち間違える</p><p><code>currentValues()</code> の1行目を、さらに次のように変えます（<code>_</code> がありません）。</p>
-<div class="code-head">練習3 · 変更後の行</div>
-<pre id="code-practice-key" tabindex="0"><code>        return INT_VALUE + &quot; = &quot; + prefs.getInt(&quot;intvalue&quot;, 0) + &quot;\n&quot;</code></pre>
-<p>赤いエラーは出るでしょうか。applyを押したあと、<code>int_value</code> は何と表示されるでしょうか。予想してから試します。</p>
-<details><summary>試したあとに答えを見る</summary><p>赤いエラーは<strong>出ません</strong>。applyを押しても <code>int_value = 0</code> のままです。保存したキーは <code>"int_value"</code>、探したキーは <code>"intvalue"</code> で、見つからないため初期値の0が返るからです。show app.xmlを押すと <code>&lt;int name="int_value" value="1" /&gt;</code> はちゃんとあります。定数名を <code>INT_VALU</code> のように打ち間違えた場合は、すぐ赤いエラーになります。キーを定数にまとめる理由を説明できれば十分です。確認後は <code>INT_VALUE</code> に戻します。</p></details></div>
-<div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-9"><span>3つの練習を試し、表示がどう変わるかを確かめてから、コードを元に戻した。</span></label><p>できたらチェックします。困ったときはSTEP番号と画面を先生に見せましょう。</p></div>
+<p class="step-meta">STEP 09 · 目安 5分</p><h2 id="title-9">ミニ練習</h2>
+<div class="task"><p class="box-title">初期値を変える</p><p><code>MainActivity.java</code> の <code>currentValues()</code> で、<code>prefs.getInt(INT_VALUE, 0)</code> の <code>0</code> を <code>-1</code> に変えます。</p>
+<p><strong>Run ▶</strong> を押し、<strong>clear</strong>、<strong>apply</strong> の順に押します。それぞれのあとで、<code>int_value</code> はいくつになりますか。</p>
+<details><summary>試したあとに答えを見る</summary><p>clearのあとは <code>int_value = -1</code>、applyのあとは <code>int_value = 1</code> です。データがなければ初期値が、データがあれば保存した値が表示されます。</p></details>
+<p>確認後は <code>-1</code> を <code>0</code> に戻して、もう一度Runします。</p></div>
+<div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-9"><span>clearのあとに変更した初期値が出ることを確かめ、コードを元に戻した。</span></label><p>できたらチェックします。困ったときはSTEP番号と画面を先生に見せましょう。</p></div>
 <div class="next"><a href="#step-10">次へ：完成 →</a></div></section>
 
 <section id="step-10" aria-labelledby="title-10">

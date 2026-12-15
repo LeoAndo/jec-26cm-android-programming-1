@@ -14,7 +14,7 @@
 <section><h2>2. この単元の教材方針</h2>
 <p>この単元は、READMEの「単元の範囲の決め方（全単元共通）」を明文化する前に作りました。次の表には、PR・issue・READMEに理由が残っている判断だけを載せています。学生から「ネットで見た書き方と違う」「前の単元と書き方が違う」と質問が出たときの答えになります。</p>
 <table><thead><tr><th>方針</th><th>理由</th><th>授業での扱い</th></tr></thead><tbody>
-<tr><td>勝敗の判定は<strong>クリックの処理の中に書いたまま</strong>にする。メソッドに切り出さない</td><td>レビューで判定のテストがないと指摘されたが、テストには判定を別のクラスやメソッドへ切り出す必要があり、教材の「1ファイルで流れを追える」構成が変わる。A01・A02と同じく、動作はエミュレータとLogcatで確かめる。Unit Testは考慮しない方針（PR #7）。</td><td>STEP 08で、画面の結果とLogcatの番号を、3×3の表と見比べる。STEP 09練習1でCPUの手を固定し、3通りを確かめる。</td></tr>
+<tr><td>勝敗の判定は<strong>クリックの処理の中に書いたまま</strong>にする。メソッドに切り出さない</td><td>レビューで判定のテストがないと指摘されたが、テストには判定を別のクラスやメソッドへ切り出す必要があり、教材の「1ファイルで流れを追える」構成が変わる。A01・A02と同じく、動作はエミュレータとLogcatで確かめる。Unit Testは考慮しない方針（PR #7）。</td><td>STEP 08で、画面の結果とLogcatの番号を、3×3の表と見比べる。STEP 09ではCPUをグーに固定し、パーで勝ったあと「次の戦いへ」を押す。パーを選び直し「勝負！」を押すと、連勝数が1から2に増える。</td></tr>
 <tr><td>「次の戦いへ」で<strong>メッセージも初期表示に戻す</strong>。連勝数は戻さない</td><td>最初の完成コードは、メッセージだけ前回の結果が残った。手を選ぶ画面に「あなたの勝ち」が出たままだと、勝負済みと誤解されるおそれがある。A02のリセットも、メッセージを初期化している。連勝数は保持するので、仕様は変わらない（PR #7、e0fe378）。</td><td>STEP 07の表で、戻すものを1つずつ確認する。連勝数を戻さないことは、STEP 08①で説明する。</td></tr>
 <tr><td>画像4枚は別に配布せず、<strong>教材のフォルダからFinderでコピー</strong>させる。ダウンロードボタンにはしない</td><td>以前は、画像を別に配ると二重管理になるので、完成版ZIPから学生にコピーさせていた（PR #9）。しかし、画像がほしいだけなのにZIPを展開して <code>app/src/main/res/drawable</code> まで開く手間が大きかった。そこで同じ画像を <code>docs/rock-paper-scissors-game/downloads/</code> に置き、教科書のボタンからダウンロードさせた（issue #123）。ところが、教科書をファイルとして開いていると（<code>file://</code>）、ブラウザは <code>download</code> の指定を無視するので、ボタンを押しても保存されず、画像がブラウザに表示されるだけだった。右クリックで保存させると、「押す→保存→戻る」を4枚ぶんくり返すことになる。学生は教材のフォルダをすでに「書類」へ展開しているので、そこを開いてコピーさせるほうが確実で、⌘ を押しながら選べば1回で済む（issue #192）。置いた画像が完成プロジェクトの画像とバイト単位で一致することと、教科書のSTEP 02に置き場所とファイル名が書いてあることを <code>python3 scripts/check-teaching-materials.py</code> が検査するので、二重管理でずれる心配はない。完成プロジェクトの画像を差し替えたら、<code>cp A03RockPaperScissorsGame/app/src/main/res/drawable/title_image.png A03RockPaperScissorsGame/app/src/main/res/drawable/rock.png A03RockPaperScissorsGame/app/src/main/res/drawable/scissors.png A03RockPaperScissorsGame/app/src/main/res/drawable/paper.png docs/rock-paper-scissors-game/downloads/</code> で置き直す。</td><td>STEP 02に入る前に、教材のフォルダを「書類」へ移動できているか確認する。フォルダ名の日付は配った回で変わるので、教科書には日付を書いていない。「今日はこの日付のものを使います」と口頭で指定する。<code>downloads</code> には完成プロジェクトのZIPも入っているが、教科書ではそれに触れず「ほかのファイルは選びません」とだけ書いている（README「授業用教科書の基本方針」10）。貼り付け先は、Copy画面の <strong>To directory</strong> に <code>Android1/</code> と自分のプロジェクト名が入っているかで確認させる。</td></tr>
 <tr><td>3つの手の画像は、<strong>配列の初期化子の中で</strong> <code>findViewById</code> を呼ぶ</td><td>全単元共通のルールでは、<code>findViewById</code> は <code>onCreate</code> の冒頭でまとめて呼ぶ。配列の初期化子の中で呼ぶ形は、冒頭で取得していれば準拠とみなす例外として、READMEに明文化している（issue #21、PR #25）。</td><td>STEP 05②で、配列にまとめる形をそのまま示す。<code>{ }</code> に書いた順番が、そのまま手の番号になる。</td></tr>
@@ -26,7 +26,7 @@
 <table><thead><tr><th>コマ</th><th>時間配分</th><th>終了時の確認</th></tr></thead><tbody>
 <tr><td>1コマ目</td><td>STEP 00：5分、STEP 01：15分、STEP 02：15分、STEP 03：20分、STEP 04：15分、再実行・個別支援：15分、理解確認：5分</td><td>drawableに4画像があり、完成版と同じ画面をRunできる。idの対応を確認できる。</td></tr>
 <tr><td>2コマ目</td><td>再開：5分、STEP 05：30分、STEP 06：20分、STEP 07：15分、再実行・確認：15分、理解確認：5分</td><td>手の選択、勝負！でのCPUの手の表示、次の戦いへでの初期化を確認できる。</td></tr>
-<tr><td>3コマ目</td><td>再開：5分、STEP 08：25分、STEP 09：20分、STEP 10：15分、個別支援：25分</td><td>勝敗と連勝数を表示し、変更を元に戻して完成版を説明できる。</td></tr>
+<tr><td>3コマ目</td><td>再開：5分、STEP 08：25分、STEP 09：5分、STEP 10：15分、個別支援：40分</td><td>勝敗と連勝数を表示し、変更を元に戻して完成版を説明できる。</td></tr>
 </tbody></table>
 <p>STEP 02は、画像の貼り付け先を取り違えやすい工程です。<code>drawable</code> ではない別のフォルダを選んだまま貼り付ける学生や、見本（完成プロジェクト）も開いていて <code>samples</code> 側の見本に貼り付ける学生が出ます。Copy画面の <strong>To directory</strong> を全員で確認してからOKを押させます。STEP 05は外側の拡張for文と内側の番号付きfor文が重なるため、コード入力後に「チョキを押したときのi」の表を読み合わせます。</p>
 </section>
@@ -47,7 +47,7 @@
 <table><thead><tr><th>問い</th><th>期待する行動・答え</th></tr></thead><tbody>
 <tr><td>押した手の番号はどこで決まる？</td><td>内側のfor文の <code>imageViews[i] == v</code> がtrueのときに <code>selectedHand = i</code> を実行する、と示す。</td></tr>
 <tr><td>CPUの画像の配列とimageViewsの順番をそろえる理由は？</td><td>同じ番号が同じ手を表さないと、勝敗の計算が合わなくなる、と答える。</td></tr>
-<tr><td>+ 3 がないと？</td><td>自分の番号がCPUより小さいとマイナスになり、どのcaseにも入らない。STEP 09練習2の結果で説明する。</td></tr>
+<tr><td>+ 3 がないと？</td><td>自分の番号がCPUより小さいとマイナスになり、どのcaseにも入らない。STEP 08の勝敗の表と計算式で説明する。</td></tr>
 <tr><td>勝負！のあとに選び直せないのは？</td><td>勝負！の処理の <code>setClickable(false)</code> を示し、次の戦いへの <code>setClickable(true)</code> と対応付ける。</td></tr>
 <tr><td><code>selectedHand</code> と <code>winCount</code> は何を覚えている？</td><td><code>selectedHand</code> は選んだ手の番号（-1：未選択、0：グー、1：チョキ、2：パー）、<code>winCount</code> は連勝数。勝つと1増え、引き分けと負けで0に戻る、と答える。</td></tr>
 <tr><td>回転したら？</td><td>この単元では状態を保存しないため、選択と連勝数が初期状態に戻る、と理解している。</td></tr>
@@ -56,7 +56,7 @@
 <p>画像関係のエラーは、drawable以外への貼り付け、<code>samples</code> 側への貼り付け、ファイル名の変更（大文字・拡張子の重複）が主な原因です。Project表示で <code>app/src/main/res/drawable</code> を開いて確認します。</p>
 </section>
 <section><h2>6. 到達度</h2>
-<ul><li>学生自身が手を選んで勝負！し、次の戦いへで何度も遊べる。</li><li><code>selectedHand</code> と <code>winCount</code> の役割と、フィールドにした理由を説明できる。</li><li>CPUの手を固定したSTEP 09練習1で、3通りの結果と連勝数の増え方を確認できる。</li><li>STEP 09の変更を試したあと、完成版の値に戻してRunする。</li></ul>
+<ul><li>学生自身が手を選んで勝負！し、次の戦いへで何度も遊べる。</li><li><code>selectedHand</code> と <code>winCount</code> の役割と、フィールドにした理由を説明できる。</li><li>STEP 08では画面と勝敗の表を見比べ、勝ったときに連勝数が増えることを確認できる。</li><li>STEP 09ではCPUをグーにしてパーで2回続けて勝ち、「あなたの勝ち 2連勝中！」を確認してから乱数の行を元に戻す。</li></ul>
 </section>
 <section><h2>7. 教材の保守と確認</h2>
 <ul><li>完成コードを変更したら、教科書の部分コード、完成コード、<code>teacher/rock-paper-scissors-game/code</code>、画像、練習の答えをまとめて確認し、<code>python3 scripts/package-hello-android.py --project A03RockPaperScissorsGame --output docs/rock-paper-scissors-game/downloads/A03RockPaperScissorsGame.zip</code> で配布用ZIPを再作成します。</li><li>アプリ画像は教員の <code>jec_26cm_android1_Pixel 9a</code> で撮影した、起動直後・グー選択・1連勝・2連勝の4状態です。次の戦いへの後は起動直後と同じ表示のため、起動直後の画像を使います。</li><li>新規プロジェクト作成とdrawableへの画像追加の画像は教員提供資料を使用しています。</li><li>印刷時は補足・解答も展開されます。解答を配布したくない場合は、ブラウザで授業中に開く方式を使ってください。</li></ul>

@@ -530,14 +530,12 @@ for (var id : numberButtonIds) {
 <div class="next"><a href="#step-10">次へ：ミニ練習 →</a></div>
 </section>
 <section id="step-10" aria-labelledby="title-10">
-<p class="step-meta">STEP 10 · 目安 20分</p><h2 id="title-10">ミニ練習</h2>
-
-<p>まず結果が出るところまで完成させます。そのあと、次の小変更を1つずつ試します。<strong>予想 → 変更 → Run → 説明 → 元に戻す</strong>の順で行います。</p>
-<div class="task"><p class="box-title">練習1：5問で終わらせる</p><p>終了判定の <code>nowNo &lt;= 9</code> を、どの値に変えると5問で終わるでしょうか。4回目の回答後と5回目の回答後を確かめます。</p><details><summary>試したあとに答えを見る</summary><p><code>nowNo &lt;= 4</code> にします。4問目のあとに5問目を出し、5問目を答えるとelseへ進みます。確認後は9に戻します。</p></details></div>
-<div class="task"><p class="box-title">練習2：問題を固定して採点を調べる</p><p><code>startQuestion</code> の乱数を作る1行を <code>var randomNumber = 4;</code> に変えます。答えは毎回6です。10回とも6なら10問正解、10回とも1なら0問正解になるか確認します。</p><details><summary>試したあとに確認する</summary><p>6を3回、そのあと1を7回押すと、3問正解になります。各回の間にはRESET → STARTが必要です。確認後は <code>ThreadLocalRandom.current().nextInt(1, 10)</code> に戻します。</p></details></div>
-<div class="task"><p class="box-title">練習3：状態を説明する</p><p>STOP後に数字を押したとき、正解数を増やさないのはどの行ですか。「押したら無効」になるまでの流れを指さしましょう。</p><details><summary>説明したあとに答えを見る</summary><p>STOPで <code>isPlaying = false</code> にします。数字の処理は <code>if (!isPlaying)</code> に入り、Snackbarを出し、<code>return</code> で終了します。採点の行には進みません。</p></details></div>
-<div class="note"><p class="box-title">完成版に戻してから確認</p><p>練習1の9、練習2の乱数の行を元に戻します。数字ボタンの <code>android:text</code> は1〜9のままにします。文字に変えると <code>Integer.parseInt</code> で数値に変換できなくなります。</p></div>
-<div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-10"><span>5問版にすると5問目の回答で結果になり、問題を固定すると答えが毎回6になることを確かめ、完成版の値に戻した。</span></label><p>できたらチェックします。困ったときはSTEP番号と画面を先生に見せましょう。</p></div>
+<p class="step-meta">STEP 10 · 目安 5分</p><h2 id="title-10">ミニ練習</h2>
+<div class="task"><p class="box-title">5問でゲームを終わらせる</p>
+<p><code>MainActivity.java</code> の <code>if (nowNo &lt;= 9)</code> の <code>9</code> を <code>4</code> に変えます。<strong>Run ▶</strong> で起動し、<strong>START</strong> を押して5問答えましょう。</p>
+<details><summary>試したあとに確認する</summary><p>4問目に答えると5問目が出ます。5問目に答えると結果が出ます。</p></details>
+<p>確認したら、<code>4</code> を <code>9</code> に戻します。<strong>Run ▶</strong> で起動し直してから、次の完成チェックに進みます。</p></div>
+<div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-10"><span>5問目に答えると、次の問題の代わりに結果が出た。</span></label><p>できたらチェックします。困ったときはSTEP番号と画面を先生に見せましょう。</p></div>
 <div class="next"><a href="#step-11">次へ：完成 →</a></div>
 </section>
 <section id="step-11" aria-labelledby="title-11">

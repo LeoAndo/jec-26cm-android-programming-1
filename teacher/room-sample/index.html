@@ -49,7 +49,7 @@
 <p><strong>STEP 04では、NonNullのimport先も確認します。</strong>学生用教科書の<a href="../../docs/room-sample/index.html#nonnull-import">画像付きのimport手順</a>で、<code>NonNull (androidx.annotation)</code> を選ばせます。<code>org.jspecify.annotations</code> の同名クラスと取り違えないようにします。</p>
 <p><strong>STEP 05でInterfaceを選び間違える学生が出ます。</strong><code>ItemDao</code> だけ <code>Interface</code>、<code>Item</code> と <code>AppDatabase</code> は <code>Class</code> です。Classで作ってしまうと、中身を貼り付けた瞬間に赤いエラーが並びます。作り直させるのがいちばん早いです。</p>
 <p>STEP 04〜06は「書いて、Syncして、まだ画面は変わらない」が3回続きます。<strong>学生の手応えが途切れる区間</strong>です。STEP 03の終わりで「ここから3つ部品を作る。画面が動くのはSTEP 07」と先に伝えておくと、迷子になりません。</p>
-<p>時間が余ったら、STEP 07の練習1〜3と、「6. 理解確認と支援」の問いを回します。練習3（<code>setText</code> を消す）は「データベースには書けているが画面に出ていない」という状態を作れるので、A09の「保存と表示は別物」の再確認になります。</p>
+<p>時間が余ったら、STEP 07のミニ練習で、完成チェック後に残った CAR を使います。<code>id=1</code> でタイトルを空にして保存し、入力を促すメッセージと、一覧の CAR が残ることを見比べます。</p>
 </section>
 
 <section><h2>4. STEPごとの照合コード</h2>
@@ -93,7 +93,7 @@
 </section>
 
 <section><h2>7. 到達度</h2>
-<ul><li>タイトルを入力して保存でき、一覧に <code>id</code> が付いて増えることを再現できる。</li><li><code>id</code> を指定して1件だけ書き換えられる。どの行が効いているか説明できる。</li><li><code>id</code> を指定して1件だけ消せる。存在しない <code>id</code> のときにメッセージが出ることを確かめられる。</li><li>アプリを完全に終了して開き直してもデータが残ることを確かめられる。</li><li>A09のSharedPreferencesとの違いを、画面の動きで説明できる。</li><li>STEP 07の練習3でコードを消したあと、完成版に戻してRunし、保存を押すとその場で一覧が増えることを確認する。</li></ul>
+<ul><li>タイトルを入力して保存でき、一覧に <code>id</code> が付いて増えることを再現できる。</li><li><code>id</code> を指定して1件だけ書き換えられる。どの行が効いているか説明できる。</li><li><code>id</code> を指定して1件だけ消せる。存在しない <code>id</code> のときにメッセージが出ることを確かめられる。</li><li>アプリを完全に終了して開き直してもデータが残ることを確かめられる。</li><li>A09のSharedPreferencesとの違いを、画面の動きで説明できる。</li></ul>
 </section>
 
 <section><h2>8. 教材の保守と確認</h2>

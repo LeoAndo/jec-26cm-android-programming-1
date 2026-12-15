@@ -32,13 +32,13 @@
 <table><thead><tr><th>コマ</th><th>時間配分</th><th>終了時の確認</th></tr></thead><tbody>
 <tr><td>1コマ目</td><td>STEP 00：5分、STEP 01：15分、STEP 02：10分、STEP 03：20分、STEP 04：25分、再実行・個別支援：10分、理解確認：5分</td><td>タイトル画像とレイアウトが表示され、参加者を登録できる。空のときと同じ名前のときにメッセージが出る。</td></tr>
 <tr><td>2コマ目</td><td>再開：5分、STEP 05：15分、STEP 06：20分、STEP 07：15分、個別支援：10分、確認：5分の見込みで、残り時間はSTEP 08の前半へ</td><td>2人以上のときだけワリカン画面が開き、<strong>参加者は○人</strong> が表示される。<code>BillSplitter</code> をプロジェクトに置けている。</td></tr>
-<tr><td>3コマ目</td><td>再開：5分、STEP 08：20分、STEP 09：10分、STEP 10：15分、STEP 11：15分、個別支援：10分</td><td>入力チェック1・3のメッセージが出て、計算結果と合計が表示される。合計が入力した金額と一致することを説明できる。</td></tr>
+<tr><td>3コマ目</td><td>再開：5分、STEP 08：20分、STEP 09：10分、STEP 10：5分、STEP 11：15分、個別支援：20分</td><td>入力チェック1・3のメッセージが出て、計算結果と合計が表示される。合計が入力した金額と一致することを説明できる。</td></tr>
 </tbody></table>
 <p>STEP 05は、<strong>New → Java Class</strong> で作ってしまう誤りが起きやすい工程です。Java Classで作ると <code>AndroidManifest.xml</code> への登録とレイアウトが作られず、STEP 06で <code>ActivityNotFoundException</code> になりアプリが終了します。画面で <strong>New → Activity → Empty Views Activity</strong> を実演し、<strong>Launcher Activity</strong> のチェックを外すことも示します。作成後に <code>&lt;activity android:name=".BillSplitActivity" android:exported="false" /&gt;</code> が増えたことを全員で確かめます。</p>
 <p>STEP 06は、A06のTest 3（配列を渡す）と同じ形だと最初に伝えます。渡す側は <code>ArrayList</code>、受け取るのは配列なので、<code>toArray(new String[0])</code> が必要になる点だけ丁寧に扱います。<code>start</code> を <code>onCreate</code> の中に貼って赤いエラーが大量に出る誤りは、A06と同じく起きます。②を書くと、全員の画面で <code>participants.length</code> に警告が出ます。直させずに進めます（「2. この単元の教材方針」の最後の行）。</p>
 <p>STEP 08は、3つのチェックを書かせ、入力チェック1と入力チェック3を1つずつ動かして確かめさせます。入力チェック2のメッセージ「支払い金額は数字で入力してください」は、学生の操作では出せません（「2. この単元の教材方針」）。「これは出ない」と先に伝え、出そうとして止まる学生を作らないようにします。実演する場合は、教員の見本プロジェクトで <code>activity_bill_split.xml</code> の <code>android:maxLength="9"</code> を一時的に <code>"11"</code> に変えてRunし、<code>12345678901</code>（11桁）を入れて <strong>計算実行</strong> を押します。<code>try</code> がなければここでアプリが終了する、と説明できます。実演後は <code>"9"</code> に戻します。学生にはこの変更をさせません。</p>
 <p>とくに<strong>入力チェック3</strong>（金額が人数より少ない）は、「なぜ1以上ではなく人数以上なのか」を考えさせる場面です。2円を3人で割ると0円の人が出ること、このチェックを通れば金額は必ず1以上になることを、順に確認します。</p>
-<p>時間が足りない場合は、STEP 10のミニ練習を口頭の問いかけに切り替えます。STEP 10練習3（15人）は、登録に時間がかかるため、教員の画面で見せる方法でも構いません。</p>
+<p>STEP 10ではSTEP 09の3人をそのまま使います。金額を1200円に変え、3人とも400円になることを画面で確認します。</p>
 </section>
 
 <section><h2>4. STEPごとの照合コード</h2>

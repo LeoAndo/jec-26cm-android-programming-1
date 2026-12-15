@@ -384,23 +384,12 @@ btn2.setOnClickListener(v -&gt; {
 <div class="next"><a href="#step-8">次へ：授業内のミニ練習 →</a></div>
 
 </section><section id="step-8" aria-labelledby="title-8">
-<p class="step-meta">STEP 08 · 目安 15分</p>
-<h2 id="title-8">少し変えて、確かめる</h2>
-
-<p>ここからは、自分で小さい変更をします。<strong>1つ変える → 予想する → Runする</strong>の順です。答えは、試してから開きましょう。</p>
-<h3>練習A · 自分の言葉に変える（必須・5分）</h3>
-<div class="task"><p class="box-title">やること</p><p>変更ボタンを押したら <strong>こんにちは、Android!</strong> と表示されるようにします。どのファイルの、どの文字を変えますか。</p></div>
-<details><summary>ヒント</summary><p>クリックしたときの処理にある <code>setText</code> を探します。<code>" "</code> の中を変えます。</p></details>
-<details><summary>試したあと：答えと理由</summary><div class="code-head">練習A · 変更する1行</div>
-<pre tabindex="0"><code>text.setText(&quot;こんにちは、Android!&quot;);</code></pre><p>Javaのクリック処理を変えます。XMLのHello World!は、起動時の文字です。Runしてボタンを押し、画面とLogcatの両方で確かめましょう。</p></details>
-<h3>練習B · 文字を取り出すしくみ（必須・5分）</h3>
-<div class="task"><p class="box-title">やること</p><p>XMLの <code>id/btn1</code> のボタンだけ、<code>android:text="1"</code> を <code>android:text="できた"</code> に変えます。JavaはそのままでRunします。ボタンを押すと、Snackbarに何が出るでしょうか。</p></div>
-<details><summary>試したあと：答えと理由</summary><p>ボタンもSnackbarも「できた」になります。Javaが <code>btn1.getText().toString()</code> で、ボタンに表示されている文字を取り出しているからです。</p></details>
-<h3>練習C · 余白を比べる（時間が余ったら）</h3>
-<p>変更ボタンの <code>layout_marginTop</code> を <code>12dp</code> から <code>24dp</code> に変えます。Runして、文字とボタンのすき間を比べてください。</p>
-<h3>最後の5分 · 元に戻し、記録する</h3>
-<ol><li>練習Aの文字を <code>Hello, Android!</code> に戻します。</li><li>練習Bのボタンを <code>1</code> に戻します。</li><li>練習Cをした人は余白を <code>12dp</code> に戻します。</li><li>Runし、「＿＿を変えたので、＿＿が変わりました」と、変更したことを1つメモします。</li></ol>
-<div class="check"><p class="box-title">ここで止まって、確認（かくにん）</p><label><input type="checkbox" data-check="step-8"><span>練習A・Bを動かし、変更した場所と結果を1つ記録できた。最後に元の表示へ戻した。</span></label><p>できたらチェックします。できないときは、この画面を先生に見せましょう。</p></div>
+<p class="step-meta">STEP 08 · 目安 5分</p><h2 id="title-8">ミニ練習</h2>
+<div class="task"><p class="box-title">ボタンを押したときの文字を変える</p>
+<p><code>MainActivity.java</code> の <code>text.setText("Hello, Android!");</code> で、引用符の中を <code>こんにちは、Android!</code> に変えます。<strong>Run ▶</strong> で起動し、<strong>テキストを変更する</strong> を押しましょう。</p>
+<details><summary>試したあとに確認する</summary><p>画面に「こんにちは、Android!」と出ます。</p></details>
+<p>確認したら、引用符の中を <code>Hello, Android!</code> に戻します。<strong>Run ▶</strong> で起動し直してから、次の完成チェックに進みます。</p></div>
+<div class="check"><p class="box-title">ここで止まって、確認（かくにん）</p><label><input type="checkbox" data-check="step-8"><span>ボタンを押すと、自分がJavaに書いた文字が表示された。</span></label><p>できたらチェックします。できないときは、この画面を先生に見せましょう。</p></div>
 <div class="next"><a href="#step-9">次へ：完成 →</a></div>
 
 </section><section id="step-9" aria-labelledby="title-9">

@@ -455,19 +455,17 @@ switch (result) {
 <div class="code-head">Logcatの検索欄 · RockPaperScissorsGame用</div><pre tabindex="0"><code>package:jp.ac.jec.a03rockpaperscissorsgame tag:MainActivity level:DEBUG</code></pre>
 <ol start="2"><li>何回か勝負します。画面の結果と、ログの番号が上の表と同じか確かめます。</li><li>勝ったあとに次の戦いへを押し、もう一度勝つと「2連勝中！」になります。</li><li>引き分けか負けのあとに勝つと、「1連勝中！」から数え直します。</li></ol>
 <div class="code-head">読むところの例 · グーでCPUがチョキのとき</div><pre tabindex="0"><code>MainActivity  D  selectedHandIndex: 0, cpu: 1, result: 2</code></pre>
-<div class="note"><p class="box-title">連勝は運で決まります</p><p>CPUの手はランダムなので、すぐに2連勝できるとは限りません。確実に確かめる方法はSTEP 09の練習1で試します。</p></div>
+<div class="note"><p class="box-title">連勝は運で決まります</p><p>CPUの手はランダムなので、すぐに2連勝できるとは限りません。STEP 09では、CPUの手をグーにして、2回続けて勝ったときの表示を確かめます。</p></div>
 <div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-8"><span>勝ち・負け・引き分けの表示とログの番号が表と一致し、勝つたびに連勝数が増えることを確認した。</span></label><p>できたらチェックします。困ったときはSTEP番号と画面を先生に見せましょう。</p></div>
 <div class="next"><a href="#step-9">次へ：ミニ練習 →</a></div>
 </section>
 <section id="step-9" aria-labelledby="title-9">
-<p class="step-meta">STEP 09 · 目安 20分</p><h2 id="title-9">ミニ練習</h2>
-
-<p>まず勝敗が表示されるところまで完成させます。そのあと、次の小変更を1つずつ試します。<strong>予想 → 変更 → Run → 説明 → 元に戻す</strong>の順で行います。</p>
-<div class="task"><p class="box-title">練習1：CPUの手を固定して表を確かめる</p><p>勝負！の処理の <code>var cpu = ThreadLocalRandom.current().nextInt(3);</code> の行を <code>var cpu = 0;</code> に変えます。CPUはいつもグーです。グー・チョキ・パーで勝負すると、それぞれどの結果になるか予想してから試します。最後に、<strong>Run ▶ で起動し直してから</strong>（連勝数0から）、パーで勝負！ → 結果を見る → 次の戦いへ を3回くり返します。3回目に <strong>勝負！</strong> を押したあと、表示される連勝数はいくつでしょうか。</p><details><summary>試したあとに答えを見る</summary><p>グーは引き分け、チョキは負け、パーは勝ちです。起動し直してからパーで3回続けて勝つと、3回目の勝負！のあとに「3連勝中！」と表示されます。起動し直さずに続けると、直前の勝ちも数に入ります。途中でグーかチョキを選ぶと0に戻ります。確認後は <code>ThreadLocalRandom.current().nextInt(3)</code> に戻します。</p></details></div>
-<div class="task"><p class="box-title">練習2：「+ 3」を消すとどうなる？</p><p>練習1の行を <code>var cpu = 2;</code>（CPUはいつもパー）にし、計算式を <code>(selectedHand - cpu) % 3</code> に変えます。グーで勝負すると、画面とLogcatの <code>result</code> はどうなるでしょうか。</p><details><summary>試したあとに答えを見る</summary><p><code>(0 - 2) % 3</code> は −2 です。0・1・2のどのcaseにも当てはまらないため、メッセージは「じゃんけんの手を選んでください」のまま変わりません。Logcatには <code>result: -2</code> と出ます。マイナスにならないよう3を足している、と説明できれば十分です。確認後は <code>+ 3</code> と乱数の行を元に戻します。</p></details></div>
-<div class="task"><p class="box-title">練習3：状態を説明する</p><p>勝負！のあとに手の画像を押しても選び直せないのは、どの行のおかげですか。次の戦いへのあとに、また選べるようになるのはどの行ですか。連勝数が0に戻る行も指さしましょう。</p><details><summary>説明したあとに答えを見る</summary><p>勝負！の処理の <code>item.setClickable(false)</code> で押せなくし、次の戦いへの処理の <code>imageView.setClickable(true)</code> で戻します。連勝数は、switch文の <code>case 0</code> と <code>case 1</code> にある <code>winCount = 0</code> で0に戻ります。</p></details></div>
-<div class="note"><p class="box-title">完成版に戻してから確認</p><p>練習1・2の乱数の行と <code>+ 3</code> を元に戻します。Auto Importの設定により、使わなくなった <code>ThreadLocalRandom</code> のimportが消えることがあります。戻したあとに赤字になったら、<kbd>⌥ Option</kbd> + <kbd>Return</kbd> でimportを追加します。</p></div>
-<div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-9"><span>CPUの手を固定して表の結果と「3連勝中！」の表示を確かめ、+ 3を消すとLogcatに result: -2 が出ることも確かめて、完成版に戻した。</span></label><p>できたらチェックします。困ったときはSTEP番号と画面を先生に見せましょう。</p></div>
+<p class="step-meta">STEP 09 · 目安 5分</p><h2 id="title-9">ミニ練習</h2>
+<div class="task"><p class="box-title">パーで続けて勝つと、何連勝になる？</p>
+<p><code>MainActivity.java</code> の <code>var cpu = ThreadLocalRandom.current().nextInt(3);</code> を <code>var cpu = 0;</code> に変えます。<strong>Run ▶</strong> で起動し直し、パーの絵を選んで<strong>勝負！</strong>を押します。<strong>次の戦いへ</strong>を押し、もう一度パーを選んで<strong>勝負！</strong>を押しましょう。</p>
+<details><summary>試したあとに確認する</summary><p>1回目は「あなたの勝ち 1連勝中！」、2回目は「あなたの勝ち 2連勝中！」と出ます。</p></details>
+<p>確認したら、<code>var cpu = ThreadLocalRandom.current().nextInt(3);</code> に戻します。<code>ThreadLocalRandom</code> が赤くなったら、そこにカーソルを置き、<kbd>⌥ Option</kbd> + <kbd>Return</kbd> でimportを追加します。<strong>Run ▶</strong> で起動し直してから、次の完成チェックに進みます。</p></div>
+<div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-9"><span>パーで2回続けて勝つと「あなたの勝ち 2連勝中！」と出た。</span></label><p>できたらチェックします。困ったときはSTEP番号と画面を先生に見せましょう。</p></div>
 <div class="next"><a href="#step-10">次へ：完成 →</a></div>
 </section>
 <section id="step-10" aria-labelledby="title-10">

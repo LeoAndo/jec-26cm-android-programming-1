@@ -16,7 +16,7 @@
 <table><thead><tr><th>方針</th><th>理由</th><th>授業での扱い</th></tr></thead><tbody>
 <tr><td>Stream API（<code>distinct</code> / <code>count</code> / <code>anyMatch</code> / <code>forEach</code> / <code>filter</code>）を<strong>for文に書き換えない</strong></td><td>A01〜A03にない書き方で、レビューでは、学生がコードを追えなくなりやすいと指摘された。オーナーの判断で、コードは変えずに教科書で解説すると決めた（PR #11）。for文にすると、フラグ変数と <code>break</code>、数える変数が要り、行数と入れ子が増える。追いにくさはfor文版にもある。</td><td>STEP 05・07・09で1つずつ、表を使って説明する。<code>forEach</code> は、学習済みの拡張for文と同じ動きだと示す。つまずきが多ければ、for文版を練習問題に足すか、別のissueで検討する（PR #11の申し送り）。</td></tr>
 <tr><td>スイッチの数字は、メソッドの中から<strong>フィールドに直接代入</strong>する</td><td>最初の完成コードは、フィールドと同じ名前のローカル変数と <code>this.</code> を使っていた。そのまま教科書にすると、<code>new int[2]</code> の初期値と <code>this.</code> の説明が増え、学習目標（乱数・do-while文・状態の管理）から外れる。A02の <code>answer</code> も、メソッドの中から直接代入している（PR #11、42e62e9）。</td><td>STEP 05②の表で「作った配列を、①のフィールドに入れる」と説明する。初期値はないが、クリックの処理を付ける前に <code>onCreate</code> で必ず代入される。</td></tr>
-<tr><td>クリアの条件を<strong>括弧で囲み</strong>、7個・8個の意味をコメントに書く</td><td><code>&amp;&amp;</code> が先に計算されるので、括弧がなくても判定は同じ。ただ、学生が写し間違えたときに気付きにくく、<code>7</code> と <code>8</code> の意味もコードから読み取れない。括弧があると、教科書の説明とコードの形がそろう（PR #11、42e62e9）。</td><td>STEP 09「クリアの条件を読む」の表を読み合わせる。8と比べる理由は、STEP 10練習2（8を7に変える）で確かめさせる。</td></tr>
+<tr><td>クリアの条件を<strong>括弧で囲み</strong>、7個・8個の意味をコメントに書く</td><td><code>&amp;&amp;</code> が先に計算されるので、括弧がなくても判定は同じ。ただ、学生が写し間違えたときに気付きにくく、<code>7</code> と <code>8</code> の意味もコードから読み取れない。括弧があると、教科書の説明とコードの形がそろう（PR #11、42e62e9）。</td><td>STEP 09「クリアの条件を読む」の表を読み合わせる。着火前と着火後で、押せないボタンにスイッチを含むかどうかを確認する。</td></tr>
 <tr><td>ログは <code>Log.d</code> にそろえ、スイッチの確認に使う</td><td>A01・A03と<a href="../../docs/common/logcat.html">共通資料：Logcat</a>は、<code>Log.d</code> と <code>level:DEBUG</code> で統一している。最初の完成コードは、ここだけ <code>Log.i</code> だった。そろえると、検索欄がほかの単元と同じまま使え、「ここだけInfoの理由」の説明が要らない（PR #11、42e62e9）。</td><td>STEP 05で、ログが2行出ることを確かめる。STEP 07・09は、このログでスイッチを見ながら、着火・爆発・クリアを試す。</td></tr>
 <tr><td>9個の数字ボタンは、<strong>配列の初期化子の中で</strong> <code>findViewById</code> を呼ぶ</td><td>全単元共通のルールでは、<code>findViewById</code> は <code>onCreate</code> の冒頭でまとめて呼ぶ。配列の初期化子の中で呼ぶ形は、冒頭で取得していれば準拠とみなす例外として、READMEに明文化している（issue #21、PR #25）。</td><td>STEP 06①で、配列にまとめる形をそのまま示す。A03の <code>imageViews</code> と同じ書き方。</td></tr>
 <tr><td>画像3枚は別に配布せず、<strong>教材のフォルダからFinderでコピー</strong>させる。ダウンロードボタンにはしない</td><td>A03と同じ方式。以前は、画像を別に配ると二重管理になるので、完成版ZIPから学生にコピーさせていた（PR #9）。しかし、画像がほしいだけなのにZIPを展開して <code>app/src/main/res/drawable</code> まで開く手間が大きかった。そこで同じ画像を <code>docs/bomb-game/downloads/</code> に置き、教科書のボタンからダウンロードさせた（issue #123）。ところが、教科書をファイルとして開いていると（<code>file://</code>）、ブラウザは <code>download</code> の指定を無視するので、ボタンを押しても保存されず、画像がブラウザに表示されるだけだった。右クリックで保存させると、「押す→保存→戻る」を3枚ぶんくり返すことになる。学生は教材のフォルダをすでに「書類」へ展開しているので、そこを開いてコピーさせるほうが確実で、⌘ を押しながら選べば1回で済む（issue #192）。置いた画像が完成プロジェクトの画像とバイト単位で一致することと、教科書のSTEP 02に置き場所とファイル名が書いてあることを <code>python3 scripts/check-teaching-materials.py</code> が検査するので、二重管理でずれる心配はない。完成プロジェクトの画像を差し替えたら、<code>cp A05BombGame/app/src/main/res/drawable/bomb_initial.png A05BombGame/app/src/main/res/drawable/bomb_ignited.png A05BombGame/app/src/main/res/drawable/bomb_exploded.png docs/bomb-game/downloads/</code> で置き直す。</td><td>STEP 02に入る前に、教材のフォルダを「書類」へ移動できているか確認する。フォルダ名の日付は配った回で変わるので、教科書には日付を書いていない。「今日はこの日付のものを使います」と口頭で指定する。<code>downloads</code> には完成プロジェクトのZIPも入っているが、教科書ではそれに触れず「ほかのファイルは選びません」とだけ書いている（README「授業用教科書の基本方針」10）。貼り付け先は、Copy画面の <strong>To directory</strong> に <code>Android1/</code> と自分のプロジェクト名が入っているかで確認させる。</td></tr>
@@ -28,7 +28,7 @@
 <table><thead><tr><th>コマ</th><th>時間配分</th><th>終了時の確認</th></tr></thead><tbody>
 <tr><td>1コマ目</td><td>STEP 00：5分、STEP 01：15分、STEP 02：15分、STEP 03：20分、STEP 04：10分、再実行・個別支援：20分、理解確認：5分</td><td>drawableに3画像があり、完成版と同じ画面をRunできる。見えない再挑戦ボタンを含めてidの対応を確認できる。</td></tr>
 <tr><td>2コマ目</td><td>再開：5分、STEP 05：25分、STEP 06：15分、STEP 07：30分、再実行・確認：10分、理解確認：5分</td><td>Logcatでスイッチの数字を確認し、着火と爆発を再現できる。</td></tr>
-<tr><td>3コマ目</td><td>再開：5分、STEP 08：15分、STEP 09：25分、STEP 10：20分、STEP 11：15分、個別支援：10分</td><td>再挑戦とクリアを動かし、ミニ練習の変更を元に戻して完成版を説明できる。</td></tr>
+<tr><td>3コマ目</td><td>再開：5分、STEP 08：15分、STEP 09：25分、STEP 10：5分、STEP 11：15分、個別支援：25分</td><td>再挑戦とクリアを動かし、一度押した数字をもう一度押せない理由を説明できる。</td></tr>
 </tbody></table>
 <p>STEP 05は <code>int[]</code>、メソッド、do-while文、<code>distinct().count()</code> が一度に出るため、コード入力後に「くり返し」の表を読み合わせます。STEP 07は定数と <code>anyMatch</code> が新しいため、「スイッチが {3, 7} のとき」の表で、押した数字ごとに <code>match</code> を答えさせます。STEP 09は置き換え範囲を間違えやすい工程です。貼り付ける前に、選択範囲が <code>if (nowState == STATE_IGNITED) {</code> から else if の閉じ括弧までで、<code>});</code> を含まないことを確認させます。</p>
 </section>
@@ -51,7 +51,7 @@
 <tr><td>2つのスイッチが同じ数字にならないのは？</td><td>do-while文の条件 <code>distinct().count() != 2</code> を示し、同じ数字なら作り直す、と答える。</td></tr>
 <tr><td>押した数字がスイッチかは、どこで調べる？</td><td><code>anyMatch(num -&gt; num == number)</code> を示し、配列に同じ値が1つでもあればtrue、と答える。</td></tr>
 <tr><td>nowState++ で次の状態になるのはなぜ？</td><td>定数が STATE_INITIAL = 1、STATE_IGNITED = 2、STATE_EXPLODED = 3 の連番だから、と答える。</td></tr>
-<tr><td>着火後は8と比べるのはなぜ？</td><td>押したスイッチ1個も押せないボタンに数えるため。STEP 10練習2の結果で説明する。</td></tr>
+<tr><td>着火後は8と比べるのはなぜ？</td><td>押したスイッチ1個も押せないボタンに数えるため。STEP 09の「クリアの条件を読む」の表で説明する。</td></tr>
 <tr><td>再挑戦でスイッチが変わるのは？</td><td>再挑戦の処理から <code>generateIgnitionNumbers()</code> を呼んでいる、と示す。</td></tr>
 <tr><td><code>2</code> と書く代わりに定数 <code>STATE_IGNITED</code> を使うとよいのは？</td><td>数字だけでは何の状態かわからないが、名前があれば「着火」だと読める、と答える。定数の名前を打ち間違えると赤いエラーになるので気付ける、と言えればなおよい。</td></tr>
 <tr><td>回転したら？</td><td>この単元では状態を保存しないため、押したボタンと状態が初期化され、スイッチも選び直される、と理解している。</td></tr>
@@ -60,10 +60,10 @@
 <p>画像関係のエラーは、drawable以外への貼り付け、<code>samples</code> 側への貼り付け、ファイル名の変更（大文字・拡張子の重複）が主な原因です。<code>nowState</code> を <code>onCreate</code> の中で宣言すると、ラムダの中で変更できないエラーになります。フィールドの位置を確認させます。</p>
 </section>
 <section><h2>6. 到達度</h2>
-<ul><li>学生自身が着火・爆発・クリアを操作し、再挑戦で何度も遊べる。</li><li><code>nowState</code> と <code>randomIgnitionNumbers</code> の役割と、フィールドにした理由を説明できる。</li><li>スイッチを固定したSTEP 10練習1で、着火・爆発・着火前後のクリアを確認できる。</li><li>STEP 10の変更を試したあと、完成版の値に戻してRunする。</li></ul>
+<ul><li>学生自身が着火・爆発・クリアを操作し、再挑戦で何度も遊べる。</li><li><code>nowState</code> と <code>randomIgnitionNumbers</code> の役割と、フィールドにした理由を説明できる。</li><li>STEP 09ではLogcatでスイッチを読み、着火前後のクリアを確認できる。</li><li>STEP 10では最初の数字を続けて押し、ボタンを無効にする行を示せる。</li></ul>
 </section>
 <section><h2>7. 教材の保守と確認</h2>
-<ul><li>完成コードを変更したら、教科書の部分コード、完成コード、<code>teacher/bomb-game/code</code>、画像、練習の答えをまとめて確認し、<code>python3 scripts/package-hello-android.py --project A05BombGame --output docs/bomb-game/downloads/A05BombGame.zip</code> で配布用ZIPを再作成します。</li><li>アプリ画像は教員の <code>jec_26cm_android1_Pixel 9a</code> で撮影した、起動直後・1を押した後・着火・爆発・クリアの5状態です。</li><li>新規プロジェクト作成とdrawableへの画像追加の画像は教員提供資料を使用しています。</li><li>各STEPの照合コードは、完成プロジェクトのコピーに入れてビルドできることと、STEP 05〜08・STEP 10の練習の動作をエミュレータで確認しています。</li><li>印刷時は補足・解答も展開されます。解答を配布したくない場合は、ブラウザで授業中に開く方式を使ってください。</li></ul>
+<ul><li>完成コードを変更したら、教科書の部分コード、完成コード、<code>teacher/bomb-game/code</code>、画像、練習の答えをまとめて確認し、<code>python3 scripts/package-hello-android.py --project A05BombGame --output docs/bomb-game/downloads/A05BombGame.zip</code> で配布用ZIPを再作成します。</li><li>アプリ画像は教員の <code>jec_26cm_android1_Pixel 9a</code> で撮影した、起動直後・1を押した後・着火・爆発・クリアの5状態です。</li><li>新規プロジェクト作成とdrawableへの画像追加の画像は教員提供資料を使用しています。</li><li>各STEPの照合コードは、完成プロジェクトのコピーに入れてビルドできることと、STEP 05〜08の動作をエミュレータで確認しています。</li><li>印刷時は補足・解答も展開されます。解答を配布したくない場合は、ブラウザで授業中に開く方式を使ってください。</li></ul>
 </section>
 <footer class="footer"><p><a href="../../docs/bomb-game/index.html">← BombGameの教科書へ戻る</a></p><p>対象：macOS / Android Studio Panda 2 | 2025.3.2 · 確認日：2026年9月15日</p></footer>
 </main></body></html>

@@ -281,22 +281,16 @@
 <tr><td>削除のあと終了して開き直す</td><td>空のまま。</td></tr>
 </tbody></table>
 <h3>ミニ練習</h3>
-<p><strong>予想 → 変更 → Run → 説明 → 元に戻す</strong>の順で試します。</p>
-<div class="task"><p class="box-title">練習1：appendをsetTextに変えてみる</p><p>STEP 04の <code>txtMemoList.append(edtMemoStr + &quot;\n&quot;);</code> を次のように変えます。</p>
-<div class="code-head">練習1 · 変更後の行</div>
-<pre id="code-practice-settext" tabindex="0"><code>            txtMemoList.setText(edtMemoStr + &quot;\n&quot;);</code></pre>
-<p>メモを3件追加すると、一覧はどうなるでしょうか。予想してから試します。</p>
-<details><summary>試したあとに答えを見る</summary><p><strong>最後に追加した1件だけ</strong>が残ります。<code>setText</code> は「置き換える」、<code>append</code> は「後ろに足す」ためです。保存される内容も1件だけになります。確認後は <code>append</code> に戻します。</p></details></div>
-<div class="task"><p class="box-title">練習2：改行を消してみる</p><p>同じ行の <code>+ &quot;\n&quot;</code> を消します。</p>
-<details><summary>試したあとに答えを見る</summary><p>メモが<strong>全部つながって1行</strong>になります（<code>牛乳を買うレポートを出す9時に集合</code>）。一覧が「1行ずつ」に見えていたのは、自分で改行を足していたからだと説明できれば十分です。確認後は戻します。</p></details></div>
-<div class="task"><p class="box-title">練習3：データ削除からsetTextを消してみる</p><p>STEP 06の <code>txtMemoList.setText(&quot;&quot;);</code> を消して、メモを追加してから「データ削除」を押します。</p>
-<details><summary>試したあとに答えを見る</summary><p>画面のメモは<strong>消えません。</strong>でもアプリを終了して開き直すと空になっています。保存（ファイル）と画面の表示は別物で、<code>clear()</code> はファイルしか消さないためです。確認後は戻します。</p></details></div>
+<div class="task"><p class="box-title">改行を消してみる</p><p><code>MainActivity.java</code> の <code>txtMemoList.append(edtMemoStr + &quot;\n&quot;);</code> から <code>+ &quot;\n&quot;</code> を消し、<code>txtMemoList.append(edtMemoStr);</code> にします。</p>
+<p><strong>Run ▶</strong> を押し、完成チェックで空にした一覧に「パン」と「牛乳」を1件ずつ追加します。2件のメモはどう並びますか。</p>
+<details><summary>試したあとに答えを見る</summary><p><code>パン牛乳</code> とつながって表示されます。もとのコードでは <code>&quot;\n&quot;</code> でメモの終わりに改行を足していました。</p></details>
+<p>一覧に練習で入れた「パン牛乳」だけがあることを確かめ、<strong>データ削除</strong> を押します。コードを <code>txtMemoList.append(edtMemoStr + &quot;\n&quot;);</code> に戻して、もう一度Runします。</p></div>
 <h3>保存</h3>
 <p>Android Studioは、書いたコードを自動でファイルに保存します。保存の操作は要りません。ここでは、保存された場所を確かめます。</p>
 <ol><li>Finderを開き、左側の <strong>書類</strong>（<code>Documents</code>）をクリックします。</li><li>その中の <code>Android1</code> フォルダを開き、<code>A09MemoApp</code> フォルダがあることを確かめます。</li></ol>
 <p>この <code>Documents/Android1/A09MemoApp</code> フォルダが、自分で作ったアプリです。あとの授業でもう一度開けるように、消したり、別の場所へ移動したり、名前を変えたりせずに、そのまま残します。</p>
 <p>教材のチェックは自分用です。先生への送信はしません。印刷は <kbd>⌘ P</kbd> で行えます。</p>
-<div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-7"><span>完成チェックの操作をすべて試して表のとおりの結果になり、ミニ練習3つのコードを元に戻した。</span></label><p>できたらチェックします。困ったときはSTEP番号と画面を先生に見せましょう。</p></div>
+<div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-7"><span>完成チェックの操作をすべて試し、表のとおりの結果になった。</span></label><p>できたらチェックします。困ったときはSTEP番号と画面を先生に見せましょう。</p></div>
 </section>
 
 <section id="optional-challenge" aria-labelledby="title-optional-challenge">
