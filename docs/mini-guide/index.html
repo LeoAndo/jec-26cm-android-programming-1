@@ -79,12 +79,13 @@
 <p>図鑑の行に表示する絵を1枚ずつ登録します。まずは1枚目のパンで試しましょう。</p>
 <ol><li>Android Studioで <code>A16MiniGuide</code> を開き、左のファイル一覧の上で <strong>Android</strong> 表示を選びます。<strong>app</strong> を開き、<strong>res</strong> を右クリックして <strong>New → Image Asset</strong> を選びます。
 <figure><a href="../icon-sketch/images/studio-res.png"><img src="../icon-sketch/images/studio-res.png" width="980" height="450" loading="lazy" alt="Android表示でappの下にあるresの行が選択されている"></a><figcaption>自分の <code>A16MiniGuide</code> で、写真と同じ位置にある <strong>res</strong> を右クリックします。</figcaption></figure></li>
-<li><strong>Configure Image Asset</strong> の上にある <strong>Icon type</strong> を開き、<strong>Launcher Icons (Legacy only)</strong> を選びます。
-<figure><a href="../icon-sketch/images/studio-asset-start.png"><img src="../icon-sketch/images/studio-asset-start.png" width="2040" height="1418" loading="lazy" alt="Image Assetを開いた直後の画面。左上にIcon typeがあり、その下にNameがある"></a><figcaption>写真は種類を選ぶ前の画面です。上の <strong>Icon type</strong> で <strong>Legacy only</strong> を選ぶと、設定項目が切り替わります。</figcaption></figure></li>
+<li><strong>Configure Image Asset</strong> の上にある <strong>Icon type</strong> を開き、<strong>Launcher Icons (Legacy only)</strong> を選びます。</li>
 <li><strong>Asset type → Image</strong> を選び、<strong>Path</strong> のフォルダボタンでSTEP 02の <code>entry_01.png</code> を開きます。<strong>Name</strong> に <code>entry_01</code> と入力します。この名前をあとで図鑑のコードに書きます。</li>
-<li><strong>Trim</strong> は <strong>No</strong>、<strong>Padding</strong> は <strong>0%</strong> にします。<strong>Scaling</strong> は <strong>Shrink to fit</strong>、<strong>Shape</strong> は <strong>None</strong> を選びます。プレビューで自分のパンの色が見え、輪郭が端まで収まっていることを確かめます。</li>
-<li><strong>Next</strong> を押し、<strong>Confirm Icon Path</strong> の <strong>Source set</strong> が <code>main</code> であることを確かめます。出力先の <code>mipmap-mdpi</code> を開き、画像の名前が <code>entry_01</code> なら <strong>Finish</strong> を押します。</li></ol>
-<p>2枚目と3枚目も <strong>res → New → Image Asset</strong> から同じ手順を繰り返します。毎回、<strong>Path</strong> で選ぶ絵と <strong>Name</strong> の両方を次の行に合わせます。</p>
+<li><strong>Trim</strong> は <strong>No</strong>、<strong>Padding</strong> は <strong>0%</strong> にします。<strong>Scaling</strong> は <strong>Shrink to fit</strong>、<strong>Shape</strong> は <strong>None</strong> を選びます。
+<figure><a href="images/entry-asset-settings.png"><img src="images/entry-asset-settings.png" width="2040" height="1418" loading="lazy" alt="A16の設定画面。Nameはentry_01、Pathはentry_01.pngで、ShapeのNoneが選ばれ、右に色の付いたあんぱんが5つの大きさで見える"></a><figcaption>右の市松模様は透明な部分です。自分のパンの色が見え、輪郭が枠の中に収まっていれば <strong>Next</strong> を押します。</figcaption></figure></li>
+<li><strong>Confirm Icon Path</strong> で <strong>Source set</strong> が <code>main</code> であることを確かめます。左の <code>mipmap-xxxhdpi</code> の下にある <code>entry_01.png</code> を選び、右に自分の1枚目のパンが見えたら <strong>Finish</strong> を押します。
+<figure><a href="images/entry-asset-output.png"><img src="images/entry-asset-output.png" width="2040" height="1418" loading="lazy" alt="A16の保存先の確認画面。mipmap-xxxhdpiのentry_01.pngが選ばれ、右に透明な背景のあんぱん、右下にFinishボタンがある"></a><figcaption>名前や絵を直すときは <strong>Previous</strong> で前の画面に戻れます。</figcaption></figure></li></ol>
+<p>2枚目と3枚目も <strong>res → New → Image Asset</strong> から同じ手順を繰り返します。前のパンの設定が表示されたら、<strong>Path</strong> で選ぶ絵と <strong>Name</strong> の両方を次の行に合わせます。</p>
 <table><thead><tr><th>図鑑の行</th><th>Pathで選ぶPNG</th><th>Nameに入力する名前</th></tr></thead><tbody>
 <tr><td>1行目</td><td><code>entry_01.png</code></td><td><code>entry_01</code></td></tr>
 <tr><td>2行目</td><td><code>entry_02.png</code></td><td><code>entry_02</code></td></tr>
