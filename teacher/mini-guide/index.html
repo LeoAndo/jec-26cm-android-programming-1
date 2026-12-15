@@ -8,14 +8,14 @@
 <p class="lede">最初にメロンパンの絵を押し、格子模様に触れた紹介文を読んでみせます。そのあと「自分なら、誰にどのパンを紹介したいか」を決めてから制作に入ります。</p></div>
 
 <section><h2>授業前の準備</h2>
-<ul><li>展開した教材で<a href="../../docs/mini-guide/index.html">学生用教科書</a>を開き、STEP 02のボタンから<a href="../../docs/icon-sketch/draw.html">お絵描きツール</a>がパソコンのChromeで開くことを確かめます。作画からPNGの保存、FinderからAndroid Studioへの取り込みまでを同じMacで実演します。</li>
+<ul><li>展開した教材で<a href="../../docs/mini-guide/index.html">学生用教科書</a>を開き、STEP 02のボタンから<a href="../../docs/icon-sketch/draw.html">お絵描きツール</a>がパソコンのChromeで開くことを確かめます。作画からPNGの保存、Image Assetでの登録までを同じMacで実演します。実演用の元のPNGは<a href="artwork/entry_01.png">あんぱん</a>、<a href="artwork/entry_02.png">メロンパン</a>、<a href="artwork/entry_03.png">クロワッサン</a>です。</li>
 <li>授業環境はAndroid Studio Panda 2、Java / Empty Views Activity、API 31、Kotlin DSLです。学生の新規作成先は <code>Documents/Android1/A16MiniGuide</code>、パッケージは <code>jp.ac.jec.a16miniguide</code>。実演する端末は <strong>jec_26cm_android1_Pixel 9a</strong> です。言語の優先順を控えておきます。</li>
 <li><a href="../../docs/mini-guide/downloads/A16MiniGuide.zip">教員が実演に使うパン図鑑のプロジェクト</a>には、お絵描きツールで描いたあんぱん・メロンパン・クロワッサンが入っています。「あんぱん→閉じる→クロワッサン」のように続けて開ける状態にしておきます。</li></ul></section>
 
 <section><h2>この単元の教材方針</h2>
 <table><thead><tr><th>学生の経験</th><th>そうする理由と授業での見せ方</th></tr></thead><tbody>
 <tr><td>読む相手を思い浮かべて、パン3種類の絵・名前・紹介を用意する</td><td>パンを3種類選ぶと、押す行を変えて紹介が切り替わることを確かめられます。学生は見本のパンを選んでも、ほかの好きなパンを選んでもかまいません。小さく表示してもわかる色、形、模様のどれか1つを描けば進めます。紹介には、読者に気づいてほしい特徴や自分が好きなところを一言入れます。</td></tr>
-<tr><td>A14のツールから透明PNGを3枚書き出す</td><td>同じ絵の使い道を見比べます。図鑑の中では <code>drawable</code> の画像を行の <code>ImageView</code> に表示します。アプリ一覧の入口には1枚目のPNGを使い、Image Asset Studioで背景色と大きさを選びます。</td></tr>
+<tr><td>手描きのパンをImage Assetで登録する</td><td>一覧の3枚には <strong>Launcher Icons (Legacy only)</strong> で <strong>Shape → None</strong> を選び、パンの色と透明な背景を保ちます。各行の <code>ImageView</code> は <code>mipmap</code> の画像を表示します。起動アイコンを作るときは1枚目の元のPNGをもう一度選び、<strong>Launcher Icons (Adaptive and Legacy)</strong> で背景色と大きさを決めます。</td></tr>
 <tr><td>A15の1行のレイアウトとアダプターを使う</td><td>選んだパンのデータを固定の配列に入れます。<code>RecyclerView.Adapter</code> がパンの種類の数を返し、表示する行に画像と名前を割り当てます。実行中の追加・更新・削除や差分比較を省けるので、「どの絵にどの文章が付くか」を追えます。</td></tr>
 <tr><td>A12のダイアログを読者が開く</td><td>表示中の行に結び付けた <code>GuideEntry</code> のゲッターから名前と紹介文を取得し、<code>alertDialogBuilder.show()</code> でダイアログを表示します。メロンパンを押せば、表示した名前と同じタイトルでメロンパンの紹介が開きます。</td></tr>
 <tr><td>A13の言語リソースをタイトルと閉じるボタンに使う</td><td>「パン図鑑／Bread Guide」「閉じる／Close」は端末言語に応じて切り替わります。パンの名前と紹介文は、どちらの言語設定でも学生が入力した通りに表示されます。</td></tr></tbody></table></section>
@@ -24,7 +24,7 @@
 <p>90分×2コマの配分例です。手入力や初回同期に時間がかかるクラスでは、STEP 08で自分の図鑑を読めるところまでを2コマ目の区切りにし、STEP 09・10を次の授業の冒頭に置きます。</p>
 <table><thead><tr><th>時間</th><th>STEP</th><th>学生の到達点・実演の要点</th></tr></thead><tbody>
 <tr><td>1コマ目 0〜20分</td><td>00・01</td><td>作例の2行を開きます。誰にどのパンを紹介するかを決め、新規作成して「Hello World!」を起動します。同期の待ち時間に紹介文を考えられます。</td></tr>
-<tr><td>20〜55分</td><td>02・03</td><td>1枚目だけ保存・改名・取り込みの流れを実演します。学生は自分で3枚描き、それぞれの絵と番号をFinderで照合します。絵に時間を使いたい学生にも、まず3枚そろえて端末での見え方を試すことを勧めます。</td></tr>
+<tr><td>20〜55分</td><td>02・03</td><td>1枚目を保存して名前を付け、Image Assetで <strong>Path</strong> に <code>entry_01.png</code>、<strong>Name</strong> に <code>entry_01</code> を指定して実演します。学生は2枚目と3枚目も追加し、<code>mipmap</code> で番号と絵を照合します。</td></tr>
 <tr><td>55〜70分</td><td>04</td><td>Project表示で <code>res</code> を右クリックし、<strong>New → Android Resource Directory</strong> を開きます。<strong>values</strong> に英語の <strong>Locale</strong> を付けて <code>values-en</code> を作り、日英の <code>strings.xml</code> の同じキーを指し示します。</td></tr>
 <tr><td>70〜90分</td><td>05</td><td>行レイアウトを先に作り、画面レイアウトでその行を参照します。プレビューの絵と、Runした端末でタイトルだけが出る段階を見比べます。</td></tr>
 <tr><td>2コマ目 0〜40分</td><td>06・07</td><td>1件分のクラス、次にアダプターを作ります。画像・名前・クリックしたときの紹介がすべて同じ <code>entry</code> から来るところを一緒にたどります。</td></tr>
@@ -38,7 +38,7 @@
 <table><thead><tr><th>STEP</th><th>照合先</th><th>見るところ</th></tr></thead><tbody>
 <tr><td>00</td><td><a href="../../docs/mini-guide/index.html#step-0">パンを3種類選ぶ</a></td><td>誰にどのパンのどんな特徴を紹介したいかを決めます。</td></tr>
 <tr><td>01</td><td><a href="code/01-MainActivity.java">MainActivity.java</a> ／ <a href="code/01-activity_main.xml">activity_main.xml</a></td><td>新規作成直後。XMLの親のIDは <code>main</code>、Java側の <code>R.id.main</code> と対応します。</td></tr>
-<tr><td>02・03</td><td><a href="../../docs/mini-guide/index.html#step-2">自作のPNG</a> ／ <a href="../../docs/mini-guide/index.html#step-3">配置先</a></td><td><code>res/drawable</code> に <code>entry_01.png</code> から <code>entry_03.png</code> の3枚がそろいます。</td></tr>
+<tr><td>02・03</td><td><a href="../../docs/mini-guide/index.html#step-2">自作のPNG</a> ／ <a href="../../docs/mini-guide/index.html#step-3">Image Assetでの登録</a></td><td>Android表示の <strong>app → res → mipmap</strong> に <code>entry_01</code>、<code>entry_02</code>、<code>entry_03</code> がそろい、それぞれ別のパンが見えます。</td></tr>
 <tr><td>04</td><td><a href="code/04-default-strings.xml">values/strings.xml</a> ／ <a href="code/04-en-strings.xml">values-en/strings.xml</a></td><td>同じ <code>guide_title</code> と <code>close</code> の値を見比べます。</td></tr>
 <tr><td>05</td><td><a href="code/05-list_item.xml">list_item.xml</a> ／ <a href="code/05-activity_main.xml">activity_main.xml</a></td><td>1行分の <code>img_entry</code>・<code>txt_name</code> と、画面全体の <code>recycler_view</code> の配置を見ます。</td></tr>
 <tr><td>06</td><td><a href="code/06-GuideEntry.java">GuideEntry.java</a></td><td>画像ID・名前・紹介文の順で1件を作ります。</td></tr>
@@ -56,14 +56,14 @@
 <section><h2>学生が止まったとき</h2>
 <table><thead><tr><th>見えている状態</th><th>最初に一緒に見る場所</th></tr></thead><tbody>
 <tr><td>PNGの3枚目を描いたら1枚目が見つからない</td><td>Chromeのダウンロード履歴とFinderで保存済みの絵を開きます。1枚ずつ名前と内容を対応させてから、次の絵のタブを開きます。</td></tr>
-<tr><td>画像名が赤くなる</td><td>Project表示で自分の <code>app/src/main/res/drawable</code> を開きます。Finderの「情報を見る」で拡張子が1回だけかを見ます。Javaでは <code>R.drawable.entry_02</code> のように拡張子を省きます。</td></tr>
+<tr><td>画像名が赤くなる</td><td>Android表示の <strong>app → res → mipmap</strong> とSTEP 03の表を見比べます。足りない番号のPNGと <strong>Name</strong> を指定して <strong>Finish</strong> まで進めます。Javaでは <code>R.mipmap.entry_02</code> のように書きます。</td></tr>
 <tr><td>3行すべて同じ絵に見える</td><td>まずSplitか実行中の端末かを確認します。Splitの3行は同じ <code>tools:src</code> の見本です。端末なら配列の3つの画像IDと、個々のPNGに描いた絵を照合します。</td></tr>
 <tr><td>押した絵と紹介文が違う</td><td>該当する1件を <code>MainActivity</code> の配列で探し、画像名・表示名・文章を横に読んで確認します。次にアダプターが同じ <code>entry</code> からタイトルと本文を読んでいるかを確認します。</td></tr>
 <tr><td>日本語も英語も同じタイトルになる</td><td>端末で先頭にある言語、次に <code>res/values-en</code> の階層、最後に日本語側と共通のキー <code>guide_title</code> を確かめます。</td></tr>
 </tbody></table></section>
 
 <section><h2>教科書の画面写真</h2>
-<p>STEP 01の新規プロジェクト設定、STEP 03のコピー確認と <code>drawable</code> の3枚、STEP 09の <strong>Confirm Icon Path</strong> は、Android Studio Panda 2でA16の値と絵を使って撮影しました。アイコンの出力画面では <code>mipmap-xxxhdpi/ic_launcher.webp</code> を選び、あんぱん全体がクリーム色の背景に収まったところを示しています。</p>
+<p>STEP 01の新規プロジェクト設定とSTEP 09の <strong>Confirm Icon Path</strong> は、Android Studio Panda 2でA16の値と絵を使って撮影しました。アイコンの出力画面では <code>mipmap-xxxhdpi/ic_launcher.webp</code> を選び、あんぱん全体がクリーム色の背景に収まったところを示しています。</p>
 <p>共通操作には同じ<a href="../../docs/common/other-versions.html">撮影環境</a>の写真を使っています。新規作成の入口・テンプレート選択・CodeとSplitの位置はA01、Image Assetの入口と前景の選択欄はA14、行レイアウトとJavaクラスを追加するメニューはA15で撮影したものです。</p>
 <p>STEP 04の3枚はA16を開いたAndroid Studio Panda 2の実画面です。メニューとLocale追加前の2枚は教員が撮影し、追加後の1枚は <strong>en: English</strong>、<strong>Any Region</strong>、<code>values-en</code> を同じ画面で確認できるよう撮影しました。A13の端末言語メニューは「上に移動」の操作に使います。お絵描き画面のメロンパンは、A14のツールでA16の作例を描いたときの画面です。</p></section>
 </main></body></html>

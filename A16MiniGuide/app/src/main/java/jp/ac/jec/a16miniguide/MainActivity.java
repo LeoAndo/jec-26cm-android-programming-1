@@ -24,9 +24,9 @@ public class MainActivity extends AppCompatActivity {
 
         var recyclerView = (RecyclerView) findViewById(R.id.recycler_view);
         var entries = new GuideEntry[] {
-                new GuideEntry(R.drawable.entry_01, "あんぱん", "てっぺんの黒ごまが目印。半分に割ると、あんこが顔を出します。"),
-                new GuideEntry(R.drawable.entry_02, "メロンパン", "表面の格子模様を描きました。私はカリッとした端から食べるのが好きです。"),
-                new GuideEntry(R.drawable.entry_03, "クロワッサン", "三日月のような形のパン。何層にも重なった生地を線で描きました。")
+                new GuideEntry(R.mipmap.entry_01, "あんぱん", "てっぺんの黒ごまが目印。半分に割ると、あんこが顔を出します。"),
+                new GuideEntry(R.mipmap.entry_02, "メロンパン", "表面の格子模様を描きました。私はカリッとした端から食べるのが好きです。"),
+                new GuideEntry(R.mipmap.entry_03, "クロワッサン", "三日月のような形のパン。何層にも重なった生地を線で描きました。")
         };
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
         recyclerView.setAdapter(new GuideAdapter(entries));
