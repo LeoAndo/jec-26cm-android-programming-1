@@ -12,7 +12,7 @@ import posixpath
 import re
 import stat
 import tempfile
-from urllib.parse import unquote, urlsplit
+from urllib.parse import quote, unquote, urlsplit
 from zipfile import BadZipFile, ZipFile
 
 
@@ -20,7 +20,9 @@ ROOT = Path(__file__).resolve().parents[1]
 VERSION_PATTERN = re.compile(r"materials-(\d{4})\.(\d{2})\.(\d{2})-([0-9a-f]{12})")
 BODY_PATTERN = re.compile(r"<body\b(?:[^>\"']|\"[^\"]*\"|'[^']*')*>", re.I)
 PROGRESS_PATTERN = re.compile(r"\sdata-progress-key\s*=\s*(?:\"([^\"]*)\"|'([^']*)'|([^\s>]+))", re.I)
-EXTENSIONS = {".html", ".css", ".js", ".png", ".jpg", ".jpeg", ".webp", ".gif", ".avif", ".svg", ".ico", ".mp4", ".ttf", ".otf", ".woff", ".woff2"}
+CSS_URL = re.compile(r"""\burl\(\s*(?P<quote>["']?)(?P<url>.*?)(?P=quote)\s*\)""", re.I | re.S)
+FONT_EXTENSIONS = {".ttf", ".otf", ".woff", ".woff2"}
+EXTENSIONS = {".html", ".css", ".js", ".png", ".jpg", ".jpeg", ".webp", ".gif", ".avif", ".svg", ".ico", ".mp4"} | FONT_EXTENSIONS
 ASSETS = ("site.css", "manifest.webmanifest", "icon-192.png", "icon-512.png")
 FONTS = ("noto-sans-jp/NotoSansJP-wght.ttf", "noto-sans-jp/OFL.txt",
          "roboto-mono/RobotoMono-wght.ttf", "roboto-mono/OFL.txt")
@@ -90,7 +92,7 @@ def allowed_document(name):
     return name.startswith("docs/assets/fonts/") and path.name in {"OFL.txt", "LICENSE", "LICENSE.txt"}
 
 
-def read_release(entry, manifest_directory, remaining_bytes):
+def read_release(entry, manifest_directory, max_bytes):
     version = entry["version"]
     year, month, day, revision_prefix = version_parts(version)
     expected_asset = entry["asset"]
@@ -134,7 +136,8 @@ def read_release(entry, manifest_directory, remaining_bytes):
         selected = {name: info for name, info in entries.items() if allowed_document(name)}
         if not any(name.endswith("/index.html") for name in selected):
             raise ValueError(f"ZIP内に教科書がありません：{version}")
-        if sum(info.file_size for info in selected.values()) > remaining_bytes:
+        # 展開前は1版の入力サイズを制限し、サイト全体はフォント共有後の書き込み時に制限する。
+        if sum(info.file_size for info in selected.values()) > max_bytes:
             raise ValueError("Web公開物の容量がmax_site_bytesを超えます。過去版は自動削除しません。")
         files = {name: zipped.read(info) for name, info in selected.items()}
     return files
@@ -142,6 +145,49 @@ def read_release(entry, manifest_directory, remaining_bytes):
 
 def relative(target, source):
     return posixpath.relpath(target, posixpath.dirname(source) or ".")
+
+
+def share_release_fonts(files, version, font_locations):
+    """同じ形式・同じ内容のフォントを、入口または最初に収録した版から読む。"""
+    aliases = {}
+    for name, data in files.items():
+        if name.startswith("docs/assets/fonts/") and PurePosixPath(name).suffix.lower() in FONT_EXTENSIONS:
+            local = f"versions/{version}/{name}"
+            key = (PurePosixPath(name).suffix.lower(), hashlib.sha256(data).digest())
+            location = font_locations.setdefault(key, local)
+            if location != local:
+                aliases[name] = location
+    if not aliases:
+        return
+
+    # HTMLのpreloadやスクリプトからも直接使う書体は、その版のパスを保つ。
+    for name, data in files.items():
+        if name.endswith((".html", ".js", ".svg")):
+            text = unquote(html.unescape(data.decode("utf-8", errors="replace")))
+            aliases = {font: target for font, target in aliases.items() if posixpath.basename(font) not in text}
+            if not aliases:
+                return
+
+    for name, data in files.items():
+        if name.endswith(".css"):
+            files[name] = rewrite_font_urls(data.decode("utf-8"), name, version, aliases).encode("utf-8")
+    for name in aliases:
+        del files[name]
+
+
+def rewrite_font_urls(css, stylesheet, version, aliases):
+    def replace(match):
+        url = urlsplit(match["url"])
+        if url.scheme or url.netloc or url.path.startswith("/"):
+            return match[0]
+        source = posixpath.normpath(posixpath.join(posixpath.dirname(stylesheet), unquote(url.path)))
+        target = aliases.get(source)
+        if target is None:
+            return match[0]
+        path = relative(target, f"versions/{version}/{stylesheet}")
+        return f'url("{url._replace(path=quote(path)).geturl()}")'
+
+    return CSS_URL.sub(replace, css)
 
 
 def head_links(path):
@@ -224,7 +270,7 @@ def check_links(directory, paths):
         if path.endswith(".html"):
             links = Document(file.read_text(encoding="utf-8")).links
         elif path.endswith(".css"):
-            links = [value.strip().strip('\"\'') for value in re.findall(r"url\(([^)]+)\)", file.read_text(encoding="utf-8"))]
+            links = [match["url"] for match in CSS_URL.finditer(file.read_text(encoding="utf-8"))]
         elif path.endswith(".webmanifest"):
             manifest = json.loads(file.read_text(encoding="utf-8"))
             links = [item["src"] for item in manifest.get("icons", [])]
@@ -344,15 +390,21 @@ def build(manifest_path, output, *, config=None, assets_directory=None, fonts_di
             if source.is_symlink():
                 raise ValueError(f"Web共通ファイルにシンボリックリンクは使えません：{name}")
             write(name if name == "manifest.webmanifest" else f"assets/{name}", source.read_bytes())
+        font_locations = {}
         for name in FONTS:
             source = fonts_directory / name
             if source.is_symlink():
                 raise ValueError(f"Web共通フォントにシンボリックリンクは使えません：{name}")
-            write(f"assets/fonts/{name}", source.read_bytes())
-        for entry in releases:
+            target = f"assets/fonts/{name}"
+            data = source.read_bytes()
+            write(target, data)
+            if PurePosixPath(name).suffix.lower() in FONT_EXTENSIONS:
+                font_locations.setdefault((PurePosixPath(name).suffix.lower(), hashlib.sha256(data).digest()), target)
+        for entry in reversed(releases):
             before = total
             version = entry["version"]
-            files = read_release(entry, manifest_path.parent, maximum - total)
+            files = read_release(entry, manifest_path.parent, maximum)
+            share_release_fonts(files, version, font_locations)
             for name, data in sorted(files.items()):
                 path = f"versions/{version}/{name}"
                 write(path, decorate(data.decode("utf-8"), path, version) if name.endswith(".html") else data)
@@ -370,7 +422,7 @@ def build(manifest_path, output, *, config=None, assets_directory=None, fonts_di
                    '<p>確認済みのチェックは、この端末のブラウザに保存されます。別の端末とは同期しません。</p></details>')
         write("index.html", portal("index.html", "Androidプログラミング1 — 教科書", content))
         write(".nojekyll", "")
-        report = {"latest": latest, "releases": summaries, "max_site_bytes": maximum}
+        report = {"latest": latest, "releases": list(reversed(summaries)), "max_site_bytes": maximum}
         write(MARKER, json.dumps(report, ensure_ascii=False, indent=2) + "\n")
         check_links(staging, paths)
         # すべて検査してから入れ替える。失敗時に前回生成物を途中まで消さない。

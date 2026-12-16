@@ -258,6 +258,50 @@ class WebTextbooksTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "通常ファイル以外"):
             self.build([self.release(extra=[(link, "../../outside")])])
 
+    def test_shared_font_counts_once_against_site_limit_and_keeps_each_license(self):
+        name = "noto-sans-jp/NotoSansJP-wght.ttf"
+        data = b"shared font" * 8192
+        (self.fonts / name).write_bytes(data)
+        in_zip = f"docs/assets/fonts/{name}"
+        license_file = "docs/assets/fonts/noto-sans-jp/OFL.txt"
+        css = f"@font-face {{ src: URL( 'fonts/{name}?v=1#face' ) format('truetype'); }}"
+        old = self.release(overrides={in_zip: data, "docs/assets/textbook.css": css, license_file: "old license"})
+        new = self.release(self.new, overrides={in_zip: data, "docs/assets/textbook.css": css, license_file: "new license"})
+
+        size = self.build([old, new])["bytes"]
+        self.config["max_site_bytes"] = size + 100
+        report = self.build([old, new])
+        self.assertEqual((self.output / "assets/fonts" / name).read_bytes(), data)
+        for version, expected_license in ((self.old, "old license"), (self.new, "new license")):
+            edition = self.output / "versions" / version
+            self.assertFalse((edition / in_zip).exists())
+            self.assertIn(f'url("../../../../assets/fonts/{name}?v=1#face")',
+                          (edition / "docs/assets/textbook.css").read_text())
+            self.assertEqual((edition / license_file).read_text(), expected_license)
+        self.assertEqual(report["bytes"], sum(f.stat().st_size for f in self.output.rglob("*") if f.is_file()))
+
+    def test_old_font_revision_shares_with_its_first_edition_and_retains_direct_links(self):
+        name = "noto-sans-jp/NotoSansJP-wght.ttf"
+        in_zip = f"docs/assets/fonts/{name}"
+        css_file = "docs/assets/textbook.css"
+        files = {in_zip: b"earlier font revision", css_file: f"@font-face {{ src: url(fonts/{name}); }}"}
+        old = self.release(overrides=files)
+        new = self.release(self.new, overrides=files)
+        self.build([old, new])
+        old_root = self.output / "versions" / self.old
+        new_root = self.output / "versions" / self.new
+        self.assertEqual((old_root / in_zip).read_bytes(), files[in_zip])
+        self.assertFalse((new_root / in_zip).exists())
+        self.assertIn(f'url("../../../{self.old}/{in_zip}")', (new_root / css_file).read_text())
+
+        # 教科書がフォントを直接先読みする版では、CSSと先読みが同じURLを使う。
+        book = self.document("ja", "../assets/textbook.css", "../assets/textbook.js", "<p>one</p>")
+        preload = f'<link rel="preload" as="font" href="../assets/fonts/{name}">'
+        new = self.release(self.new, overrides={**files, "docs/one/index.html": book.replace("</head>", preload + "</head>")})
+        self.build([old, new])
+        self.assertEqual((new_root / in_zip).read_bytes(), files[in_zip])
+        self.assertEqual((new_root / css_file).read_text(), files[css_file])
+
     def test_broken_link_or_size_limit_keeps_previous_output(self):
         self.build([self.release()])
         before = (self.output / "index.html").read_bytes()
