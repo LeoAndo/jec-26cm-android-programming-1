@@ -31,7 +31,7 @@
   header p { margin: 0; }
   .editor {
     display: grid;
-    grid-template-columns: minmax(0,1fr) minmax(242px, .55fr);
+    grid-template-columns: minmax(0,1fr) minmax(242px, .6fr);
     gap: clamp(18px, 4vw, 42px);
     align-items: start;
     margin-top: 24px;
@@ -53,13 +53,21 @@
   }
   figcaption { margin-top: 11px; font-size: .9rem; color: #475862; }
   .tools {
-    padding: 22px;
+    padding: 18px;
     background: #fcfcf9;
     border: 1px solid #cbd3d0;
     border-radius: 12px;
   }
-  fieldset { border: none; padding: 0; margin: 0 0 22px; min-width: 0; }
+  fieldset { border: none; padding: 0; margin: 0 0 16px; min-width: 0; }
   legend, .setting label { padding: 0; font-weight: 700; }
+  .template-category { margin: 5px 0 3px; font-size: .9rem; font-weight: 600; }
+  .template-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .template-options button {
+    padding: 3px 2px 5px; border: 1px solid #b7c4c6; border-radius: 7px;
+    background: white; color: inherit; font-size: .82rem; line-height: 1.3; overflow-wrap: anywhere;
+  }
+  .template-options img { display: block; width: 100%; height: 44px; object-fit: contain; }
+  .template-options button[aria-pressed="true"] { border-color: #235c78; box-shadow: inset 0 0 0 1px #235c78; background: #edf5f7; }
   .palette { display: flex; gap: 7px; flex-wrap: wrap; padding: 9px 2px 4px; }
   .swatch {
     width: 30px; height: 30px; border-radius: 50%;
@@ -74,8 +82,8 @@
   .actions { border-top: 1px solid #d5dcd9; padding-top: 18px; display: grid; gap: 10px; }
   button { font: inherit; cursor: pointer; }
   .actions button { min-height: 42px; padding: 7px 12px; border-radius: 7px; font-weight: 650; }
-  #undo { border: 1px solid #aab8bd; color: #29495b; background: transparent; }
-  #save { border: 1px solid #235c78; color: white; background: #235c78; }
+  #undo:enabled { border: 1px solid #aab8bd; color: #29495b; background: transparent; }
+  #save:enabled { border: 1px solid #235c78; color: white; background: #235c78; }
   .actions button:disabled { color: #626d70; border: 1px solid #cbd3d1; background: #eaf0ec; cursor: default; }
   #status { margin: 11px 0 0; font-size: .88rem; color: #495b62; overflow-wrap: anywhere; }
   @media (max-width: 660px) {
@@ -90,14 +98,28 @@
   <nav aria-label="教材"><a href="index.html#step-3">← 演習の手順に戻る</a></nav>
   <header>
     <h1>アイコンの絵を描く</h1>
-    <p>マウスやトラックパッドで、枠の中央に大きく描きましょう。クリックだけで点も描けます。</p>
+    <p>白紙から描くか、テンプレートを選びましょう。選んだ絵はそのまま保存したり、自由に描き足したりできます。</p>
   </header>
   <div class="editor">
     <figure>
       <canvas id="paper" width="512" height="512" aria-label="絵を描く領域、512×512ピクセル">このページをChromeで開くと絵を描けます。</canvas>
-      <figcaption>市松模様の部分は透明です。アイコンの背景色はAndroid Studioで選びます。</figcaption>
+      <figcaption>クリックだけで点も描けます。市松模様の部分は透明なまま保存されます。</figcaption>
     </figure>
-    <aside class="tools" aria-label="ペンと保存">
+    <aside class="tools" aria-label="テンプレート、ペンと保存">
+      <fieldset id="templates">
+        <legend>テンプレート</legend>
+        <p class="template-category" id="animals">動物</p>
+        <div class="template-options" role="group" aria-labelledby="animals">
+          <button type="button" data-template="cat" aria-pressed="false" disabled>猫</button>
+          <button type="button" data-template="dog" aria-pressed="false" disabled>犬</button>
+        </div>
+        <p class="template-category" id="food">食べ物</p>
+        <div class="template-options" role="group" aria-labelledby="food">
+          <button type="button" data-template="anpan" aria-pressed="false" disabled>あんぱん</button>
+          <button type="button" data-template="melonpan" aria-pressed="false" disabled>メロンパン</button>
+          <button type="button" data-template="croissant" aria-pressed="false" disabled>クロワッサン</button>
+        </div>
+      </fieldset>
       <fieldset>
         <legend>ペンの色</legend>
         <div class="palette" id="palette">
@@ -122,13 +144,15 @@
       <p id="status" role="status">描いた絵は <code>my-icon.png</code> として保存できます。</p>
       <div hidden>
         <p id="message-drawing">ファイル名は <code>my-icon.png</code> です。</p>
-        <p id="message-undo">最後のひと筆を戻しました。</p>
-        <p id="message-empty">絵を描くとPNGを保存できます。</p>
+        <p id="message-template">選んだ絵はそのまま保存できます。好きな色で描き足してみましょう。</p>
+        <p id="message-undo">1つ前の絵に戻しました。</p>
+        <p id="message-empty">テンプレートを選ぶか、絵を描くとPNGを保存できます。</p>
         <p id="message-saved"><code>my-icon.png</code> のダウンロードを開始しました。</p>
       </div>
     </aside>
   </div>
 </main>
+<script src="template-images.js"></script>
 <script>
   const paper = document.getElementById('paper');
   const context = paper.getContext('2d');
@@ -139,7 +163,10 @@
   const undo = document.getElementById('undo');
   const save = document.getElementById('save');
   const status = document.getElementById('status');
-  const strokes = [];
+  const templates = document.getElementById('templates');
+  const templateButtons = templates.querySelectorAll('button');
+  const previousDrawings = [];
+  let drawing = {template: null, strokes: []};
   let activePointer = null;
 
   function showMessage(id) {
@@ -187,14 +214,21 @@
   }
 
   function refreshButtons() {
-    const disabled = strokes.length === 0 || activePointer !== null;
+    const disabled = (!drawing.template && drawing.strokes.length === 0) || activePointer !== null;
     undo.disabled = disabled;
     save.disabled = disabled;
+    templates.disabled = activePointer !== null;
   }
 
   function redraw() {
     context.clearRect(0, 0, paper.width, paper.height);
-    for (const stroke of strokes) {
+    if (drawing.template) {
+      context.drawImage(drawing.template, 0, 0, paper.width, paper.height);
+    }
+    for (const button of templateButtons) {
+      button.setAttribute('aria-pressed', String(button.querySelector('img') === drawing.template));
+    }
+    for (const stroke of drawing.strokes) {
       dot(stroke);
       for (let n = 1; n < stroke.points.length; n++) {
         segment(stroke, stroke.points[n - 1], stroke.points[n]);
@@ -208,14 +242,14 @@
     activePointer = event.pointerId;
     paper.setPointerCapture(activePointer);
     const stroke = {color: color.value, width: Number(width.value), points: [pointFrom(event)]};
-    strokes.push(stroke);
+    drawing.strokes.push(stroke);
     dot(stroke);
     showMessage('message-drawing');
     refreshButtons();
   });
 
   function addPoint(event) {
-    const stroke = strokes[strokes.length - 1];
+    const stroke = drawing.strokes[drawing.strokes.length - 1];
     const from = stroke.points[stroke.points.length - 1];
     const to = pointFrom(event);
     if (from.x === to.x && from.y === to.y) return;
@@ -238,20 +272,42 @@
   paper.addEventListener('lostpointercapture', finishStroke);
 
   undo.addEventListener('click', () => {
-    strokes.pop();
+    if (drawing.strokes.length) {
+      drawing.strokes.pop();
+    } else {
+      drawing = previousDrawings.pop();
+    }
     redraw();
-    showMessage(strokes.length ? 'message-undo' : 'message-empty');
     refreshButtons();
+    showMessage(save.disabled ? 'message-empty' : 'message-undo');
   });
 
   save.addEventListener('click', () => {
-    if (!strokes.length) return;
+    if (save.disabled) return;
     const link = document.createElement('a');
     link.download = 'my-icon.png';
-    link.href = paper.toDataURL('image/png');
+    link.href = drawing.template && drawing.strokes.length === 0
+      ? drawing.template.src
+      : paper.toDataURL('image/png');
     link.click();
     showMessage('message-saved');
   });
+
+  for (const button of templateButtons) {
+    const image = new Image();
+    image.alt = '';
+    image.addEventListener('load', () => { button.disabled = false; });
+    image.src = templateImages[button.dataset.template];
+    button.prepend(image);
+    button.addEventListener('click', () => {
+      if (drawing.template === image) return;
+      previousDrawings.push(drawing);
+      drawing = {template: image, strokes: []};
+      redraw();
+      refreshButtons();
+      showMessage('message-template');
+    });
+  }
 </script>
 </body>
 </html>
