@@ -263,6 +263,10 @@
       "translation": "Create a new project yourself every time"
     },
     {
+      "source": "作る場所は <code>Documents/Android1/A07BillSplitter</code> です。授業で書くコードは、自分で作ったプロジェクトに入力します。",
+      "translation": "Create it in <code>Documents/Android1/A07BillSplitter</code>. Enter the code for class in the project you created yourself."
+    },
+    {
       "source": "Android Studioの <strong>New Project</strong> をクリックします。別のプロジェクトを開いているときは <strong>File → New → New Project</strong> を選びます。",
       "translation": "Click <strong>New Project</strong> in Android Studio. If another project is open, select <strong>File → New → New Project</strong>."
     },
@@ -489,6 +493,10 @@
     {
       "source": "<code>findViewById</code> は <code>onCreate</code> の最初にまとめて書きます。あとから何度も呼ばずに済み、どの部品を使うアプリなのかが上から読めます。",
       "translation": "Group the <code>findViewById</code> calls at the start of <code>onCreate</code>. This avoids calling them repeatedly later and lets you see which components the app uses as you read from the top."
+    },
+    {
+      "source": "赤い字になったら <kbd>⌥ Option</kbd> + <kbd>Return</kbd> を押し、<code>java.util.ArrayList</code>・<code>android.widget.EditText</code>・<code>android.widget.TextView</code> を選びます。<a1>共通資料：Auto Import</a1>も見ます。",
+      "translation": "If the text turns red, press <kbd>⌥ Option</kbd> + <kbd>Return</kbd> and select <code>java.util.ArrayList</code>, <code>android.widget.EditText</code>, and <code>android.widget.TextView</code>. Also see <a1>Shared guide: Setting up Auto Import</a1>."
     },
     {
       "source": "② 登録ボタンの処理を書く",
@@ -795,6 +803,10 @@
       "translation": "If no value is stored, <code>getStringArrayExtra</code> returns <code>null</code> (a value that represents nothing being present). If you use <code>participants.length</code> while the value is still <code>null</code>, the app closes. Only <code>start</code> in ① opens this screen, and <code>start</code> always stores an array. If you wrote the code as shown in ①, the value will not be <code>null</code>."
     },
     {
+      "source": "Android Studioは、<code>start</code> が必ず配列を入れることまではわかりません。そのため、<code>participants.length</code> の <code>participants</code> に警告（<code>Dereference of 'participants' may produce 'NullPointerException'</code>）を出します。「<code>null</code> かもしれない」という意味です。警告が出ていてもRunできるので、直さずにそのまま進みます。",
+      "translation": "Android Studio cannot tell that <code>start</code> always stores an array. So it shows a warning (<code>Dereference of 'participants' may produce 'NullPointerException'</code>) on the <code>participants</code> in <code>participants.length</code>. The warning means \"this may be <code>null</code>\". You can still Run the app with this warning, so leave it as it is and continue."
+    },
+    {
       "source": "③ 渡す側（MainActivity）から呼ぶ",
       "translation": "③ Call it from the sending side (MainActivity)"
     },
@@ -885,6 +897,10 @@
     {
       "source": "<strong>New Java Class</strong> という小さなウィンドウが出ます。いちばん上の欄に、名前 <code>BillSplitter</code> を入力します。<code>.java</code> は付けません。",
       "translation": "A small <strong>New Java Class</strong> window appears. Enter <code>BillSplitter</code> in the top field. Do not add <code>.java</code>."
+    },
+    {
+      "source": "その下の一覧（<code>Class</code>・<code>Interface</code>・<code>Enum</code> …）で <strong>Class</strong> を選び、<kbd>Return</kbd> を押します。",
+      "translation": "In the list below (<code>Class</code>, <code>Interface</code>, <code>Enum</code>, …), select <strong>Class</strong> and press <kbd>Return</kbd>."
     },
     {
       "source": "<code>BillSplitter.java</code> ができて開きます。中には <code>package</code> の行と、空のクラスの宣言だけが入っています。",
@@ -1171,6 +1187,10 @@
       "translation": "Next: Mini exercise →"
     },
     {
+      "source": "STEP 10 · 目安 5分",
+      "translation": "STEP 10 · About 5 min"
+    },
+    {
       "source": "ミニ練習",
       "translation": "Mini exercise"
     },
@@ -1179,8 +1199,24 @@
       "translation": "If you have finished, try these. Do not change the code."
     },
     {
+      "source": "3人で1,200円を割ると、1人いくら？",
+      "translation": "How much does each person pay when three people split ¥1,200?"
+    },
+    {
+      "source": "STEP 09で開いた3人のワリカン画面で、金額を <code>1200</code> に変えて <strong>計算実行</strong> を押します。3人の支払額を見てみましょう。",
+      "translation": "On the bill-splitting screen for three people that you opened in STEP 09, change the amount to <code>1200</code> and press <strong>計算実行</strong> (Calculate). Check how much each person pays."
+    },
+    {
       "source": "試したあとに答えを見る",
       "translation": "See the answer after trying"
+    },
+    {
+      "source": "1,200円は3人で割り切れるので、3人とも400円です。",
+      "translation": "1,200 yen divides evenly among three people, so each pays 400 yen."
+    },
+    {
+      "source": "3人で1,200円を割ると、1人400円になることを画面で確かめた。",
+      "translation": "I checked on screen that each person pays 400 yen when three people split 1,200 yen."
     },
     {
       "source": "次へ：完成 →",
@@ -1209,6 +1245,10 @@
     {
       "source": "使ったもの",
       "translation": "What was used"
+    },
+    {
+      "source": "参加者を登録する。2人以上なら、参加者名の配列をワリカン画面へ渡す。",
+      "translation": "Register the participants. If there are at least two, pass the array of participant names to the bill-splitting screen."
     },
     {
       "source": "金額を受け取り、チェックしてから計算・表示する。",
@@ -1413,6 +1453,10 @@
     {
       "source": "<code>Snackbar</code>・<code>ArrayList</code>・<code>EditText</code>・<code>TextView</code>・<code>Context</code>・<code>Intent</code> が赤い",
       "translation": "<code>Snackbar</code>, <code>ArrayList</code>, <code>EditText</code>, <code>TextView</code>, <code>Context</code>, or <code>Intent</code> is red"
+    },
+    {
+      "source": "<kbd>⌥ Option</kbd> + <kbd>Return</kbd> で <code>com.google.android.material.snackbar.Snackbar</code>、<code>java.util.ArrayList</code>、<code>android.widget.EditText</code>、<code>android.widget.TextView</code>、<code>android.content.Context</code>、<code>android.content.Intent</code> を選ぶ。",
+      "translation": "Press <kbd>⌥ Option</kbd> + <kbd>Return</kbd> and select <code>com.google.android.material.snackbar.Snackbar</code>, <code>java.util.ArrayList</code>, <code>android.widget.EditText</code>, <code>android.widget.TextView</code>, <code>android.content.Context</code>, and <code>android.content.Intent</code>."
     },
     {
       "source": "<code>start(…)</code> が赤い（MainActivity）",

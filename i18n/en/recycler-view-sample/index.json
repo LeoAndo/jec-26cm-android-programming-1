@@ -391,6 +391,10 @@
       "translation": "Check the buttons and sample rows in the preview"
     },
     {
+      "source": "右側に「追加」「更新」「削除」のボタンが上から順に並び、その下に「ロボット1号」の見本がくり返し表示されます。<code>tools:listitem=\"@layout/list_item\"</code> が1件分のXMLを選び、<code>tools:itemCount=\"20\"</code> が見本の件数を指定しています。プレビューには画面に収まる分が見えます。",
+      "translation": "On the right, the 「追加」 (Add), 「更新」 (Update), and 「削除」 (Delete) buttons appear from top to bottom, with 「ロボット1号」 (Robot 1) repeated below. <code>tools:listitem=\"@layout/list_item\"</code> selects the XML for one row, and <code>tools:itemCount=\"20\"</code> sets the number of sample rows. The preview shows as many as fit on screen."
+    },
+    {
       "source": "プレビューの見本（模式図）",
       "translation": "Sample rows in the preview (diagram)"
     },
@@ -451,8 +455,16 @@
       "translation": "Hover over <strong>New</strong> to see <strong>Java Class</strong> in the menu on the right."
     },
     {
+      "source": "名前欄に <code>Item</code> と入力し、下の <strong>Class</strong> を選んで <kbd>Return</kbd> を押します。作成された <code>Item.java</code> の先頭に <code>package jp.ac.jec.a15recyclerviewsample;</code> があることを確認します。",
+      "translation": "Enter <code>Item</code> in the name field, select <strong>Class</strong> below, and press <kbd>Return</kbd>. Check that the new <code>Item.java</code> starts with <code>package jp.ac.jec.a15recyclerviewsample;</code>."
+    },
+    {
       "source": "New Java Classの名前欄にItemが入り、種類の一覧でClassを選択した画面",
       "translation": "New Java Class with Item entered as the name and Class selected as the type"
+    },
+    {
+      "source": "この入力はA15でも同じです。名前は <code>Item</code>、種類は <strong>Class</strong> です。 <a1>画像を大きく開く</a1>",
+      "translation": "Use the same settings for A15: name <code>Item</code>, type <strong>Class</strong>. <a1>Open the full-size image</a1>"
     },
     {
       "source": "番号とタイトルを入れ、読み出せるようにする",
@@ -489,6 +501,10 @@
     {
       "source": "<code>Item.java</code> のエディタで、最後のゲッター <code>getTitle()</code> を閉じる <code>}</code> と、クラスを閉じる最後の <code>}</code> の間に空行を作り、そこにカーソルを置きます。",
       "translation": "In the <code>Item.java</code> editor, insert a blank line between the <code>}</code> that closes the last getter <code>getTitle()</code> and the final <code>}</code> that closes the class. Place the cursor on that line."
+    },
+    {
+      "source": "<kbd>⌘</kbd> + <kbd>N</kbd>（command + N）を押します。<strong>Generate</strong> の一覧から <strong>equals() and hashCode()</strong> を選び、<kbd>Return</kbd> を押します。<strong>New</strong> が開いた場合は <kbd>esc</kbd> で閉じて、Javaの本文をクリックしてから押し直します。",
+      "translation": "Press <kbd>⌘</kbd> + <kbd>N</kbd> (Command + N). Select <strong>equals() and hashCode()</strong> from the <strong>Generate</strong> list and press <kbd>Return</kbd>. If <strong>New</strong> opens, close it with <kbd>esc</kbd>. Click inside the Java code and try the shortcut again."
     },
     {
       "source": "⌘Nで開いたGenerateメニューで、Getterのすぐ下のequals() and hashCode()が青く選択されている",
@@ -535,6 +551,10 @@
       "translation": "equals and hashCode in Item.java"
     },
     {
+      "source": "<code>Objects</code> が赤い場合はその単語にカーソルを置き、<kbd>⌥ Option</kbd> + <kbd>Return</kbd> で <strong>Import class</strong> を選び、<code>java.util.Objects</code> を指定します。候補が出なければ、先頭の <code>package</code> 行と <code>public class Item</code> の間に <code>import java.util.Objects;</code> を1行書きます。",
+      "translation": "If <code>Objects</code> is red, place the cursor on the word. Press <kbd>⌥ Option</kbd> + <kbd>Return</kbd>, select <strong>Import class</strong>, and choose <code>java.util.Objects</code>. If no suggestion appears, add <code>import java.util.Objects;</code> on its own line between the <code>package</code> line at the top and <code>public class Item</code>."
+    },
+    {
       "source": "Item.java の全体で入力位置とimportを確認する",
       "translation": "Check the placement and imports in the full Item.java file"
     },
@@ -559,6 +579,10 @@
       "translation": "Create a Java class"
     },
     {
+      "source": "<code>app/src/main/java</code> にある <code>jp.ac.jec.a15recyclerviewsample</code> を右クリックし、<strong>New → Java Class</strong> を選びます。今回は名前に <code>MyListAdapter</code> と入力し、<strong>Class</strong> を選んで <kbd>Return</kbd> を押します。",
+      "translation": "Right-click <code>jp.ac.jec.a15recyclerviewsample</code> in <code>app/src/main/java</code> and select <strong>New → Java Class</strong>. This time, enter <code>MyListAdapter</code> as the name, select <strong>Class</strong>, and press <kbd>Return</kbd>."
+    },
+    {
       "source": "A15で開いたNew Java Class。上にName欄、すぐ下に選択済みのClassがある",
       "translation": "New Java Class in A15, with the Name field at the top and Class already selected just below"
     },
@@ -581,6 +605,10 @@
     {
       "source": "MyListAdapter.java のクラス宣言",
       "translation": "Class declaration in MyListAdapter.java"
+    },
+    {
+      "source": "<code>ListAdapter</code> が赤ければ、今その単語で <kbd>⌥ Option</kbd> + <kbd>Return</kbd> → <strong>Import class</strong> を選び、上のAndroidXの候補を確定します。<code>VH</code> とクラス宣言に残る赤い下線は、続けて行の型とメソッドをそろえると解消します。",
+      "translation": "If <code>ListAdapter</code> is red, place the cursor on it now, press <kbd>⌥ Option</kbd> + <kbd>Return</kbd>, select <strong>Import class</strong>, and confirm the AndroidX suggestion above. The red underlines on <code>VH</code> and the class declaration will disappear after you add the row type and methods."
     },
     {
       "source": "行のタイトルとタップを受け持つ VH を書く",
@@ -679,6 +707,10 @@
       "translation": "To create the two comparison methods, place the cursor inside <code>DIFF_CALLBACK</code>. For the two row methods, place it directly inside <code>MyListAdapter</code>. Also check the import for <code>ListAdapter</code> and the spelling of <code>MyListAdapter.VH</code>. If generation fails, use the examples above to type each method's return type, name, parameter types and names, and body in the correct place. Leave the annotations the IDE added automatically as they are."
     },
     {
+      "source": "型名に赤い下線が残ったら、<kbd>⌥ Option</kbd> + <kbd>Return</kbd> → <strong>Import class</strong> で下の全体のimport欄と同じものを選びます。たとえば <code>DiffUtil</code> と <code>RecyclerView</code> は <code>androidx.recyclerview.widget</code>、<code>Snackbar</code> は <code>com.google.android.material.snackbar</code> にあります。候補が出なければ、該当する型のimport文を <code>package</code> 行とクラス宣言の間に書きます。",
+      "translation": "If a type name still has a red underline, press <kbd>⌥ Option</kbd> + <kbd>Return</kbd>, select <strong>Import class</strong>, and choose the import that matches the full file below. For example, <code>DiffUtil</code> and <code>RecyclerView</code> are in <code>androidx.recyclerview.widget</code>, and <code>Snackbar</code> is in <code>com.google.android.material.snackbar</code>. If no suggestion appears, type the import for that type between the <code>package</code> line and the class declaration."
+    },
+    {
       "source": "MyListAdapter.java の全体で入力位置とimportを確認する",
       "translation": "Check the placement and imports in the full MyListAdapter.java file"
     },
@@ -769,6 +801,10 @@
     {
       "source": "更新と削除で最初に <code>items.isEmpty()</code> を確かめるのは、0件のときには選べる位置がないからです。そのときは画面下に案内を出し、<code>return</code> でクリックの処理を終えます。",
       "translation": "Update and delete first check <code>items.isEmpty()</code> because there is no position to choose when the list is empty. In that case, show a message at the bottom of the screen and use <code>return</code> to finish handling the click."
+    },
+    {
+      "source": "赤い型名があれば <kbd>⌥ Option</kbd> + <kbd>Return</kbd> → <strong>Import class</strong> を使います。<code>ArrayList</code> は <code>java.util</code>、<code>ThreadLocalRandom</code> は <code>java.util.concurrent</code>、<code>LinearLayoutManager</code> と <code>RecyclerView</code> は <code>androidx.recyclerview.widget</code> です。自動で入らないときは下の全体を開き、足りないimport文を <code>package</code> 行の下に書きます。",
+      "translation": "For any type name in red, use <kbd>⌥ Option</kbd> + <kbd>Return</kbd> → <strong>Import class</strong>. For <code>ArrayList</code> choose <code>java.util</code>, and for <code>ThreadLocalRandom</code> choose <code>java.util.concurrent</code>. Both <code>LinearLayoutManager</code> and <code>RecyclerView</code> are in <code>androidx.recyclerview.widget</code>. If an import is not added automatically, open the full file below and write the missing import below the <code>package</code> line."
     },
     {
       "source": "MainActivity.java の全体で入力位置とimportを確認する",

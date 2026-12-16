@@ -255,6 +255,10 @@
       "translation": "Create a new project yourself every time"
     },
     {
+      "source": "作る場所は <code>Documents/Android1/A04WebViewApp</code> です。授業で書くコードは、自分で作ったプロジェクトに入力します。",
+      "translation": "Create your project at <code>Documents/Android1/A04WebViewApp</code>. Enter the code for class in the project you create yourself."
+    },
+    {
       "source": "インターネット接続が必要です",
       "translation": "An internet connection is required"
     },
@@ -391,6 +395,10 @@
       "translation": "New project settings for A04WebViewApp: package jp.ac.jec.a04webviewapp, Java, and API 31"
     },
     {
+      "source": "画像に写っているプロジェクトの保存先は、先生の例です。自分のDocuments/Android1/A04WebViewAppに読み替えます。 <a1>画像を大きく開く</a1>",
+      "translation": "The save location in the screenshot is the teacher's example. Use your own Documents/Android1/A04WebViewApp instead. <a1>Open the full-size image</a1>"
+    },
+    {
       "source": "Finderの <strong>移動 → ホーム</strong> で自分のユーザ名を確認します。書類（Documents）に <code>Android1</code> フォルダがなければ作ります。",
       "translation": "In Finder, choose <strong>移動 → ホーム</strong> (Go → Home) to check your username. If there is no <code>Android1</code> folder in 書類 (Documents), create one."
     },
@@ -441,6 +449,10 @@
     {
       "source": "メニューの項目（Java）",
       "translation": "Menu items (Java)"
+    },
+    {
+      "source": "<code>app/src/main/java/jp/ac/jec/a04webviewapp/AppMenuItem.java</code>（STEP 05で作る）",
+      "translation": "<code>app/src/main/java/jp/ac/jec/a04webviewapp/AppMenuItem.java</code> (create in STEP 05)"
     },
     {
       "source": "左の一覧が見えないときは <strong>View → Tool Windows → Project</strong> を開きます。一覧の上の表示名が <strong>Project</strong> になっていることを確認します。パッケージのフォルダが <code>jp.ac.jec.a04webviewapp</code> とまとめて表示される場合もあります。",
@@ -505,6 +517,10 @@
     {
       "source": "テーマから <code>NoActionBar</code> を外す",
       "translation": "Remove <code>NoActionBar</code> from the theme"
+    },
+    {
+      "source": "画面上部に <strong>ActionBar（アクションバー）</strong> を表示する。STEP 06で作るメニュー（⋮）はActionBarに出る。",
+      "translation": "Display an <strong>ActionBar</strong> at the top of the screen. The menu (⋮) you create in STEP 06 appears in the ActionBar."
     },
     {
       "source": "インターネットの許可を追加する",
@@ -595,6 +611,10 @@
       "translation": "Check with Run"
     },
     {
+      "source": "画面上部に「A04WebViewApp」と書かれたActionBarが表示されます。Hello World!はまだ残っています。インターネットの許可の効果は、STEP 04でページを表示するときに確かめます。",
+      "translation": "An ActionBar showing \"A04WebViewApp\" appears at the top of the screen. Hello World! is still there. You will check the effect of internet permission when displaying a page in STEP 04."
+    },
+    {
       "source": "ActionBarが出ないとき",
       "translation": "If the ActionBar does not appear"
     },
@@ -637,6 +657,10 @@
     {
       "source": "CheckBox（チェックボックス）",
       "translation": "CheckBox (チェックボックス)"
+    },
+    {
+      "source": "チェックのあり・なしを切り替える部品。STEP 07でJavaScriptの設定に使う。",
+      "translation": "A component that switches between checked and unchecked. Use it for the JavaScript setting in STEP 07."
     },
     {
       "source": "WebView（ウェブビュー）",
@@ -715,6 +739,10 @@
       "translation": "Add · A field in MainActivity"
     },
     {
+      "source": "importは <code>android.webkit.WebView</code> です。<code>webView</code> は、STEP 06で作るメニューのメソッドからも使うため、onCreateの外の<strong>フィールド</strong>にします。",
+      "translation": "The import is <code>android.webkit.WebView</code>. Make <code>webView</code> a <strong>field</strong> outside onCreate because the menu methods you create in STEP 06 also use it."
+    },
+    {
       "source": "② onCreateの中でページを読み込む",
       "translation": "② Load a page inside onCreate"
     },
@@ -747,6 +775,14 @@
       "translation": "The loadUrl line is for checking"
     },
     {
+      "source": "行の後ろのコメントのとおり、この1行は表示を確かめるための仮の行です。STEP 06でメニューから開く形に変えるときに削除します。",
+      "translation": "As the comment at the end says, this is a temporary line to check the display. Delete it in STEP 06 when you change to opening pages from the menu."
+    },
+    {
+      "source": "起動するとYahoo!ニュースが表示されます。上部に「現在JavaScriptが無効になっています」と出るのは、WebViewの初期設定でJavaScriptが無効だからです。STEP 07で切り替えられるようにします。",
+      "translation": "Yahoo!ニュース (Yahoo! News) appears when the app launches. The notice 「現在JavaScriptが無効になっています」 (JavaScript is currently disabled) appears at the top because WebView disables JavaScript by default. You will make it switchable in STEP 07."
+    },
+    {
       "source": "JavaScript ONはチェックなし。Yahoo!ニュースの上部に、現在JavaScriptが無効になっていますという案内が表示されている",
       "translation": "JavaScript ON is unchecked. A notice saying 「現在JavaScriptが無効になっています」 (JavaScript is currently disabled) appears at the top of Yahoo!ニュース (Yahoo! News)"
     },
@@ -757,6 +793,10 @@
     {
       "source": "「ウェブページへのアクセス不可」と出たとき",
       "translation": "If you see 「ウェブページへのアクセス不可」 (Web page not available)"
+    },
+    {
+      "source": "<code>net::ERR_CACHE_MISS</code> と表示される場合は、STEP 02のINTERNETの許可の行がないか、つづりが違うか、保存されていません。<code>AndroidManifest.xml</code> を確認して保存し、もう一度Runします。別のエラー名のときは、Macがインターネットにつながっているかを確認します。",
+      "translation": "If you see <code>net::ERR_CACHE_MISS</code>, the INTERNET permission line from STEP 02 is missing, misspelled, or unsaved. Check and save <code>AndroidManifest.xml</code>, then run again. For other error names, check that your Mac is connected to the internet."
     },
     {
       "source": "許可の行を <code>&lt;application&gt;</code> の中に書いた場合は、ページの表示までは進まず、ビルドの時点で <code>unexpected element &lt;uses-permission&gt; found in &lt;manifest&gt;&lt;application&gt;</code> というエラーになります。行を <code>&lt;application</code> の上に移動します。",
@@ -797,6 +837,10 @@
     {
       "source": "<strong>New → Java Class</strong> を選びます。",
       "translation": "Select <strong>New → Java Class</strong>."
+    },
+    {
+      "source": "名前の欄に <code>AppMenuItem</code> と入力し、下の一覧から <strong>Enum</strong> を選んで <kbd>Return</kbd> を押します。",
+      "translation": "Enter <code>AppMenuItem</code> in the name field, select <strong>Enum</strong> from the list below, and press <kbd>Return</kbd>."
     },
     {
       "source": "<code>AppMenuItem.java</code> が開きます。",
@@ -859,6 +903,10 @@
       "translation": "Value numbers (ordinal)"
     },
     {
+      "source": "enumの値には、書いた順に0から番号が付きます。この番号は <code>ordinal()</code> で取り出せます。<code>AppMenuItem.values()</code> は、4つの値を書いた順に入れた配列を返します。どちらもSTEP 06で使います。",
+      "translation": "Enum values are numbered from 0 in the order written. Retrieve this number with <code>ordinal()</code>. <code>AppMenuItem.values()</code> returns an array containing the four values in the order written. You will use both in STEP 06."
+    },
+    {
       "source": "値",
       "translation": "Value"
     },
@@ -869,6 +917,10 @@
     {
       "source": "映画「SLAM DUNK」公式サイト",
       "translation": "映画「SLAM DUNK」公式サイト (SLAM DUNK movie official site)"
+    },
+    {
+      "source": "まだどこからも使っていないので、画面は変わりません。エラーなくRunでき、STEP 04と同じくYahoo!ニュースが表示されれば成功です。",
+      "translation": "The screen does not change because nothing uses the enum yet. It worked if Run succeeds without errors and Yahoo!ニュース (Yahoo! News) appears as in STEP 04."
     },
     {
       "source": "解説：enumを使わないと、何に困る？",
@@ -963,8 +1015,16 @@
       "translation": "Add one item at the same index in each of the two arrays."
     },
     {
+      "source": "<code>values()</code> で全部の値を順に取り出すので、enumに値を1行足すだけ（前の行の <code>;</code> は <code>,</code> に変える）。MainActivityは変えない。",
+      "translation": "Since <code>values()</code> retrieves all values in order, add just one value line to the enum (change the previous line's <code>;</code> to <code>,</code>). Leave MainActivity unchanged."
+    },
+    {
       "source": "④ 名前で意味が読める",
       "translation": "④ Names make the meaning clear"
+    },
+    {
+      "source": "<code>urls[2]</code> が何のサイトか、数えないとわからない。",
+      "translation": "You must count to know which site <code>urls[2]</code> represents."
     },
     {
       "source": "<code>AppMenuItem.SLAM_DUNK_MOVIE</code> と書けば、どのサイトか読める。",
@@ -1011,8 +1071,16 @@
       "translation": "Retrieve index 2 from the array of values in the order written."
     },
     {
+      "source": "STEP 06の <code>menuItem.getTitle()</code> のように、値を入れた変数からもメソッドを呼べます。",
+      "translation": "You can also call methods from a variable holding a value, as in <code>menuItem.getTitle()</code> in STEP 06."
+    },
+    {
       "source": "enumでも番号を使う場面",
       "translation": "When you use numbers with an enum"
+    },
+    {
+      "source": "STEP 06では、押した項目の番号を使い、<code>values()[番号]</code> で値を取り出します。この番号は自分で書きません。メニューを作るときも項目を押したときも、enumの値を宣言した順に付く同じ番号（「値の番号」の表）を使います。そのため、項目を増やしても番号がずれません。ただし <code>values()[7]</code> のように、ない番号を自分で書くと、enumでも実行中のエラーになります。",
+      "translation": "In STEP 06, use the tapped item's number to retrieve its value with <code>values()[番号]</code>. You do not write this number yourself. Both creating the menu and tapping an item use the same numbers assigned according to the order in which enum values are declared (see the \"Value numbers\" table), so adding items does not misalign them. However, manually writing a nonexistent index such as <code>values()[7]</code> causes a runtime error even with an enum."
     },
     {
       "source": "1コマ目はここまで",
@@ -1039,12 +1107,20 @@
       "translation": "Switch pages with the menu"
     },
     {
+      "source": "前回の画面をRunして確認してから始めます。ActionBarの右上の <strong>⋮</strong>（オプションメニュー）に、STEP 05の4つのサイトを出します。",
+      "translation": "Before starting, run the screen from the previous class and check it. Show the four sites from STEP 05 in <strong>⋮</strong> (the options menu) at the upper right of the ActionBar."
+    },
+    {
       "source": "① 確認用の1行を削除する",
       "translation": "① Delete the temporary checking line"
     },
     {
       "source": "<code>onCreate</code> の中の、次の1行を削除します。すぐ上の <code>setWebViewClient</code> の行は残します。",
       "translation": "Delete the following line inside <code>onCreate</code>. Keep the <code>setWebViewClient</code> line immediately above it."
+    },
+    {
+      "source": "削除：webView.loadUrl(\"https://news.yahoo.co.jp/\"); // 表示の確認用。STEP 06で削除する",
+      "translation": "Delete: webView.loadUrl(\"https://news.yahoo.co.jp/\"); // 表示の確認用。STEP 06で削除する (For checking the display. Delete in STEP 06.)"
     },
     {
       "source": "② メニューのメソッドを2つ追加する",
@@ -1147,6 +1223,10 @@
       "translation": "Load that URL with loadUrl"
     },
     {
+      "source": "<code>values()</code>・<code>ordinal()</code>・<code>getUrl()</code> の読み方は、<a1>STEP 05の「enumの値の使い方」</a1>で確かめられます。",
+      "translation": "You can check how to read <code>values()</code>, <code>ordinal()</code>, and <code>getUrl()</code> in <a1>\"Using enum values\" in STEP 05</a1>."
+    },
+    {
       "source": "<code>@Override</code> は、親クラス（AppCompatActivity）のメソッドを上書きする印です。名前を打ち間違えると赤いエラーで気付けます。<code>@NonNull</code> は「<code>item</code> にnullは来ない」ことを示す印です。",
       "translation": "<code>@Override</code> marks a method that overrides a method in the parent class (AppCompatActivity). A misspelled name produces a red error. <code>@NonNull</code> marks that <code>item</code> will not be null."
     },
@@ -1181,6 +1261,10 @@
     {
       "source": "⋮ が表示されないとき",
       "translation": "If ⋮ does not appear"
+    },
+    {
+      "source": "STEP 02で2つのthemes.xmlから <code>.NoActionBar</code> を消したかを確認します。ActionBarがないと、オプションメニューも表示されません。",
+      "translation": "Check that you removed <code>.NoActionBar</code> from both themes.xml files in STEP 02. Without an ActionBar, the options menu does not appear either."
     },
     {
       "source": "⋮ に4つのサイト名が出て、押したサイトが表示された。",
@@ -1387,6 +1471,10 @@
       "translation": "Register the back handler with this screen (Activity)."
     },
     {
+      "source": "STEP 04のWebViewClientに、履歴が変わったときの処理を足したもの。リンクをWebViewの中で開く働きはそのまま。",
+      "translation": "The WebViewClient from STEP 04 with added handling for history changes. It still opens links inside WebView."
+    },
+    {
       "source": "ページを開いた・戻ったなど、閲覧の履歴が変わるたびに呼ばれる。",
       "translation": "Called whenever browsing history changes, such as opening a page or going back."
     },
@@ -1469,6 +1557,10 @@
     {
       "source": "インターネットの記事や以前の教材では、WebViewで前のページに戻る処理を、次のように <code>onKeyDown</code> で書く例がよく見られます。Android公式のWebViewの資料にも、この書き方が載っています。",
       "translation": "Online articles and older course materials often use <code>onKeyDown</code> to go back to the previous page in WebView, as shown below. Android's official WebView documentation also includes this form."
+    },
+    {
+      "source": "参考 · 以前の書き方",
+      "translation": "Reference · Previous approach"
     },
     {
       "source": "この書き方は、<strong>targetSdkが36（Android 16）以上のアプリを、Android 16以降の端末で動かすと働きません</strong>。戻る操作をしても <code>onKeyDown</code> に <code>KeyEvent.KEYCODE_BACK</code> が届かず、<code>onBackPressed</code> も呼ばれません。そのため、前のページがあってもホーム画面に戻ります。",
@@ -1563,12 +1655,36 @@
       "translation": "Next: Mini exercise →"
     },
     {
+      "source": "STEP 09 · 目安 5分",
+      "translation": "STEP 09 · About 5 min"
+    },
+    {
       "source": "ミニ練習",
       "translation": "Mini exercise"
     },
     {
+      "source": "メニューに出る名前を変える",
+      "translation": "Change a name shown in the menu"
+    },
+    {
+      "source": "<code>AppMenuItem.java</code> の <code>YAHOO</code> の行で、<code>\"Yahoo!ニュース\"</code> を <code>\"ニュース\"</code> に変えます。<strong>Run ▶</strong> で起動し、右上の <strong>⋮</strong> を押しましょう。",
+      "translation": "In <code>AppMenuItem.java</code>, change <code>\"Yahoo!ニュース\"</code> to <code>\"ニュース\"</code> on the <code>YAHOO</code> line. Launch the app with <strong>Run ▶</strong> and press <strong>⋮</strong> at the top right."
+    },
+    {
       "source": "試したあとに確認する",
       "translation": "Check after trying"
+    },
+    {
+      "source": "メニューの先頭に「ニュース」と出ます。",
+      "translation": "The first item in the menu is 「ニュース」 (News)."
+    },
+    {
+      "source": "確認したら、<code>\"Yahoo!ニュース\"</code> に戻します。<strong>Run ▶</strong> で起動し直してから、次の完成チェックに進みます。",
+      "translation": "After checking, restore <code>\"Yahoo!ニュース\"</code>. Restart the app with <strong>Run ▶</strong>, then move on to the final check below."
+    },
+    {
+      "source": "Javaで変えた名前がメニューの先頭に出た。",
+      "translation": "I saw the name I changed in Java at the top of the menu."
     },
     {
       "source": "次へ：完成 →",
@@ -1679,6 +1795,10 @@
       "translation": "ActionBar or ⋮ does not appear"
     },
     {
+      "source": "STEP 02で、2つのthemes.xmlの両方から <code>.NoActionBar</code> を消したか。STEP 06の <code>onCreateOptionsMenu</code> がonCreateの外にあり、<code>return true</code> か。",
+      "translation": "Did you remove <code>.NoActionBar</code> from both themes.xml files in STEP 02? Is <code>onCreateOptionsMenu</code> from STEP 06 outside onCreate, and does it use <code>return true</code>?"
+    },
+    {
       "source": "「ウェブページへのアクセス不可」「net::ERR_CACHE_MISS」",
       "translation": "「ウェブページへのアクセス不可」 (Web page not available), \"net::ERR_CACHE_MISS\""
     },
@@ -1715,20 +1835,40 @@
       "translation": "AppMenuItem is red"
     },
     {
+      "source": "STEP 05のファイル名が <code>AppMenuItem.java</code> か。<code>app/src/main/java</code> の、MainActivityと同じ場所に作ったか。",
+      "translation": "Is the STEP 05 file named <code>AppMenuItem.java</code>? Did you create it inside <code>app/src/main/java</code>, in the same location as MainActivity?"
+    },
+    {
       "source": "Menu・MenuItemが赤い",
       "translation": "Menu or MenuItem is red"
+    },
+    {
+      "source": "<code>android.view.Menu</code> と <code>android.view.MenuItem</code> をimportする。<kbd>⌥ Option</kbd> + <kbd>Return</kbd> で候補を確認する。",
+      "translation": "Import <code>android.view.Menu</code> and <code>android.view.MenuItem</code>. Press <kbd>⌥ Option</kbd> + <kbd>Return</kbd> to check the suggestions."
     },
     {
       "source": "リンクを押すとChromeが開く",
       "translation": "Tapping a link opens Chrome"
     },
     {
+      "source": "<code>setWebViewClient</code> の行があるか（STEP 04・STEP 08）。コメントにしたままになっていないか。",
+      "translation": "Is the <code>setWebViewClient</code> line present (STEP 04 and STEP 08)? Is it still commented out?"
+    },
+    {
       "source": "JavaScriptの案内が消えない",
       "translation": "The JavaScript notice does not disappear"
     },
     {
+      "source": "STEP 07の③がonCreateの中にあるか。<code>webView.reload()</code> があるか。",
+      "translation": "Is the code from STEP 07③ inside onCreate? Is <code>webView.reload()</code> present?"
+    },
+    {
       "source": "backCallback が赤い",
       "translation": "backCallback is red"
+    },
+    {
+      "source": "STEP 08の①のコードが、②の <code>setWebViewClient</code> より上にあるか。",
+      "translation": "Is the code from STEP 08① above <code>setWebViewClient</code> in ②?"
     },
     {
       "source": "戻る操作でホーム画面に戻ってしまう",
@@ -1749,6 +1889,10 @@
     {
       "source": "起動すると白い画面のまま",
       "translation": "The screen stays white after launch"
+    },
+    {
+      "source": "STEP 06以降は、起動直後の白い画面が正常。⋮ からサイトを選ぶ。",
+      "translation": "From STEP 06 onward, a white screen just after launch is normal. Choose a site from ⋮."
     },
     {
       "source": "ページの表示が崩れる・一部が出ない",

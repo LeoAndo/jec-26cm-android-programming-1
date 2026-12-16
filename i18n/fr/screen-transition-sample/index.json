@@ -259,6 +259,10 @@
       "translation": "Créez vous-même un nouveau projet à chaque fois"
     },
     {
+      "source": "作る場所は <code>Documents/Android1/A06ScreenTransitionSample</code> です。授業で書くコードは、自分で作ったプロジェクトに入力します。",
+      "translation": "Créez le projet dans <code>Documents/Android1/A06ScreenTransitionSample</code>. Saisissez le code du cours dans le projet que vous avez créé vous-même."
+    },
+    {
       "source": "完成アプリの操作",
       "translation": "Utiliser l'application terminée"
     },
@@ -379,6 +383,10 @@
       "translation": "Configuration du nouveau projet A06ScreenTransitionSample : package jp.ac.jec.a06screentransitionsample, Language Java, Minimum SDK API 31 et Kotlin DSL"
     },
     {
+      "source": "Nameを入力すると、Package nameは自動で決まります。画像に写っているプロジェクトの保存先は、先生の例です。自分の <code>Documents/Android1/A06ScreenTransitionSample</code> に読み替えます。 <a1>画像を大きく開く</a1>",
+      "translation": "Quand vous saisissez Name, Package name est défini automatiquement. L'emplacement sur l'image est l'exemple de l'enseignant. Utilisez votre propre <code>Documents/Android1/A06ScreenTransitionSample</code>. <a1>Ouvrir l'image en grand</a1>"
+    },
+    {
       "source": "Finderの <strong>移動 → ホーム</strong> で自分のユーザ名を確認します。書類（Documents）に <code>Android1</code> フォルダがなければ作ります。",
       "translation": "Dans le Finder, ouvrez <strong>移動 → ホーム</strong> (Aller → Départ) pour vérifier votre nom d'utilisateur. Créez le dossier <code>Android1</code> dans 書類 (Documents) s'il n'existe pas."
     },
@@ -417,6 +425,10 @@
     {
       "source": "画面の登録",
       "translation": "Déclaration des écrans"
+    },
+    {
+      "source": "STEP 03で増えるファイル",
+      "translation": "Fichiers ajoutés à STEP 03"
     },
     {
       "source": "<code>TestActivity.java</code>（MainActivityと同じ場所）、<code>activity_test.xml</code>（layout）",
@@ -479,12 +491,20 @@
       "translation": "Signification"
     },
     {
+      "source": "中の部品を1列に並べる入れ物。A01 STEP 03と同じ。",
+      "translation": "Conteneur qui dispose ses composants en une seule rangée ou colonne, comme au STEP 03 d'A01."
+    },
+    {
       "source": "縦に並べる。",
       "translation": "Dispose les composants verticalement."
     },
     {
       "source": "中の部品を画面の中央に集める。",
       "translation": "Regroupe les composants au centre de l'écran."
+    },
+    {
+      "source": "Javaから見つけるための名前。btn1〜btn3をSTEP 04以降で使う。",
+      "translation": "Nom permettant de retrouver le composant depuis Java. btn1 à btn3 seront utilisés à partir de STEP 04."
     },
     {
       "source": "ボタンに表示する文字。",
@@ -587,6 +607,10 @@
       "translation": "Ne créez pas cet écran avec New → Java Class"
     },
     {
+      "source": "Java Classで作ると、画面のXMLと、次に見るAndroidManifest.xmlへの登録が作られません。登録がないと、STEP 04でTest 1を押したときにアプリが終了します。このSTEPでは必ず <strong>New → Activity</strong> を使います。",
+      "translation": "Avec Java Class, ni le XML de l'écran ni sa déclaration dans AndroidManifest.xml, que nous allons voir ensuite, ne sont créés. Sans cette déclaration, appuyer sur Test 1 à STEP 04 ferme l'application. À cette STEP, utilisez impérativement <strong>New → Activity</strong>."
+    },
+    {
       "source": "② 自動で作られた・変わった3つのファイルを見る",
       "translation": "② Examiner les trois fichiers créés ou modifiés automatiquement"
     },
@@ -613,6 +637,10 @@
     {
       "source": "AndroidManifest.xmlを開くと、次の3行が増えています。自動で追加されているので、<strong>入力しません</strong>。",
       "translation": "Ouvrez AndroidManifest.xml : les trois lignes suivantes ont été ajoutées automatiquement. <strong>Ne les saisissez pas.</strong>"
+    },
+    {
+      "source": "アプリの画面をAndroidに知らせる。A04 STEP 02で、インターネットの許可を書いたファイルと同じファイル。",
+      "translation": "Indique à Android un écran de l'application. Il s'agit du même fichier que celui où vous avez ajouté l'autorisation d'accès à Internet à STEP 02 de A04."
     },
     {
       "source": "登録するクラス。先頭の <code>.</code> は、パッケージ名 <code>jp.ac.jec.a06screentransitionsample</code> を省いた書き方。",
@@ -671,6 +699,10 @@
       "translation": "Fichier à modifier : MainActivity.java"
     },
     {
+      "source": "<strong>Intent（インテント）</strong> は、「この画面を開きたい」というお願いをAndroidに伝える入れ物です。まずTest 1で、値を入れずに画面を切り替えます。STEP 05からは、この入れ物に値も入れて渡します。",
+      "translation": "Un <strong>Intent</strong> est un conteneur qui transmet à Android une demande d'ouverture d'un écran. Commencez par changer d'écran avec Test 1, sans y placer de valeur. À partir de STEP 05, vous placerez aussi des valeurs dans ce conteneur pour les transmettre."
+    },
+    {
       "source": "① onCreateの中に追加",
       "translation": "① Ajouter dans onCreate"
     },
@@ -691,6 +723,18 @@
       "translation": "コード — code"
     },
     {
+      "source": "btn1を見つけて、押されたときの処理を登録する。あとで使わないので変数には入れず、見つけた部品に続けて書く。A02 STEP 04の <code>btnStart = findViewById(R.id.btn_start);</code> と同じで、<code>(Button)</code> のようなキャストはいらない。",
+      "translation": "Trouve btn1 et enregistre le traitement à exécuter lors de l'appui. Comme le composant ne sera pas réutilisé ensuite, on enchaîne directement sans le placer dans une variable. Comme pour <code>btnStart = findViewById(R.id.btn_start);</code> à STEP 04 de A02, aucune conversion de type comme <code>(Button)</code> n'est nécessaire."
+    },
+    {
+      "source": "今の画面からTestActivityを開くためのIntentを作る。varは右側から型が決まる（A01 STEP 04）。",
+      "translation": "Crée un Intent pour ouvrir TestActivity depuis l'écran actuel. Avec var, le type est déduit de la partie droite (A01, STEP 04)."
+    },
+    {
+      "source": "今の画面のMainActivity。A01 STEP 07の <code>Toast.makeText(this, …)</code> と同じ。",
+      "translation": "MainActivity, l'écran actuel. Comme dans <code>Toast.makeText(this, …)</code> à STEP 07 de A01."
+    },
+    {
       "source": "TestActivityというクラスそのものを表す書き方。どの画面を開くかを指定する。",
       "translation": "Écriture désignant la classe TestActivity elle-même. Elle indique quel écran ouvrir."
     },
@@ -705,6 +749,10 @@
     {
       "source": "開いたTestActivityは、MainActivityの上に重なって表示されます。戻る操作をすると上のTestActivityが閉じ、下にあるMainActivityがまた見えます。",
       "translation": "TestActivity s'affiche par-dessus MainActivity. L'action de retour ferme TestActivity au-dessus et rend à nouveau visible MainActivity en dessous."
+    },
+    {
+      "source": "A04 STEP 08では、WebViewの中のページを戻す処理を自分で書きました。画面（Activity）を戻す動きはAndroidが行うので、今回はコードを書きません。",
+      "translation": "À STEP 08 de A04, vous avez écrit le traitement pour revenir à la page précédente dans WebView. Le retour entre les écrans (Activity) est géré par Android ; vous n'écrivez donc pas de code pour cela ici."
     },
     {
       "source": "仕様の確認：<a1>Intents and intent filters</a1>、<a2>Tasks and the back stack</a2>（Android公式）。",
@@ -733,6 +781,14 @@
     {
       "source": "Test 1でアプリが終了したとき",
       "translation": "Si Test 1 ferme l'application"
+    },
+    {
+      "source": "STEP 03で <code>TestActivity</code> を <strong>New → Java Class</strong> から作ると、<code>AndroidManifest.xml</code> に画面が登録されません。その状態で <strong>Test 1</strong> を押すと、アプリが終了します。<a1>困ったとき</a1>を見ます。",
+      "translation": "Si vous créez <code>TestActivity</code> avec <strong>New → Java Class</strong> au STEP 03, l'écran ne sera pas déclaré dans <code>AndroidManifest.xml</code>. Dans ce cas, l'application se ferme quand vous appuyez sur <strong>Test 1</strong>. Consultez <a1>En cas de difficulté</a1>."
+    },
+    {
+      "source": "STEP 04のMainActivity.java全体で照合する",
+      "translation": "Comparer avec le fichier MainActivity.java complet de STEP 04"
     },
     {
       "source": "照合用 · MainActivity.java",
@@ -783,6 +839,14 @@
       "translation": "Ajout · Sous public class TestActivity … {"
     },
     {
+      "source": "A05 STEP 07の <code>STATE_IGNITED</code> と同じ <code>private static final</code> の定数です。今回は数字ではなく、キーの文字列（String）を入れます。",
+      "translation": "Ce sont des constantes <code>private static final</code>, comme <code>STATE_IGNITED</code> à STEP 07 de A05. Cette fois, elles contiennent les chaînes des clés (String), et non des nombres."
+    },
+    {
+      "source": "キーの定数は、値を受け取るTestActivityに書きます。値を取り出す <code>getIntExtra</code> などはTestActivityで使います。STEP 06で書く「値を入れる処理（startメソッド）」も、TestActivityに書きます。キーを使うのがTestActivityの中だけなので、A02 STEP 04で学んだ <code>private</code> を付けます。理由の続きは、<a1>STEP 06の解説</a1>で確かめます。",
+      "translation": "Écrivez les constantes des clés dans TestActivity, qui reçoit les valeurs. Les méthodes de récupération comme <code>getIntExtra</code> sont utilisées dans TestActivity. Le traitement qui place les valeurs (méthode start), écrit à STEP 06, se trouve aussi dans TestActivity. Les clés n'étant utilisées que dans TestActivity, ajoutez <code>private</code>, vu à STEP 04 de A02. Consultez la suite des raisons dans <a1>l'explication de STEP 06</a1>."
+    },
+    {
       "source": "② 受け取ってLogに出す（Bの場所）",
       "translation": "② Recevoir les valeurs et les afficher avec Log (emplacement B)"
     },
@@ -795,12 +859,20 @@
       "translation": "L'import est <code>android.util.Log</code>."
     },
     {
+      "source": "この画面を開いたときのIntentを取り出す。Test 1なら、STEP 04でMainActivityが作ったIntent。",
+      "translation": "Récupère l'Intent qui a ouvert cet écran. Pour Test 1, c'est l'Intent créé par MainActivity à STEP 04."
+    },
+    {
       "source": "キー \"intValue\" のintを取り出す。入っていなければ、2つ目に書いた0を返す。",
       "translation": "Récupère l'int associé à la clé \"intValue\". S'il est absent, renvoie 0, la deuxième valeur indiquée."
     },
     {
       "source": "文字列を取り出す。既定値は書かず、入っていなければ null。",
       "translation": "Récupère une chaîne. Aucune valeur par défaut n'est indiquée ; si elle est absente, le résultat est null."
+    },
+    {
+      "source": "名前と値をつなげてLogcatに出す。A03 STEP 08・A05 STEP 05と同じ。タグはTestActivity。",
+      "translation": "Assemble le nom et la valeur pour les afficher dans Logcat, comme à STEP 08 de A03 et STEP 05 de A05. Le tag est TestActivity."
     },
     {
       "source": "2つ目に書いた値を <strong>既定値（きていち）</strong> と呼びます。キーが入っていないときに返る値です。<strong>null（ヌル）</strong> は、何も入っていないことを表す値です。",
@@ -813,6 +885,10 @@
     {
       "source": "入る値",
       "translation": "Valeurs possibles"
+    },
+    {
+      "source": "STEP 06で送る値",
+      "translation": "Valeur envoyée à STEP 06"
     },
     {
       "source": "入っていないとき",
@@ -833,6 +909,10 @@
     {
       "source": "Intentには <code>long</code> や <code>boolean</code> なども入れられます。取り出すメソッドの名前が <code>getLongExtra</code>、<code>getBooleanExtra</code> のように変わるだけで、<strong>使い方は同じ</strong>です。この単元では <code>int</code> と <code>String</code> の2つで仕組みを確かめます。",
       "translation": "Un Intent peut aussi contenir des valeurs <code>long</code>, <code>boolean</code>, etc. Seul le nom de la méthode de récupération change, par exemple <code>getLongExtra</code> ou <code>getBooleanExtra</code> ; <strong>l'utilisation reste la même</strong>. Dans cette unité, nous vérifions le fonctionnement avec <code>int</code> et <code>String</code>."
+    },
+    {
+      "source": "<code>var</code> は右側から型が決まります（A01 STEP 04）。<code>getIntExtra</code> なら intValue は int、<code>getStringExtra</code> なら stringValue は String です。",
+      "translation": "Avec <code>var</code>, le type est déduit de la partie droite (A01, STEP 04). Avec <code>getIntExtra</code>, intValue est un int ; avec <code>getStringExtra</code>, stringValue est une String."
     },
     {
       "source": "<a1>共通資料：Logcat</a1>に従ってLogcatを開き、検索欄を次の文字にします。",
@@ -861,6 +941,10 @@
     {
       "source": "検索欄の <code>tag:TestActivity</code> は、TestActivityを含むタグも表示します。そのため <code>VRI[TestActivity]</code> の行が混ざることがあります。読み飛ばして構いません。",
       "translation": "Le filtre <code>tag:TestActivity</code> affiche aussi les tags contenant TestActivity. Des lignes <code>VRI[TestActivity]</code> peuvent donc apparaître. Vous pouvez les ignorer."
+    },
+    {
+      "source": "STEP 05のTestActivity.java全体で照合する",
+      "translation": "Comparer avec le fichier TestActivity.java complet de STEP 05"
     },
     {
       "source": "照合用 · TestActivity.java",
@@ -903,12 +987,24 @@
       "translation": "① Créer la structure avec le modèle starter (emplacement C)"
     },
     {
+      "source": "TestActivity.javaで、onCreateを閉じる <code>}</code>（クラスの最後の <code>}</code> の1つ上の行。①の図の（C）の場所）の行末をクリックし、<kbd>Return</kbd> を2回押します。",
+      "translation": "Dans TestActivity.java, cliquez à la fin de la ligne du <code>}</code> qui ferme onCreate (la ligne juste au-dessus du dernier <code>}</code> de la classe, à l'emplacement C du schéma ①), puis appuyez deux fois sur <kbd>Return</kbd>."
+    },
+    {
+      "source": "<code>starter</code> と入力します。候補に <strong>starter</strong>（Creates a static start(...) helper method to start an Activity）が出たら <kbd>Return</kbd> を押します。",
+      "translation": "Saisissez <code>starter</code>. Quand la suggestion <strong>starter</strong> (Creates a static start(...) helper method to start an Activity) apparaît, appuyez sur <kbd>Return</kbd>."
+    },
+    {
       "source": "入力欄に色が付いた状態でコードができます。<kbd>Esc</kbd> を押して入力を終わります。",
       "translation": "Le code est créé avec des champs de saisie colorés. Appuyez sur <kbd>Esc</kbd> pour terminer la saisie."
     },
     {
       "source": "TestActivity.javaのonCreateの下でstarteと入力し、候補の先頭にstarterのテンプレートが表示されている",
       "translation": "Sous onCreate dans TestActivity.java, la saisie de starte fait apparaître le modèle starter en tête des suggestions"
+    },
+    {
+      "source": "onCreateの外で <code>starter</code> と入力します。途中まで打つと候補が出ます。画像はテンプレートの候補だけを示すため、STEP 05で追加したキーの定数は写っていません。行番号は自分の画面と違って構いません。 <a1>画像を大きく開く</a1>",
+      "translation": "Saisissez <code>starter</code> en dehors de onCreate. Les suggestions apparaissent avant même d'avoir fini de saisir. L'image montre seulement la suggestion du modèle ; les constantes des clés ajoutées à STEP 05 n'y figurent pas. Les numéros de lignes peuvent différer de votre écran. <a1>Ouvrir l'image en grand</a1>"
     },
     {
       "source": "次のコードができます。この枠は<strong>入力しません</strong>。",
@@ -955,6 +1051,10 @@
       "translation": "Permet de recevoir les deux valeurs à transmettre."
     },
     {
+      "source": "varはA01 STEP 04で学んだ書き方。変数の名前をintentにした。",
+      "translation": "var est l'écriture apprise à STEP 04 de A01. La variable a été nommée intent."
+    },
+    {
       "source": "intent.putExtra(EXTRA_KEY_INT_VALUE, intValue); など2行",
       "translation": "Deux lignes, dont intent.putExtra(EXTRA_KEY_INT_VALUE, intValue);"
     },
@@ -965,6 +1065,10 @@
     {
       "source": "変数の名前だけが違う。",
       "translation": "Seul le nom de la variable diffère."
+    },
+    {
+      "source": "クラス名を付けて <code>TestActivity.start(…)</code> と呼べるメソッド。staticはA05 STEP 07の定数と同じで「クラスで1つ」の意味。<code>Log.d(…)</code>（A01 STEP 05）も同じ呼び方。",
+      "translation": "Méthode appelable avec le nom de classe : <code>TestActivity.start(…)</code>. Comme pour les constantes de STEP 07 de A05, static signifie « un seul pour la classe ». <code>Log.d(…)</code> (A01, STEP 05) s'appelle de la même manière."
     },
     {
       "source": "画面（Activity）などを受け取るための型。MainActivityから <code>this</code> を渡すと、ここに入る。",
@@ -979,12 +1083,24 @@
       "translation": "<strong>Paramètres (引数, ひきすう)</strong>. Variables qui reçoivent, dans l'ordre, les valeurs transmises entre ( ) lors de l'appel d'une méthode."
     },
     {
+      "source": "STEP 04と同じ。<code>this</code> の代わりに、受け取ったcontextを使う。",
+      "translation": "Comme à STEP 04, mais utilise le context reçu à la place de <code>this</code>."
+    },
+    {
+      "source": "キーと値の組をIntentに入れる。STEP 05のgetIntExtraと同じキーで取り出せる。",
+      "translation": "Place une paire clé et valeur dans l'Intent. Elle peut être récupérée avec la même clé que getIntExtra à STEP 05."
+    },
+    {
       "source": "渡された画面（MainActivity）からTestActivityを開く。",
       "translation": "Ouvre TestActivity depuis l'écran transmis (MainActivity)."
     },
     {
       "source": "③ btn1を、いま作ったstartにそろえる",
       "translation": "③ Adapter btn1 pour utiliser le start créé"
+    },
+    {
+      "source": "STEP 04で書いた <strong>btn1の処理</strong>を、値を渡さないほうの <code>start</code> を使う形に置き換えます。",
+      "translation": "Remplacez le <strong>traitement de btn1</strong> écrit à STEP 04 pour utiliser la version de <code>start</code> qui ne transmet pas de valeur."
     },
     {
       "source": "置き換え · btn1の処理",
@@ -997,6 +1113,10 @@
     {
       "source": "画面を開く書き方は1つにそろえます",
       "translation": "Utiliser une seule manière d'ouvrir un écran"
+    },
+    {
+      "source": "STEP 04では <code>new Intent(...)</code> と <code>startActivity(...)</code> を直接書きました。いちばん素の形で、何が起きているかが見えるからです。<code>start</code> を作ったあとは、<strong>開かれる側（TestActivity）が自分の開き方を持つ</strong>ほうが読みやすくなります。渡す値が増えても、呼び出し側は <code>TestActivity.start(...)</code> のままで済みます。A07のBillSplitterでも同じ形が出てきます。",
+      "translation": "À STEP 04, vous avez écrit directement <code>new Intent(...)</code> et <code>startActivity(...)</code> pour voir ce qui se passe dans la forme la plus simple. Une fois <code>start</code> créée, le code est plus lisible si <strong>l'écran ouvert (TestActivity) définit lui-même sa manière de s'ouvrir</strong>. Même si les valeurs à transmettre se multiplient, l'appel reste sous la forme <code>TestActivity.start(...)</code>. Vous retrouverez cette forme dans BillSplitter de A07."
     },
     {
       "source": "④ btn2で値を渡す",
@@ -1079,6 +1199,10 @@
       "translation": "② Le texte de la clé n'est écrit qu'à un seul endroit"
     },
     {
+      "source": "\"intValue\" と書くのは定数の行だけ。入れる側と取り出す側で綴りがずれない。A04 STEP 05の「enumを使うメリット」と同じ考え方。",
+      "translation": "\"intValue\" n'est écrit que dans la ligne de la constante. L'orthographe reste la même pour placer et récupérer la valeur. C'est le même principe que « Les avantages d'enum » à STEP 05 de A04."
+    },
+    {
       "source": "③ 開く側はキーを知らなくてよい",
       "translation": "③ L'écran qui ouvre l'autre n'a pas besoin de connaître les clés"
     },
@@ -1091,8 +1215,20 @@
       "translation": "④ start définit les types et l'ordre des valeurs à transmettre"
     },
     {
+      "source": "型や数が違うと、Runの前に赤いエラーで気付ける。",
+      "translation": "Si les types ou le nombre diffèrent, une erreur rouge le signale avant Run."
+    },
+    {
       "source": "もしキーを定数にせず、送る側と受け取る側に直接書くと、次のようになります。この枠は<strong>入力しません</strong>。",
       "translation": "Si vous écriviez les clés directement du côté qui envoie et du côté qui reçoit, sans constantes, cela donnerait le code suivant. <strong>Ne saisissez pas</strong> le contenu de cet encadré."
+    },
+    {
+      "source": "受け取る側の <code>v</code> が小文字になっていても、赤いエラーにはなりません。<code>intValue: 0</code> と出るだけで、間違いに気付きにくくなります。Android Studioのstarterテンプレートも、開かれる側のクラスの中にstartを作ります。",
+      "translation": "Même si le <code>v</code> du côté qui reçoit est en minuscule, aucune erreur rouge n'apparaît. Seul <code>intValue: 0</code> est affiché, ce qui rend l'erreur difficile à repérer. Le modèle starter d'Android Studio crée lui aussi start dans la classe de l'écran à ouvrir."
+    },
+    {
+      "source": "STEP 06のTestActivity.java全体で照合する",
+      "translation": "Comparer avec le fichier TestActivity.java complet de STEP 06"
     },
     {
       "source": "Test 2で intValue: 1・stringValue: 2 がLogcatに出ることを確認した。",
@@ -1111,6 +1247,10 @@
       "translation": "Transmettre un tableau"
     },
     {
+      "source": "値を1つずつではなく、<strong>まとめて</strong>渡します。STEP 05・06と同じ流れです。<strong>定数 → 受け取り → start → ボタン</strong>の順に追加します。",
+      "translation": "Transmettez les valeurs <strong>ensemble</strong>, au lieu de les transmettre une par une. Le déroulement est le même qu'au STEP 05 et au STEP 06. Faites les ajouts dans l'ordre <strong>constantes → réception → start → bouton</strong>."
+    },
+    {
       "source": "<code>EXTRA_KEY_STRING_VALUE</code> の行の下に追加します。",
       "translation": "Ajoutez le code sous la ligne <code>EXTRA_KEY_STRING_VALUE</code>."
     },
@@ -1125,6 +1265,10 @@
     {
       "source": "追加 · 受け取りとLog.dにそれぞれ1行",
       "translation": "Ajout · Une ligne pour la réception et une pour Log.d"
+    },
+    {
+      "source": "importは <code>java.util.Arrays</code> です（A05 STEP 05と同じ）。",
+      "translation": "L'import est <code>java.util.Arrays</code> (comme à STEP 05 de A05)."
     },
     {
       "source": "③ 3つ目のstartを追加する（Cの場所）",
@@ -1149,6 +1293,10 @@
     {
       "source": "追加 · btn2の処理の });の下",
       "translation": "Ajout · Sous le }); du traitement de btn2"
+    },
+    {
+      "source": "Stringの配列（A05 STEP 05）。中に入る型が違うだけで、<code>int[]</code> なども同じ書き方。",
+      "translation": "Tableau de String (A05, STEP 05). L'écriture est la même pour <code>int[]</code>, par exemple ; seul le type des éléments change."
     },
     {
       "source": "その場で3つ入りの配列を作って渡す。",
@@ -1183,6 +1331,10 @@
       "translation": "Les deux premières lignes contiennent les valeurs par défaut, car Test 3 n'envoie pas ces données. Avec Test 1 et Test 2, <code>stringArrayValue</code> vaut null."
     },
     {
+      "source": "STEP 07のTestActivity.java全体で照合する",
+      "translation": "Comparer avec le fichier TestActivity.java complet de STEP 07"
+    },
+    {
       "source": "Test 3で stringArrayValue: [3, 4, 5] がLogcatに出ることを確認した。",
       "translation": "J'ai vérifié que Test 3 affiche stringArrayValue: [3, 4, 5] dans Logcat."
     },
@@ -1191,12 +1343,44 @@
       "translation": "Suite : Mini-exercice →"
     },
     {
+      "source": "STEP 08 · 目安 5分",
+      "translation": "STEP 08 · Durée indicative : 5 min"
+    },
+    {
       "source": "ミニ練習",
       "translation": "Mini-exercice"
     },
     {
+      "source": "Test 2で渡す整数を変える",
+      "translation": "Changer l'entier transmis par Test 2"
+    },
+    {
+      "source": "<code>MainActivity.java</code> で、<code>btn2</code> を押したときに渡す整数を <code>1</code> から <code>100</code> に変えます。",
+      "translation": "Dans <code>MainActivity.java</code>, remplacez l'entier transmis lorsqu'on appuie sur <code>btn2</code>, de <code>1</code> à <code>100</code>."
+    },
+    {
+      "source": "MainActivity.java · 変更後の行",
+      "translation": "MainActivity.java · Ligne après la modification"
+    },
+    {
+      "source": "<strong>Run ▶</strong> を押して <strong>Test 2</strong> を押します。Logcatの <code>intValue</code> はいくつになりましたか。",
+      "translation": "Cliquez sur <strong>Run ▶</strong> et appuyez sur <strong>Test 2</strong>. Quelle valeur Logcat affiche-t-il pour <code>intValue</code> ?"
+    },
+    {
       "source": "試したあとに答えを見る",
       "translation": "Voir la réponse après avoir essayé"
+    },
+    {
+      "source": "<code>intValue: 100</code> と出ます。TestActivityが、MainActivityで指定した整数を受け取ったことがわかります。",
+      "translation": "Vous voyez <code>intValue: 100</code>. TestActivity a bien reçu l'entier défini dans MainActivity."
+    },
+    {
+      "source": "確認後は <code>100</code> を <code>1</code> に戻します。もう一度Runして <strong>Test 2</strong> を押し、<code>intValue: 1</code> に戻ったことを確かめます。",
+      "translation": "Après la vérification, remettez <code>1</code> à la place de <code>100</code>. Relancez, appuyez sur <strong>Test 2</strong> et vérifiez que <code>intValue: 1</code> s'affiche de nouveau."
+    },
+    {
+      "source": "Test 2で渡す整数を変えてLogcatで確認し、元の値に戻した。",
+      "translation": "J'ai modifié l'entier transmis par Test 2, je l'ai vérifié dans Logcat, puis j'ai rétabli la valeur d'origine."
     },
     {
       "source": "次へ：完成 →",
@@ -1261,6 +1445,10 @@
     {
       "source": "押したボタンごとのLogcat",
       "translation": "Logcat selon le bouton choisi"
+    },
+    {
+      "source": "3行のうち、押したボタンで送った行だけに値が出ます。それぞれの出力は、STEP 05・06・07の「読むところの例」と同じです。",
+      "translation": "Sur les trois lignes, seule celle qui correspond au bouton sur lequel vous avez appuyé affiche une valeur. Chaque sortie correspond à l'exemple de la section « Exemple de partie à lire » du STEP 05, du STEP 06 ou du STEP 07."
     },
     {
       "source": "押したボタン",
@@ -1399,6 +1587,10 @@
       "translation": "TestActivity est rouge dans MainActivity"
     },
     {
+      "source": "STEP 03でTestActivityを作ったか、綴りと場所（MainActivity.javaと同じ場所）を確認。",
+      "translation": "Vérifiez que TestActivity a été créée à STEP 03, ainsi que son orthographe et son emplacement (au même endroit que MainActivity.java)."
+    },
+    {
       "source": "start(…)が赤い（MainActivity）",
       "translation": "start(…) est rouge dans MainActivity"
     },
@@ -1419,8 +1611,16 @@
       "translation": "Log et Arrays sont rouges"
     },
     {
+      "source": "<kbd>⌥ Option</kbd> + <kbd>Return</kbd> で android.util.Log、java.util.Arrays を選ぶ。",
+      "translation": "Avec <kbd>⌥ Option</kbd> + <kbd>Return</kbd>, choisissez android.util.Log et java.util.Arrays."
+    },
+    {
       "source": "starterの候補が出ない",
       "translation": "La suggestion starter n'apparaît pas"
+    },
+    {
+      "source": "onCreateの中ではなく、メソッドの外で入力しているか確認。出なくても、STEP 06②のコードを貼り付ければ同じ。",
+      "translation": "Vérifiez que vous saisissez en dehors des méthodes, et non dans onCreate. Même sans suggestion, coller le code de STEP 06② donne le même résultat."
     },
     {
       "source": "Test 1を押すとアプリが終了する",
@@ -1433,6 +1633,10 @@
     {
       "source": "アプリ一覧のアイコンが2つある（Runすると何もない画面から始まることがある）",
       "translation": "Deux icônes figurent dans la liste des applications (Run démarre parfois sur un écran vide)"
+    },
+    {
+      "source": "STEP 03でLauncher Activityにチェックを入れた可能性がある。TestActivityの &lt;activity&gt; から &lt;intent-filter&gt; を消し、exportedをfalseにする（STEP 03の照合用Manifestと同じ形）。",
+      "translation": "Vous avez peut-être coché Launcher Activity à STEP 03. Supprimez &lt;intent-filter&gt; de la balise &lt;activity&gt; de TestActivity et réglez exported sur false, comme dans le Manifest de comparaison de STEP 03."
     },
     {
       "source": "Testボタンを押しても何も起きない",
