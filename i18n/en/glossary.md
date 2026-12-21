@@ -147,3 +147,11 @@
 | ボトムシート | bottom sheet |
 | ドラッグハンドル | drag handle |
 | ローカライズ | localization |
+
+## お絵描きツール
+
+| 日本語 | 表示名 |
+| --- | --- |
+| ペン | Pen |
+| 消しゴム | Eraser |
+| ペンの不透明度 | Pen opacity |
