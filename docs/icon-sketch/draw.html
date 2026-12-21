@@ -68,6 +68,9 @@
   }
   .template-options img { display: block; width: 100%; height: 44px; object-fit: contain; }
   .template-options button[aria-pressed="true"] { border-color: #235c78; box-shadow: inset 0 0 0 1px #235c78; background: #edf5f7; }
+  .tool-options { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 4px; }
+  .tool-options label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+  .tool-options input { margin: 0; }
   .palette { display: flex; gap: 7px; flex-wrap: wrap; padding: 9px 2px 4px; }
   .swatch {
     width: 30px; height: 30px; border-radius: 50%;
@@ -78,7 +81,7 @@
   input[type="color"] { background: #fff; border: 1px solid #a8b4b9; padding: 2px; width: 35px; height: 29px; border-radius: 5px; }
   .setting { display: flex; justify-content: space-between; align-items: baseline; }
   output { font-size: .9rem; font-variant-numeric: tabular-nums; }
-  input[type="range"] { display: block; width: 100%; margin: 15px 0 24px; }
+  input[type="range"] { display: block; width: 100%; margin: 8px 0 18px; }
   .actions { border-top: 1px solid #d5dcd9; padding-top: 18px; display: grid; gap: 10px; }
   button { font: inherit; cursor: pointer; }
   .actions button { min-height: 42px; padding: 7px 12px; border-radius: 7px; font-weight: 650; }
@@ -105,7 +108,7 @@
       <canvas id="paper" width="512" height="512" aria-label="絵を描く領域、512×512ピクセル">このページをChromeで開くと絵を描けます。</canvas>
       <figcaption>クリックだけで点も描けます。市松模様の部分は透明なまま保存されます。</figcaption>
     </figure>
-    <aside class="tools" aria-label="テンプレート、ペンと保存">
+    <aside class="tools" aria-label="テンプレート、描画ツールと保存">
       <fieldset id="templates">
         <legend>テンプレート</legend>
         <p class="template-category" id="animals">動物</p>
@@ -121,6 +124,13 @@
         </div>
       </fieldset>
       <fieldset>
+        <legend>道具</legend>
+        <div class="tool-options">
+          <label><input type="radio" name="tool" id="pen" checked> ペン</label>
+          <label><input type="radio" name="tool" id="eraser"> 消しゴム</label>
+        </div>
+      </fieldset>
+      <fieldset id="pen-color">
         <legend>ペンの色</legend>
         <div class="palette" id="palette">
           <button type="button" class="swatch" value="#204a65" style="--ink:#204a65" title="濃い青" aria-label="濃い青"></button>
@@ -137,6 +147,11 @@
         <output id="readout" for="width">22 px</output>
       </div>
       <input type="range" id="width" min="2" max="72" step="1" value="22">
+      <div class="setting">
+        <label for="opacity">ペンの不透明度</label>
+        <output id="opacity-readout" for="opacity">100%</output>
+      </div>
+      <input type="range" id="opacity" min="0" max="100" step="1" value="100">
       <div class="actions">
         <button type="button" id="undo" disabled>1つ戻す</button>
         <button type="button" id="save" disabled>PNGを保存</button>
@@ -156,10 +171,19 @@
 <script>
   const paper = document.getElementById('paper');
   const context = paper.getContext('2d');
+  const beforeStroke = document.createElement('canvas');
+  beforeStroke.width = paper.width;
+  beforeStroke.height = paper.height;
+  const beforeStrokeContext = beforeStroke.getContext('2d');
   const palette = document.getElementById('palette');
   const color = document.getElementById('custom-color');
+  const pen = document.getElementById('pen');
+  const eraser = document.getElementById('eraser');
+  const penColor = document.getElementById('pen-color');
   const width = document.getElementById('width');
   const readout = document.getElementById('readout');
+  const opacity = document.getElementById('opacity');
+  const opacityReadout = document.getElementById('opacity-readout');
   const undo = document.getElementById('undo');
   const save = document.getElementById('save');
   const status = document.getElementById('status');
@@ -186,6 +210,15 @@
   selectColor(color.value);
   color.addEventListener('input', () => selectColor(color.value));
   width.addEventListener('input', () => { readout.value = width.value + ' px'; });
+  opacity.addEventListener('input', () => { opacityReadout.value = opacity.value + '%'; });
+
+  function updateToolSettings() {
+    penColor.disabled = eraser.checked;
+    opacity.disabled = eraser.checked;
+  }
+  pen.addEventListener('change', updateToolSettings);
+  eraser.addEventListener('change', updateToolSettings);
+  updateToolSettings();
 
   function pointFrom(event) {
     const box = paper.getBoundingClientRect();
@@ -195,22 +228,28 @@
     };
   }
 
-  function dot(stroke) {
-    const point = stroke.points[0];
-    context.fillStyle = stroke.color;
+  function renderStroke(stroke) {
+    context.save();
+    context.globalCompositeOperation = stroke.erases ? 'destination-out' : 'source-over';
+    context.globalAlpha = stroke.opacity;
     context.beginPath();
-    context.arc(point.x, point.y, stroke.width / 2, 0, 2 * Math.PI);
-    context.fill();
-  }
-
-  function segment(stroke, from, to) {
-    context.strokeStyle = stroke.color;
-    context.lineWidth = stroke.width;
-    context.lineCap = 'round';
-    context.beginPath();
-    context.moveTo(from.x, from.y);
-    context.lineTo(to.x, to.y);
-    context.stroke();
+    const [first, ...rest] = stroke.points;
+    if (rest.length === 0) {
+      context.fillStyle = stroke.color;
+      context.arc(first.x, first.y, stroke.width / 2, 0, 2 * Math.PI);
+      context.fill();
+    } else {
+      context.strokeStyle = stroke.color;
+      context.lineWidth = stroke.width;
+      context.lineCap = 'round';
+      context.lineJoin = 'round';
+      context.moveTo(first.x, first.y);
+      for (const point of rest) {
+        context.lineTo(point.x, point.y);
+      }
+      context.stroke();
+    }
+    context.restore();
   }
 
   function refreshButtons() {
@@ -229,21 +268,29 @@
       button.setAttribute('aria-pressed', String(button.querySelector('img') === drawing.template));
     }
     for (const stroke of drawing.strokes) {
-      dot(stroke);
-      for (let n = 1; n < stroke.points.length; n++) {
-        segment(stroke, stroke.points[n - 1], stroke.points[n]);
-      }
+      renderStroke(stroke);
     }
   }
 
   paper.addEventListener('pointerdown', event => {
     if (event.button !== 0 || activePointer !== null) return;
+    const erases = eraser.checked;
+    const strokeOpacity = erases ? 1 : Number(opacity.value) / 100;
+    if (strokeOpacity === 0 || (erases && !drawing.template && drawing.strokes.length === 0)) return;
     event.preventDefault();
     activePointer = event.pointerId;
     paper.setPointerCapture(activePointer);
-    const stroke = {color: color.value, width: Number(width.value), points: [pointFrom(event)]};
+    beforeStrokeContext.clearRect(0, 0, paper.width, paper.height);
+    beforeStrokeContext.drawImage(paper, 0, 0);
+    const stroke = {
+      erases,
+      opacity: strokeOpacity,
+      color: color.value,
+      width: Number(width.value),
+      points: [pointFrom(event)]
+    };
     drawing.strokes.push(stroke);
-    dot(stroke);
+    renderStroke(stroke);
     showMessage('message-drawing');
     refreshButtons();
   });
@@ -253,8 +300,11 @@
     const from = stroke.points[stroke.points.length - 1];
     const to = pointFrom(event);
     if (from.x === to.x && from.y === to.y) return;
-    segment(stroke, from, to);
     stroke.points.push(to);
+    // 線を一度に重ねるため、現在の線を描く前の絵に戻してから描画する。
+    context.clearRect(0, 0, paper.width, paper.height);
+    context.drawImage(beforeStroke, 0, 0);
+    renderStroke(stroke);
   }
 
   paper.addEventListener('pointermove', event => {
