@@ -61,10 +61,10 @@
 リポジトリ直下から実行する。`EXAM_WORK`は確認済みの教員用非公開フォルダを指す。生成物は公開承認前のローカル版であり、Driveへ保存するコマンドではない。
 
 ```sh
-python3 skills/prepare-exam-materials/scripts/build_practice.py \
+python3 .agents/skills/prepare-exam-materials/scripts/build_practice.py \
   --exam "$EXAM_WORK/exam.json" --print-ui-template
 
-python3 skills/prepare-exam-materials/scripts/build_practice.py \
+python3 .agents/skills/prepare-exam-materials/scripts/build_practice.py \
   --exam "$EXAM_WORK/exam.json" \
   --questions "$EXAM_WORK/practice.json" \
   --output "$EXAM_WORK/practice-v1.html"

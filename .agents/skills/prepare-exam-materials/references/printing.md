@@ -37,7 +37,7 @@ PDFの左下原点ptでは`[81.9880609, 45.3760415, 650.0492375, 134.2861377]`�
 Python 3、ReportLab、pypdf、日本語TrueTypeフォントを使う。既定フォントはmacOSのArial UnicodeとMenlo。なければ`--font`と`--code-font`で明示し、欠字がないことを確認する。リポジトリ直下から実行する。
 
 ```sh
-python3 skills/prepare-exam-materials/scripts/build_exam_pdf.py \
+python3 .agents/skills/prepare-exam-materials/scripts/build_exam_pdf.py \
   --exam "$EXAM_WORK/exam.json" \
   --questions "$EXAM_WORK/final.json" \
   --output "$EXAM_WORK/final-v1.pdf" \

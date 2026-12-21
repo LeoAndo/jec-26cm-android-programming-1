@@ -118,17 +118,17 @@ Web版は、privateリポジトリの正式なGitHub Releasesに保存した教�
 
 ### 中間・期末の試験を準備する（教員用）
 
-次の試験の準備には、全エージェント共通の[試験準備スキル](skills/prepare-exam-materials/SKILL.md)を使います。Google Classroomで実際に学生へ配布した教材の版・範囲・言語を確認し、多言語の復習HTMLと、日本語の本番PDFを作る手順です。上の既存中間問題集を再生成する手順とは別で、スキルの導入によって既存の公開物を変更しません。
+次の試験の準備には、全エージェント共通の[試験準備スキル](.agents/skills/prepare-exam-materials/SKILL.md)を使います。Google Classroomで実際に学生へ配布した教材の版・範囲・言語を確認し、多言語の復習HTMLと、日本語の本番PDFを作る手順です。上の既存中間問題集を再生成する手順とは別で、スキルの導入によって既存の公開物を変更しません。
 
-> `skills/prepare-exam-materials/SKILL.md`を使って期末試験を準備してください。試験日時は指定の日時、試験時間は45分、範囲は指定の配布教材の単元、解答形式は4択、本番は15問です。まず基本事項と出題配分を相談したいです。
+> `.agents/skills/prepare-exam-materials/SKILL.md`を使って期末試験を準備してください。試験日時は指定の日時、試験時間は45分、範囲は指定の配布教材の単元、解答形式は4択、本番は15問です。まず基本事項と出題配分を相談したいです。
 
 毎回指定するのは試験種別（中間/期末）・日時・時間・範囲・解答形式・**本番の問題数**です。復習問題は原則2倍（本番15問なら復習30問）で変更できます。言語は配布済み教材に合わせ、各5点・100点満点は固定しません。付属生成器は4択（ア〜エ）の経路を扱います。非選択式や不均等配点は必要条件を確認してから対応し、対応済みとは案内しません。
 
-復習と本番の各設問では、解くために必要な変数の型・役割・初期状態を、その設問の冒頭に短く明記します。例えば「`edtName`は`EditText`（文字を入力する部品）です」のように対象を示し、その設問だけで条件が分かるようにします。型名そのものを問う場合や、正答となるメソッド名などは前提として示しません。ほかの設問の正答を明かしていないことも確認します。具体的な書き方は[出題手順](skills/prepare-exam-materials/references/authoring.md)にあります。
+復習と本番の各設問では、解くために必要な変数の型・役割・初期状態を、その設問の冒頭に短く明記します。例えば「`edtName`は`EditText`（文字を入力する部品）です」のように対象を示し、その設問だけで条件が分かるようにします。型名そのものを問う場合や、正答となるメソッド名などは前提として示しません。ほかの設問の正答を明かしていないことも確認します。具体的な書き方は[出題手順](.agents/skills/prepare-exam-materials/references/authoring.md)にあります。
 
-初回のコース/トピック・学校Drive・教員用保存先・学校フッターの設定は、[安全な設定例](skills/prepare-exam-materials/assets/local-settings.example.json)を使って**Git外の教員用ローカル非公開領域**に保存します。本番PDF・正答・元データ・比較表もそこに置きます。リポジトリのprivate化後も、これらを`teacher/`やGitには保存しません。本番用紙はJIS B4縦・2段組、固定位置の学校フッター付きで、別マークシート用のため解答欄を設けません。
+初回のコース/トピック・学校Drive・教員用保存先・学校フッターの設定は、[安全な設定例](.agents/skills/prepare-exam-materials/assets/local-settings.example.json)を使って**Git外の教員用ローカル非公開領域**に保存します。本番PDF・正答・元データ・比較表もそこに置きます。リポジトリのprivate化後も、これらを`teacher/`やGitには保存しません。本番用紙はJIS B4縦・2段組、固定位置の学校フッター付きで、別マークシート用のため解答欄を設けません。
 
-学校指定Excelの記載説明（吹き出し・コメントを含む）と今回の用紙の回収方針を確認し、[フッターの確認手順](skills/prepare-exam-materials/references/printing.md)に沿って、PDFの全ページを照合します。
+学校指定Excelの記載説明（吹き出し・コメントを含む）と今回の用紙の回収方針を確認し、[フッターの確認手順](.agents/skills/prepare-exam-materials/references/printing.md)に沿って、PDFの全ページを照合します。
 
 新しい試験の標準出力は復習HTMLと本番PDFです。模擬試験HTML・Word・学生用の追加練習PDFは作りません。復習HTMLの公開前には、コース/トピック・投稿タイトル・案内文・添付の具体版を一式で確認し、人間のOKを待ちます。学生用materialsへのアップロードや差し替えも、この確認後に行います。復習公開と本番確定は別々に進められ、作業記録から再開できます。
 
@@ -172,9 +172,9 @@ student_apks/
 
 `submission-001` は管理用の仮のIDです。学生との対応表が必要なら、このフォルダ内で教員だけが管理します。原本は変更せず、解析結果は毎回新しい出力先に保存します。
 
-AIエージェントには [提出APKの確認スキル](skills/review-student-apk/SKILL.md) を読み込ませ、例えば次のように依頼します。リポジトリ共通のファイルなので、エージェント固有のスキル登録は必須ではありません。
+AIエージェントには [提出APKの確認スキル](.agents/skills/review-student-apk/SKILL.md) を読み込ませ、例えば次のように依頼します。リポジトリ共通のファイルなので、エージェント固有のスキル登録は必須ではありません。
 
-> `skills/review-student-apk/SKILL.md` を使い、指定したAPKを確認してください。対象はA01HelloAndroid、使用した教材は指定のリリースタグです。教材から変わった箇所、アレンジの助言、クラッシュがあれば原因と修正候補を、教員向けの根拠と学生への返却文にまとめてください。
+> `.agents/skills/review-student-apk/SKILL.md` を使い、指定したAPKを確認してください。対象はA01HelloAndroid、使用した教材は指定のリリースタグです。教材から変わった箇所、アレンジの助言、クラッシュがあれば原因と修正候補を、教員向けの根拠と学生への返却文にまとめてください。
 
 情報収集だけを先に行う場合は、リポジトリ直下で次を実行します。`APK`、`教材のタグまたはコミット`、`run-001` は対象に合わせて変えます。
 
@@ -266,7 +266,7 @@ ZIPにはGitで管理しているプロジェクトのファイルを収録し�
 
 #### 手動公開
 
-1. 配布準備のissueを起票し、`config/i18n.json` で `distribute: true` の言語の未翻訳を確認します。エージェントが [翻訳用skill](skills/translate-teaching-materials/SKILL.md) に従って差分だけを訳し、翻訳PRを作ります。翻訳はエージェントのセッションで行い、Actionsから翻訳APIは呼びません。
+1. 配布準備のissueを起票し、`config/i18n.json` で `distribute: true` の言語の未翻訳を確認します。エージェントが [翻訳用skill](.agents/skills/translate-teaching-materials/SKILL.md) に従って差分だけを訳し、翻訳PRを作ります。翻訳はエージェントのセッションで行い、Actionsから翻訳APIは呼びません。
 2. **翻訳PRを開いてから公開するまでは、`docs/` を触るPRをマージしません。** 訳したのとは別のモデルが訳文を原文と照合し（教員が読めない言語では、日本語へ訳し戻してから比べます）、検査と配布ZIPの確認を済ませて翻訳PRをマージします。照合の指摘は、全件が翻訳PRのコメントに残ります。日本語の変更が先に入った場合は、最新のmainで差分を訳し直します。
 3. **Actions → Student materials → Run workflow** を開きます。ブランチに **main** を選び、**publish** にチェックを入れます。**allow_untranslated** はオフのままにします。
 4. **student_notes** に学生向けの案内を日本語で入力します。例：`HelloAndroid STEP 4の説明を修正。すでに完成している人はやり直し不要。`
@@ -339,9 +339,9 @@ python3 scripts/package-student-materials.py
 
 Web公開トップと版の入口も、このA01の書体・主要色・本文幅を使います。入口用CSSは `scripts/web-assets/site.css` に置き、Noto Sans JP・Roboto Monoと各ライセンスを生成時に `assets/fonts/` へ1組コピーします。白地、青 `#2458b8`、本文色 `#243247`、罫線 `#dce3eb`、本文18px・行高1.85・最大幅744px（内側の余白を含む）が基準です。PCでは左右28px、スマホでは20pxの余白を取り、単元は番号順の1列で折り返します。入口はJavaScriptを使わずに単元を選べる構成とし、原本の教科書本文・言語切替・進捗処理は変更しません。
 
-デザインの決定・編集とコードへの反映はLeo Ando一人で行います。反映には [教科書のデザイン反映スキル](skills/reflect-textbook-design/SKILL.md) を使います。エージェント固有の登録は必須ではなく、依頼でこのファイルを指定できます。
+デザインの決定・編集とコードへの反映はLeo Ando一人で行います。反映には [教科書のデザイン反映スキル](.agents/skills/reflect-textbook-design/SKILL.md) を使います。エージェント固有の登録は必須ではなく、依頼でこのファイルを指定できます。
 
-> `skills/reflect-textbook-design/SKILL.md` を使い、A01のFigmaで変更した色とフォントを教科書全体へ反映してください。対象は共通のデザイン設定です。教材の文章・掲載コード・学習順序は維持し、配布ZIPの確認とPR作成まで進めてください。Figmaの参照先は、このREADMEにあるA01のフレームです。
+> `.agents/skills/reflect-textbook-design/SKILL.md` を使い、A01のFigmaで変更した色とフォントを教科書全体へ反映してください。対象は共通のデザイン設定です。教材の文章・掲載コード・学習順序は維持し、配布ZIPの確認とPR作成まで進めてください。Figmaの参照先は、このREADMEにあるA01のフレームです。
 
 **設計値を忠実に反映し、画像全体のピクセル完全一致は完了条件にしません。** 色・フォント・太さ・文字サイズ・行高・余白など、意図した値は小数も保持します。例えば `16.2px` や `1.5px` を一律に整数へ丸めません。`29.600000381469727` のような値は、元の指定値や計算関係から表現誤差と確認できる場合に `29.6` へ整理します。
 
@@ -379,7 +379,7 @@ Web公開トップと版の入口も、このA01の書体・主要色・本文�
 
 `config/i18n.json` の `languages[].distribute` で配布対象を指定します。各言語の `ui`、`translation_notice`、`japanese_version`、`language_label`、`open_instructions`、`start_here` は、共通操作と配布時の案内文です。翻訳が途中の言語を配布対象にしないでください。対象が0言語なら、言語の入口や翻訳HTMLは追加せず、従来の日本語だけの構成で配布します。
 
-言語の一覧は `config/i18n.json`、翻訳の手順とルールは [skills/translate-teaching-materials/SKILL.md](skills/translate-teaching-materials/SKILL.md)、言語ごとの用語集は `i18n/<言語>/glossary.md` にあります。翻訳そのものはエージェントが行い、スクリプトは入口と出口をそろえます。
+言語の一覧は `config/i18n.json`、翻訳の手順とルールは [.agents/skills/translate-teaching-materials/SKILL.md](.agents/skills/translate-teaching-materials/SKILL.md)、言語ごとの用語集は `i18n/<言語>/glossary.md` にあります。翻訳そのものはエージェントが行い、スクリプトは入口と出口をそろえます。
 
 ```sh
 python3 scripts/localize-student-materials.py sync --lang en     # 未翻訳の文を dist/i18n-work/ に書き出す

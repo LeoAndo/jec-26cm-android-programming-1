@@ -16,7 +16,7 @@ import re
 from exam_common import load_exam, load_questions, private_output
 
 SKILL = Path(__file__).resolve().parents[1]
-ROOT = SKILL.parents[1]
+ROOT = SKILL.parents[2]
 FOOTER = SKILL / "assets/school-footer.json"
 DEFAULT_FONT = Path("/System/Library/Fonts/Supplemental/Arial Unicode.ttf")
 DEFAULT_CODE_FONT = Path("/System/Library/Fonts/Menlo.ttc")
