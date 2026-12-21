@@ -145,3 +145,11 @@
 | ボトムシート | panneau inférieur |
 | ドラッグハンドル | poignée |
 | ローカライズ | localisation |
+
+## お絵描きツール
+
+| 日本語 | 表示名 |
+| --- | --- |
+| ペン | Stylo |
+| 消しゴム | Gomme |
+| ペンの不透明度 | Opacité du stylo |
