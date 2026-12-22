@@ -79,6 +79,10 @@
       "translation": "学习进度"
     },
     {
+      "source": "任意チャレンジ：好きなパンを追加しよう",
+      "translation": "可选挑战：添加你喜欢的面包"
+    },
+    {
       "source": "困ったとき",
       "translation": "遇到问题时"
     },
@@ -917,6 +921,122 @@
     {
       "source": "読む順番を変えても絵と紹介が合い、日本語と英語で図鑑を開けた。",
       "translation": "已确认换个顺序阅读，图画和介绍仍然一一对应，而且能用日语和英语打开图鉴。"
+    },
+    {
+      "source": "【任意チャレンジ】A16 MiniGuide（パン図鑑）に好きなパンを追加しよう",
+      "translation": "【可选挑战】在 A16 MiniGuide（面包图鉴）中添加你喜欢的面包"
+    },
+    {
+      "source": "3種類のパン図鑑ができたら、今度は読者が自分のパンを追加できるようにしてみましょう。<code>activity_main.xml</code> の見出しと一覧の間に、名前と紹介文の入力欄、「画像を選ぶ」「パンを追加」のボタンを置きます。アプリを開いたときから、入力欄とボタンと一覧が同じ画面に見えるようにしましょう。",
+      "translation": "完成包含三种面包的图鉴后，试着让读者也能添加自己的面包。在 <code>activity_main.xml</code> 的标题和列表之间放置名称和介绍输入框，以及「画像を選ぶ」（选择图片）和「パンを追加」（添加面包）两个按钮。让读者一打开应用，就能在同一屏幕上看到输入框、按钮和列表。"
+    },
+    {
+      "source": "パン図鑑の見出しの下に名前と紹介文の入力欄、2つのボタンと元の3件が並ぶ",
+      "translation": "面包图鉴标题下方依次显示名称和介绍输入框、两个按钮以及原有的三条记录"
+    },
+    {
+      "source": "図鑑を開いたところ。元のパンを読みたいときは、そのまま行をタップできます。",
+      "translation": "刚打开图鉴时的画面。读者可以直接点按原有的任意一行，阅读该面包的介绍。"
+    },
+    {
+      "source": "「画像を選ぶ」で Photo Picker を開く",
+      "translation": "点按「画像を選ぶ」（选择图片）打开 Photo Picker"
+    },
+    {
+      "source": "Photo Picker は、端末の写真からアプリに渡す画像を選ぶ画面です。アプリが受け取るのは、選んだ画像を開くための <code>Uri</code> です。端末の写真すべてを読む権限は要りません。",
+      "translation": "在 Photo Picker 中，读者可以从设备上的照片中选择要交给应用的图片。应用收到的是用于打开所选图片的 <code>Uri</code>。应用无需申请读取设备上所有照片的权限。"
+    },
+    {
+      "source": "<code>MainActivity.java</code> のクラス内で、画像の選択結果を受け取る処理をフィールドとして登録します。<code>photoUri</code> に覚えておくと、あとで「パンを追加」を押したときに使えます。",
+      "translation": "在 <code>MainActivity.java</code> 的类中声明字段，注册接收图片选择结果的处理逻辑。将结果保存在 <code>photoUri</code> 中，之后点按「パンを追加」（添加面包）时就能使用它。"
+    },
+    {
+      "source": "画像の選択結果を受け取るフィールド",
+      "translation": "接收图片选择结果的字段"
+    },
+    {
+      "source": "「画像を選ぶ」のクリックリスナーの中で次の処理を呼びます。<code>PickVisualMedia</code> は1件を選ぶ仕組みで、<code>ImageOnly</code> は選べるものを画像に絞る指定です。",
+      "translation": "在「画像を選ぶ」（选择图片）按钮的点击监听器中调用下面的代码。<code>PickVisualMedia</code> 用于选择一个项目，<code>ImageOnly</code> 将可选内容限定为图片。"
+    },
+    {
+      "source": "<code>launch</code> を呼ぶと選択画面が開きます。画像が決まるのは、読者が選んで図鑑に戻ったときです。そのとき <code>uri -&gt; photoUri = uri</code> が動き、選んだ画像の <code>Uri</code> が入ります。選ばずに戻ると <code>null</code> が入ります。",
+      "translation": "调用 <code>launch</code> 会打开选择界面。读者选好图片并返回图鉴时，应用才会收到结果。这时 <code>uri -&gt; photoUri = uri</code> 会执行，保存所选图片的 <code>Uri</code>。如果没有选择就返回，保存的值为 <code>null</code>。"
+    },
+    {
+      "source": "Photo Picker の型名に赤い線が出たら",
+      "translation": "如果 Photo Picker 的类型名下方出现红线"
+    },
+    {
+      "source": "Android Studio の import 候補で、次の4つを選びます。",
+      "translation": "从 Android Studio 给出的导入建议中选择以下四项。"
+    },
+    {
+      "source": "追加したパンの行に、選んだ画像を表示する",
+      "translation": "在新增面包所在的行显示所选图片"
+    },
+    {
+      "source": "「パンを追加」を押したときの名前・紹介文・画像を、1件の <code>GuideEntry</code> にまとめましょう。次のパンに別の画像を選んでも、前に追加した行はそのパンの画像を表示します。<code>GuideEntry.java</code> には、そのために何を覚えておくとよいでしょうか。",
+      "translation": "读者点按「パンを追加」（添加面包）时，将当时的名称、介绍和图片放在一个 <code>GuideEntry</code> 中。即使下一个面包选用了另一张图片，之前添加的每一行也应继续显示自己的图片。为此，<code>GuideEntry.java</code> 需要为每条记录保存什么？"
+    },
+    {
+      "source": "最初の3件の絵は <code>R.mipmap.entry_01</code> などのリソースIDで、<code>ImageView.setImageResource</code> を使います。読者が選んだ画像は <code>Uri</code> で、<code>ImageView.setImageURI</code> を使います。<code>GuideAdapter.java</code> で行を表示するたびに、その行の画像に合う方を呼びましょう。",
+      "translation": "前三张插图使用的是 <code>R.mipmap.entry_01</code> 等资源 ID，可以用 <code>ImageView.setImageResource</code> 显示。读者选择的图片用 <code>Uri</code> 表示，可以用 <code>ImageView.setImageURI</code> 显示。每当 <code>GuideAdapter.java</code> 显示一行时，调用与该行图片相对应的方法。"
+    },
+    {
+      "source": "4件目を追加できない、または追加しても見えないとき",
+      "translation": "无法添加第四条记录，或添加后看不到时"
+    },
+    {
+      "source": "STEP 08 の <code>GuideEntry[]</code> は長さが決まった配列です。<code>MainActivity.java</code> で <code>ArrayList&lt;GuideEntry&gt;</code> に最初の3件を入れ、アダプターにも同じリストを渡しましょう。リストなら <code>add</code> で1件増やせます。アダプターでは <code>get(position)</code> でその行を読み、<code>size()</code> で件数を返せます。",
+      "translation": "STEP 08 的 <code>GuideEntry[]</code> 是长度固定的数组。在 <code>MainActivity.java</code> 中，把前三条记录放入 <code>ArrayList&lt;GuideEntry&gt;</code>，并把同一个列表传给适配器。列表可以用 <code>add</code> 添加一条记录。在适配器中，可以用 <code>get(position)</code> 读取该行的数据，用 <code>size()</code> 返回记录数。"
+    },
+    {
+      "source": "追加後に、一覧に取り付けたアダプターの <code>notifyItemInserted</code> に新しい行の位置を渡します。先頭は0なので、末尾の位置は <code>entries.size() - 1</code> です。一覧の下に隠れていたら、同じ位置を <code>scrollToPosition</code> に渡してみましょう。",
+      "translation": "添加后，把新行的位置传给已绑定到列表的适配器的 <code>notifyItemInserted</code>。第一个位置是 0，所以最后一个位置是 <code>entries.size() - 1</code>。如果新行在可见区域下方，试着把同一个位置传给 <code>scrollToPosition</code>。"
+    },
+    {
+      "source": "エミュレータで4件目を確かめる",
+      "translation": "在模拟器中检查第四条记录"
+    },
+    {
+      "source": "STEP 02 で保存したパンのPNGを、Finderからエミュレータの画面にドラッグします。画像は端末の <code>Download</code> に入ります。",
+      "translation": "从 Finder 将 STEP 02 保存的面包 PNG 文件拖到模拟器屏幕上。图片会放入设备的 <code>Download</code> 文件夹。"
+    },
+    {
+      "source": "図鑑を開き、たとえば「あんバターパン」と「あんことバターをはさんだパンです」と入力します。<strong>画像を選ぶ</strong> を押し、端末に入れた画像を1枚選びます。<strong>完了</strong> が表示されたら押します。",
+      "translation": "打开图鉴，输入名称和介绍，例如「あんバターパン」（红豆沙黄油面包）和「あんことバターをはさんだパンです」（这是一款夹有红豆沙和黄油的面包）。点按<strong>「画像を選ぶ」（选择图片）</strong>，选一张已放入设备的图片。如果出现<strong>「完了」（完成）</strong>，点按它。"
+    },
+    {
+      "source": "Photo Picker に選択できるパンの画像が表示されている",
+      "translation": "Photo Picker 中显示了可供选择的面包图片"
+    },
+    {
+      "source": "画像を選ぶ操作は、Android が用意した画面で行います。",
+      "translation": "选择图片的操作在 Android 提供的界面上完成。"
+    },
+    {
+      "source": "図鑑に戻って <strong>パンを追加</strong> を押します。元の3件の下に選んだ絵と名前が並び、4件目をタップして入力した紹介文が開けば完成です。",
+      "translation": "返回图鉴，点按<strong>「パンを追加」（添加面包）</strong>。所选图片和名称应显示在原有三条记录下方。点按第四行，如果能打开刚才输入的介绍，就完成了。"
+    },
+    {
+      "source": "名前・紹介文の入力欄と2つのボタンの下に、元の3件と追加したパンが並ぶ",
+      "translation": "名称和介绍输入框及两个按钮下方列出了原有的三种面包和新增的面包"
+    },
+    {
+      "source": "読者が追加したパンも、タップすると紹介が開きます。",
+      "translation": "点按读者自己添加的面包，也可以打开它的介绍。"
+    },
+    {
+      "source": "4件目をタップすると、入力したパンの名前と紹介文がダイアログに表示される",
+      "translation": "点按第四行后，对话框中显示刚才输入的面包名称和介绍"
+    },
+    {
+      "source": "追加した行を開き、入力した紹介文と照らし合わせましょう。",
+      "translation": "打开新增的行，核对显示的介绍是否与输入的内容一致。"
+    },
+    {
+      "source": "追加したパンはアプリを終了して起動し直すと消えて構いません。提出は任意です。APKの提出先・期限・採点条件は、Google Classroom の課題「【任意チャレンジ】A16 MiniGuide（パン図鑑）に好きなパンを追加しよう」で確認してください。",
+      "translation": "关闭并重新启动应用后，新增的面包消失也没关系。这项挑战可自愿提交。关于 APK 的提交位置、截止时间和评分条件，请查看 Google Classroom 作业「【任意チャレンジ】A16 MiniGuide（パン図鑑）に好きなパンを追加しよう」（可选挑战：在 A16 MiniGuide 面包图鉴中添加你喜欢的面包）。"
     },
     {
       "source": "パンの絵が見つからない、または <code>R.mipmap.entry_01</code> が赤い",

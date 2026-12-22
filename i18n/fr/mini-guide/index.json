@@ -79,6 +79,10 @@
       "translation": "Progression de l'apprentissage"
     },
     {
+      "source": "任意チャレンジ：好きなパンを追加しよう",
+      "translation": "Défi facultatif : ajouter son pain préféré"
+    },
+    {
       "source": "困ったとき",
       "translation": "En cas de difficulté"
     },
@@ -917,6 +921,122 @@
     {
       "source": "読む順番を変えても絵と紹介が合い、日本語と英語で図鑑を開けた。",
       "translation": "J'ai vérifié que chaque description correspond à son dessin même en changeant l'ordre de lecture et j'ai ouvert le guide en japonais et en anglais."
+    },
+    {
+      "source": "【任意チャレンジ】A16 MiniGuide（パン図鑑）に好きなパンを追加しよう",
+      "translation": "Défi facultatif : ajouter son pain préféré au guide des pains A16 MiniGuide"
+    },
+    {
+      "source": "3種類のパン図鑑ができたら、今度は読者が自分のパンを追加できるようにしてみましょう。<code>activity_main.xml</code> の見出しと一覧の間に、名前と紹介文の入力欄、「画像を選ぶ」「パンを追加」のボタンを置きます。アプリを開いたときから、入力欄とボタンと一覧が同じ画面に見えるようにしましょう。",
+      "translation": "Une fois que le guide présente trois sortes de pain, permettez aux lecteurs d'ajouter leur propre pain. Dans <code>activity_main.xml</code>, placez entre le titre et la liste les champs du nom et de la description, ainsi que les boutons 「画像を選ぶ」 (Choisir une image) et 「パンを追加」 (Ajouter un pain). Les champs, les boutons et la liste doivent être visibles sur le même écran dès l'ouverture de l'application."
+    },
+    {
+      "source": "パン図鑑の見出しの下に名前と紹介文の入力欄、2つのボタンと元の3件が並ぶ",
+      "translation": "Sous le titre du guide figurent les champs du nom et de la description, deux boutons et les trois pains de départ"
+    },
+    {
+      "source": "図鑑を開いたところ。元のパンを読みたいときは、そのまま行をタップできます。",
+      "translation": "Le guide à l'ouverture. On peut déjà toucher l'une des trois lignes pour lire la description du pain."
+    },
+    {
+      "source": "「画像を選ぶ」で Photo Picker を開く",
+      "translation": "Ouvrir Photo Picker avec 「画像を選ぶ」 (Choisir une image)"
+    },
+    {
+      "source": "Photo Picker は、端末の写真からアプリに渡す画像を選ぶ画面です。アプリが受け取るのは、選んだ画像を開くための <code>Uri</code> です。端末の写真すべてを読む権限は要りません。",
+      "translation": "Photo Picker permet de choisir, parmi les photos de l'appareil, une image à partager avec l'application. Celle-ci reçoit un <code>Uri</code> qui lui permet d'ouvrir l'image choisie. Elle n'a pas besoin d'une autorisation pour lire toutes les photos de l'appareil."
+    },
+    {
+      "source": "<code>MainActivity.java</code> のクラス内で、画像の選択結果を受け取る処理をフィールドとして登録します。<code>photoUri</code> に覚えておくと、あとで「パンを追加」を押したときに使えます。",
+      "translation": "Dans la classe de <code>MainActivity.java</code>, déclarez un champ qui enregistre le traitement du résultat de la sélection. Conservez le résultat dans <code>photoUri</code> pour pouvoir l'utiliser lorsque le lecteur touchera 「パンを追加」 (Ajouter un pain)."
+    },
+    {
+      "source": "画像の選択結果を受け取るフィールド",
+      "translation": "Champ qui reçoit le résultat de la sélection"
+    },
+    {
+      "source": "「画像を選ぶ」のクリックリスナーの中で次の処理を呼びます。<code>PickVisualMedia</code> は1件を選ぶ仕組みで、<code>ImageOnly</code> は選べるものを画像に絞る指定です。",
+      "translation": "Appelez le code ci-dessous dans l'écouteur de clic du bouton 「画像を選ぶ」 (Choisir une image). <code>PickVisualMedia</code> permet de sélectionner un seul élément. <code>ImageOnly</code> limite le choix aux images."
+    },
+    {
+      "source": "<code>launch</code> を呼ぶと選択画面が開きます。画像が決まるのは、読者が選んで図鑑に戻ったときです。そのとき <code>uri -&gt; photoUri = uri</code> が動き、選んだ画像の <code>Uri</code> が入ります。選ばずに戻ると <code>null</code> が入ります。",
+      "translation": "L'appel à <code>launch</code> ouvre l'écran de sélection. L'application reçoit le résultat lorsque le lecteur choisit une image et revient au guide. À ce moment-là, <code>uri -&gt; photoUri = uri</code> s'exécute et conserve l'<code>Uri</code> de l'image choisie. Si le lecteur revient sans rien choisir, la valeur est <code>null</code>."
+    },
+    {
+      "source": "Photo Picker の型名に赤い線が出たら",
+      "translation": "Si un nom de type de Photo Picker est souligné en rouge"
+    },
+    {
+      "source": "Android Studio の import 候補で、次の4つを選びます。",
+      "translation": "Choisissez les quatre types suivants dans les suggestions d'importation d'Android Studio."
+    },
+    {
+      "source": "追加したパンの行に、選んだ画像を表示する",
+      "translation": "Afficher l'image choisie sur la ligne du pain ajouté"
+    },
+    {
+      "source": "「パンを追加」を押したときの名前・紹介文・画像を、1件の <code>GuideEntry</code> にまとめましょう。次のパンに別の画像を選んでも、前に追加した行はそのパンの画像を表示します。<code>GuideEntry.java</code> には、そのために何を覚えておくとよいでしょうか。",
+      "translation": "Lorsque le lecteur touche 「パンを追加」 (Ajouter un pain), réunissez le nom, la description et l'image dans un <code>GuideEntry</code>. Si le lecteur choisit une autre image pour le pain suivant, chaque ligne précédente doit encore afficher son image. Que faut-il conserver dans <code>GuideEntry.java</code> pour cela ?"
+    },
+    {
+      "source": "最初の3件の絵は <code>R.mipmap.entry_01</code> などのリソースIDで、<code>ImageView.setImageResource</code> を使います。読者が選んだ画像は <code>Uri</code> で、<code>ImageView.setImageURI</code> を使います。<code>GuideAdapter.java</code> で行を表示するたびに、その行の画像に合う方を呼びましょう。",
+      "translation": "Les trois illustrations de départ ont des identifiants de ressource comme <code>R.mipmap.entry_01</code>. Affichez-les avec <code>ImageView.setImageResource</code>. L'image du lecteur est désignée par un <code>Uri</code> et s'affiche avec <code>ImageView.setImageURI</code>. Chaque fois que <code>GuideAdapter.java</code> affiche une ligne, appelez la méthode qui correspond à son image."
+    },
+    {
+      "source": "4件目を追加できない、または追加しても見えないとき",
+      "translation": "Si vous ne pouvez pas ajouter un quatrième pain ou le voir après l'ajout"
+    },
+    {
+      "source": "STEP 08 の <code>GuideEntry[]</code> は長さが決まった配列です。<code>MainActivity.java</code> で <code>ArrayList&lt;GuideEntry&gt;</code> に最初の3件を入れ、アダプターにも同じリストを渡しましょう。リストなら <code>add</code> で1件増やせます。アダプターでは <code>get(position)</code> でその行を読み、<code>size()</code> で件数を返せます。",
+      "translation": "Le tableau <code>GuideEntry[]</code> du STEP 08 a une taille fixe. Dans <code>MainActivity.java</code>, mettez les trois pains de départ dans une <code>ArrayList&lt;GuideEntry&gt;</code> et passez cette même liste à l'adaptateur. Avec une liste, vous pouvez ajouter un élément avec <code>add</code>. Dans l'adaptateur, utilisez <code>get(position)</code> pour lire l'élément de la ligne et <code>size()</code> pour renvoyer le nombre d'éléments."
+    },
+    {
+      "source": "追加後に、一覧に取り付けたアダプターの <code>notifyItemInserted</code> に新しい行の位置を渡します。先頭は0なので、末尾の位置は <code>entries.size() - 1</code> です。一覧の下に隠れていたら、同じ位置を <code>scrollToPosition</code> に渡してみましょう。",
+      "translation": "Après l'ajout, passez la position de la nouvelle ligne à la méthode <code>notifyItemInserted</code> de l'adaptateur associé à la liste. La première position vaut 0 et la dernière vaut donc <code>entries.size() - 1</code>. Si la nouvelle ligne est sous la zone visible, essayez de passer la même position à <code>scrollToPosition</code>."
+    },
+    {
+      "source": "エミュレータで4件目を確かめる",
+      "translation": "Vérifier le quatrième pain dans l'émulateur"
+    },
+    {
+      "source": "STEP 02 で保存したパンのPNGを、Finderからエミュレータの画面にドラッグします。画像は端末の <code>Download</code> に入ります。",
+      "translation": "Depuis le Finder, faites glisser sur l'écran de l'émulateur le fichier PNG du pain enregistré au STEP 02. L'image se trouve alors dans le dossier <code>Download</code> de l'appareil."
+    },
+    {
+      "source": "図鑑を開き、たとえば「あんバターパン」と「あんことバターをはさんだパンです」と入力します。<strong>画像を選ぶ</strong> を押し、端末に入れた画像を1枚選びます。<strong>完了</strong> が表示されたら押します。",
+      "translation": "Ouvrez le guide et saisissez par exemple 「あんバターパン」 (pain à la pâte de haricots rouges et au beurre) et 「あんことバターをはさんだパンです」 (pain garni de pâte de haricots rouges et de beurre). Touchez <strong>「画像を選ぶ」 (Choisir une image)</strong>, puis choisissez une des images ajoutées à l'appareil. Si <strong>「完了」 (Terminé)</strong> apparaît, touchez ce bouton."
+    },
+    {
+      "source": "Photo Picker に選択できるパンの画像が表示されている",
+      "translation": "Une image de pain est disponible dans Photo Picker"
+    },
+    {
+      "source": "画像を選ぶ操作は、Android が用意した画面で行います。",
+      "translation": "Le choix de l'image se fait sur un écran fourni par Android."
+    },
+    {
+      "source": "図鑑に戻って <strong>パンを追加</strong> を押します。元の3件の下に選んだ絵と名前が並び、4件目をタップして入力した紹介文が開けば完成です。",
+      "translation": "Revenez au guide et touchez <strong>「パンを追加」 (Ajouter un pain)</strong>. Le dessin choisi et le nom doivent apparaître sous les trois premiers pains. Touchez la quatrième ligne : si la description saisie s'ouvre, le défi est terminé."
+    },
+    {
+      "source": "名前・紹介文の入力欄と2つのボタンの下に、元の3件と追加したパンが並ぶ",
+      "translation": "Sous les champs du nom et de la description et les deux boutons figurent les trois pains de départ et le pain ajouté"
+    },
+    {
+      "source": "読者が追加したパンも、タップすると紹介が開きます。",
+      "translation": "Le lecteur peut aussi toucher un pain qu'il a ajouté pour en lire la description."
+    },
+    {
+      "source": "4件目をタップすると、入力したパンの名前と紹介文がダイアログに表示される",
+      "translation": "Toucher la quatrième ligne ouvre une boîte de dialogue avec le nom et la description saisis"
+    },
+    {
+      "source": "追加した行を開き、入力した紹介文と照らし合わせましょう。",
+      "translation": "Ouvrez la ligne ajoutée et comparez la description affichée avec celle que vous avez saisie."
+    },
+    {
+      "source": "追加したパンはアプリを終了して起動し直すと消えて構いません。提出は任意です。APKの提出先・期限・採点条件は、Google Classroom の課題「【任意チャレンジ】A16 MiniGuide（パン図鑑）に好きなパンを追加しよう」で確認してください。",
+      "translation": "Ce n'est pas un problème si les pains ajoutés disparaissent lorsque vous fermez puis relancez l'application. La remise est facultative. Pour connaître le lieu de dépôt de l'APK, la date limite et les modalités de notation, consultez le devoir Google Classroom 「【任意チャレンジ】A16 MiniGuide（パン図鑑）に好きなパンを追加しよう」 (Défi facultatif : ajouter son pain préféré au guide des pains A16 MiniGuide)."
     },
     {
       "source": "パンの絵が見つからない、または <code>R.mipmap.entry_01</code> が赤い",
