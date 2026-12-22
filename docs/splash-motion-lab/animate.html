@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>お絵描きアニメーション</title>
+  <link rel="stylesheet" href="animate.css">
+</head>
+<body>
+<main>
+  <nav aria-label="教材">
+    <a href="index.html">← A17の手順に戻る</a>
+    <a href="../icon-sketch/draw.html" target="_blank" rel="noopener">お絵描きツールを開く（別タブ）</a>
+  </nav>
+  <header>
+    <h1>お絵描きアニメーション</h1>
+    <p>見本の猫、または自分で描いたPNGで、スプラッシュ画面を閉じるときの動きを試せます。</p>
+  </header>
+  <div class="workspace">
+    <section class="panel">
+      <h2>プレビュー</h2>
+      <div class="source">
+        <span class="filename" id="filename">見本の猫（A14）</span>
+        <label class="file">PNGを選ぶ<input id="file" type="file" accept="image/png,.png"></label>
+      </div>
+      <p id="error" class="error" role="alert"></p>
+      <div class="stage"><img id="hero" alt="動きを試す絵"></div>
+      <div class="bar">
+        <span class="active-name" id="now"></span>
+        <button class="action primary" id="replay" type="button">▶ 再生</button>
+      </div>
+      <div class="params">
+        <h3>Javaで変える値</h3>
+        <pre><code id="param-code"></code></pre>
+        <a href="index.html#parameters" target="_blank" rel="noopener">6種類の設定とJavaの変数を教科書で見る（別タブ）</a>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>動きを選ぶ</h2>
+      <div id="presets" class="preset-list">
+        <button class="preset" type="button" data-preset="fade"><span class="name">フェード</span><small>ふわっと消える</small></button>
+        <button class="preset" type="button" data-preset="slide"><span class="name">スライド</span><small>すっと移動する</small></button>
+        <button class="preset" type="button" data-preset="zoom"><span class="name">ズーム</span><small>大きさを変える</small></button>
+        <button class="preset" type="button" data-preset="rotate"><span class="name">回転</span><small>くるっと回る</small></button>
+        <button class="preset" type="button" data-preset="bounce"><span class="name">バウンス</span><small>ぽんと跳ねる</small></button>
+        <button class="preset" type="button" data-preset="pulse"><span class="name">パルス</span><small>一度ふくらむ</small></button>
+      </div>
+      <div class="controls">
+        <div class="opt" id="opt" hidden>
+          <label id="opt-label" for="choice"></label>
+          <select id="choice"></select>
+        </div>
+        <div class="timing">
+          <label for="duration">再生時間</label><output id="time" for="duration"></output>
+        </div>
+        <input type="range" min="200" max="1000" step="50" id="duration" value="750">
+        <div class="timing" id="amount-line">
+          <label for="amount" id="amount-label"></label>
+          <span class="amount-editor">
+            <input type="number" step="1" id="amount-number" aria-labelledby="amount-label" aria-describedby="amount-value amount-hint">
+            <span id="amount-value"></span>
+          </span>
+        </div>
+        <input type="range" id="amount" step="1" aria-describedby="amount-hint">
+        <p id="amount-hint" class="hint"></p>
+      </div>
+    </section>
+  </div>
+  <details>
+    <summary>Javaコードを見る</summary>
+    <p>「コードをコピー」を押し、Android Studioで <code>MainActivity.java</code> を開きます。<code>onCreate()</code> 内の <code>// ここから</code> と <code>// ここまで</code> のコメントの間に貼り付けてください。別の動きに変えるときは、その間のコードを丸ごと置き換えます。</p>
+    <div class="code-head">
+      <button id="copy" class="action" type="button">コードをコピー</button>
+      <span class="note" role="status" id="status"></span>
+    </div>
+    <pre><code id="code"></code></pre>
+  </details>
+  <!-- 動きの切り替え後にも、ページを開いている言語の文言を使う。 -->
+  <div hidden>
+    <div id="settings-fade" data-unit="%" data-min="0" data-max="80" data-initial="0">
+      <p class="amount-name">終了時の不透明度</p>
+      <p class="amount-hint">0%で完全に透明になります。値を上げると最後まで絵がうっすら見えます。</p>
+    </div>
+    <div id="settings-slide" data-unit="%" data-min="10" data-max="150" data-initial="100">
+      <p class="amount-name">移動距離</p>
+      <p class="amount-hint">100%で、アイコン1個分の幅（横方向）または高さ（縦方向）だけ移動します。</p>
+      <p class="option-name">方向</p>
+      <ul><li data-option="up">上へ</li><li data-option="down">下へ</li><li data-option="left">左へ</li><li data-option="right">右へ</li></ul>
+    </div>
+    <div id="settings-zoom" data-unit="%" data-min="5" data-max="75" data-initial="50">
+      <p class="amount-name">大きさの変化量</p>
+      <p class="amount-hint">拡大で50%にすると、最後の大きさは元の1.5倍です。</p>
+      <p class="option-name">拡大・縮小</p>
+      <ul><li data-option="in">拡大</li><li data-option="out">縮小</li></ul>
+    </div>
+    <div id="settings-rotate" data-unit="°" data-min="15" data-max="360" data-initial="180">
+      <p class="amount-name">回転角度</p>
+      <p class="amount-hint">90°で4分の1回転、180°で半回転、360°で1回転します。</p>
+      <p class="option-name">回る向き</p>
+      <ul><li data-option="ccw">反時計回り</li><li data-option="cw">時計回り</li></ul>
+    </div>
+    <div id="settings-bounce" data-unit="%" data-min="5" data-max="80" data-initial="25">
+      <p class="amount-name">跳ねる高さ</p>
+      <p class="amount-hint">アイコンの高さを100%として、どこまで跳ね上がるかを決めます。</p>
+    </div>
+    <div id="settings-pulse" data-unit="%" data-min="5" data-max="60" data-initial="15">
+      <p class="amount-name">ふくらむ割合</p>
+      <p class="amount-hint">20%で一度だけ元の1.2倍までふくらみ、元の大きさに戻ります。</p>
+    </div>
+    <p id="bad-png">画像を読み込めませんでした。PNGファイルを選び直してください。</p>
+    <p id="copied">コピーしました。</p>
+    <p id="manual-copy">コードを選択しました。Command＋Cを押してコピーしてください。</p>
+  </div>
+</main>
+<script src="../icon-sketch/template-images.js"></script>
+<script src="motion-code.js"></script>
+<script src="animate.js"></script>
+</body>
+</html>

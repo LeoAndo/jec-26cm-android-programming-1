@@ -36,6 +36,8 @@
 - [完成プロジェクト（A15RecyclerViewSample）](docs/recycler-view-sample/downloads/A15RecyclerViewSample.zip)
 - [MiniGuide：自分の絵でパン図鑑を作ろう](docs/mini-guide/index.html)
 - [完成プロジェクト（A16MiniGuide）](docs/mini-guide/downloads/A16MiniGuide.zip)
+- [SplashMotionLab：手描きの絵を起動画面で動かそう](docs/splash-motion-lab/index.html)
+- [完成プロジェクト（A17SplashMotionLab）](docs/splash-motion-lab/downloads/A17SplashMotionLab.zip)
 - [共通資料：授業を始めるまでの準備（教材の受け取りから最初の実行まで）](docs/common/setup.html)
 - [共通資料：エミュレータの準備とアプリの実行](docs/common/emulator.html)
 - [共通資料：Auto Importの設定](docs/common/auto-import.html)
@@ -61,6 +63,7 @@
 - [教員用：IconSketchの授業の進め方・確認項目](teacher/icon-sketch/index.html)
 - [教員用：RecyclerViewSampleの授業の進め方・確認項目](teacher/recycler-view-sample/index.html)
 - [教員用：MiniGuideの授業の進め方・確認項目](teacher/mini-guide/index.html)
+- [教員用：SplashMotionLabの授業の進め方・確認項目](teacher/splash-motion-lab/index.html)
 - [教員用：中間テスト対策問題集の内容確認と配布](teacher/midterm-practice/index.html)
 
 ### 開き方
@@ -71,13 +74,13 @@
 
 ### 学生への配布
 
-学生には、学校Driveに置いた教材ZIPをGoogle Classroomの「テキスト」で案内します。教員はGitHub ReleasesのAssetsから授業で使う版のZIPを取得し、下記のmaterialsフォルダへ保存します。ファイル名には `android1-student-materials-2026-09-19.zip` のように版の日付が入り、展開してできるフォルダも同じ名前になります。同じ日に作った版はZIPと展開後のフォルダが同名になります。Classroomには「はじめに.txt」の「教材の版」を末尾の英数字まで記載してください。学生は展開したフォルダ内の「はじめに.txt」と照合し、「書類」に同名のフォルダがある場合は新しいフォルダ名に版の末尾の英数字を付けてから移動します。展開後、はじめて授業を受ける学生は [共通資料：授業を始めるまでの準備](docs/common/setup.html) をブラウザで開き、上から順に準備します（同梱の `はじめに.txt` でも、単元一覧より前に案内しています）。日本語以外の言語で読むときは、展開してできたフォルダの `index.html` を開いて言語を選びます。準備が済んだら、授業で使う単元の `docs/hello-android/index.html`、`docs/calc-game/index.html`、`docs/rock-paper-scissors-game/index.html`、`docs/webview-app/index.html`、`docs/bomb-game/index.html`、`docs/screen-transition-sample/index.html`、`docs/bill-splitter/index.html`、`docs/shared-preferences-sample/index.html`、`docs/memo-app/index.html`、`docs/room-sample/index.html`、`docs/vocabulary-book/index.html`、`docs/dialog-sample/index.html`、`docs/localization-sample/index.html`、`docs/icon-sketch/index.html`、`docs/recycler-view-sample/index.html`、`docs/mini-guide/index.html` のいずれかをブラウザで開きます。完成プロジェクトは、展開済みの見本として配布物の `samples` フォルダと、各単元の `docs/<単元>/downloads/` のZIPに入っています。ただし、教科書・共通資料・`はじめに.txt`・リリースノートからは案内しません（「授業用教科書の基本方針」10）。
+学生には、学校Driveに置いた教材ZIPをGoogle Classroomの「テキスト」で案内します。教員はGitHub ReleasesのAssetsから授業で使う版のZIPを取得し、下記のmaterialsフォルダへ保存します。ファイル名には `android1-student-materials-2026-09-19.zip` のように版の日付が入り、展開してできるフォルダも同じ名前になります。同じ日に作った版はZIPと展開後のフォルダが同名になります。Classroomには「はじめに.txt」の「教材の版」を末尾の英数字まで記載してください。学生は展開したフォルダ内の「はじめに.txt」と照合し、「書類」に同名のフォルダがある場合は新しいフォルダ名に版の末尾の英数字を付けてから移動します。展開後、はじめて授業を受ける学生は [共通資料：授業を始めるまでの準備](docs/common/setup.html) をブラウザで開き、上から順に準備します（同梱の `はじめに.txt` でも、単元一覧より前に案内しています）。日本語以外の言語で読むときは、展開してできたフォルダの `index.html` を開いて言語を選びます。準備が済んだら、授業で使う単元の `docs/hello-android/index.html`、`docs/calc-game/index.html`、`docs/rock-paper-scissors-game/index.html`、`docs/webview-app/index.html`、`docs/bomb-game/index.html`、`docs/screen-transition-sample/index.html`、`docs/bill-splitter/index.html`、`docs/shared-preferences-sample/index.html`、`docs/memo-app/index.html`、`docs/room-sample/index.html`、`docs/vocabulary-book/index.html`、`docs/dialog-sample/index.html`、`docs/localization-sample/index.html`、`docs/icon-sketch/index.html`、`docs/recycler-view-sample/index.html`、`docs/mini-guide/index.html`、`docs/splash-motion-lab/index.html` のいずれかをブラウザで開きます。完成プロジェクトは、展開済みの見本として配布物の `samples` フォルダと、各単元の `docs/<単元>/downloads/` のZIPに入っています。ただし、教科書・共通資料・`はじめに.txt`・リリースノートからは案内しません（「授業用教科書の基本方針」10）。
 
 学生用ZIPには `docs` 一式と、展開済みの完成プロジェクト（`samples`）、開き方・版情報を収録します。`teacher` フォルダと `Panda2JavaEmptyViewActivity` は収録しません。GitHubが自動で表示する **Source code (zip)** はリポジトリ全体のため、学生用ZIPには使いません。このリポジトリはprivateで運用し、GitHub Releasesは教員用の原本保管とWeb版の生成に使います。学生への配布のためにリポジトリのアクセス権を付与しません。
 
 授業中は教員が指定した版を使います。授業ごとの案内には、教材の版を明記したDriveのZIPと、版が固定されたWeb教科書のURLを使ってください。更新版は別フォルダに展開し、学生自身のAndroid Studioプロジェクトは上書きしません。
 
-各単元で、学生自身が毎回Android Studioからプロジェクトを新規作成します。完成版は動作確認とコード比較の参考資料として使います。作成先は `/Users/ユーザ名/Documents/Android1/プロジェクト名` です。HelloAndroidは `A01HelloAndroid`、CalcGameは `A02CalcGame`、RockPaperScissorsGameは `A03RockPaperScissorsGame`、WebViewAppは `A04WebViewApp`、BombGameは `A05BombGame`、ScreenTransitionSampleは `A06ScreenTransitionSample`、BillSplitterは `A07BillSplitter`、SharedPreferencesSampleは `A08SharedPreferencesSample`、MemoAppは `A09MemoApp`、RoomSampleは `A10RoomSample`、VocabularyBookは `A11VocabularyBook`、DialogSampleは `A12DialogSample`、LocalizationSampleは `A13LocalizationSample`、IconSketchは `A14IconSketch`、RecyclerViewSampleは `A15RecyclerViewSample`、MiniGuideは `A16MiniGuide` として保存します。
+各単元で、学生自身が毎回Android Studioからプロジェクトを新規作成します。完成版は動作確認とコード比較の参考資料として使います。作成先は `/Users/ユーザ名/Documents/Android1/プロジェクト名` です。HelloAndroidは `A01HelloAndroid`、CalcGameは `A02CalcGame`、RockPaperScissorsGameは `A03RockPaperScissorsGame`、WebViewAppは `A04WebViewApp`、BombGameは `A05BombGame`、ScreenTransitionSampleは `A06ScreenTransitionSample`、BillSplitterは `A07BillSplitter`、SharedPreferencesSampleは `A08SharedPreferencesSample`、MemoAppは `A09MemoApp`、RoomSampleは `A10RoomSample`、VocabularyBookは `A11VocabularyBook`、DialogSampleは `A12DialogSample`、LocalizationSampleは `A13LocalizationSample`、IconSketchは `A14IconSketch`、RecyclerViewSampleは `A15RecyclerViewSample`、MiniGuideは `A16MiniGuide`、SplashMotionLabは `A17SplashMotionLab` として保存します。
 
 ### 教科書をWebで読む
 
@@ -154,8 +157,9 @@ Web版は、privateリポジトリの正式なGitHub Releasesに保存した教�
 | `A14IconSketch` | 自分の絵を透明PNGで保存し、アプリ一覧のランチャーアイコンに設定する演習 |
 | `A15RecyclerViewSample` | ロボットを1件追加・更新・削除し、RecyclerViewに表示される行の変化を確かめる演習 |
 | `A16MiniGuide` | 好きなパンを3種類描いて図鑑に並べ、タップすると自分で書いた紹介文が開くアプリを作る演習 |
+| `A17SplashMotionLab` | 手描きのPNGとツールで生成したJavaコードを使い、スプラッシュ画面のアイコンを動かす演習 |
 
-教員用ガイドとステップごとの照合用コードは `teacher/hello-android`、`teacher/calc-game`、`teacher/rock-paper-scissors-game`、`teacher/webview-app`、`teacher/bomb-game`、`teacher/screen-transition-sample`、`teacher/bill-splitter`、`teacher/shared-preferences-sample`、`teacher/memo-app`、`teacher/room-sample`、`teacher/vocabulary-book`、`teacher/dialog-sample`、`teacher/localization-sample`、`teacher/icon-sketch`、`teacher/recycler-view-sample`、`teacher/mini-guide` にまとめています。完成版の見本は、配布物の `samples` フォルダに展開済みで入っています（`samples/A01HelloAndroid` / `A02CalcGame` / `A03RockPaperScissorsGame` / `A04WebViewApp` / `A05BombGame` / `A06ScreenTransitionSample` / `A07BillSplitter` / `A08SharedPreferencesSample` / `A09MemoApp` / `A10RoomSample` / `A11VocabularyBook` / `A12DialogSample` / `A13LocalizationSample` / `A14IconSketch` / `A15RecyclerViewSample` / `A16MiniGuide`）。学生が自分で置き場所を作ったり、ZIPを展開したりする必要はありません。授業で作るプロジェクトは `Documents/Android1/A01HelloAndroid` / `A02CalcGame` / `A03RockPaperScissorsGame` / `A04WebViewApp` / `A05BombGame` / `A06ScreenTransitionSample` / `A07BillSplitter` / `A08SharedPreferencesSample` / `A09MemoApp` / `A10RoomSample` / `A11VocabularyBook` / `A12DialogSample` / `A13LocalizationSample` / `A14IconSketch` / `A15RecyclerViewSample` / `A16MiniGuide` に置きます。
+教員用ガイドとステップごとの照合用コードは `teacher/hello-android`、`teacher/calc-game`、`teacher/rock-paper-scissors-game`、`teacher/webview-app`、`teacher/bomb-game`、`teacher/screen-transition-sample`、`teacher/bill-splitter`、`teacher/shared-preferences-sample`、`teacher/memo-app`、`teacher/room-sample`、`teacher/vocabulary-book`、`teacher/dialog-sample`、`teacher/localization-sample`、`teacher/icon-sketch`、`teacher/recycler-view-sample`、`teacher/mini-guide`、`teacher/splash-motion-lab` にまとめています。完成版の見本は、配布物の `samples` フォルダに展開済みで入っています（`samples/A01HelloAndroid` / `A02CalcGame` / `A03RockPaperScissorsGame` / `A04WebViewApp` / `A05BombGame` / `A06ScreenTransitionSample` / `A07BillSplitter` / `A08SharedPreferencesSample` / `A09MemoApp` / `A10RoomSample` / `A11VocabularyBook` / `A12DialogSample` / `A13LocalizationSample` / `A14IconSketch` / `A15RecyclerViewSample` / `A16MiniGuide` / `A17SplashMotionLab`）。学生が自分で置き場所を作ったり、ZIPを展開したりする必要はありません。授業で作るプロジェクトは `Documents/Android1/A01HelloAndroid` / `A02CalcGame` / `A03RockPaperScissorsGame` / `A04WebViewApp` / `A05BombGame` / `A06ScreenTransitionSample` / `A07BillSplitter` / `A08SharedPreferencesSample` / `A09MemoApp` / `A10RoomSample` / `A11VocabularyBook` / `A12DialogSample` / `A13LocalizationSample` / `A14IconSketch` / `A15RecyclerViewSample` / `A16MiniGuide` / `A17SplashMotionLab` に置きます。
 
 ### 学生の提出APKを確認する（教員用）
 
@@ -232,9 +236,10 @@ python3 scripts/package-hello-android.py --project A13LocalizationSample --outpu
 python3 scripts/package-hello-android.py --project A14IconSketch --output docs/icon-sketch/downloads/A14IconSketch.zip
 python3 scripts/package-hello-android.py --project A15RecyclerViewSample --output docs/recycler-view-sample/downloads/A15RecyclerViewSample.zip
 python3 scripts/package-hello-android.py --project A16MiniGuide --output docs/mini-guide/downloads/A16MiniGuide.zip
+python3 scripts/package-hello-android.py --project A17SplashMotionLab --output docs/splash-motion-lab/downloads/A17SplashMotionLab.zip
 ```
 
-学生用ZIPを作成するときは、A01〜A16の完成版ZIPを再生成し、HTMLのリンク確認も行います。
+学生用ZIPを作成するときは、A01〜A17の完成版ZIPを再生成し、HTMLのリンク確認も行います。
 
 ```sh
 python3 scripts/package-student-materials.py
@@ -665,7 +670,7 @@ About Android Studioの画面は、macOSでは **Android Studio** メニュー �
    英語用の `values-en` を作る手順は、Android Studioで `res → New → Android Resource Directory` を開き、`Resource type` に `values`、`Locale` に地域を限定しない英語を指定する流れで説明する。メニューの入口と、英語を選んで `Directory name` が `values-en` になった画面を撮影し、操作のそばに載せる。
 7. **大半の学生は予習も復習もしないという前提で書く。** 学生が教科書を読むのは授業中が最初で、そのとき読むのはその単元を前から順にだけである。過去の単元を読み返していないのと同じように、先の単元もまだ読んでいない。判断基準は「予習も復習もしない学生が、その単元を前から順に読んで躓かないか」で、それを満たす構成であればよい。「家で読んでおいてください」のように、予習してきたことを当てにした導入は採らない。他単元を挙げてよいのは「これは初めてではない」と伝えるときだけで、**手順やコードをその単元に書かずに他単元へ送ってはいけない**。これは過去の単元へ送る場合（「A10と同じ手順です」）だけでなく、先の単元へ送る場合（「A11でも同じ形で書きます」）も同じ扱いとする。先の単元はまだ読んでいないので、学生にとって手がかりにならない。「A10と同じ手順です」と書いたら、その直後に手順とコードをすべて書く。学生に指示すること（チェックを入れない、ここには書かない、など）の理由も、その単元の中に書く。同じ単元の中の参照（別のSTEPを指す）は対象外とする。STEP 00の表の「学んだ単元」列と、サイドバーにある他単元へのリンクも対象外で、読み返したい学生や、別の単元を開きたい学生の導線として残す。サイドバーには全単元を並べるので、まだ読んでいない先の単元へのリンクも並ぶが、単元の一覧は本文ではなく導線である。1つも押さなくても、その単元は前から順に読むだけで進められるので、上の判断基準は崩れない。本文から先の単元へ送ってはいけないことは変わらない
 8. **問題が発生していない正常時に「先生に画面を見せる」「先生に説明する」観点は入れない。** 教科書の手順や各ステップの「ここで止まって、確認」の欄、コマの区切り、完成チェックの表において、学生側でトラブルが起きていない時に「先生に画面を見せる」「先生に説明する」といった観点・指示は設けない。チェック項目や確認は学生自身が画面や実行結果を見て自立して判断できる観点にする。先生に画面を見せたり相談したりするのは、エラーが出たとき、画面が期待と違うとき、困ったとき（トラブルシューティング時）のみとする。
-9. **プログラムコードのコピーボタンは設置しない。** コピーボタンがあると、コードの意味や構文を理解せずに貼り付けるだけで進めてしまい、学生が一度もプログラムを書かずに終わってしまうためである。学生自身が教科書を見ながらエディタに手入力してプログラミングし、文法やエラーに向き合う構成とする。**例外は1か所だけで、A07BillSplitterのSTEP 07に載せた `BillSplitter.java` の全体コードには、特例としてコピーボタンを付ける**（学生のフィードバック、#369）。長大で、学生が書かず、中身を読まなくてよい配布用コードであり、ボタンで写しても、自分で書いて身につける機会は減らないためである。特例のコードブロックは、`<pre>` に `data-copy-button` を付け、`config/teaching-materials.json` の `snippets` に `"copy_button": true` を書く。ボタンは `docs/assets/textbook.js` がその見出しにだけ作り、`scripts/check-teaching-materials.py` が、設定にないコードブロックへの指定を落とす。**この例外を、学生が自分で書くコードへ広げない。** 特例を増やすのは、オーナーが決めたときだけにし、先にこの項を直す。配布用コードは教科書に全文を載せ、完成プロジェクトからファイルを取り出させない（10）。
+9. **プログラムコードのコピーボタンは設置しない。** コピーボタンがあると、コードの意味や構文を理解せずに貼り付けるだけで進めてしまい、学生が一度もプログラムを書かずに終わってしまうためである。学生自身が教科書を見ながらエディタに手入力してプログラミングし、文法やエラーに向き合う構成とする。**教科書に載せる固定コードの例外は1か所だけで、A07BillSplitterのSTEP 07に載せた `BillSplitter.java` の全体コードには、特例としてコピーボタンを付ける**（学生のフィードバック、#369）。長大で、学生が書かず、中身を読まなくてよい配布用コードであり、ボタンで写しても、自分で書いて身につける機会は減らないためである。特例のコードブロックは、`<pre>` に `data-copy-button` を付け、`config/teaching-materials.json` の `snippets` に `"copy_button": true` を書く。ボタンは `docs/assets/textbook.js` がその見出しにだけ作り、`scripts/check-teaching-materials.py` が、設定にないコードブロックへの指定を落とす。**この例外を、学生が自分で書くコードへ広げない。** 特例を増やすのは、オーナーが決めたときだけにし、先にこの項を直す。配布用コードは教科書に全文を載せ、完成プロジェクトからファイルを取り出させない（10）。A17のアニメーションツールには、学生が選んだ設定から生成したJavaをコピーするボタンを設ける。学生は `MainActivity.java` の `onCreate()` 内に貼り付け、変数の値を自分で書き換えて動きの違いを確かめる。
 10. **教科書から完成プロジェクトへは案内しない。** 完成プロジェクトは学生用ZIPに同梱する（`samples/` と `docs/<単元>/downloads/` のZIP）が、教科書（`docs/` の各単元と共通資料）、`はじめに.txt`、リリースノートには、開き方・置き場所・ZIPへのリンクを書かず、「完成プロジェクト」「`samples`」という語も出さない。案内があると、学生は自分で書かずに見本を開いて写してしまい、エラーに向き合わないまま単元を終えるためである。取り違え防止の注意（「`samples` の中は選ばない」など）も、存在を知らせることになるので書かない。代わりに「`書類 → Android1` のすぐ下にある自分のプロジェクト」「To directory に `Android1` が入っているか」のように、自分のプロジェクトの側から確かめる書き方にする。困ったときの最後の手段は、STEP番号と画面を先生に見せることとする。`scripts/check-teaching-materials.py` が、`docs/` のHTMLの本文に「完成プロジェクト」「samples」があるか、完成プロジェクトZIPへのリンクがあると落とす（#362）。リリースノートには PRタイトルとコミットの件名がそのまま載るので、これらにも「完成プロジェクト」「samples」を書かない。書いてしまった行は、`scripts/release-student-materials.py` がリリースノートから除く。教員用ガイド（`teacher/`）とこのREADMEは学生向けの教材ではないので、完成プロジェクトに触れてよい。
 
 # 単元の範囲の決め方（全単元共通）
