@@ -2,7 +2,7 @@
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="手描きのPNGをアプリの起動アイコンに設定し、ツールで選んだ動きをJavaに組み込む実習。">
 <title>A17 SplashMotionLab — 自分の絵を起動画面で動かそう | Androidプログラミング1</title>
-<link rel="stylesheet" href="../assets/textbook.css"><script src="../assets/textbook.js" defer></script></head>
+<link rel="stylesheet" href="../assets/textbook.css"><link rel="stylesheet" href="../room-sample/room-diff.css"><script src="../assets/textbook.js" defer></script></head>
 <body class="textbook" data-progress-key="jec-android1-splashmotionlab-v1"><a class="skip" href="#main">本文へ移動</a>
 <header class="topbar"><span class="brand">JEC / Androidプログラミング1</span><a href="../mini-guide/index.html">A16 MiniGuide</a></header>
 <div class="shell"><aside class="sidebar"><div class="sidebar-inner"><p class="eyebrow">CONTENTS / 学習の順番</p>
@@ -36,24 +36,43 @@
 <section id="step-2" aria-labelledby="title-2"><p class="step-meta">STEP 02</p><h2 id="title-2">絵を描いてPNGをアプリに入れる</h2>
 <p>お絵描きとアニメーションの設定は、Android Studioを使っているMacで行います。スマートフォンで教科書を読んでいる人は、Macでもこのページを開いてから次のリンクを押してください。</p>
 <p><a href="../icon-sketch/draw.html" target="_blank" rel="noopener">お絵描きツールを開く（別タブ）</a></p>
-<ol><li>白紙にペンで絵を描きます。「動物」の「猫」などを押し、用意された絵に好きな色や模様を加えても構いません。絵を中央に寄せ、端に少し透明な余白を残すと、起動画面の丸い表示範囲に収まりやすくなります。</li><li><strong>PNGを保存</strong>を押します。Finderの「ダウンロード」で <code>my-icon.png</code> を選び、スペースキーを押して、今描いた絵が保存されたことを確かめます。</li></ol>
+<ol><li>白紙にペンで絵を描きます。「動物」の「猫」などを押し、用意された絵に好きな色や模様を加えても構いません。絵を中央に寄せ、端に少し透明な余白を残すと、起動画面の丸い表示範囲に収まりやすくなります。</li><li><strong>PNGを保存</strong>を押します。<code>my-icon.png</code> が保存されます。</li></ol>
 <figure><a href="../icon-sketch/images/draw-finish.png"><img src="../icon-sketch/images/draw-finish.png" alt="お絵描きツールで描き終わった猫と「PNGを保存」ボタン" loading="lazy"></a><figcaption>市松模様の場所は透明になります。保存したら、この教科書のタブに戻ります。</figcaption></figure>
-<ol start="3"><li>Finderで <code>my-icon.png</code> を選び、<kbd>⌘</kbd>＋<kbd>C</kbd> を押します。「書類 → Android1 → A17SplashMotionLab → app → src → main → res」を開きます。</li>
-<li><kbd>⇧</kbd>＋<kbd>⌘</kbd>＋<kbd>N</kbd> でフォルダを作り、名前を <code>drawable-nodpi</code> にします。すでにあるときはそのフォルダを使います。中に入り、<kbd>⌘</kbd>＋<kbd>V</kbd> でPNGを置きます。</li>
-<li>置いたファイルを選んでReturnキーを押し、<code>my-icon</code> の <code>-</code> を <code>_</code> に変えます。ファイル名は <strong><code>my_icon.png</code></strong> です。拡張子が非表示なら、<code>my_icon</code> の部分だけを入力します。</li></ol>
-<p><code>nodpi</code> はAndroidが画面密度に合わせて元画像を拡大・縮小する処理を省く指定です。ファイル名にはリソースとして使える半角小文字とアンダースコアを使います。</p>
-<div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-2"><span>Finderで <code>res/drawable-nodpi/my_icon.png</code> を開くと、自分の絵が見える。</span></label></div>
+<ol start="3"><li>保存したPNGを <code>app/src/main/res/drawable-nodpi</code> フォルダに <strong><code>my_icon.png</code></strong> という名前で置きます。</li></ol>
+<div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-2"><span>Android StudioのProject表示で、<code>drawable-nodpi</code> の中に <code>my_icon.png</code> が見える。</span></label></div>
 <div class="next"><a href="#step-3">次へ：SplashScreenライブラリを追加する →</a></div>
 </section>
 <section id="step-3" aria-labelledby="title-3"><p class="step-meta">STEP 03</p><h2 id="title-3">SplashScreenライブラリを追加する</h2>
-<p>Android Studioで、左のファイル一覧上部を <strong>Project</strong> 表示にします。これ以降のパスは <code>A17SplashMotionLab</code> フォルダからたどります。起動画面を制御する <code>androidx.core:core-splashscreen</code> をプロジェクトに追加しましょう。</p>
-<ol><li><code>gradle/libs.versions.toml</code> を開きます。すでにある <code>[versions]</code> の中に次の1行を入力します。</li></ol>
-<pre><code>coreSplashscreen = &quot;1.0.1&quot;</code></pre>
-<ol start="2"><li>同じファイルの、すでにある <code>[libraries]</code> の中に次の1行を入力します。これで使うライブラリと、先ほど決めた版が結び付きます。</li></ol>
-<pre><code>androidx-core-splashscreen = { group = &quot;androidx.core&quot;, name = &quot;core-splashscreen&quot;, version.ref = &quot;coreSplashscreen&quot; }</code></pre>
-<ol start="3"><li><strong>appフォルダの中</strong>の <code>app/build.gradle.kts</code> を開きます。<code>dependencies &#123;</code> の中、ほかの <code>implementation</code> が並ぶところに次の1行を入力します。</li></ol>
-<pre><code>implementation(libs.androidx.core.splashscreen)</code></pre>
-<ol start="4"><li>エディタ上部の <strong>Sync Now</strong> を押し、同期が終わるまで待ちます。バーが見当たらなければ <strong>File → Sync Project with Gradle Files</strong> を選びます。</li></ol>
+<p>Android Studioの<strong>Project</strong>表示で、次の2つのファイルを開きます。<strong>左に「＋」が付いた緑の行</strong>を追加します。「＋」は画面上の目印です。</p>
+<h3>ライブラリとバージョンを登録する</h3>
+<p><code>gradle/libs.versions.toml</code> で、<code>[versions]</code> の末尾にバージョンを1行、<code>[libraries]</code> の直下にライブラリを1行追加します。次の見本は追加位置の周辺です。</p>
+<pre class="room-diff"><span class="room-diff-lines">[versions]
+agp = "9.1.1"
+junit = "4.13.2"
+junitVersion = "1.3.0"
+espressoCore = "3.7.0"
+appcompat = "1.8.0"
+material = "1.14.0"
+activity = "1.13.0"
+constraintlayout = "2.2.2"
+<ins>coreSplashscreen = "1.0.1"</ins>
+
+[libraries]
+<ins>androidx-core-splashscreen = { group = "androidx.core", name = "core-splashscreen", version.ref = "coreSplashscreen" }</ins>
+junit = { group = "junit", name = "junit", version.ref = "junit" }</span></pre>
+<h3>アプリで使うライブラリに加える</h3>
+<p><strong>appフォルダの中</strong>の <code>app/build.gradle.kts</code> で、<code>dependencies</code> 内の <code>implementation(libs.constraintlayout)</code> の次に1行追加します。</p>
+<pre class="room-diff"><span class="room-diff-lines">dependencies {
+    implementation(libs.appcompat)
+    implementation(libs.material)
+    implementation(libs.activity)
+    implementation(libs.constraintlayout)
+<ins>    implementation(libs.androidx.core.splashscreen)</ins>
+    testImplementation(libs.junit)
+    androidTestImplementation(libs.ext.junit)
+    androidTestImplementation(libs.espresso.core)
+}</span></pre>
+<p>エディタ上部の <strong>Sync Now</strong> を押し、同期が終わるまで待ちます。バーが見当たらなければ <strong>File → Sync Project with Gradle Files</strong> を選びます。</p>
 <div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-3"><span>Gradleの同期が成功し、<code>libs.androidx.core.splashscreen</code> の参照が解決された。</span></label></div>
 <div class="next"><a href="#step-4">次へ：起動画面の絵とテーマを設定する →</a></div>
 </section>
