@@ -12,7 +12,7 @@ import sys
 
 import exam_common
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[4]
 SPEC = importlib.util.spec_from_file_location(
     "exam_inline", ROOT / "scripts/generate-midterm-practice.py")
 INLINE = importlib.util.module_from_spec(SPEC)

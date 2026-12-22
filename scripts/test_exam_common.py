@@ -7,7 +7,7 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "skills/prepare-exam-materials/scripts"))
+sys.path.insert(0, str(ROOT / ".agents/skills/prepare-exam-materials/scripts"))
 import exam_common as common
 
 
@@ -16,7 +16,7 @@ class ExamInputTest(unittest.TestCase):
         self.directory = tempfile.TemporaryDirectory()
         self.addCleanup(self.directory.cleanup)
         self.path = Path(self.directory.name) / "exam.json"
-        self.exam = json.loads((ROOT / "skills/prepare-exam-materials/assets/exam.example.json").read_text())
+        self.exam = json.loads((ROOT / ".agents/skills/prepare-exam-materials/assets/exam.example.json").read_text())
 
     def load(self, **changes):
         self.path.write_text(json.dumps({**self.exam, **changes}))

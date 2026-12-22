@@ -7,7 +7,7 @@ import sys
 import tempfile
 import unittest
 
-SCRIPTS = Path(__file__).resolve().parents[1] / "skills/prepare-exam-materials/scripts"
+SCRIPTS = Path(__file__).resolve().parents[1] / ".agents/skills/prepare-exam-materials/scripts"
 sys.path.insert(0, str(SCRIPTS))
 import build_exam_pdf as pdf
 

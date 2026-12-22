@@ -9,7 +9,7 @@ import sys
 import tempfile
 import unittest
 
-SKILL_SCRIPTS = Path(__file__).resolve().parents[1] / "skills/prepare-exam-materials/scripts"
+SKILL_SCRIPTS = Path(__file__).resolve().parents[1] / ".agents/skills/prepare-exam-materials/scripts"
 sys.path.insert(0, str(SKILL_SCRIPTS))
 SPEC = importlib.util.spec_from_file_location("exam_practice", SKILL_SCRIPTS / "build_practice.py")
 practice = importlib.util.module_from_spec(SPEC)
