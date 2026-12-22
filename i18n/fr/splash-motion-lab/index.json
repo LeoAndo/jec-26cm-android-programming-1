@@ -1,0 +1,538 @@
+{
+  "source": "docs/splash-motion-lab/index.html",
+  "language": "fr",
+  "entries": [
+    {
+      "source": "手描きのPNGをアプリの起動アイコンに設定し、ツールで選んだ動きをJavaに組み込む実習。",
+      "translation": "Exercice pratique : définir un PNG dessiné à la main comme icône de démarrage de l'application et intégrer en Java un mouvement choisi dans l'outil."
+    },
+    {
+      "source": "A17 SplashMotionLab — 自分の絵を起動画面で動かそう | Androidプログラミング1",
+      "translation": "A17 SplashMotionLab — Animer votre dessin sur l'écran de démarrage | Programmation Android 1"
+    },
+    {
+      "source": "本文へ移動",
+      "translation": "Aller au contenu principal"
+    },
+    {
+      "source": "JEC / Androidプログラミング1",
+      "translation": "JEC / Programmation Android 1"
+    },
+    {
+      "source": "CONTENTS / 学習の順番",
+      "translation": "CONTENTS / Ordre d'apprentissage"
+    },
+    {
+      "source": "学習ステップ",
+      "translation": "Étapes d'apprentissage"
+    },
+    {
+      "source": "00　起動画面の見本を再生する",
+      "translation": "00　Lire l'exemple d'écran de démarrage"
+    },
+    {
+      "source": "01　アプリを作って初期画面を確かめる",
+      "translation": "01　Créer l'application et vérifier l'écran initial"
+    },
+    {
+      "source": "02　絵を描いてPNGをアプリに入れる",
+      "translation": "02　Dessiner une image et ajouter le PNG à l'application"
+    },
+    {
+      "source": "03　絵に余白を付けてテーマに1行追加する",
+      "translation": "03　Ajouter une marge autour du dessin et une ligne dans le thème"
+    },
+    {
+      "source": "04　自分の絵で動きを選び、コードを生成する",
+      "translation": "04　Choisir un mouvement avec votre dessin et générer le code"
+    },
+    {
+      "source": "05　コードを貼ってアプリを起動する",
+      "translation": "05　Coller le code et lancer l'application"
+    },
+    {
+      "source": "06　ミニ練習：再生時間を変えて比べる",
+      "translation": "06　Mini-exercice : modifier la durée et comparer"
+    },
+    {
+      "source": "0 / 7 ステップ確認済み",
+      "translation": "0 / 7 étapes vérifiées"
+    },
+    {
+      "source": "学習の進み具合",
+      "translation": "Progression de l'apprentissage"
+    },
+    {
+      "source": "困ったとき",
+      "translation": "En cas de difficulté"
+    },
+    {
+      "source": "共通：はじめの準備",
+      "translation": "Guide commun : Préparation initiale"
+    },
+    {
+      "source": "共通：エミュレータ",
+      "translation": "Guide commun : Émulateur"
+    },
+    {
+      "source": "共通：Auto Import",
+      "translation": "Guide commun : Auto Import"
+    },
+    {
+      "source": "共通：APKの提出",
+      "translation": "Guide commun : Remise de l'APK"
+    },
+    {
+      "source": "共通：開発Tips",
+      "translation": "Guide commun : Conseils de développement"
+    },
+    {
+      "source": "共通：Android Studioのバージョン",
+      "translation": "Guide commun : Version d'Android Studio"
+    },
+    {
+      "source": "共通：困ったとき",
+      "translation": "Guide commun : En cas de problème"
+    },
+    {
+      "source": "自分の絵を起動画面で動かそう",
+      "translation": "Animer votre dessin sur l'écran de démarrage"
+    },
+    {
+      "source": "アプリを開いた瞬間に、自分の絵がくるっと回ったら？　絵と動きを選んで、自分だけの起動画面を作りましょう。",
+      "translation": "Et si votre propre dessin faisait un tour dès l'ouverture de l'application ? Choisissez un dessin et un mouvement pour créer votre propre écran de démarrage."
+    },
+    {
+      "source": "起動画面の見本を再生する",
+      "translation": "Lire l'exemple d'écran de démarrage"
+    },
+    {
+      "source": "下の動画を再生してください。猫が画面の中央で回り、薄くなって消えると、<strong>Hello World!</strong> が現れます。アプリの本画面に切り替わるまでの短い起動画面を<strong>スプラッシュ画面</strong>といいます。",
+      "translation": "Lisez la vidéo ci-dessous. Le chat tourne au centre de l'écran, s'efface progressivement, puis <strong>Hello World!</strong> apparaît. Ce court écran affiché au lancement avant l'écran principal de l'application s'appelle un <strong>écran de démarrage</strong> (スプラッシュ画面)."
+    },
+    {
+      "source": "猫が反時計回りに半回転して、本画面に切り替わります。<a1>動画を開く</a1>",
+      "translation": "Le chat fait un demi-tour dans le sens antihoraire, puis l'écran principal apparaît. <a1>Ouvrir la vidéo</a1>"
+    },
+    {
+      "source": "今日は <strong>A17SplashMotionLab</strong> を作ります。",
+      "translation": "Aujourd'hui, vous allez créer <strong>A17SplashMotionLab</strong>."
+    },
+    {
+      "source": "ここで止まって、確認",
+      "translation": "Arrêtez-vous ici et vérifiez"
+    },
+    {
+      "source": "動画で起動画面と、その後に現れる画面を見分け、自分が動かす絵を決めた。",
+      "translation": "J'ai distingué dans la vidéo l'écran de démarrage et l'écran qui apparaît ensuite, et j'ai décidé quel dessin je vais animer."
+    },
+    {
+      "source": "次へ：アプリを作って初期画面を確かめる →",
+      "translation": "Suite : Créer l'application et vérifier l'écran initial →"
+    },
+    {
+      "source": "アプリを作って初期画面を確かめる",
+      "translation": "Créer l'application et vérifier l'écran initial"
+    },
+    {
+      "source": "MacでAndroid Studio Panda 2を開き、起動画面の <strong>New Project</strong> をクリックします。別のプロジェクトを開いているときは <strong>File → New → New Project</strong> から始めます。",
+      "translation": "Sur votre Mac, ouvrez Android Studio Panda 2 et cliquez sur <strong>New Project</strong> dans l'écran d'accueil. Si un autre projet est ouvert, passez par <strong>File → New → New Project</strong>."
+    },
+    {
+      "source": "Android Studioの起動画面。右上にあるNew Projectボタンが赤い枠で囲まれている",
+      "translation": "Écran d'accueil d'Android Studio. Le bouton New Project, en haut à droite, est encadré en rouge."
+    },
+    {
+      "source": "起動画面では、右上の赤枠のボタンからプロジェクトを作ります。",
+      "translation": "Sur l'écran d'accueil, créez le projet avec le bouton encadré en rouge, en haut à droite."
+    },
+    {
+      "source": "左で <strong>Phone and Tablet</strong>、中央で <strong>Empty Views Activity</strong> を選び、<strong>Next</strong> をクリックします。名前に <strong>Views</strong> が付くものを選ぶと、画面を編集するXMLファイルが用意されます。",
+      "translation": "Sélectionnez <strong>Phone and Tablet</strong> à gauche, puis <strong>Empty Views Activity</strong> au centre et cliquez sur <strong>Next</strong>. Choisissez le modèle dont le nom contient <strong>Views</strong> pour disposer d'un fichier XML dans lequel modifier l'écran."
+    },
+    {
+      "source": "テンプレート一覧。中央の列の2段目でEmpty Views Activityが選択され、右下にNextがある",
+      "translation": "Liste des modèles. Empty Views Activity est sélectionné dans la deuxième rangée de la colonne centrale ; Next se trouve en bas à droite."
+    },
+    {
+      "source": "緑の見出しが付いた端末の絵が目印です。選択した名前に <strong>Views</strong> が入っているか読みます。",
+      "translation": "Repérez le dessin d'un appareil avec un bandeau vert. Vérifiez que le nom sélectionné contient <strong>Views</strong>."
+    },
+    {
+      "source": "次の表を見て入力します。プロジェクト名は全員共通で <code>A17SplashMotionLab</code> とします。",
+      "translation": "Saisissez les valeurs indiquées dans le tableau suivant. Tout le monde utilise le même nom de projet : <code>A17SplashMotionLab</code>."
+    },
+    {
+      "source": "画面の項目",
+      "translation": "Champ à l'écran"
+    },
+    {
+      "source": "A17で設定する値",
+      "translation": "Valeur à définir pour A17"
+    },
+    {
+      "source": "<code>jp.ac.jec.a17splashmotionlab</code>（すべて半角の小文字）",
+      "translation": "<code>jp.ac.jec.a17splashmotionlab</code> (tout en minuscules et en caractères de demi-chasse)"
+    },
+    {
+      "source": "<code>/Users/ユーザ名/Documents/Android1/A17SplashMotionLab</code>。自分のMacのユーザ名を使います。",
+      "translation": "<code>/Users/ユーザ名/Documents/Android1/A17SplashMotionLab</code>. Remplacez ユーザ名 (nom d'utilisateur) par celui de votre Mac."
+    },
+    {
+      "source": "<strong>Finish</strong> を押して、初回のGradle Syncが終わるまで待ちます。左端にファイル一覧が見えなければ <strong>View → Tool Windows → Project</strong> を選びます。一覧左上の表示を <strong>Project</strong> にすると、Macに保存されているフォルダと同じ順でたどれます。",
+      "translation": "Cliquez sur <strong>Finish</strong> et attendez la fin de la première Gradle Sync. Si la liste des fichiers n'apparaît pas à gauche, choisissez <strong>View → Tool Windows → Project</strong>. Sélectionnez <strong>Project</strong> en haut à gauche de la liste pour parcourir les dossiers dans le même ordre que sur le Mac."
+    },
+    {
+      "source": "上部の実行構成が <strong>app</strong>、実行先が <strong>jec_26cm_android1_Pixel 9a</strong> であることを確かめて <strong>Run ▶</strong> を押します。エミュレータの中央に <strong>Hello World!</strong> が表示されるまで待ちます。",
+      "translation": "En haut, vérifiez que la configuration d'exécution est <strong>app</strong> et que la cible est <strong>jec_26cm_android1_Pixel 9a</strong>, puis cliquez sur <strong>Run ▶</strong>. Attendez que <strong>Hello World!</strong> apparaisse au centre de l'émulateur."
+    },
+    {
+      "source": "指定エミュレータで自分のアプリが起動し、中央に <code>Hello World!</code> が表示された。",
+      "translation": "Mon application s'est lancée sur l'émulateur désigné et <code>Hello World!</code> s'est affiché au centre."
+    },
+    {
+      "source": "次へ：絵を描いてPNGをアプリに入れる →",
+      "translation": "Suite : Dessiner une image et ajouter le PNG à l'application →"
+    },
+    {
+      "source": "絵を描いてPNGをアプリに入れる",
+      "translation": "Dessiner une image et ajouter le PNG à l'application"
+    },
+    {
+      "source": "お絵描きとアニメーションの設定は、Android Studioを使っているMacで行います。スマートフォンで教科書を読んでいる人は、Macでもこのページを開いてから次のリンクを押してください。",
+      "translation": "Effectuez le dessin et le réglage de l'animation sur le Mac où vous utilisez Android Studio. Si vous lisez ce manuel sur un smartphone, ouvrez aussi cette page sur votre Mac avant de cliquer sur le lien suivant."
+    },
+    {
+      "source": "お絵描きツールを開く（別タブ）",
+      "translation": "Ouvrir l'outil de dessin (nouvel onglet)"
+    },
+    {
+      "source": "白紙にペンで絵を描きます。「動物」の「猫」などを押し、用意された絵に好きな色や模様を加えても構いません。絵を中央に寄せ、端に少し透明な余白を残すと、起動画面の丸い表示範囲に収まりやすくなります。",
+      "translation": "Dessinez une image au stylo sur la feuille blanche. Vous pouvez aussi cliquer sur « Chat » (「猫」) dans « Animaux » (「動物」), par exemple, et ajouter vos couleurs ou motifs au dessin proposé. En centrant votre dessin et en laissant un peu d'espace transparent sur les bords, il tiendra plus facilement dans la zone circulaire de l'écran de démarrage."
+    },
+    {
+      "source": "<strong>PNGを保存</strong>を押します。<code>my-icon.png</code> が保存されます。",
+      "translation": "Cliquez sur <strong>Enregistrer le PNG</strong> (「PNGを保存」). Le fichier <code>my-icon.png</code> est enregistré."
+    },
+    {
+      "source": "お絵描きツールで描き終わった猫と「PNGを保存」ボタン",
+      "translation": "Chat terminé dans l'outil de dessin et bouton 「PNGを保存」 (Enregistrer le PNG)"
+    },
+    {
+      "source": "市松模様の場所は透明になります。保存したら、この教科書のタブに戻ります。",
+      "translation": "Les zones en damier deviennent transparentes. Après l'enregistrement, revenez à l'onglet de ce manuel."
+    },
+    {
+      "source": "保存したPNGを <code>app/src/main/res/drawable</code> フォルダに <strong><code>my_icon.png</code></strong> という名前で置きます。ハイフン（<code>-</code>）ではなくアンダースコア（<code>_</code>）にします。",
+      "translation": "Placez le PNG enregistré dans le dossier <code>app/src/main/res/drawable</code> sous le nom <strong><code>my_icon.png</code></strong>. Utilisez un tiret bas (<code>_</code>) et non un trait d'union (<code>-</code>)."
+    },
+    {
+      "source": "Android StudioのProject表示で、<code>res/drawable</code> の中に <code>my_icon.png</code> が見える。",
+      "translation": "Dans la vue Project d'Android Studio, je vois <code>my_icon.png</code> dans <code>res/drawable</code>."
+    },
+    {
+      "source": "次へ：絵に余白を付けてテーマに1行追加する →",
+      "translation": "Suite : Ajouter une marge autour du dessin et une ligne dans le thème →"
+    },
+    {
+      "source": "絵に余白を付けてテーマに1行追加する",
+      "translation": "Ajouter une marge autour du dessin et une ligne dans le thème"
+    },
+    {
+      "source": "Android 12（API 31）以降は、ライブラリの追加や <code>AndroidManifest.xml</code> の編集なしで起動画面の絵を指定できます。",
+      "translation": "À partir d'Android 12 (API 31), vous pouvez définir l'image de l'écran de démarrage sans ajouter de bibliothèque ni modifier <code>AndroidManifest.xml</code>."
+    },
+    {
+      "source": "絵の周りに余白を付ける",
+      "translation": "Ajouter une marge autour du dessin"
+    },
+    {
+      "source": "起動画面のアイコンは丸く切り抜かれるため、絵の周りに余白を付けて、猫の耳や星などが欠けにくくします。",
+      "translation": "Comme l'icône de l'écran de démarrage est découpée en cercle, ajouter une marge autour du dessin évite que des parties comme les oreilles du chat ou l'étoile ne soient coupées."
+    },
+    {
+      "source": "Android Studioの<strong>Project</strong>表示で <code>app/src/main/res/drawable</code> を右クリックし、<strong>New → File</strong> で <code>splash_art.xml</code> を作ります。次の内容を入力します。<code>@drawable/my_icon</code> はSTEP 02で入れたPNGを指し、<code>12%</code> は各辺の内側に取る余白です。",
+      "translation": "Dans la vue <strong>Project</strong> d'Android Studio, faites un clic droit sur <code>app/src/main/res/drawable</code> et choisissez <strong>New → File</strong> pour créer <code>splash_art.xml</code>. Saisissez le contenu suivant. <code>@drawable/my_icon</code> désigne le PNG ajouté à l'étape STEP 02, et <code>12%</code> correspond à la marge intérieure appliquée sur chaque côté."
+    },
+    {
+      "source": "テーマに1行追加する",
+      "translation": "Ajouter une ligne dans le thème"
+    },
+    {
+      "source": "次に <code>app/src/main/res/values/themes.xml</code> を開きます。最初からある <code>Base.Theme.A17SplashMotionLab</code> の中に、下の見本にある <code>android:windowSplashScreenAnimatedIcon</code> の行を1行追加します。",
+      "translation": "Ouvrez ensuite <code>app/src/main/res/values/themes.xml</code>. Dans le bloc <code>Base.Theme.A17SplashMotionLab</code> déjà présent, ajoutez la ligne <code>android:windowSplashScreenAnimatedIcon</code> indiquée dans l'exemple ci-dessous."
+    },
+    {
+      "source": "<code>@drawable/splash_art</code> は、いま作った余白付きの <code>splash_art.xml</code> を指します。この時点では、追加した絵は起動画面に表示されますが、まだ動きません。",
+      "translation": "<code>@drawable/splash_art</code> désigne le fichier <code>splash_art.xml</code> avec marge que vous venez de créer. À ce stade, l'image ajoutée s'affiche sur l'écran de démarrage, mais ne bouge pas encore."
+    },
+    {
+      "source": "<code>res/drawable/splash_art.xml</code> が <code>@drawable/my_icon</code> を指し、<code>values/themes.xml</code> の <code>Base.Theme.A17SplashMotionLab</code> 内に <code>@drawable/splash_art</code> を指す1行が入っている。",
+      "translation": "J'ai vérifié que <code>res/drawable/splash_art.xml</code> désigne <code>@drawable/my_icon</code> et que <code>Base.Theme.A17SplashMotionLab</code> dans <code>values/themes.xml</code> contient la ligne pointant vers <code>@drawable/splash_art</code>."
+    },
+    {
+      "source": "次へ：自分の絵で動きを選び、コードを生成する →",
+      "translation": "Suite : Choisir un mouvement avec votre dessin et générer le code →"
+    },
+    {
+      "source": "自分の絵で動きを選び、コードを生成する",
+      "translation": "Choisir un mouvement avec votre dessin et générer le code"
+    },
+    {
+      "source": "お絵描きアニメーションを開く（別タブ）",
+      "translation": "Ouvrir Animation de dessin (nouvel onglet)"
+    },
+    {
+      "source": "<strong>PNGを選ぶ</strong>を押し、STEP 02で置いた <code>app/src/main/res/drawable/my_icon.png</code> を開きます。プレビューの絵が自分の絵に変わります。",
+      "translation": "Cliquez sur <strong>Choisir un PNG</strong> et ouvrez le fichier <code>app/src/main/res/drawable/my_icon.png</code> placé à l'étape STEP 02. L'image de l'aperçu est remplacée par votre dessin."
+    },
+    {
+      "source": "開いた直後は「動きを選ぶ」が<strong>回転</strong>、「回る向き」が<strong>反時計回り</strong>、「再生時間」が <strong>750 ms</strong>、「回転角度」が <strong>180°</strong> になっています。<strong>再生</strong>を押して、動きを確かめましょう。右耳の星のように、絵の一部を目で追うと向きが分かります。",
+      "translation": "À l'ouverture, « Choisir un mouvement » est réglé sur <strong>Rotation</strong>, « Sens de rotation » sur <strong>Sens antihoraire</strong>, « Durée » sur <strong>750 ms</strong> et « Angle de rotation » sur <strong>180°</strong>. Cliquez sur <strong>Lire</strong> pour vérifier le mouvement. En suivant du regard un détail du dessin, comme l'étoile sur l'oreille droite, le sens est facile à repérer."
+    },
+    {
+      "source": "自分の猫のPNGで、回転・反時計回り・750ミリ秒・180度を選んだ画面",
+      "translation": "Écran montrant votre propre PNG de chat avec Rotation, Sens antihoraire, 750 ms et 180 degrés sélectionnés"
+    },
+    {
+      "source": "180°は半回転、750 msは0.75秒です。「Javaで変える値」にも同じ設定が表示されます。",
+      "translation": "180° correspond à un demi-tour et 750 ms à 0,75 seconde. Les mêmes réglages s'affichent également dans « Valeurs à modifier en Java »."
+    },
+    {
+      "source": "ほかの動きも押してみましょう。<strong>バウンス</strong>は絵を上に跳ねさせて元へ戻し、<strong>パルス</strong>は同じ位置で一度ふくらませて元へ戻します。違いを試したら、自分のアプリに使う動きを1つ決めて選びます。以下の完成例は回転（反時計回り・180°・750 ms）を選んだ場合です。",
+      "translation": "Essayez aussi de cliquer sur d'autres mouvements. <strong>Rebond</strong> fait sauter l'image vers le haut avant de la ramener à sa place, et <strong>Pulsation</strong> l'agrandit une fois sur place puis la ramène à sa taille d'origine. Après avoir comparé les effets, choisissez un mouvement pour votre application. L'exemple terminé ci-dessous utilise Rotation (Sens antihoraire, 180°, 750 ms)."
+    },
+    {
+      "source": "<strong>Javaコードを見る</strong>を開きます。出力の最初にある <code>durationMs</code> の数値を「再生時間」と見比べてから、<strong>コードをコピー</strong>を押します。ツールのタブを開いたまま、Android Studioに戻ります。",
+      "translation": "Ouvrez <strong>Voir le code Java</strong>. Comparez la valeur de <code>durationMs</code> au début du code généré avec « Durée », puis cliquez sur <strong>Copier le code</strong>. Laissez l'onglet de l'outil ouvert et revenez dans Android Studio."
+    },
+    {
+      "source": "Javaコードを見るを開き、選んだ値を反映したコードとコピーボタンが表示された画面",
+      "translation": "Écran avec 「Javaコードを見る」 (Voir le code Java) ouvert, affichant le code correspondant aux valeurs choisies et le bouton de copie"
+    },
+    {
+      "source": "「コードをコピー」は、設定した動き1種類について、値を指定する行からアニメーション終了時の処理までをまとめてコピーします。",
+      "translation": "« Copier le code » copie en une seule fois tout le code du mouvement choisi, des lignes définissant les valeurs jusqu'au traitement exécuté à la fin de l'animation."
+    },
+    {
+      "source": "自分のPNGで動きを試し、使いたい動きのJavaコードをコピーできた。",
+      "translation": "J'ai testé les mouvements avec mon propre PNG et j'ai copié le code Java du mouvement que je souhaite utiliser."
+    },
+    {
+      "source": "次へ：コードを貼ってアプリを起動する →",
+      "translation": "Suite : Coller le code et lancer l'application →"
+    },
+    {
+      "source": "コードを貼ってアプリを起動する",
+      "translation": "Coller le code et lancer l'application"
+    },
+    {
+      "source": "<code>app/src/main/java/jp/ac/jec/a17splashmotionlab/MainActivity.java</code> を開きます。<code>onCreate()</code> 内の <code>return insets;</code> の次の行の <code>});</code> を探します。その<strong>次の行</strong>に、次の2行のコメントを入力して間に空行を作ります。どちらも <code>onCreate()</code> の閉じ波かっこの内側です。",
+      "translation": "Ouvrez <code>app/src/main/java/jp/ac/jec/a17splashmotionlab/MainActivity.java</code>. Repérez la ligne <code>});</code> qui suit <code>return insets;</code> dans <code>onCreate()</code>. À la <strong>ligne suivante</strong>, saisissez les deux lignes de commentaire ci-dessous en laissant une ligne vide entre elles. Les deux lignes doivent rester à l'intérieur de l'accolade fermante de <code>onCreate()</code>."
+    },
+    {
+      "source": "「ここから」と「ここまで」の<strong>間の空行</strong>をクリックし、<kbd>⌘</kbd>＋<kbd>V</kbd> でツールのコードを貼り付けます。新しい <code>import</code> を足す必要はありません。",
+      "translation": "Cliquez sur la <strong>ligne vide entre</strong> 「ここから」 (début ici) et 「ここまで」 (fin ici), puis appuyez sur <kbd>⌘</kbd>+<kbd>V</kbd> pour coller le code de l'outil. Vous n'avez pas besoin d'ajouter de nouvel <code>import</code>."
+    },
+    {
+      "source": "冒頭の <code>durationMs</code> が自分の決めた時間か確かめます。回転を選んだときは、その下の <code>rotationDegrees</code> が角度（プラスで時計回り、マイナスで反時計回り）です。最後の <code>});</code> の下に「ここまで」が残っていることも確かめます。",
+      "translation": "Vérifiez que la valeur de <code>durationMs</code> au début correspond bien à la durée choisie. Si vous avez choisi Rotation, <code>rotationDegrees</code> juste en dessous indique l'angle (positif pour le sens horaire, négatif pour le sens antihoraire). Vérifiez aussi que 「ここまで」 (fin ici) reste bien sous le dernier <code>});</code>."
+    },
+    {
+      "source": "<strong>Run ▶</strong> を押して変更を反映します。もう一度起動画面を見るには、実行中のアプリをAndroid Studioの <strong>Stop ■</strong> で停止します。エミュレータのホーム画面から上へスワイプし、アプリ一覧で <strong>A17SplashMotionLab</strong> のアイコンをタップします。",
+      "translation": "Cliquez sur <strong>Run ▶</strong> pour appliquer les modifications. Pour revoir l'écran de démarrage, arrêtez l'application en cours avec <strong>Stop ■</strong> dans Android Studio. Balayez vers le haut depuis l'écran d'accueil de l'émulateur et touchez l'icône <strong>A17SplashMotionLab</strong> dans la liste des applications."
+    },
+    {
+      "source": "指定エミュレータの起動画面で猫が回転している途中の様子",
+      "translation": "Le chat en train de tourner sur l'écran de démarrage de l'émulateur désigné"
+    },
+    {
+      "source": "回転を選んだ見本です。自分の絵が選んだ通りに動き、その後で中央に「Hello World!」が表示されます。",
+      "translation": "Voici l'exemple avec Rotation. Votre propre dessin s'anime comme choisi, puis « Hello World! » s'affiche au centre."
+    },
+    {
+      "source": "<code>getSplashScreen().setOnExitAnimationListener(...)</code> で起動画面が閉じるときの動きを登録します。<code>icon.animate()</code> で動きと再生時間を指定し、終わったら <code>withEndAction</code> の中で <code>splashScreenView.remove()</code> を呼んで起動画面を取り除きます。",
+      "translation": "<code>getSplashScreen().setOnExitAnimationListener(...)</code> enregistre le mouvement joué lorsque l'écran de démarrage se ferme. <code>icon.animate()</code> définit le mouvement et la durée, puis, à la fin, <code>splashScreenView.remove()</code> est appelé dans <code>withEndAction</code> pour retirer l'écran de démarrage."
+    },
+    {
+      "source": "回転を選んだ場合の MainActivity.java 全体を照合する",
+      "translation": "Comparer l'intégralité de MainActivity.java avec Rotation sélectionnée"
+    },
+    {
+      "source": "動きを選び直したときは、ツールで新しいコードをコピーします。「ここから」と「ここまで」の間にある以前のコード全体を選び、貼り替えてから <strong>Run ▶</strong> を押します。",
+      "translation": "Si vous choisissez un autre mouvement, copiez le nouveau code depuis l'outil. Sélectionnez tout le code précédent situé entre 「ここから」 (début ici) et 「ここまで」 (fin ici), remplacez-le en collant le nouveau code, puis cliquez sur <strong>Run ▶</strong>."
+    },
+    {
+      "source": "アプリ一覧から起動すると自分の絵が選んだ通りに動いて消え、その後に <code>Hello World!</code> が表示された。",
+      "translation": "En lançant l'application depuis la liste des applications, mon dessin s'est animé comme choisi puis a disparu, et <code>Hello World!</code> s'est affiché ensuite."
+    },
+    {
+      "source": "次へ：ミニ練習：再生時間を変えて比べる →",
+      "translation": "Suite : Mini-exercice : modifier la durée et comparer →"
+    },
+    {
+      "source": "ミニ練習：再生時間を変えて比べる",
+      "translation": "Mini-exercice : modifier la durée et comparer"
+    },
+    {
+      "source": "同じ絵、同じ動きで<strong>再生時間だけ</strong>を変えてみましょう。生成コードの先頭付近を見ると、「Javaで変える値」と同じ変数が並んでいます。",
+      "translation": "Avec le même dessin et le même mouvement, essayez de modifier <strong>uniquement la durée</strong>. Près du début du code généré, vous retrouvez les mêmes variables que dans « Valeurs à modifier en Java »."
+    },
+    {
+      "source": "<code>MainActivity.java</code> の「ここから」のすぐ下で、<code>int durationMs =</code> を探します。元の数値をメモし、<strong>1000</strong> に書き換えます。すでに1000なら <strong>500</strong> にします。1,000ミリ秒は1秒です。",
+      "translation": "Dans <code>MainActivity.java</code>, repérez <code>int durationMs =</code> juste sous 「ここから」 (début ici). Notez la valeur d'origine et remplacez-la par <strong>1000</strong>. Si elle est déjà à 1000, remplacez-la par <strong>500</strong>. 1 000 millisecondes équivalent à 1 seconde."
+    },
+    {
+      "source": "<strong>Run ▶</strong> を押し、起動画面の動きをもう一度見ます。例えば元が750なら、同じ角度を前よりゆっくり回ります。元が1000で500に変えたときは、半分の時間で同じ動きを終えます。",
+      "translation": "Cliquez sur <strong>Run ▶</strong> et observez de nouveau le mouvement de l'écran de démarrage. Par exemple, si la valeur d'origine était 750, l'image tourne du même angle plus lentement qu'avant. Si vous êtes passé de 1000 à 500, elle effectue le même mouvement en deux fois moins de temps."
+    },
+    {
+      "source": "6種類の設定とJavaで書き換える変数",
+      "translation": "Les 6 réglages et les variables à modifier en Java"
+    },
+    {
+      "source": "どの動きでも <code>durationMs</code> は再生時間です。以下は、その動きをツールで選んでコピーしたときに現れる変数です。",
+      "translation": "Pour chaque mouvement, <code>durationMs</code> indique la durée. Voici les variables qui apparaissent lorsque vous sélectionnez et copiez chaque mouvement dans l'outil."
+    },
+    {
+      "source": "動き",
+      "translation": "Mouvement"
+    },
+    {
+      "source": "設定と変数",
+      "translation": "Réglage et variable"
+    },
+    {
+      "source": "値の読み方",
+      "translation": "Signification de la valeur"
+    },
+    {
+      "source": "フェード",
+      "translation": "Fondu"
+    },
+    {
+      "source": "終了時の不透明度 <code>endOpacityPercent</code>",
+      "translation": "Opacité finale <code>endOpacityPercent</code>"
+    },
+    {
+      "source": "<code>0</code> で透明、<code>50</code> で半分の濃さになってから閉じます。",
+      "translation": "<code>0</code> rend l'image transparente et <code>50</code> la réduit à la moitié de son opacité avant la fermeture."
+    },
+    {
+      "source": "スライド",
+      "translation": "Glissement"
+    },
+    {
+      "source": "方向 <code>direction</code>、移動距離 <code>distancePercent</code>",
+      "translation": "Direction <code>direction</code>, Distance de déplacement <code>distancePercent</code>"
+    },
+    {
+      "source": "<code>\"up\"</code> は上、<code>\"down\"</code> は下、<code>\"left\"</code> は左、<code>\"right\"</code> は右。<code>100</code> は絵の枠1個分の幅または高さです。",
+      "translation": "<code>\"up\"</code> indique le haut, <code>\"down\"</code> le bas, <code>\"left\"</code> la gauche et <code>\"right\"</code> la droite. <code>100</code> correspond à la largeur ou à la hauteur d'un cadre d'image."
+    },
+    {
+      "source": "ズーム",
+      "translation": "Zoom"
+    },
+    {
+      "source": "拡大・縮小 <code>zoomIn</code>、大きさの変化量 <code>scaleChangePercent</code>",
+      "translation": "Agrandir / Réduire <code>zoomIn</code>, Variation de taille <code>scaleChangePercent</code>"
+    },
+    {
+      "source": "<code>true</code> と <code>50</code> なら元の1.5倍、<code>false</code> と <code>50</code> なら半分の大きさへ変わります。",
+      "translation": "<code>true</code> avec <code>50</code> donne 1,5 fois la taille d'origine, et <code>false</code> avec <code>50</code> réduit à la moitié de la taille."
+    },
+    {
+      "source": "回転",
+      "translation": "Rotation"
+    },
+    {
+      "source": "回転角度 <code>rotationDegrees</code>",
+      "translation": "Angle de rotation <code>rotationDegrees</code>"
+    },
+    {
+      "source": "プラスで時計回り、マイナスで反時計回り。<code>-180</code> は反時計回りに半回転、<code>90</code> は時計回りに4分の1回転です。",
+      "translation": "Un nombre positif tourne dans le sens horaire et un nombre négatif dans le sens antihoraire. <code>-180</code> correspond à un demi-tour dans le sens antihoraire et <code>90</code> à un quart de tour dans le sens horaire."
+    },
+    {
+      "source": "バウンス",
+      "translation": "Rebond"
+    },
+    {
+      "source": "跳ねる高さ <code>jumpHeightPercent</code>",
+      "translation": "Hauteur du rebond <code>jumpHeightPercent</code>"
+    },
+    {
+      "source": "<code>50</code> なら絵の枠の高さの半分だけ跳ねて戻ります。前半の <code>durationMs / 2</code> で上がり、後半で戻ります。",
+      "translation": "<code>50</code> fait rebondir l'image de la moitié de la hauteur de son cadre avant de la ramener. Elle monte pendant la première moitié (<code>durationMs / 2</code>) et redescend pendant la seconde."
+    },
+    {
+      "source": "パルス",
+      "translation": "Pulsation"
+    },
+    {
+      "source": "ふくらむ割合 <code>pulsePercent</code>",
+      "translation": "Taux d'expansion <code>pulsePercent</code>"
+    },
+    {
+      "source": "<code>35</code> なら幅と高さがいったん1.35倍になり、元の大きさに戻ります。前半の <code>durationMs / 2</code> でふくらみ、後半で戻ります。",
+      "translation": "<code>35</code> agrandit une fois la largeur et la hauteur à 1,35 fois leur taille, puis les ramène à leur taille d'origine. L'image s'agrandit pendant la première moitié (<code>durationMs / 2</code>) et revient pendant la seconde."
+    },
+    {
+      "source": "Javaで変更した再生時間に合わせて動きが速く、または遅くなったことを自分の目で確認した。",
+      "translation": "J'ai constaté de mes propres yeux que le mouvement devenait plus rapide ou plus lent selon la durée modifiée en Java."
+    },
+    {
+      "source": "起きていること",
+      "translation": "Problème constaté"
+    },
+    {
+      "source": "最初に見るところ",
+      "translation": "Où vérifier en premier"
+    },
+    {
+      "source": "名前に使えない文字のエラー、または <code>my_icon</code> が赤い",
+      "translation": "Erreur de caractères non autorisés dans le nom ou <code>my_icon</code> en rouge"
+    },
+    {
+      "source": "Project表示で <code>app/src/main/res/drawable/my_icon.png</code> を探します。Finderの「情報を見る」で、拡張子が二重になっていないか、名前の区切りがアンダースコア（<code>_</code>）か確認します。",
+      "translation": "Recherchez <code>app/src/main/res/drawable/my_icon.png</code> dans la vue Project. Ouvrez 「情報を見る」 (Lire les informations) dans le Finder pour vérifier que l'extension n'est pas doublée et que le séparateur dans le nom est bien un tiret bas (<code>_</code>)."
+    },
+    {
+      "source": "<code>getSplashScreen()</code> が赤い",
+      "translation": "<code>getSplashScreen()</code> apparaît en rouge"
+    },
+    {
+      "source": "<code>app/build.gradle.kts</code> の <code>minSdk</code> が <code>31</code> 以上か確かめます。STEP 01でMinimum SDKに <strong>API 31（Android 12.0）</strong> を選んでいれば使えます。",
+      "translation": "Vérifiez que <code>minSdk</code> dans <code>app/build.gradle.kts</code> est supérieur ou égal à <code>31</code>. Si vous avez sélectionné <strong>API 31 (Android 12.0)</strong> pour Minimum SDK à l'étape STEP 01, cette méthode est disponible."
+    },
+    {
+      "source": "絵が違う、または動かない",
+      "translation": "L'image affichée n'est pas la bonne ou ne bouge pas"
+    },
+    {
+      "source": "ツールのプレビューだけが自分の絵なら、STEP 02のPNGの置き場所と名前、STEP 03の <code>splash_art.xml</code> と <code>values/themes.xml</code> の1行を確認します。コードが「ここから」と「ここまで」の間にあるかを確かめて <strong>Run ▶</strong> し、一度 <strong>Stop ■</strong> で停止してからアプリ一覧のA17をタップして起動し直します。",
+      "translation": "Si seul l'aperçu de l'outil montre votre dessin, vérifiez l'emplacement et le nom du PNG de l'étape STEP 02, ainsi que <code>splash_art.xml</code> et la ligne ajoutée dans <code>values/themes.xml</code> à l'étape STEP 03. Vérifiez que le code est bien entre 「ここから」 (début ici) et 「ここまで」 (fin ici), cliquez sur <strong>Run ▶</strong>, arrêtez une fois l'application avec <strong>Stop ■</strong>, puis relancez-la en touchant A17 dans la liste des applications."
+    },
+    {
+      "source": "クリップボードにコピーできない",
+      "translation": "Impossible de copier dans le presse-papiers"
+    },
+    {
+      "source": "「Javaコードを見る」に表示されたコード全体を選んで <kbd>⌘</kbd>＋<kbd>C</kbd> します。コードの最終行 <code>});</code> までをSTEP 05の場所に貼ります。",
+      "translation": "Sélectionnez tout le code affiché dans « Voir le code Java » et appuyez sur <kbd>⌘</kbd>+<kbd>C</kbd>. Collez-le jusqu'à la dernière ligne <code>});</code> à l'emplacement prévu à l'étape STEP 05."
+    },
+    {
+      "source": "貼ったあとに変数の重複や波かっこのエラーが出た",
+      "translation": "Erreur de variable en double ou d'accolades après avoir collé"
+    },
+    {
+      "source": "「ここから」と「ここまで」の間を空に戻し、使う動きのコード一式を1回貼ります。元からある余白の処理と閉じ波かっこはSTEP 05の見本と照合します。",
+      "translation": "Videz l'espace entre 「ここから」 (début ici) et 「ここまで」 (fin ici), puis collez une seule fois le code complet du mouvement choisi. Comparez le code de marge d'origine et les accolades fermantes avec l'exemple de l'étape STEP 05."
+    },
+    {
+      "source": "まだ進めないときは、作業中のSTEP番号と、最初に出たエラーまたはエミュレータ画面を先生に見せてください。",
+      "translation": "Si vous ne pouvez toujours pas avancer, montrez à votre enseignant le numéro du STEP en cours ainsi que la première erreur affichée ou l'écran de l'émulateur."
+    }
+  ]
+}

@@ -155,3 +155,17 @@
 | ペン | Pen |
 | 消しゴム | Eraser |
 | ペンの不透明度 | Pen opacity |
+
+## お絵描きアニメーション（A17）
+
+| 日本語 | 訳 | メモ |
+| --- | --- | --- |
+| スプラッシュ画面 | splash screen | 定義時は splash screen (スプラッシュ画面) |
+| お絵描きアニメーション | Drawing Animation | A17 のアニメーションツール名 |
+| 動きを選ぶ | Choose a motion | |
+| 再生時間 | Duration | |
+| フェード / スライド / ズーム / 回転 / バウンス / パルス | Fade / Slide / Zoom / Rotate / Bounce / Pulse | 6種類の動きの表示名 |
+| 時計回り / 反時計回り | Clockwise / Counterclockwise | |
+| Javaで変える値 | Values to change in Java | |
+| Javaコードを見る | View Java code | |
+| コードをコピー | Copy code | |
