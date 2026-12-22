@@ -417,6 +417,20 @@ pickPhoto.launch(request);</code></pre>
 <p>「パンを追加」を押したときの名前・紹介文・画像を、1件の <code>GuideEntry</code> にまとめましょう。次のパンに別の画像を選んでも、前に追加した行はそのパンの画像を表示します。<code>GuideEntry.java</code> には、そのために何を覚えておくとよいでしょうか。</p>
 <p>最初の3件の絵は <code>R.mipmap.entry_01</code> などのリソースIDで、<code>ImageView.setImageResource</code> を使います。読者が選んだ画像は <code>Uri</code> で、<code>ImageView.setImageURI</code> を使います。<code>GuideAdapter.java</code> で行を表示するたびに、その行の画像に合う方を呼びましょう。</p>
 <details class="help"><summary>4件目を追加できない、または追加しても見えないとき</summary><p>STEP 08 の <code>GuideEntry[]</code> は長さが決まった配列です。<code>MainActivity.java</code> で <code>ArrayList&lt;GuideEntry&gt;</code> に最初の3件を入れ、アダプターにも同じリストを渡しましょう。リストなら <code>add</code> で1件増やせます。アダプターでは <code>get(position)</code> でその行を読み、<code>size()</code> で件数を返せます。</p><p>追加後に、一覧に取り付けたアダプターの <code>notifyItemInserted</code> に新しい行の位置を渡します。先頭は0なので、末尾の位置は <code>entries.size() - 1</code> です。一覧の下に隠れていたら、同じ位置を <code>scrollToPosition</code> に渡してみましょう。</p></details>
+<h3 id="hint-code">ヒントコードで試す</h3>
+<p>教材一式を展開すると、<code>docs/mini-guide/hints/A16MiniGuideHint.zip</code> にヒントコードがあります。このZIPを別のフォルダに展開し、Android Studio の <strong>Open</strong> で <code>settings.gradle.kts</code> があるフォルダを開きます。</p>
+<p>次の2か所の <code>TODO</code> を埋めましょう。1つ目ではパンに保存した画像のURIを返し、2つ目では最初の3種類のパンの絵をリソースIDで表示します。</p>
+<div class="code-head"><code>GuideEntry.java</code></div>
+<pre tabindex="0"><code>public Uri getPhotoUri() {
+    // TODO: このパンに保存した画像のURIを返す。
+    return null; // 仮の戻り値
+}</code></pre>
+<div class="code-head"><code>GuideAdapter.java</code></div>
+<pre tabindex="0"><code>if (entry.getPhotoUri() != null) {
+    holder.imgEntry.setImageURI(entry.getPhotoUri());
+} else {
+    // TODO: このパンの画像リソースIDを使い、行のImageViewに絵を表示する。
+}</code></pre>
 <h3>エミュレータで4件目を確かめる</h3>
 <ol><li>STEP 02 で保存したパンのPNGを、Finderからエミュレータの画面にドラッグします。画像は端末の <code>Download</code> に入ります。</li>
 <li>図鑑を開き、たとえば「あんバターパン」と「あんことバターをはさんだパンです」と入力します。<strong>画像を選ぶ</strong> を押し、端末に入れた画像を1枚選びます。<strong>完了</strong> が表示されたら押します。</li>
