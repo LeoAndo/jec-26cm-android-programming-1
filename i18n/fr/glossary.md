@@ -153,3 +153,17 @@
 | ペン | Stylo |
 | 消しゴム | Gomme |
 | ペンの不透明度 | Opacité du stylo |
+
+## お絵描きアニメーション（A17）
+
+| 日本語 | 訳 | メモ |
+| --- | --- | --- |
+| 起動画面 / スプラッシュ画面 | écran de démarrage | 定義時は écran de démarrage (スプラッシュ画面) |
+| お絵描きアニメーション | Animation de dessin | A17 のアニメーションツール名 |
+| 動きを選ぶ | Choisir un mouvement | |
+| 再生時間 | Durée | |
+| フェード / スライド / ズーム / 回転 / バウンス / パルス | Fondu / Glissement / Zoom / Rotation / Rebond / Pulsation | 6種類の動きの表示名 |
+| 時計回り / 反時計回り | Sens horaire / Sens antihoraire | |
+| Javaで変える値 | Valeurs à modifier en Java | |
+| Javaコードを見る | Voir le code Java | |
+| コードをコピー | Copier le code | |

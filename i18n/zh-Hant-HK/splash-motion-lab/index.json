@@ -1,0 +1,538 @@
+{
+  "source": "docs/splash-motion-lab/index.html",
+  "language": "zh-Hant-HK",
+  "entries": [
+    {
+      "source": "手描きのPNGをアプリの起動アイコンに設定し、ツールで選んだ動きをJavaに組み込む実習。",
+      "translation": "將手繪 PNG 設為應用程式的啟動圖示，並把在工具選取的動畫效果加入 Java 的實習。"
+    },
+    {
+      "source": "A17 SplashMotionLab — 自分の絵を起動画面で動かそう | Androidプログラミング1",
+      "translation": "A17 SplashMotionLab — 讓自己的畫在啟動畫面動起來 | Android 程式設計 1"
+    },
+    {
+      "source": "本文へ移動",
+      "translation": "跳至正文"
+    },
+    {
+      "source": "JEC / Androidプログラミング1",
+      "translation": "JEC / Android 程式設計 1"
+    },
+    {
+      "source": "CONTENTS / 学習の順番",
+      "translation": "CONTENTS / 學習順序"
+    },
+    {
+      "source": "学習ステップ",
+      "translation": "學習步驟"
+    },
+    {
+      "source": "00　起動画面の見本を再生する",
+      "translation": "00　播放啟動畫面範例"
+    },
+    {
+      "source": "01　アプリを作って初期画面を確かめる",
+      "translation": "01　建立應用程式並確認初始畫面"
+    },
+    {
+      "source": "02　絵を描いてPNGをアプリに入れる",
+      "translation": "02　畫圖並將 PNG 放進應用程式"
+    },
+    {
+      "source": "03　絵に余白を付けてテーマに1行追加する",
+      "translation": "03　為圖畫加上留白並在主題新增 1 行"
+    },
+    {
+      "source": "04　自分の絵で動きを選び、コードを生成する",
+      "translation": "04　用自己的畫選取動畫效果並產生程式碼"
+    },
+    {
+      "source": "05　コードを貼ってアプリを起動する",
+      "translation": "05　貼上程式碼並啟動應用程式"
+    },
+    {
+      "source": "06　ミニ練習：再生時間を変えて比べる",
+      "translation": "06　小練習：修改播放時間並比較效果"
+    },
+    {
+      "source": "0 / 7 ステップ確認済み",
+      "translation": "已確認 0 / 7 個步驟"
+    },
+    {
+      "source": "学習の進み具合",
+      "translation": "學習進度"
+    },
+    {
+      "source": "困ったとき",
+      "translation": "遇到困難時"
+    },
+    {
+      "source": "共通：はじめの準備",
+      "translation": "共通：開始前的準備"
+    },
+    {
+      "source": "共通：エミュレータ",
+      "translation": "共通：模擬器"
+    },
+    {
+      "source": "共通：Auto Import",
+      "translation": "共通：Auto Import"
+    },
+    {
+      "source": "共通：APKの提出",
+      "translation": "共通：提交 APK"
+    },
+    {
+      "source": "共通：開発Tips",
+      "translation": "共通：開發技巧"
+    },
+    {
+      "source": "共通：Android Studioのバージョン",
+      "translation": "共通：Android Studio 版本"
+    },
+    {
+      "source": "共通：困ったとき",
+      "translation": "共通：遇到困難時"
+    },
+    {
+      "source": "自分の絵を起動画面で動かそう",
+      "translation": "讓自己的畫在啟動畫面動起來"
+    },
+    {
+      "source": "アプリを開いた瞬間に、自分の絵がくるっと回ったら？　絵と動きを選んで、自分だけの起動画面を作りましょう。",
+      "translation": "開啟應用程式的一瞬間，自己的畫旋轉起來會怎樣？選取圖畫和動畫效果，製作專屬的啟動畫面吧。"
+    },
+    {
+      "source": "起動画面の見本を再生する",
+      "translation": "播放啟動畫面範例"
+    },
+    {
+      "source": "下の動画を再生してください。猫が画面の中央で回り、薄くなって消えると、<strong>Hello World!</strong> が現れます。アプリの本画面に切り替わるまでの短い起動画面を<strong>スプラッシュ画面</strong>といいます。",
+      "translation": "請播放以下影片。貓在螢幕中央旋轉並逐漸變淡消失後，會出現 <strong>Hello World!</strong>。開啟應用程式時、切換到主畫面之前短暫顯示的畫面稱為<strong>啟動畫面</strong>（スプラッシュ画面）。"
+    },
+    {
+      "source": "猫が反時計回りに半回転して、本画面に切り替わります。<a1>動画を開く</a1>",
+      "translation": "貓逆時針旋轉半圈後，切換到主畫面。<a1>開啟影片</a1>"
+    },
+    {
+      "source": "今日は <strong>A17SplashMotionLab</strong> を作ります。",
+      "translation": "今天我們會製作 <strong>A17SplashMotionLab</strong>。"
+    },
+    {
+      "source": "ここで止まって、確認",
+      "translation": "在這裏停下來確認"
+    },
+    {
+      "source": "動画で起動画面と、その後に現れる画面を見分け、自分が動かす絵を決めた。",
+      "translation": "已在影片中分辨出啟動畫面與之後出現的畫面，並決定自己要讓哪幅畫動起來。"
+    },
+    {
+      "source": "次へ：アプリを作って初期画面を確かめる →",
+      "translation": "下一步：建立應用程式並確認初始畫面 →"
+    },
+    {
+      "source": "アプリを作って初期画面を確かめる",
+      "translation": "建立應用程式並確認初始畫面"
+    },
+    {
+      "source": "MacでAndroid Studio Panda 2を開き、起動画面の <strong>New Project</strong> をクリックします。別のプロジェクトを開いているときは <strong>File → New → New Project</strong> から始めます。",
+      "translation": "在 Mac 上開啟 Android Studio Panda 2，按一下啟動畫面的 <strong>New Project</strong>。如果已經開啟其他專案，就從 <strong>File → New → New Project</strong> 開始。"
+    },
+    {
+      "source": "Android Studioの起動画面。右上にあるNew Projectボタンが赤い枠で囲まれている",
+      "translation": "Android Studio 的啟動畫面，右上角的 New Project 按鈕以紅框框住"
+    },
+    {
+      "source": "起動画面では、右上の赤枠のボタンからプロジェクトを作ります。",
+      "translation": "在啟動畫面，按一下右上角紅框中的按鈕來建立專案。"
+    },
+    {
+      "source": "左で <strong>Phone and Tablet</strong>、中央で <strong>Empty Views Activity</strong> を選び、<strong>Next</strong> をクリックします。名前に <strong>Views</strong> が付くものを選ぶと、画面を編集するXMLファイルが用意されます。",
+      "translation": "在左側選取 <strong>Phone and Tablet</strong>，在中間選取 <strong>Empty Views Activity</strong>，再按一下 <strong>Next</strong>。選取名稱裏帶有 <strong>Views</strong> 的範本，就會生成用於編輯畫面的 XML 檔案。"
+    },
+    {
+      "source": "テンプレート一覧。中央の列の2段目でEmpty Views Activityが選択され、右下にNextがある",
+      "translation": "範本清單。中間一欄的第二行選取了 Empty Views Activity，右下角有 Next"
+    },
+    {
+      "source": "緑の見出しが付いた端末の絵が目印です。選択した名前に <strong>Views</strong> が入っているか読みます。",
+      "translation": "以帶有綠色標題的裝置圖作為辨認標誌。檢查所選名稱中是否含有 <strong>Views</strong>。"
+    },
+    {
+      "source": "次の表を見て入力します。プロジェクト名は全員共通で <code>A17SplashMotionLab</code> とします。",
+      "translation": "對照下表輸入設定。專案名稱全班統一為 <code>A17SplashMotionLab</code>。"
+    },
+    {
+      "source": "画面の項目",
+      "translation": "畫面上的項目"
+    },
+    {
+      "source": "A17で設定する値",
+      "translation": "A17 中要設定的值"
+    },
+    {
+      "source": "<code>jp.ac.jec.a17splashmotionlab</code>（すべて半角の小文字）",
+      "translation": "<code>jp.ac.jec.a17splashmotionlab</code>（全部使用半形字元，字母全部小寫）"
+    },
+    {
+      "source": "<code>/Users/ユーザ名/Documents/Android1/A17SplashMotionLab</code>。自分のMacのユーザ名を使います。",
+      "translation": "<code>/Users/ユーザ名/Documents/Android1/A17SplashMotionLab</code>。請將「ユーザ名」（使用者名稱）換成你在 Mac 上的使用者名稱。"
+    },
+    {
+      "source": "<strong>Finish</strong> を押して、初回のGradle Syncが終わるまで待ちます。左端にファイル一覧が見えなければ <strong>View → Tool Windows → Project</strong> を選びます。一覧左上の表示を <strong>Project</strong> にすると、Macに保存されているフォルダと同じ順でたどれます。",
+      "translation": "按一下 <strong>Finish</strong>，等待首次 Gradle Sync 完成。如果最左側沒有檔案清單，選取 <strong>View → Tool Windows → Project</strong>。在清單左上角將視圖設為 <strong>Project</strong>，就能按 Mac 上的資料夾層級逐級查閱。"
+    },
+    {
+      "source": "上部の実行構成が <strong>app</strong>、実行先が <strong>jec_26cm_android1_Pixel 9a</strong> であることを確かめて <strong>Run ▶</strong> を押します。エミュレータの中央に <strong>Hello World!</strong> が表示されるまで待ちます。",
+      "translation": "確認頂部的執行設定為 <strong>app</strong>，目標裝置為 <strong>jec_26cm_android1_Pixel 9a</strong>，然後按一下 <strong>Run ▶</strong>。等待模擬器中央顯示 <strong>Hello World!</strong>。"
+    },
+    {
+      "source": "指定エミュレータで自分のアプリが起動し、中央に <code>Hello World!</code> が表示された。",
+      "translation": "已在指定模擬器啟動自己的應用程式，並在中央顯示了 <code>Hello World!</code>。"
+    },
+    {
+      "source": "次へ：絵を描いてPNGをアプリに入れる →",
+      "translation": "下一步：畫圖並將 PNG 放進應用程式 →"
+    },
+    {
+      "source": "絵を描いてPNGをアプリに入れる",
+      "translation": "畫圖並將 PNG 放進應用程式"
+    },
+    {
+      "source": "お絵描きとアニメーションの設定は、Android Studioを使っているMacで行います。スマートフォンで教科書を読んでいる人は、Macでもこのページを開いてから次のリンクを押してください。",
+      "translation": "繪圖和動畫設定都在使用 Android Studio 的 Mac 上進行。如果正在用智能手機閱讀教科書，請先在 Mac 也開啟這個頁面，再按一下以下連結。"
+    },
+    {
+      "source": "お絵描きツールを開く（別タブ）",
+      "translation": "開啟繪圖工具（新分頁）"
+    },
+    {
+      "source": "白紙にペンで絵を描きます。「動物」の「猫」などを押し、用意された絵に好きな色や模様を加えても構いません。絵を中央に寄せ、端に少し透明な余白を残すと、起動画面の丸い表示範囲に収まりやすくなります。",
+      "translation": "在白紙上用畫筆畫圖。也可以按一下「動物」中的「貓」（截圖中為「猫」）等，在現成的圖畫上加上喜歡的顏色或圖案。將圖畫盡量置中，在邊緣留一點透明留白，便更容易放進啟動畫面的圓形顯示範圍內。"
+    },
+    {
+      "source": "<strong>PNGを保存</strong>を押します。<code>my-icon.png</code> が保存されます。",
+      "translation": "按一下<strong>儲存 PNG</strong>（截圖中為「PNGを保存」）。系統會儲存 <code>my-icon.png</code>。"
+    },
+    {
+      "source": "お絵描きツールで描き終わった猫と「PNGを保存」ボタン",
+      "translation": "繪圖工具中畫好的貓與「PNGを保存」（儲存 PNG）按鈕"
+    },
+    {
+      "source": "市松模様の場所は透明になります。保存したら、この教科書のタブに戻ります。",
+      "translation": "棋盤格位置會變成透明。儲存後，請返回這本教科書的分頁。"
+    },
+    {
+      "source": "保存したPNGを <code>app/src/main/res/drawable</code> フォルダに <strong><code>my_icon.png</code></strong> という名前で置きます。ハイフン（<code>-</code>）ではなくアンダースコア（<code>_</code>）にします。",
+      "translation": "將儲存好的 PNG 以 <strong><code>my_icon.png</code></strong> 的檔名放進 <code>app/src/main/res/drawable</code> 資料夾。請使用底線（<code>_</code>），不要使用連字號（<code>-</code>）。"
+    },
+    {
+      "source": "Android StudioのProject表示で、<code>res/drawable</code> の中に <code>my_icon.png</code> が見える。",
+      "translation": "已在 Android Studio 的 Project 檢視中看到 <code>res/drawable</code> 內有 <code>my_icon.png</code>。"
+    },
+    {
+      "source": "次へ：絵に余白を付けてテーマに1行追加する →",
+      "translation": "下一步：為圖畫加上留白並在主題新增 1 行 →"
+    },
+    {
+      "source": "絵に余白を付けてテーマに1行追加する",
+      "translation": "為圖畫加上留白並在主題新增 1 行"
+    },
+    {
+      "source": "Android 12（API 31）以降は、ライブラリの追加や <code>AndroidManifest.xml</code> の編集なしで起動画面の絵を指定できます。",
+      "translation": "在 Android 12（API 31）及之後版本，毋須加入程式庫，亦毋須編輯 <code>AndroidManifest.xml</code>，便可指定啟動畫面的圖畫。"
+    },
+    {
+      "source": "絵の周りに余白を付ける",
+      "translation": "在圖畫四周加上留白"
+    },
+    {
+      "source": "起動画面のアイコンは丸く切り抜かれるため、絵の周りに余白を付けて、猫の耳や星などが欠けにくくします。",
+      "translation": "由於啟動畫面的圖示會裁切成圓形，在圖畫四周加上留白，可讓貓耳或星星等部分不易被裁掉。"
+    },
+    {
+      "source": "Android Studioの<strong>Project</strong>表示で <code>app/src/main/res/drawable</code> を右クリックし、<strong>New → File</strong> で <code>splash_art.xml</code> を作ります。次の内容を入力します。<code>@drawable/my_icon</code> はSTEP 02で入れたPNGを指し、<code>12%</code> は各辺の内側に取る余白です。",
+      "translation": "在 Android Studio 的 <strong>Project</strong> 檢視中，在 <code>app/src/main/res/drawable</code> 上按右鍵，選取 <strong>New → File</strong> 建立 <code>splash_art.xml</code>。輸入以下內容。<code>@drawable/my_icon</code> 指向在 STEP 02 放入的 PNG，<code>12%</code> 是各邊向內留出的留白。"
+    },
+    {
+      "source": "テーマに1行追加する",
+      "translation": "在主題新增 1 行"
+    },
+    {
+      "source": "次に <code>app/src/main/res/values/themes.xml</code> を開きます。最初からある <code>Base.Theme.A17SplashMotionLab</code> の中に、下の見本にある <code>android:windowSplashScreenAnimatedIcon</code> の行を1行追加します。",
+      "translation": "接著開啟 <code>app/src/main/res/values/themes.xml</code>。在原本已有的 <code>Base.Theme.A17SplashMotionLab</code> 內，按照以下範例新增 <code>android:windowSplashScreenAnimatedIcon</code> 這 1 行。"
+    },
+    {
+      "source": "<code>@drawable/splash_art</code> は、いま作った余白付きの <code>splash_art.xml</code> を指します。この時点では、追加した絵は起動画面に表示されますが、まだ動きません。",
+      "translation": "<code>@drawable/splash_art</code> 指向剛才建立、附帶留白的 <code>splash_art.xml</code>。到這一步時，加入的圖畫已會顯示在啟動畫面，但還不會動。"
+    },
+    {
+      "source": "<code>res/drawable/splash_art.xml</code> が <code>@drawable/my_icon</code> を指し、<code>values/themes.xml</code> の <code>Base.Theme.A17SplashMotionLab</code> 内に <code>@drawable/splash_art</code> を指す1行が入っている。",
+      "translation": "已確認 <code>res/drawable/splash_art.xml</code> 指向 <code>@drawable/my_icon</code>，且 <code>values/themes.xml</code> 的 <code>Base.Theme.A17SplashMotionLab</code> 內已加入指向 <code>@drawable/splash_art</code> 的 1 行。"
+    },
+    {
+      "source": "次へ：自分の絵で動きを選び、コードを生成する →",
+      "translation": "下一步：用自己的畫選取動畫效果並產生程式碼 →"
+    },
+    {
+      "source": "自分の絵で動きを選び、コードを生成する",
+      "translation": "用自己的畫選取動畫效果並產生程式碼"
+    },
+    {
+      "source": "お絵描きアニメーションを開く（別タブ）",
+      "translation": "開啟繪圖動畫（新分頁）"
+    },
+    {
+      "source": "<strong>PNGを選ぶ</strong>を押し、STEP 02で置いた <code>app/src/main/res/drawable/my_icon.png</code> を開きます。プレビューの絵が自分の絵に変わります。",
+      "translation": "按一下<strong>選取 PNG</strong>，開啟在 STEP 02 放入的 <code>app/src/main/res/drawable/my_icon.png</code>。預覽中的圖畫會變成你自己的畫。"
+    },
+    {
+      "source": "開いた直後は「動きを選ぶ」が<strong>回転</strong>、「回る向き」が<strong>反時計回り</strong>、「再生時間」が <strong>750 ms</strong>、「回転角度」が <strong>180°</strong> になっています。<strong>再生</strong>を押して、動きを確かめましょう。右耳の星のように、絵の一部を目で追うと向きが分かります。",
+      "translation": "剛開啟時，「選取動畫效果」預設為<strong>旋轉</strong>，「旋轉方向」為<strong>逆時針</strong>，「播放時間」為 <strong>750 ms</strong>，「旋轉角度」為 <strong>180°</strong>。按一下<strong>播放</strong>確認動作。用目光隨着圖畫中的某個部分（例如右耳的星星）移動，便容易看出旋轉方向。"
+    },
+    {
+      "source": "自分の猫のPNGで、回転・反時計回り・750ミリ秒・180度を選んだ画面",
+      "translation": "使用自己的貓 PNG 並選取旋轉、逆時針、750 毫秒、180 度的畫面"
+    },
+    {
+      "source": "180°は半回転、750 msは0.75秒です。「Javaで変える値」にも同じ設定が表示されます。",
+      "translation": "180° 是半圈，750 ms 是 0.75 秒。「在 Java 中修改的值」也會顯示相同的設定。"
+    },
+    {
+      "source": "ほかの動きも押してみましょう。<strong>バウンス</strong>は絵を上に跳ねさせて元へ戻し、<strong>パルス</strong>は同じ位置で一度ふくらませて元へ戻します。違いを試したら、自分のアプリに使う動きを1つ決めて選びます。以下の完成例は回転（反時計回り・180°・750 ms）を選んだ場合です。",
+      "translation": "也按一下其他動畫效果試試看。<strong>彈跳</strong>會讓圖畫向上跳起再返回原位，<strong>脈衝</strong>會在原位放大一次再回復原狀。試過不同效果後，決定並選取 1 種用於自己應用程式的動畫效果。以下的完成範例是選取旋轉（逆時針、180°、750 ms）的情況。"
+    },
+    {
+      "source": "<strong>Javaコードを見る</strong>を開きます。出力の最初にある <code>durationMs</code> の数値を「再生時間」と見比べてから、<strong>コードをコピー</strong>を押します。ツールのタブを開いたまま、Android Studioに戻ります。",
+      "translation": "展開<strong>查看 Java 程式碼</strong>。先將輸出開頭的 <code>durationMs</code> 數值與「播放時間」對照，再按一下<strong>複製程式碼</strong>。保持工具分頁開啟，返回 Android Studio。"
+    },
+    {
+      "source": "Javaコードを見るを開き、選んだ値を反映したコードとコピーボタンが表示された画面",
+      "translation": "展開「Javaコードを見る」（查看 Java 程式碼）後，顯示套用所選數值的程式碼及複製按鈕的畫面"
+    },
+    {
+      "source": "「コードをコピー」は、設定した動き1種類について、値を指定する行からアニメーション終了時の処理までをまとめてコピーします。",
+      "translation": "「複製程式碼」會將所設定的 1 種動畫效果，從指定數值的程式碼行到動畫結束時的處理一併複製。"
+    },
+    {
+      "source": "自分のPNGで動きを試し、使いたい動きのJavaコードをコピーできた。",
+      "translation": "已用自己的 PNG 測試動畫效果，並複製了想要使用的動畫效果的 Java 程式碼。"
+    },
+    {
+      "source": "次へ：コードを貼ってアプリを起動する →",
+      "translation": "下一步：貼上程式碼並啟動應用程式 →"
+    },
+    {
+      "source": "コードを貼ってアプリを起動する",
+      "translation": "貼上程式碼並啟動應用程式"
+    },
+    {
+      "source": "<code>app/src/main/java/jp/ac/jec/a17splashmotionlab/MainActivity.java</code> を開きます。<code>onCreate()</code> 内の <code>return insets;</code> の次の行の <code>});</code> を探します。その<strong>次の行</strong>に、次の2行のコメントを入力して間に空行を作ります。どちらも <code>onCreate()</code> の閉じ波かっこの内側です。",
+      "translation": "開啟 <code>app/src/main/java/jp/ac/jec/a17splashmotionlab/MainActivity.java</code>。找出 <code>onCreate()</code> 內 <code>return insets;</code> 下一行的 <code>});</code>。在其<strong>下一行</strong>輸入以下兩行註解，並在兩行之間留出一個空行。兩行都寫在 <code>onCreate()</code> 的結束大括號內側。"
+    },
+    {
+      "source": "「ここから」と「ここまで」の<strong>間の空行</strong>をクリックし、<kbd>⌘</kbd>＋<kbd>V</kbd> でツールのコードを貼り付けます。新しい <code>import</code> を足す必要はありません。",
+      "translation": "按一下「ここから」（從這裏開始）與「ここまで」（到這裏結束）<strong>之間的空行</strong>，按 <kbd>⌘</kbd>＋<kbd>V</kbd> 貼上從工具複製的程式碼。毋須另外加入新的 <code>import</code>。"
+    },
+    {
+      "source": "冒頭の <code>durationMs</code> が自分の決めた時間か確かめます。回転を選んだときは、その下の <code>rotationDegrees</code> が角度（プラスで時計回り、マイナスで反時計回り）です。最後の <code>});</code> の下に「ここまで」が残っていることも確かめます。",
+      "translation": "確認開頭的 <code>durationMs</code> 是否為自己決定的時間。如果選取了旋轉，其下方的 <code>rotationDegrees</code> 就是角度（正數為順時針，負數為逆時針）。同時確認最後一個 <code>});</code> 下方仍然保留了「ここまで」（到這裏結束）。"
+    },
+    {
+      "source": "<strong>Run ▶</strong> を押して変更を反映します。もう一度起動画面を見るには、実行中のアプリをAndroid Studioの <strong>Stop ■</strong> で停止します。エミュレータのホーム画面から上へスワイプし、アプリ一覧で <strong>A17SplashMotionLab</strong> のアイコンをタップします。",
+      "translation": "按一下 <strong>Run ▶</strong> 套用修改。如想再次觀看啟動畫面，請在 Android Studio 按 <strong>Stop ■</strong> 停止正在執行的應用程式。從模擬器的主畫面向上滑動，在應用程式清單輕觸 <strong>A17SplashMotionLab</strong> 的圖示。"
+    },
+    {
+      "source": "指定エミュレータの起動画面で猫が回転している途中の様子",
+      "translation": "在指定模擬器的啟動畫面中，貓正在旋轉的樣子"
+    },
+    {
+      "source": "回転を選んだ見本です。自分の絵が選んだ通りに動き、その後で中央に「Hello World!」が表示されます。",
+      "translation": "這是選取旋轉的範例。自己的畫會按所選效果動起來，之後在中央顯示「Hello World!」。"
+    },
+    {
+      "source": "<code>getSplashScreen().setOnExitAnimationListener(...)</code> で起動画面が閉じるときの動きを登録します。<code>icon.animate()</code> で動きと再生時間を指定し、終わったら <code>withEndAction</code> の中で <code>splashScreenView.remove()</code> を呼んで起動画面を取り除きます。",
+      "translation": "以 <code>getSplashScreen().setOnExitAnimationListener(...)</code> 註冊啟動畫面關閉時的動作。透過 <code>icon.animate()</code> 指定動作與播放時間，結束後在 <code>withEndAction</code> 內呼叫 <code>splashScreenView.remove()</code> 移除啟動畫面。"
+    },
+    {
+      "source": "回転を選んだ場合の MainActivity.java 全体を照合する",
+      "translation": "對照選取旋轉時的完整 MainActivity.java"
+    },
+    {
+      "source": "動きを選び直したときは、ツールで新しいコードをコピーします。「ここから」と「ここまで」の間にある以前のコード全体を選び、貼り替えてから <strong>Run ▶</strong> を押します。",
+      "translation": "重新選取動畫效果時，請在工具複製新的程式碼。選取「ここから」（從這裏開始）與「ここまで」（到這裏結束）之間原本的全部程式碼，貼上取代後再按一下 <strong>Run ▶</strong>。"
+    },
+    {
+      "source": "アプリ一覧から起動すると自分の絵が選んだ通りに動いて消え、その後に <code>Hello World!</code> が表示された。",
+      "translation": "已確認從應用程式清單啟動後，自己的畫會按所選效果動起來並消失，隨後顯示 <code>Hello World!</code>。"
+    },
+    {
+      "source": "次へ：ミニ練習：再生時間を変えて比べる →",
+      "translation": "下一步：小練習：修改播放時間並比較效果 →"
+    },
+    {
+      "source": "ミニ練習：再生時間を変えて比べる",
+      "translation": "小練習：修改播放時間並比較效果"
+    },
+    {
+      "source": "同じ絵、同じ動きで<strong>再生時間だけ</strong>を変えてみましょう。生成コードの先頭付近を見ると、「Javaで変える値」と同じ変数が並んでいます。",
+      "translation": "用同一幅畫和同一種動畫效果，試著<strong>只修改播放時間</strong>。查看產生程式碼的開頭附近，可以看到與「在 Java 中修改的值」相同的變數排在一起。"
+    },
+    {
+      "source": "<code>MainActivity.java</code> の「ここから」のすぐ下で、<code>int durationMs =</code> を探します。元の数値をメモし、<strong>1000</strong> に書き換えます。すでに1000なら <strong>500</strong> にします。1,000ミリ秒は1秒です。",
+      "translation": "在 <code>MainActivity.java</code> 中「ここから」（從這裏開始）的正下方找出 <code>int durationMs =</code>。記下原來的數值，並改寫成 <strong>1000</strong>。如果原本已是 1000，則改為 <strong>500</strong>。1,000 毫秒是 1 秒。"
+    },
+    {
+      "source": "<strong>Run ▶</strong> を押し、起動画面の動きをもう一度見ます。例えば元が750なら、同じ角度を前よりゆっくり回ります。元が1000で500に変えたときは、半分の時間で同じ動きを終えます。",
+      "translation": "按一下 <strong>Run ▶</strong>，再次觀看啟動畫面的動作。例如原本是 750，同樣的角度會轉得比之前慢；若原本是 1000 並改成 500，則會用一半時間完成相同的動作。"
+    },
+    {
+      "source": "6種類の設定とJavaで書き換える変数",
+      "translation": "6 種設定與在 Java 中改寫的變數"
+    },
+    {
+      "source": "どの動きでも <code>durationMs</code> は再生時間です。以下は、その動きをツールで選んでコピーしたときに現れる変数です。",
+      "translation": "無論哪種動畫效果，<code>durationMs</code> 都是播放時間。以下是在工具選取該動畫效果並複製時會出現的變數。"
+    },
+    {
+      "source": "動き",
+      "translation": "動畫效果"
+    },
+    {
+      "source": "設定と変数",
+      "translation": "設定與變數"
+    },
+    {
+      "source": "値の読み方",
+      "translation": "數值說明"
+    },
+    {
+      "source": "フェード",
+      "translation": "淡出"
+    },
+    {
+      "source": "終了時の不透明度 <code>endOpacityPercent</code>",
+      "translation": "結束時的不透明度 <code>endOpacityPercent</code>"
+    },
+    {
+      "source": "<code>0</code> で透明、<code>50</code> で半分の濃さになってから閉じます。",
+      "translation": "<code>0</code> 代表完全透明，<code>50</code> 代表淡至一半濃度後關閉。"
+    },
+    {
+      "source": "スライド",
+      "translation": "滑動"
+    },
+    {
+      "source": "方向 <code>direction</code>、移動距離 <code>distancePercent</code>",
+      "translation": "方向 <code>direction</code>、移動距離 <code>distancePercent</code>"
+    },
+    {
+      "source": "<code>\"up\"</code> は上、<code>\"down\"</code> は下、<code>\"left\"</code> は左、<code>\"right\"</code> は右。<code>100</code> は絵の枠1個分の幅または高さです。",
+      "translation": "<code>\"up\"</code> 為向上，<code>\"down\"</code> 為向下，<code>\"left\"</code> 為向左，<code>\"right\"</code> 為向右。<code>100</code> 代表 1 個圖畫框的寬度或高度。"
+    },
+    {
+      "source": "ズーム",
+      "translation": "縮放"
+    },
+    {
+      "source": "拡大・縮小 <code>zoomIn</code>、大きさの変化量 <code>scaleChangePercent</code>",
+      "translation": "放大／縮小 <code>zoomIn</code>、大小變化量 <code>scaleChangePercent</code>"
+    },
+    {
+      "source": "<code>true</code> と <code>50</code> なら元の1.5倍、<code>false</code> と <code>50</code> なら半分の大きさへ変わります。",
+      "translation": "<code>true</code> 配 <code>50</code> 會變成原來的 1.5 倍，<code>false</code> 配 <code>50</code> 會變成原來的一半大小。"
+    },
+    {
+      "source": "回転",
+      "translation": "旋轉"
+    },
+    {
+      "source": "回転角度 <code>rotationDegrees</code>",
+      "translation": "旋轉角度 <code>rotationDegrees</code>"
+    },
+    {
+      "source": "プラスで時計回り、マイナスで反時計回り。<code>-180</code> は反時計回りに半回転、<code>90</code> は時計回りに4分の1回転です。",
+      "translation": "正數為順時針，負數為逆時針。<code>-180</code> 為逆時針半圈，<code>90</code> 為順時針四分之一圈。"
+    },
+    {
+      "source": "バウンス",
+      "translation": "彈跳"
+    },
+    {
+      "source": "跳ねる高さ <code>jumpHeightPercent</code>",
+      "translation": "彈跳高度 <code>jumpHeightPercent</code>"
+    },
+    {
+      "source": "<code>50</code> なら絵の枠の高さの半分だけ跳ねて戻ります。前半の <code>durationMs / 2</code> で上がり、後半で戻ります。",
+      "translation": "<code>50</code> 代表向上跳起圖畫框高度的一半後返回。前半段 <code>durationMs / 2</code> 跳起，後半段返回原位。"
+    },
+    {
+      "source": "パルス",
+      "translation": "脈衝"
+    },
+    {
+      "source": "ふくらむ割合 <code>pulsePercent</code>",
+      "translation": "放大比例 <code>pulsePercent</code>"
+    },
+    {
+      "source": "<code>35</code> なら幅と高さがいったん1.35倍になり、元の大きさに戻ります。前半の <code>durationMs / 2</code> でふくらみ、後半で戻ります。",
+      "translation": "<code>35</code> 代表寬度與高度先放大至 1.35 倍，再回復原來的大小。前半段 <code>durationMs / 2</code> 放大，後半段回復原狀。"
+    },
+    {
+      "source": "Javaで変更した再生時間に合わせて動きが速く、または遅くなったことを自分の目で確認した。",
+      "translation": "已親眼確認動作隨在 Java 修改的播放時間變快或變慢。"
+    },
+    {
+      "source": "起きていること",
+      "translation": "發生的情況"
+    },
+    {
+      "source": "最初に見るところ",
+      "translation": "最先查看的地方"
+    },
+    {
+      "source": "名前に使えない文字のエラー、または <code>my_icon</code> が赤い",
+      "translation": "出現名稱包含不可用字元的錯誤，或 <code>my_icon</code> 變紅"
+    },
+    {
+      "source": "Project表示で <code>app/src/main/res/drawable/my_icon.png</code> を探します。Finderの「情報を見る」で、拡張子が二重になっていないか、名前の区切りがアンダースコア（<code>_</code>）か確認します。",
+      "translation": "在 Project 檢視中找出 <code>app/src/main/res/drawable/my_icon.png</code>。在 Finder 開啟「情報を見る」（顯示簡介），確認副檔名沒有重複，以及檔名分隔符號是否為底線（<code>_</code>）。"
+    },
+    {
+      "source": "<code>getSplashScreen()</code> が赤い",
+      "translation": "<code>getSplashScreen()</code> 變紅"
+    },
+    {
+      "source": "<code>app/build.gradle.kts</code> の <code>minSdk</code> が <code>31</code> 以上か確かめます。STEP 01でMinimum SDKに <strong>API 31（Android 12.0）</strong> を選んでいれば使えます。",
+      "translation": "確認 <code>app/build.gradle.kts</code> 中的 <code>minSdk</code> 是否為 <code>31</code> 或以上。只要在 STEP 01 的 Minimum SDK 選取了 <strong>API 31（Android 12.0）</strong> 便可使用。"
+    },
+    {
+      "source": "絵が違う、または動かない",
+      "translation": "顯示的圖畫不對，或者不會動"
+    },
+    {
+      "source": "ツールのプレビューだけが自分の絵なら、STEP 02のPNGの置き場所と名前、STEP 03の <code>splash_art.xml</code> と <code>values/themes.xml</code> の1行を確認します。コードが「ここから」と「ここまで」の間にあるかを確かめて <strong>Run ▶</strong> し、一度 <strong>Stop ■</strong> で停止してからアプリ一覧のA17をタップして起動し直します。",
+      "translation": "如果只有工具預覽顯示自己的畫，請確認 STEP 02 的 PNG 存放位置和檔名，以及 STEP 03 的 <code>splash_art.xml</code> 與 <code>values/themes.xml</code> 那 1 行。確認程式碼位於「ここから」（從這裏開始）與「ここまで」（到這裏結束）之間後按 <strong>Run ▶</strong>，先按一次 <strong>Stop ■</strong> 停止，再從應用程式清單輕觸 A17 重新啟動。"
+    },
+    {
+      "source": "クリップボードにコピーできない",
+      "translation": "無法複製到剪貼簿"
+    },
+    {
+      "source": "「Javaコードを見る」に表示されたコード全体を選んで <kbd>⌘</kbd>＋<kbd>C</kbd> します。コードの最終行 <code>});</code> までをSTEP 05の場所に貼ります。",
+      "translation": "選取「查看 Java 程式碼」中顯示的全部程式碼，然後按 <kbd>⌘</kbd>＋<kbd>C</kbd>。將直到最後一行 <code>});</code> 為止的程式碼貼上至 STEP 05 的位置。"
+    },
+    {
+      "source": "貼ったあとに変数の重複や波かっこのエラーが出た",
+      "translation": "貼上後出現變數重複或大括號錯誤"
+    },
+    {
+      "source": "「ここから」と「ここまで」の間を空に戻し、使う動きのコード一式を1回貼ります。元からある余白の処理と閉じ波かっこはSTEP 05の見本と照合します。",
+      "translation": "將「ここから」（從這裏開始）與「ここまで」（到這裏結束）之間回復空白，只貼上一次要使用的整套動畫程式碼。原本已有的留白處理與結束大括號請對照 STEP 05 的範例檢查。"
+    },
+    {
+      "source": "まだ進めないときは、作業中のSTEP番号と、最初に出たエラーまたはエミュレータ画面を先生に見せてください。",
+      "translation": "如仍無法繼續，請將正在進行的 STEP 編號，以及最先出現的錯誤或模擬器畫面給老師看。"
+    }
+  ]
+}

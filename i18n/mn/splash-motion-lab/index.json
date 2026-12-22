@@ -1,0 +1,538 @@
+{
+  "source": "docs/splash-motion-lab/index.html",
+  "language": "mn",
+  "entries": [
+    {
+      "source": "手描きのPNGをアプリの起動アイコンに設定し、ツールで選んだ動きをJavaに組み込む実習。",
+      "translation": "Гараар зурсан PNG зургийг аппын эхлэх дүрс болгон тохируулж, хэрэгслээс сонгосон хөдөлгөөнийг Java кодод оруулах дадлага."
+    },
+    {
+      "source": "A17 SplashMotionLab — 自分の絵を起動画面で動かそう | Androidプログラミング1",
+      "translation": "A17 SplashMotionLab — Өөрийн зургийг эхлэх дэлгэц дээр хөдөлгөе | Android програмчлал 1"
+    },
+    {
+      "source": "本文へ移動",
+      "translation": "Үндсэн агуулга руу очих"
+    },
+    {
+      "source": "JEC / Androidプログラミング1",
+      "translation": "JEC / Android програмчлал 1"
+    },
+    {
+      "source": "CONTENTS / 学習の順番",
+      "translation": "CONTENTS / Суралцах дараалал"
+    },
+    {
+      "source": "学習ステップ",
+      "translation": "Суралцах алхмууд"
+    },
+    {
+      "source": "00　起動画面の見本を再生する",
+      "translation": "00　Эхлэх дэлгэцийн жишээг тоглуулах"
+    },
+    {
+      "source": "01　アプリを作って初期画面を確かめる",
+      "translation": "01　Апп үүсгээд анхны дэлгэцийг шалгах"
+    },
+    {
+      "source": "02　絵を描いてPNGをアプリに入れる",
+      "translation": "02　Зураг зурж PNG файлыг аппад оруулах"
+    },
+    {
+      "source": "03　絵に余白を付けてテーマに1行追加する",
+      "translation": "03　Зургийн эргэн тойронд зай гаргаад загвар (theme)-д 1 мөр нэмэх"
+    },
+    {
+      "source": "04　自分の絵で動きを選び、コードを生成する",
+      "translation": "04　Өөрийн зургаар хөдөлгөөн сонгож код үүсгэх"
+    },
+    {
+      "source": "05　コードを貼ってアプリを起動する",
+      "translation": "05　Кодыг буулгаад аппыг эхлүүлэх"
+    },
+    {
+      "source": "06　ミニ練習：再生時間を変えて比べる",
+      "translation": "06　Жижиг дасгал: тоглуулах хугацааг өөрчилж харьцуулах"
+    },
+    {
+      "source": "0 / 7 ステップ確認済み",
+      "translation": "7 алхмаас 0-ыг шалгасан"
+    },
+    {
+      "source": "学習の進み具合",
+      "translation": "Суралцах явц"
+    },
+    {
+      "source": "困ったとき",
+      "translation": "Асуудал гарвал"
+    },
+    {
+      "source": "共通：はじめの準備",
+      "translation": "Нийтлэг: Эхний бэлтгэл"
+    },
+    {
+      "source": "共通：エミュレータ",
+      "translation": "Нийтлэг: Эмулятор"
+    },
+    {
+      "source": "共通：Auto Import",
+      "translation": "Нийтлэг: Auto Import"
+    },
+    {
+      "source": "共通：APKの提出",
+      "translation": "Нийтлэг: APK илгээх"
+    },
+    {
+      "source": "共通：開発Tips",
+      "translation": "Нийтлэг: Хөгжүүлэлтийн зөвлөмж"
+    },
+    {
+      "source": "共通：Android Studioのバージョン",
+      "translation": "Нийтлэг: Android Studio-ийн хувилбар"
+    },
+    {
+      "source": "共通：困ったとき",
+      "translation": "Нийтлэг: Асуудал гарвал"
+    },
+    {
+      "source": "自分の絵を起動画面で動かそう",
+      "translation": "Өөрийн зургийг эхлэх дэлгэц дээр хөдөлгөе"
+    },
+    {
+      "source": "アプリを開いた瞬間に、自分の絵がくるっと回ったら？　絵と動きを選んで、自分だけの起動画面を作りましょう。",
+      "translation": "Аппыг нээх мөчид өөрийн тань зураг эргэлдвэл гоё биш гэж үү? Зураг ба хөдөлгөөнөө сонгоод зөвхөн өөрийн эхлэх дэлгэцийг бүтээцгээе."
+    },
+    {
+      "source": "起動画面の見本を再生する",
+      "translation": "Эхлэх дэлгэцийн жишээг тоглуулах"
+    },
+    {
+      "source": "下の動画を再生してください。猫が画面の中央で回り、薄くなって消えると、<strong>Hello World!</strong> が現れます。アプリの本画面に切り替わるまでの短い起動画面を<strong>スプラッシュ画面</strong>といいます。",
+      "translation": "Доорх бичлэгийг тоглуулж үзнэ үү. Муур дэлгэцийн голд эргэлдэж, бүдгэрэн алга болоход <strong>Hello World!</strong> гарч ирнэ. Аппын үндсэн дэлгэц рүү шилжихээс өмнө апп эхлэхэд түр харагддаг дэлгэцийг <strong>эхлэх дэлгэц</strong> (スプラッシュ画面, スプラッシュがめん) гэдэг."
+    },
+    {
+      "source": "猫が反時計回りに半回転して、本画面に切り替わります。<a1>動画を開く</a1>",
+      "translation": "Муур цагийн зүүний эсрэг хагас эргээд үндсэн дэлгэц рүү шилжинэ. <a1>Бичлэгийг нээх</a1>"
+    },
+    {
+      "source": "今日は <strong>A17SplashMotionLab</strong> を作ります。",
+      "translation": "Өнөөдөр <strong>A17SplashMotionLab</strong> аппыг хийнэ."
+    },
+    {
+      "source": "ここで止まって、確認",
+      "translation": "Энд түр зогсоод шалгана уу"
+    },
+    {
+      "source": "動画で起動画面と、その後に現れる画面を見分け、自分が動かす絵を決めた。",
+      "translation": "Бичлэгээс эхлэх дэлгэц болон дараа нь гарч ирэх дэлгэцийг ялгаж харж, өөрийн хөдөлгөх зургаа шийдсэн."
+    },
+    {
+      "source": "次へ：アプリを作って初期画面を確かめる →",
+      "translation": "Дараах: Апп үүсгээд анхны дэлгэцийг шалгах →"
+    },
+    {
+      "source": "アプリを作って初期画面を確かめる",
+      "translation": "Апп үүсгээд анхны дэлгэцийг шалгах"
+    },
+    {
+      "source": "MacでAndroid Studio Panda 2を開き、起動画面の <strong>New Project</strong> をクリックします。別のプロジェクトを開いているときは <strong>File → New → New Project</strong> から始めます。",
+      "translation": "Mac дээр Android Studio Panda 2-ыг нээж, эхлэх дэлгэц дээрх <strong>New Project</strong> товчийг дарна уу. Өөр төсөл нээлттэй бол <strong>File → New → New Project</strong> цэсээс эхэлнэ үү."
+    },
+    {
+      "source": "Android Studioの起動画面。右上にあるNew Projectボタンが赤い枠で囲まれている",
+      "translation": "Android Studio-ийн эхлэх дэлгэц. Баруун дээд талын New Project товч улаан хүрээгээр хүрээлэгдсэн байна."
+    },
+    {
+      "source": "起動画面では、右上の赤枠のボタンからプロジェクトを作ります。",
+      "translation": "Эхлэх дэлгэцийн баруун дээд талд улаанаар хүрээлсэн товчийг дарж төсөл үүсгэнэ."
+    },
+    {
+      "source": "左で <strong>Phone and Tablet</strong>、中央で <strong>Empty Views Activity</strong> を選び、<strong>Next</strong> をクリックします。名前に <strong>Views</strong> が付くものを選ぶと、画面を編集するXMLファイルが用意されます。",
+      "translation": "Зүүн талаас <strong>Phone and Tablet</strong>, голоос <strong>Empty Views Activity</strong>-г сонгоод <strong>Next</strong> товчийг дарна уу. Нэрэнд нь <strong>Views</strong> орсон загварыг сонговол дэлгэцийг засварлах XML файл бэлэн болно."
+    },
+    {
+      "source": "テンプレート一覧。中央の列の2段目でEmpty Views Activityが選択され、右下にNextがある",
+      "translation": "Загваруудын жагсаалт. Дунд баганын хоёр дахь мөрөнд Empty Views Activity сонгогдсон бөгөөд баруун доор Next товч байна."
+    },
+    {
+      "source": "緑の見出しが付いた端末の絵が目印です。選択した名前に <strong>Views</strong> が入っているか読みます。",
+      "translation": "Ногоон гарчигтай төхөөрөмжийн зургаар таньж болно. Сонгосон загварынхаа нэрэнд <strong>Views</strong> орсон эсэхийг шалгана уу."
+    },
+    {
+      "source": "次の表を見て入力します。プロジェクト名は全員共通で <code>A17SplashMotionLab</code> とします。",
+      "translation": "Доорх хүснэгтийг харж оруулна уу. Төслийн нэрийг бүгд ижил <code>A17SplashMotionLab</code> гэж өгнө."
+    },
+    {
+      "source": "画面の項目",
+      "translation": "Дэлгэц дээрх талбар"
+    },
+    {
+      "source": "A17で設定する値",
+      "translation": "A17-д тохируулах утга"
+    },
+    {
+      "source": "<code>jp.ac.jec.a17splashmotionlab</code>（すべて半角の小文字）",
+      "translation": "<code>jp.ac.jec.a17splashmotionlab</code> (бүгд хагас өргөнтэй тэмдэгтээр, үсгийг жижиг үсгээр бичнэ)"
+    },
+    {
+      "source": "<code>/Users/ユーザ名/Documents/Android1/A17SplashMotionLab</code>。自分のMacのユーザ名を使います。",
+      "translation": "<code>/Users/ユーザ名/Documents/Android1/A17SplashMotionLab</code>. 「ユーザ名」 (хэрэглэгчийн нэр)-ийн оронд өөрийн Mac-ийн хэрэглэгчийн нэрийг оруулна уу."
+    },
+    {
+      "source": "<strong>Finish</strong> を押して、初回のGradle Syncが終わるまで待ちます。左端にファイル一覧が見えなければ <strong>View → Tool Windows → Project</strong> を選びます。一覧左上の表示を <strong>Project</strong> にすると、Macに保存されているフォルダと同じ順でたどれます。",
+      "translation": "<strong>Finish</strong> дарж анхны Gradle Sync дуусахыг хүлээнэ үү. Зүүн захад файлын жагсаалт харагдахгүй бол <strong>View → Tool Windows → Project</strong> сонгоно уу. Жагсаалтын зүүн дээд талын харагдацыг <strong>Project</strong> болговол Mac-д хадгалсан хавтасны дарааллаар нээж болно."
+    },
+    {
+      "source": "上部の実行構成が <strong>app</strong>、実行先が <strong>jec_26cm_android1_Pixel 9a</strong> であることを確かめて <strong>Run ▶</strong> を押します。エミュレータの中央に <strong>Hello World!</strong> が表示されるまで待ちます。",
+      "translation": "Дээд талын ажиллуулах тохиргоо <strong>app</strong>, ажиллуулах төхөөрөмж <strong>jec_26cm_android1_Pixel 9a</strong> мөн эсэхийг шалгаад <strong>Run ▶</strong> товчийг дарна уу. Эмуляторын дэлгэцийн голд <strong>Hello World!</strong> гарч иртэл хүлээнэ үү."
+    },
+    {
+      "source": "指定エミュレータで自分のアプリが起動し、中央に <code>Hello World!</code> が表示された。",
+      "translation": "Заасан эмулятор дээр өөрийн апп эхэлж, голд нь <code>Hello World!</code> харагдсан."
+    },
+    {
+      "source": "次へ：絵を描いてPNGをアプリに入れる →",
+      "translation": "Дараах: Зураг зурж PNG файлыг аппад оруулах →"
+    },
+    {
+      "source": "絵を描いてPNGをアプリに入れる",
+      "translation": "Зураг зурж PNG файлыг аппад оруулах"
+    },
+    {
+      "source": "お絵描きとアニメーションの設定は、Android Studioを使っているMacで行います。スマートフォンで教科書を読んでいる人は、Macでもこのページを開いてから次のリンクを押してください。",
+      "translation": "Зураг зурах болон хөдөлгөөний тохиргоог Android Studio ашиглаж буй Mac дээрээ хийнэ үү. Ухаалаг утсаар сурах бичиг уншиж байгаа бол Mac дээрээ ч энэ хуудсыг нээсний дараа доорх холбоосыг дарна уу."
+    },
+    {
+      "source": "お絵描きツールを開く（別タブ）",
+      "translation": "Зураг зурах хэрэгслийг нээх (шинэ таб)"
+    },
+    {
+      "source": "白紙にペンで絵を描きます。「動物」の「猫」などを押し、用意された絵に好きな色や模様を加えても構いません。絵を中央に寄せ、端に少し透明な余白を残すと、起動画面の丸い表示範囲に収まりやすくなります。",
+      "translation": "Хоосон талбарт үзгээр зураг зурна уу. «Амьтад» (「動物」) хэсгийн «Муур» (「猫」) зэргийг дарж, бэлэн зураг дээр дуртай өнгө, хээгээ нэмж ч болно. Зургаа голд нь байрлуулж, захаар нь бага зэрэг тунгалаг зай үлдээвэл эхлэх дэлгэцийн дугуй хүрээнд багтахад амар болно."
+    },
+    {
+      "source": "<strong>PNGを保存</strong>を押します。<code>my-icon.png</code> が保存されます。",
+      "translation": "<strong>PNG хадгалах</strong> (「PNGを保存」) товчийг дарна уу. <code>my-icon.png</code> файл хадгалагдана."
+    },
+    {
+      "source": "お絵描きツールで描き終わった猫と「PNGを保存」ボタン",
+      "translation": "Зураг зурах хэрэгсэл дээр зурж дууссан муур болон 「PNGを保存」 (PNG хадгалах) товч"
+    },
+    {
+      "source": "市松模様の場所は透明になります。保存したら、この教科書のタブに戻ります。",
+      "translation": "Шатрын хөлөг шиг алагласан хэсэг нь тунгалаг болно. Хадгалсны дараа энэ сурах бичгийн таб руу буцна уу."
+    },
+    {
+      "source": "保存したPNGを <code>app/src/main/res/drawable</code> フォルダに <strong><code>my_icon.png</code></strong> という名前で置きます。ハイフン（<code>-</code>）ではなくアンダースコア（<code>_</code>）にします。",
+      "translation": "Хадгалсан PNG файлаа <code>app/src/main/res/drawable</code> хавтаст <strong><code>my_icon.png</code></strong> нэртэйгээр байрлуулна уу. Дефис (<code>-</code>) биш, доогуур зураас (<code>_</code>) ашиглана."
+    },
+    {
+      "source": "Android StudioのProject表示で、<code>res/drawable</code> の中に <code>my_icon.png</code> が見える。",
+      "translation": "Android Studio-ийн Project харагдацад <code>res/drawable</code> дотор <code>my_icon.png</code> харагдаж байгааг шалгасан."
+    },
+    {
+      "source": "次へ：絵に余白を付けてテーマに1行追加する →",
+      "translation": "Дараах: Зургийн эргэн тойронд зай гаргаад загвар (theme)-д 1 мөр нэмэх →"
+    },
+    {
+      "source": "絵に余白を付けてテーマに1行追加する",
+      "translation": "Зургийн эргэн тойронд зай гаргаад загвар (theme)-д 1 мөр нэмэх"
+    },
+    {
+      "source": "Android 12（API 31）以降は、ライブラリの追加や <code>AndroidManifest.xml</code> の編集なしで起動画面の絵を指定できます。",
+      "translation": "Android 12 (API 31)-ээс хойш нэмэлт сан оруулах эсвэл <code>AndroidManifest.xml</code> файлыг засахгүйгээр эхлэх дэлгэцийн зургийг зааж өгч болно."
+    },
+    {
+      "source": "絵の周りに余白を付ける",
+      "translation": "Зургийн эргэн тойронд зай гаргах"
+    },
+    {
+      "source": "起動画面のアイコンは丸く切り抜かれるため、絵の周りに余白を付けて、猫の耳や星などが欠けにくくします。",
+      "translation": "Эхлэх дэлгэцийн дүрс дугуй хэлбэрээр тайрагддаг тул зургийн эргэн тойронд зай гаргаснаар муурын чих, од зэрэг хэсэг тайрагдахгүй байхад тусална."
+    },
+    {
+      "source": "Android Studioの<strong>Project</strong>表示で <code>app/src/main/res/drawable</code> を右クリックし、<strong>New → File</strong> で <code>splash_art.xml</code> を作ります。次の内容を入力します。<code>@drawable/my_icon</code> はSTEP 02で入れたPNGを指し、<code>12%</code> は各辺の内側に取る余白です。",
+      "translation": "Android Studio-ийн <strong>Project</strong> харагдацад <code>app/src/main/res/drawable</code> дээр хулганы баруун товчийг дараад <strong>New → File</strong> сонгон <code>splash_art.xml</code> файл үүсгэнэ үү. Доорх агуулгыг оруулна уу. <code>@drawable/my_icon</code> нь STEP 02-т оруулсан PNG файлыг заах ба <code>12%</code> нь тал бүрээс дотогш авах зай юм."
+    },
+    {
+      "source": "テーマに1行追加する",
+      "translation": "Загвар (theme)-д 1 мөр нэмэх"
+    },
+    {
+      "source": "次に <code>app/src/main/res/values/themes.xml</code> を開きます。最初からある <code>Base.Theme.A17SplashMotionLab</code> の中に、下の見本にある <code>android:windowSplashScreenAnimatedIcon</code> の行を1行追加します。",
+      "translation": "Дараа нь <code>app/src/main/res/values/themes.xml</code> файлыг нээнэ үү. Анхнаасаа байгаа <code>Base.Theme.A17SplashMotionLab</code> дотор доорх жишээнд байгаа <code>android:windowSplashScreenAnimatedIcon</code> мөрийг 1 мөр нэмж бичнэ үү."
+    },
+    {
+      "source": "<code>@drawable/splash_art</code> は、いま作った余白付きの <code>splash_art.xml</code> を指します。この時点では、追加した絵は起動画面に表示されますが、まだ動きません。",
+      "translation": "<code>@drawable/splash_art</code> нь сая үүсгэсэн зайтай <code>splash_art.xml</code> файлыг заана. Энэ үед нэмсэн зураг эхлэх дэлгэц дээр харагдах боловч хараахан хөдлөхгүй."
+    },
+    {
+      "source": "<code>res/drawable/splash_art.xml</code> が <code>@drawable/my_icon</code> を指し、<code>values/themes.xml</code> の <code>Base.Theme.A17SplashMotionLab</code> 内に <code>@drawable/splash_art</code> を指す1行が入っている。",
+      "translation": "<code>res/drawable/splash_art.xml</code> нь <code>@drawable/my_icon</code>-ийг зааж, <code>values/themes.xml</code>-ийн <code>Base.Theme.A17SplashMotionLab</code> дотор <code>@drawable/splash_art</code>-ийг заасан 1 мөр орсныг шалгасан."
+    },
+    {
+      "source": "次へ：自分の絵で動きを選び、コードを生成する →",
+      "translation": "Дараах: Өөрийн зургаар хөдөлгөөн сонгож код үүсгэх →"
+    },
+    {
+      "source": "自分の絵で動きを選び、コードを生成する",
+      "translation": "Өөрийн зургаар хөдөлгөөн сонгож код үүсгэх"
+    },
+    {
+      "source": "お絵描きアニメーションを開く（別タブ）",
+      "translation": "«Зургийн хөдөлгөөн» хэрэгслийг нээх (шинэ таб)"
+    },
+    {
+      "source": "<strong>PNGを選ぶ</strong>を押し、STEP 02で置いた <code>app/src/main/res/drawable/my_icon.png</code> を開きます。プレビューの絵が自分の絵に変わります。",
+      "translation": "<strong>PNG сонгох</strong> товчийг дараад STEP 02-т байрлуулсан <code>app/src/main/res/drawable/my_icon.png</code> файлыг нээнэ үү. Урьдчилан харах хэсгийн зураг таны зургаар солигдоно."
+    },
+    {
+      "source": "開いた直後は「動きを選ぶ」が<strong>回転</strong>、「回る向き」が<strong>反時計回り</strong>、「再生時間」が <strong>750 ms</strong>、「回転角度」が <strong>180°</strong> になっています。<strong>再生</strong>を押して、動きを確かめましょう。右耳の星のように、絵の一部を目で追うと向きが分かります。",
+      "translation": "Анх нээхэд «Хөдөлгөөн сонгох» нь <strong>Эргэлдэх</strong>, «Эргэх чиглэл» нь <strong>Цагийн зүүний эсрэг</strong>, «Тоглуулах хугацаа» нь <strong>750 ms</strong>, «Эргэх өнцөг» нь <strong>180°</strong> болсон байна. <strong>Тоглуулах</strong> товчийг дарж хөдөлгөөнийг шалгана уу. Баруун чихний од шиг зургийн нэг хэсгийг нүдээрээ дагуулж харвал чиглэл нь тодорхой харагдана."
+    },
+    {
+      "source": "自分の猫のPNGで、回転・反時計回り・750ミリ秒・180度を選んだ画面",
+      "translation": "Өөрийн муурын PNG зураг дээр 「回転」 (Эргэлдэх), 「反時計回り」 (Цагийн зүүний эсрэг), 750 миллисекунд, 180 градус сонгосон дэлгэц"
+    },
+    {
+      "source": "180°は半回転、750 msは0.75秒です。「Javaで変える値」にも同じ設定が表示されます。",
+      "translation": "180° нь хагас эргэлт, 750 ms нь 0.75 секунд юм. «Java дээр өөрчлөх утгууд» хэсэгт ч ижил тохиргоо харагдана."
+    },
+    {
+      "source": "ほかの動きも押してみましょう。<strong>バウンス</strong>は絵を上に跳ねさせて元へ戻し、<strong>パルス</strong>は同じ位置で一度ふくらませて元へ戻します。違いを試したら、自分のアプリに使う動きを1つ決めて選びます。以下の完成例は回転（反時計回り・180°・750 ms）を選んだ場合です。",
+      "translation": "Бусад хөдөлгөөн дээр ч дарж туршиж үзнэ үү. <strong>Үсрэх</strong> нь зургийг дээш үсэргээд буцааж буулгадаг бол <strong>Томроод буцах</strong> нь байрандаа нэг удаа томроод анхны хэмжээндээ буцна. Ялгааг нь туршиж үзээд аппдаа хэрэглэх 1 хөдөлгөөнөө сонгоно уу. Доорх бэлэн жишээ нь Эргэлдэх (Цагийн зүүний эсрэг, 180°, 750 ms) сонгосон тохиолдол юм."
+    },
+    {
+      "source": "<strong>Javaコードを見る</strong>を開きます。出力の最初にある <code>durationMs</code> の数値を「再生時間」と見比べてから、<strong>コードをコピー</strong>を押します。ツールのタブを開いたまま、Android Studioに戻ります。",
+      "translation": "<strong>Java кодыг харах</strong> хэсгийг нээнэ үү. Гаралтын эхэнд байгаа <code>durationMs</code> тоог «Тоглуулах хугацаа»-тай тулгаж шалгаад <strong>Кодыг хуулах</strong> товчийг дарна уу. Хэрэгслийн табыг нээлттэй орхиод Android Studio руу буцна уу."
+    },
+    {
+      "source": "Javaコードを見るを開き、選んだ値を反映したコードとコピーボタンが表示された画面",
+      "translation": "「Javaコードを見る」 (Java кодыг харах)-ийг нээж, сонгосон утгуудыг тусгасан код болон хуулах товч харагдаж буй дэлгэц"
+    },
+    {
+      "source": "「コードをコピー」は、設定した動き1種類について、値を指定する行からアニメーション終了時の処理までをまとめてコピーします。",
+      "translation": "«Кодыг хуулах» нь тохируулсан 1 хөдөлгөөний хувьд утга заасан мөрөөс эхлээд хөдөлгөөн дуусах үеийн үйлдэл хүртэл бүгдийг нэг дор хуулна."
+    },
+    {
+      "source": "自分のPNGで動きを試し、使いたい動きのJavaコードをコピーできた。",
+      "translation": "Өөрийн PNG зургаар хөдөлгөөнүүдийг туршиж, хэрэглэх хөдөлгөөний Java кодыг хуулж чадсан."
+    },
+    {
+      "source": "次へ：コードを貼ってアプリを起動する →",
+      "translation": "Дараах: Кодыг буулгаад аппыг эхлүүлэх →"
+    },
+    {
+      "source": "コードを貼ってアプリを起動する",
+      "translation": "Кодыг буулгаад аппыг эхлүүлэх"
+    },
+    {
+      "source": "<code>app/src/main/java/jp/ac/jec/a17splashmotionlab/MainActivity.java</code> を開きます。<code>onCreate()</code> 内の <code>return insets;</code> の次の行の <code>});</code> を探します。その<strong>次の行</strong>に、次の2行のコメントを入力して間に空行を作ります。どちらも <code>onCreate()</code> の閉じ波かっこの内側です。",
+      "translation": "<code>app/src/main/java/jp/ac/jec/a17splashmotionlab/MainActivity.java</code> файлыг нээнэ үү. <code>onCreate()</code> доторх <code>return insets;</code> мөрийн дараах <code>});</code> мөрийг олно уу. Түүний <strong>дараагийн мөрөнд</strong> доорх 2 тайлбарын мөрийг оруулж, хооронд нь хоосон мөр үлдээнэ үү. Хоёулаа <code>onCreate()</code>-ийн хаах угалзан хаалтын дотор талд байна."
+    },
+    {
+      "source": "「ここから」と「ここまで」の<strong>間の空行</strong>をクリックし、<kbd>⌘</kbd>＋<kbd>V</kbd> でツールのコードを貼り付けます。新しい <code>import</code> を足す必要はありません。",
+      "translation": "「ここから」 (эндээс эхэлнэ) болон 「ここまで」 (энд хүртэл)-ийн <strong>хоорондох хоосон мөр</strong> дээр дараад <kbd>⌘</kbd>+<kbd>V</kbd> дарж хэрэгслээс авсан кодыг буулгана уу. Шинээр <code>import</code> нэмэх шаардлагагүй."
+    },
+    {
+      "source": "冒頭の <code>durationMs</code> が自分の決めた時間か確かめます。回転を選んだときは、その下の <code>rotationDegrees</code> が角度（プラスで時計回り、マイナスで反時計回り）です。最後の <code>});</code> の下に「ここまで」が残っていることも確かめます。",
+      "translation": "Эхэнд байгаа <code>durationMs</code> нь өөрийн шийдсэн хугацаа мөн эсэхийг шалгана уу. Эргэлдэх сонгосон бол түүний доорх <code>rotationDegrees</code> нь өнцөг байна (нэмэх бол цагийн зүүний дагуу, хасах бол цагийн зүүний эсрэг). Хамгийн сүүлийн <code>});</code>-ийн доор 「ここまで」 (энд хүртэл) үлдсэн байгааг мөн шалгана уу."
+    },
+    {
+      "source": "<strong>Run ▶</strong> を押して変更を反映します。もう一度起動画面を見るには、実行中のアプリをAndroid Studioの <strong>Stop ■</strong> で停止します。エミュレータのホーム画面から上へスワイプし、アプリ一覧で <strong>A17SplashMotionLab</strong> のアイコンをタップします。",
+      "translation": "<strong>Run ▶</strong> товчийг дарж өөрчлөлтийг тусгана уу. Эхлэх дэлгэцийг дахин харахын тулд ажиллаж буй аппыг Android Studio-ийн <strong>Stop ■</strong> товчоор зогсооно уу. Эмуляторын нүүр дэлгэцээс дээш шударч, аппын жагсаалтаас <strong>A17SplashMotionLab</strong> дүрсийг товшино уу."
+    },
+    {
+      "source": "指定エミュレータの起動画面で猫が回転している途中の様子",
+      "translation": "Заасан эмуляторын эхлэх дэлгэц дээр муур эргэлдэж буй мөч"
+    },
+    {
+      "source": "回転を選んだ見本です。自分の絵が選んだ通りに動き、その後で中央に「Hello World!」が表示されます。",
+      "translation": "Эргэлдэх сонгосон жишээ юм. Өөрийн тань зураг сонгосны дагуу хөдөлж, дараа нь голд нь «Hello World!» гарч ирнэ."
+    },
+    {
+      "source": "<code>getSplashScreen().setOnExitAnimationListener(...)</code> で起動画面が閉じるときの動きを登録します。<code>icon.animate()</code> で動きと再生時間を指定し、終わったら <code>withEndAction</code> の中で <code>splashScreenView.remove()</code> を呼んで起動画面を取り除きます。",
+      "translation": "<code>getSplashScreen().setOnExitAnimationListener(...)</code>-ээр эхлэх дэлгэц хаагдах үеийн хөдөлгөөнийг бүртгэнэ. <code>icon.animate()</code>-ээр хөдөлгөөн болон тоглуулах хугацааг зааж, дуусахад нь <code>withEndAction</code> дотор <code>splashScreenView.remove()</code>-ийг дуудаж эхлэх дэлгэцийг арилгана."
+    },
+    {
+      "source": "回転を選んだ場合の MainActivity.java 全体を照合する",
+      "translation": "Эргэлдэх сонгосон үеийн MainActivity.java-г бүхэлд нь тулгаж шалгах"
+    },
+    {
+      "source": "動きを選び直したときは、ツールで新しいコードをコピーします。「ここから」と「ここまで」の間にある以前のコード全体を選び、貼り替えてから <strong>Run ▶</strong> を押します。",
+      "translation": "Хөдөлгөөнөө дахин сонгох үед хэрэгслээс шинэ кодоо хуулна уу. 「ここから」 (эндээс эхэлнэ) болон 「ここまで」 (энд хүртэл) хоорондох өмнөх бүх кодыг сонгож шинээр буулгаж орлуулаад <strong>Run ▶</strong> товчийг дарна уу."
+    },
+    {
+      "source": "アプリ一覧から起動すると自分の絵が選んだ通りに動いて消え、その後に <code>Hello World!</code> が表示された。",
+      "translation": "Аппын жагсаалтаас эхлүүлэхэд өөрийн зураг сонгосны дагуу хөдлөөд алга болж, дараа нь <code>Hello World!</code> харагдсан."
+    },
+    {
+      "source": "次へ：ミニ練習：再生時間を変えて比べる →",
+      "translation": "Дараах: Жижиг дасгал: тоглуулах хугацааг өөрчилж харьцуулах →"
+    },
+    {
+      "source": "ミニ練習：再生時間を変えて比べる",
+      "translation": "Жижиг дасгал: тоглуулах хугацааг өөрчилж харьцуулах"
+    },
+    {
+      "source": "同じ絵、同じ動きで<strong>再生時間だけ</strong>を変えてみましょう。生成コードの先頭付近を見ると、「Javaで変える値」と同じ変数が並んでいます。",
+      "translation": "Ижил зураг, ижил хөдөлгөөнөөр <strong>зөвхөн тоглуулах хугацааг</strong> өөрчилж үзье. Үүсгэсэн кодын эхэн хэсгийг харвал «Java дээр өөрчлөх утгууд»-тай ижил хувьсагчид дараалж байрласан байна."
+    },
+    {
+      "source": "<code>MainActivity.java</code> の「ここから」のすぐ下で、<code>int durationMs =</code> を探します。元の数値をメモし、<strong>1000</strong> に書き換えます。すでに1000なら <strong>500</strong> にします。1,000ミリ秒は1秒です。",
+      "translation": "<code>MainActivity.java</code> дахь 「ここから」 (эндээс эхэлнэ)-ийн яг доороос <code>int durationMs =</code> мөрийг олно уу. Анхны тоог тэмдэглэж аваад <strong>1000</strong> болгож өөрчилнө үү. Хэрэв аль хэдийн 1000 бол <strong>500</strong> болгоно уу. 1,000 миллисекунд нь 1 секунд болно."
+    },
+    {
+      "source": "<strong>Run ▶</strong> を押し、起動画面の動きをもう一度見ます。例えば元が750なら、同じ角度を前よりゆっくり回ります。元が1000で500に変えたときは、半分の時間で同じ動きを終えます。",
+      "translation": "<strong>Run ▶</strong> товчийг дарж эхлэх дэлгэцийн хөдөлгөөнийг дахин харна уу. Жишээлбэл анх 750 байсан бол ижил өнцгөөр өмнөхөөсөө илүү удаан эргэлдэнэ. Анх 1000 байсныг 500 болгосон бол хагас хугацаанд ижил хөдөлгөөнийг дуусгана."
+    },
+    {
+      "source": "6種類の設定とJavaで書き換える変数",
+      "translation": "6 төрлийн тохиргоо ба Java дээр өөрчлөх хувьсагчид"
+    },
+    {
+      "source": "どの動きでも <code>durationMs</code> は再生時間です。以下は、その動きをツールで選んでコピーしたときに現れる変数です。",
+      "translation": "Аль ч хөдөлгөөнд <code>durationMs</code> нь тоглуулах хугацаа болно. Доорх нь тухайн хөдөлгөөнийг хэрэгслээс сонгож хуулахад гарч ирэх хувьсагчид юм."
+    },
+    {
+      "source": "動き",
+      "translation": "Хөдөлгөөн"
+    },
+    {
+      "source": "設定と変数",
+      "translation": "Тохиргоо ба хувьсагч"
+    },
+    {
+      "source": "値の読み方",
+      "translation": "Утгын тайлбар"
+    },
+    {
+      "source": "フェード",
+      "translation": "Бүдгэрэх"
+    },
+    {
+      "source": "終了時の不透明度 <code>endOpacityPercent</code>",
+      "translation": "Төгсгөлийн тунгалаг бус байдал <code>endOpacityPercent</code>"
+    },
+    {
+      "source": "<code>0</code> で透明、<code>50</code> で半分の濃さになってから閉じます。",
+      "translation": "<code>0</code> бол бүрэн тунгалаг, <code>50</code> бол хагас тунгалаг болоод хаагдана."
+    },
+    {
+      "source": "スライド",
+      "translation": "Гулсах"
+    },
+    {
+      "source": "方向 <code>direction</code>、移動距離 <code>distancePercent</code>",
+      "translation": "Чиглэл <code>direction</code>, Шилжих зай <code>distancePercent</code>"
+    },
+    {
+      "source": "<code>\"up\"</code> は上、<code>\"down\"</code> は下、<code>\"left\"</code> は左、<code>\"right\"</code> は右。<code>100</code> は絵の枠1個分の幅または高さです。",
+      "translation": "<code>\"up\"</code> нь дээш, <code>\"down\"</code> нь доош, <code>\"left\"</code> нь зүүн, <code>\"right\"</code> нь баруун. <code>100</code> нь зургийн 1 хүрээний өргөн эсвэл өндөр юм."
+    },
+    {
+      "source": "ズーム",
+      "translation": "Томруулах/Жижигрүүлэх"
+    },
+    {
+      "source": "拡大・縮小 <code>zoomIn</code>、大きさの変化量 <code>scaleChangePercent</code>",
+      "translation": "Томруулах / Жижигрүүлэх <code>zoomIn</code>, Хэмжээний өөрчлөлт <code>scaleChangePercent</code>"
+    },
+    {
+      "source": "<code>true</code> と <code>50</code> なら元の1.5倍、<code>false</code> と <code>50</code> なら半分の大きさへ変わります。",
+      "translation": "<code>true</code> ба <code>50</code> бол анхныхаас 1.5 дахин том, <code>false</code> ба <code>50</code> бол тал хэмжээтэй болно."
+    },
+    {
+      "source": "回転",
+      "translation": "Эргэлдэх"
+    },
+    {
+      "source": "回転角度 <code>rotationDegrees</code>",
+      "translation": "Эргэх өнцөг <code>rotationDegrees</code>"
+    },
+    {
+      "source": "プラスで時計回り、マイナスで反時計回り。<code>-180</code> は反時計回りに半回転、<code>90</code> は時計回りに4分の1回転です。",
+      "translation": "Нэмэх утга нь цагийн зүүний дагуу, хасах утга нь цагийн зүүний эсрэг. <code>-180</code> нь цагийн зүүний эсрэг хагас эргэлт, <code>90</code> нь цагийн зүүний дагуу дөрөвний нэг эргэлт болно."
+    },
+    {
+      "source": "バウンス",
+      "translation": "Үсрэх"
+    },
+    {
+      "source": "跳ねる高さ <code>jumpHeightPercent</code>",
+      "translation": "Үсрэх өндөр <code>jumpHeightPercent</code>"
+    },
+    {
+      "source": "<code>50</code> なら絵の枠の高さの半分だけ跳ねて戻ります。前半の <code>durationMs / 2</code> で上がり、後半で戻ります。",
+      "translation": "<code>50</code> бол зургийн хүрээний өндрийн тал хүртэл үсрээд буцна. Эхний хагас <code>durationMs / 2</code>-т дээшилж, дараагийн хагаст буцаж бууна."
+    },
+    {
+      "source": "パルス",
+      "translation": "Томроод буцах"
+    },
+    {
+      "source": "ふくらむ割合 <code>pulsePercent</code>",
+      "translation": "Томрох хувь <code>pulsePercent</code>"
+    },
+    {
+      "source": "<code>35</code> なら幅と高さがいったん1.35倍になり、元の大きさに戻ります。前半の <code>durationMs / 2</code> でふくらみ、後半で戻ります。",
+      "translation": "<code>35</code> бол өргөн ба өндөр нь нэг удаа 1.35 дахин томроод анхны хэмжээндээ буцна. Эхний хагас <code>durationMs / 2</code>-т томорч, дараагийн хагаст буцна."
+    },
+    {
+      "source": "Javaで変更した再生時間に合わせて動きが速く、または遅くなったことを自分の目で確認した。",
+      "translation": "Java дээр өөрчилсөн тоглуулах хугацаанаас хамааран хөдөлгөөн хурдан эсвэл удаан болсныг өөрийн нүдээр баталгаажуулсан."
+    },
+    {
+      "source": "起きていること",
+      "translation": "Гарч буй асуудал"
+    },
+    {
+      "source": "最初に見るところ",
+      "translation": "Эхлээд шалгах зүйл"
+    },
+    {
+      "source": "名前に使えない文字のエラー、または <code>my_icon</code> が赤い",
+      "translation": "Нэрэнд ашиглах боломжгүй тэмдэгтийн алдаа гарах, эсвэл <code>my_icon</code> улаан болох"
+    },
+    {
+      "source": "Project表示で <code>app/src/main/res/drawable/my_icon.png</code> を探します。Finderの「情報を見る」で、拡張子が二重になっていないか、名前の区切りがアンダースコア（<code>_</code>）か確認します。",
+      "translation": "Project харагдацад <code>app/src/main/res/drawable/my_icon.png</code> файлыг олно уу. Finder-ийн 「情報を見る」 (Мэдээлэл харах)-аас өргөтгөл давхардаагүй эсэх, нэрийн тусгаарлагч нь доогуур зураас (<code>_</code>) эсэхийг шалгана уу."
+    },
+    {
+      "source": "<code>getSplashScreen()</code> が赤い",
+      "translation": "<code>getSplashScreen()</code> улаан болох"
+    },
+    {
+      "source": "<code>app/build.gradle.kts</code> の <code>minSdk</code> が <code>31</code> 以上か確かめます。STEP 01でMinimum SDKに <strong>API 31（Android 12.0）</strong> を選んでいれば使えます。",
+      "translation": "<code>app/build.gradle.kts</code> дахь <code>minSdk</code> нь <code>31</code> буюу түүнээс дээш эсэхийг шалгана уу. STEP 01-д Minimum SDK-г <strong>API 31 (Android 12.0)</strong> гэж сонгосон бол ашиглах боломжтой."
+    },
+    {
+      "source": "絵が違う、または動かない",
+      "translation": "Өөр зураг гарах, эсвэл хөдлөхгүй байх"
+    },
+    {
+      "source": "ツールのプレビューだけが自分の絵なら、STEP 02のPNGの置き場所と名前、STEP 03の <code>splash_art.xml</code> と <code>values/themes.xml</code> の1行を確認します。コードが「ここから」と「ここまで」の間にあるかを確かめて <strong>Run ▶</strong> し、一度 <strong>Stop ■</strong> で停止してからアプリ一覧のA17をタップして起動し直します。",
+      "translation": "Зөвхөн хэрэгслийн урьдчилан харах хэсэгт өөрийн зураг харагдаж байвал STEP 02-ын PNG файлын байршил ба нэр, STEP 03-ын <code>splash_art.xml</code> болон <code>values/themes.xml</code> дахь 1 мөрийг шалгана уу. Код нь 「ここから」 (эндээс эхэлнэ) болон 「ここまで」 (энд хүртэл)-ийн хооронд байгааг баталгаажуулаад <strong>Run ▶</strong> дарж, <strong>Stop ■</strong>-ээр нэг удаа зогсоогоод аппын жагсаалтаас A17-г товшиж дахин эхлүүлнэ үү."
+    },
+    {
+      "source": "クリップボードにコピーできない",
+      "translation": "Түр санах ойд хуулж болохгүй байх"
+    },
+    {
+      "source": "「Javaコードを見る」に表示されたコード全体を選んで <kbd>⌘</kbd>＋<kbd>C</kbd> します。コードの最終行 <code>});</code> までをSTEP 05の場所に貼ります。",
+      "translation": "«Java кодыг харах» хэсэгт харагдсан бүх кодыг сонгоод <kbd>⌘</kbd>+<kbd>C</kbd> дарна уу. Кодын сүүлийн мөр <code>});</code> хүртэл STEP 05-ын байрлалд буулгана уу."
+    },
+    {
+      "source": "貼ったあとに変数の重複や波かっこのエラーが出た",
+      "translation": "Буулгасны дараа хувьсагч давхцах эсвэл угалзан хаалтын алдаа гарах"
+    },
+    {
+      "source": "「ここから」と「ここまで」の間を空に戻し、使う動きのコード一式を1回貼ります。元からある余白の処理と閉じ波かっこはSTEP 05の見本と照合します。",
+      "translation": "「ここから」 (эндээс эхэлнэ) болон 「ここまで」 (энд хүртэл)-ийн хоорондохыг хоосон болгоод, ашиглах хөдөлгөөний бүх кодыг нэг удаа буулгана уу. Анхнаасаа байсан зайн тохиргооны код ба хаах угалзан хаалтуудыг STEP 05-ын жишээтэй тулгаж шалгана уу."
+    },
+    {
+      "source": "まだ進めないときは、作業中のSTEP番号と、最初に出たエラーまたはエミュレータ画面を先生に見せてください。",
+      "translation": "Цааш үргэлжлүүлж чадахгүй хэвээр байвал хийж буй STEP дугаар болон хамгийн эхэнд гарсан алдаа эсвэл эмуляторын дэлгэцийг багшдаа үзүүлнэ үү."
+    }
+  ]
+}
