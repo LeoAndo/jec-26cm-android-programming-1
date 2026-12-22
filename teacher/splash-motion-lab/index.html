@@ -16,6 +16,7 @@
 <tr><td>Panda 2のひな形から <code>MainActivity.java</code> だけを編集する</td><td>学生が動かすのは起動時のアイコンです。<code>AppCompatActivity</code>、<code>EdgeToEdge</code>、<code>ViewCompat</code> の余白処理と、本画面の初期レイアウトを生かします。<code>Hello World!</code> が出れば本画面に到着したと判断できます。補助Javaクラスや本画面の動き選択ボタンは追加しません。</td></tr>
 <tr><td>自分のPNGをアプリとツールの両方に読み込む</td><td>アプリでは <code>res/drawable-nodpi/my_icon.png</code> を起動用テーマから参照します。ツールでプレビューする画像も同じPNGにすると、選んだ動きが自分の絵に合うかを、ビルドの前に試せます。学生がテンプレートをそのまま使う選択も認めます。</td></tr>
 <tr><td>生成結果を学生自身が貼り付ける</td><td>ツールが出すコードは、学生自身が選んだ動きと数値の組み合わせです。教科書では、ライブラリや起動テーマの設定、インストールする1行、貼り付け位置を入力します。その後、学生がツールの「コードをコピー」を押し、<code>onCreate()</code> のコメント間に貼ります。教材本文のコードブロックは目視で照合するために置きます。</td></tr>
+<tr><td>起動用テーマを <code>values/themes.xml</code> にまとめる</td><td>Android 13（API 33）以降は <code>icon_preferred</code> を読み取ります。Android 12・12Lはその項目を使わず、同じテーマから背景と絵を読み取ります。<code>tools:targetApi="33"</code> は、その1行の対象バージョンをAndroid StudioのLintに伝えます。</td></tr>
 <tr><td>スプラッシュが閉じるタイミングで絵を動かす</td><td><code>setOnExitAnimationListener</code> が起動アイコンのViewを受け取るため、自作PNGをベクター化せずに動かせます。<code>provider.remove()</code> は演出の終了後に起動画面を取り除くための処理です。起動を一定時間止める処理や専用Activityは用意しません。</td></tr>
 <tr><td>6種類から1つ選び、時間を1か所だけ変える</td><td>見本では回転の向き・角度を猫の耳で見せます。他の5種類を選んだ学生も同じ達成条件です。アニメーターの全APIを習得させる課題にはせず、ツール上の値とJavaの変数が対応するところを実感させます。</td></tr>
 </tbody></table></section>
@@ -23,13 +24,13 @@
 <table><thead><tr><th>STEP</th><th>学生の操作</th><th>区切りで見るところ</th></tr></thead><tbody>
 <tr><td>00〜01</td><td>見本動画で猫の星を追い、新規プロジェクトを作る。</td><td>初期状態で <code>Hello World!</code> を表示できる。ここで一度起動できていると、以降の入力との差を切り分けられる。</td></tr>
 <tr><td>02〜03</td><td>絵を描いてPNGを配置し、Version Catalogとapp側の依存関係を入力して同期する。</td><td>Project表示で <code>drawable-nodpi</code> の中に <code>my_icon.png</code> が見える。<code>libs.androidx.core.splashscreen</code> が解決できる。</td></tr>
-<tr><td>04〜05</td><td>余白を取る画像リソース、2種類の起動テーマ、Manifest、空の貼り付け範囲を用意する。</td><td>通常テーマに戻る指定があり、<code>installSplashScreen(this)</code> は <code>super.onCreate</code> の直前。アプリが本画面に進む。</td></tr>
+<tr><td>04〜05</td><td>絵に余白を付け、起動用テーマを1つ追加する。Manifestにそのテーマを指定し、Javaに貼り付け範囲を用意する。</td><td>通常テーマに戻る指定があり、<code>installSplashScreen(this)</code> は <code>super.onCreate</code> の直前。アプリが本画面に進む。</td></tr>
 <tr><td>06〜07</td><td>自分のPNGをツールで開き、動きを選んで再生し、コードを1回貼る。エミュレータで停止・再起動する。</td><td>起動画面で絵が動き、直後に本画面が開く。起動中に一瞬だけ見えるため、必要に応じてもう一度起動し、向きや大きさを観察する。</td></tr>
 <tr><td>08</td><td>Javaの <code>durationMs</code> を1か所変更し、再び起動する。</td><td>同じ絵と動きで、変更前と後の時間を比べられる。回転を選んだ学生には向きを保って速度が変わったかを聞く。</td></tr>
 </tbody></table></section>
 <section><h2>STEPごとの照合コード</h2>
 <ul><li>STEP 03　<a href="code/03-libs.versions.toml">ライブラリの版と参照名</a>・<a href="code/03-build.gradle.kts">app側の依存関係</a></li>
-<li>STEP 04　<a href="code/04-splash_art.xml">絵の余白</a>・<a href="code/04-themes.xml">通常のthemes.xml</a>・<a href="code/04-v33-themes.xml">API 33以降のthemes.xml</a></li>
+<li>STEP 04　<a href="code/04-splash_art.xml">絵の余白</a>・<a href="code/04-themes.xml">起動用テーマと起動後のテーマ</a></li>
 <li>STEP 05　<a href="code/05-AndroidManifest.xml">起動テーマを指定するManifest</a>・<a href="code/05-MainActivity.java">インストールと貼り付け場所</a></li>
 <li>STEP 07　<a href="code/07-MainActivity.java">回転例を貼り付けたMainActivity</a>。時間は750ミリ秒、角度は180度、反時計回りです。</li></ul></section>
 <section><h2>完成の確認とつまずいたときの声かけ</h2>

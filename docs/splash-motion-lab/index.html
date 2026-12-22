@@ -77,11 +77,13 @@ junit = { group = "junit", name = "junit", version.ref = "junit" }</span></pre>
 <div class="next"><a href="#step-4">次へ：起動画面の絵とテーマを設定する →</a></div>
 </section>
 <section id="step-4" aria-labelledby="title-4"><p class="step-meta">STEP 04</p><h2 id="title-4">起動画面の絵とテーマを設定する</h2>
-<h3>絵の周りに余白を付ける</h3><p>Android StudioのProject表示で <code>app/src/main/res/drawable</code> を右クリックし、<strong>New → File</strong> で <code>splash_art.xml</code> を作ります。次の内容を入力します。<code>@drawable/my_icon</code> はSTEP 02のPNGを指し、<code>12%</code> は各辺の内側に取る余白です。</p>
+<h3>絵の周りに余白を付ける</h3>
+<p>起動アイコンは丸く切り抜かれるため、絵の周りに余白を付けて、猫の耳などが欠けにくくします。</p>
+<p>Android StudioのProject表示で <code>app/src/main/res/drawable</code> を右クリックし、<strong>New → File</strong> で <code>splash_art.xml</code> を作ります。次の内容を入力します。<code>@drawable/my_icon</code> はSTEP 02のPNGを指し、<code>12%</code> は各辺の内側に取る余白です。</p>
 <pre id="code-art"><code>&lt;inset xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;
     android:inset=&quot;12%&quot; android:drawable=&quot;@drawable/my_icon&quot; /&gt;</code></pre>
 <h3>起動時と起動後のテーマを結び付ける</h3>
-<p><code>app/src/main/res/values/themes.xml</code> を開きます。元からある2つの <code>style</code> を残し、一番下の <code>&lt;/resources&gt;</code> の手前に、下の見本の <code>Theme.A17SplashMotionLab.SplashBase</code> と <code>Theme.A17SplashMotionLab.Splash</code> の2つを入力します。</p>
+<p><code>app/src/main/res/values/themes.xml</code> を開きます。一番下の <code>&lt;/resources&gt;</code> の手前に、下の見本の <code>Theme.A17SplashMotionLab.Splash</code> を追加します。</p>
 <pre id="code-themes"><code>&lt;resources xmlns:tools=&quot;http://schemas.android.com/tools&quot;&gt;
     &lt;!-- Base application theme. --&gt;
     &lt;style name=&quot;Base.Theme.A17SplashMotionLab&quot; parent=&quot;Theme.Material3.DayNight.NoActionBar&quot;&gt;
@@ -91,22 +93,16 @@ junit = { group = "junit", name = "junit", version.ref = "junit" }</span></pre>
 
     &lt;style name=&quot;Theme.A17SplashMotionLab&quot; parent=&quot;Base.Theme.A17SplashMotionLab&quot; /&gt;
 
-    &lt;style name=&quot;Theme.A17SplashMotionLab.SplashBase&quot; parent=&quot;Theme.SplashScreen&quot;&gt;
+    &lt;style name=&quot;Theme.A17SplashMotionLab.Splash&quot; parent=&quot;Theme.SplashScreen&quot;&gt;
         &lt;item name=&quot;windowSplashScreenBackground&quot;&gt;#FFFFFF&lt;/item&gt;
         &lt;item name=&quot;windowSplashScreenAnimatedIcon&quot;&gt;@drawable/splash_art&lt;/item&gt;
+        &lt;item name=&quot;android:windowSplashScreenBehavior&quot; tools:targetApi=&quot;33&quot;&gt;icon_preferred&lt;/item&gt;
         &lt;item name=&quot;postSplashScreenTheme&quot;&gt;@style/Theme.A17SplashMotionLab&lt;/item&gt;
     &lt;/style&gt;
-    &lt;style name=&quot;Theme.A17SplashMotionLab.Splash&quot; parent=&quot;Theme.A17SplashMotionLab.SplashBase&quot;/&gt;
 &lt;/resources&gt;</code></pre>
-<p><code>windowSplashScreenBackground</code> は起動画面の背景色、<code>windowSplashScreenAnimatedIcon</code> は中央の絵、<code>postSplashScreenTheme</code> は起動画面が閉じた後に使う元のテーマです。</p>
-<h3>Android 13以降でも起動アイコンを表示する</h3>
-<p>FinderでSTEP 02の <code>res</code> を開き、<code>values-v33</code> フォルダを作ります。Android StudioのProject表示に戻り、そのフォルダを右クリックして <strong>New → File</strong> を選び、<code>themes.xml</code> を作って下の内容を入力します。API 33以降で使える <code>icon_preferred</code> は、起動時にアイコンを表示する指定です。</p>
-<pre id="code-v33"><code>&lt;resources&gt;
-    &lt;style name=&quot;Theme.A17SplashMotionLab.Splash&quot; parent=&quot;Theme.A17SplashMotionLab.SplashBase&quot;&gt;
-        &lt;item name=&quot;android:windowSplashScreenBehavior&quot;&gt;icon_preferred&lt;/item&gt;
-    &lt;/style&gt;
-&lt;/resources&gt;</code></pre>
-<div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-4"><span>絵のファイル名とXMLの参照が一致し、<code>values/themes.xml</code> と <code>values-v33/themes.xml</code> に起動用テーマがある。</span></label></div>
+<p><code>windowSplashScreenBackground</code> は起動画面の背景色、<code>windowSplashScreenAnimatedIcon</code> は中央に表示する絵です。<code>postSplashScreenTheme</code> は起動画面が閉じた後に使うテーマです。</p>
+<p>Android 13以降で起動アイコンを表示する指定が <code>icon_preferred</code> です。この行の <code>tools:targetApi="33"</code> は、対象のAPIレベルをAndroid Studioの検査ツールに伝えます。</p>
+<div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-4"><span><code>values/themes.xml</code> の起動用テーマが <code>@drawable/splash_art</code> を参照し、<code>splash_art.xml</code> が自分の絵 <code>@drawable/my_icon</code> を参照している。</span></label></div>
 <div class="next"><a href="#step-5">次へ：起動時に使うテーマとJavaの貼り付け場所を決める →</a></div>
 </section>
 <section id="step-5" aria-labelledby="title-5"><p class="step-meta">STEP 05</p><h2 id="title-5">起動時に使うテーマとJavaの貼り付け場所を決める</h2>
