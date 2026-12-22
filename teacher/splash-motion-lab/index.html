@@ -13,9 +13,9 @@
 <li>配布用の教材を展開し、<a href="../../docs/splash-motion-lab/index.html">教科書</a>から<a href="../../docs/icon-sketch/draw.html">お絵描きツール</a>と<a href="../../docs/splash-motion-lab/animate.html">アニメーションツール</a>を開きます。作例には右耳に星を描いた猫を用い、回る向きを追えるようにしています。</li></ol></section>
 <section><h2>この単元の教材方針</h2>
 <table><thead><tr><th>決めたこと</th><th>理由と授業での見せ方</th></tr></thead><tbody>
-<tr><td>Panda 2のひな形から3か所だけ変える</td><td>変更するのは <code>res/drawable/my_icon.png</code> の配置、<code>values/themes.xml</code> の1行追加、<code>MainActivity.java</code> への貼り付けだけです。<code>gradle/libs.versions.toml</code>・<code>app/build.gradle.kts</code>（AndroidX <code>core-splashscreen</code> なし）・<code>AndroidManifest.xml</code>（ランチャーアイコンは初期値 <code>@mipmap/ic_launcher</code> のまま）・<code>activity_main.xml</code> は初期状態のまま保ちます。</td></tr>
-<tr><td><code>res/drawable/my_icon.png</code> に直接置く</td><td>他単元と同じ <code>res/drawable/</code> に置き、<code>drawable-nodpi/</code> や余白用XML（<code>splash_art.xml</code>）は作りません。右耳の星の先端などが円形マスクで少し見切れる点は、手順の単純さを優先して許容します。ツールでも同じPNGを読み込んでビルド前に確認させます。</td></tr>
-<tr><td>既存テーマ <code>Base.Theme.A17SplashMotionLab</code> に1行だけ足す</td><td><code>&lt;item name="android:windowSplashScreenAnimatedIcon"&gt;@drawable/my_icon&lt;/item&gt;</code> の1行だけに絞ります。背景色指定・<code>windowSplashScreenBehavior</code>・別テーマ <code>*.Splash</code>・<code>postSplashScreenTheme</code> は扱いません。</td></tr>
+<tr><td>Panda 2のひな形から4か所だけ変える</td><td>変更するのは <code>res/drawable/my_icon.png</code> の配置、<code>res/drawable/splash_art.xml</code> の追加、<code>values/themes.xml</code> の1行追加、<code>MainActivity.java</code> への貼り付けだけです。<code>gradle/libs.versions.toml</code>・<code>app/build.gradle.kts</code>（AndroidX <code>core-splashscreen</code> なし）・<code>AndroidManifest.xml</code>（ランチャーアイコンは初期値 <code>@mipmap/ic_launcher</code> のまま）・<code>activity_main.xml</code> は初期状態のまま保ちます。</td></tr>
+<tr><td><code>res/drawable/my_icon.png</code> に直接置き、<code>splash_art.xml</code> で12%余白を付ける</td><td>他単元と同じ <code>res/drawable/</code> にPNGを置き、<code>drawable-nodpi/</code> は作りません。Android 12以降のスプラッシュ画面は中央の直径2/3の円形マスクで切り抜かれるため、<code>&lt;inset android:inset="12%" ... /&gt;</code> を挟んで猫の右耳の星などが欠けないようにします。ツールでも同じPNGを読み込んでビルド前に確認させます。</td></tr>
+<tr><td>既存テーマ <code>Base.Theme.A17SplashMotionLab</code> に1行だけ足す</td><td><code>&lt;item name="android:windowSplashScreenAnimatedIcon"&gt;@drawable/splash_art&lt;/item&gt;</code> の1行だけに絞ります。背景色指定・<code>windowSplashScreenBehavior</code>・別テーマ <code>*.Splash</code>・<code>postSplashScreenTheme</code> は扱いません。</td></tr>
 <tr><td>OS標準 <code>getSplashScreen()</code> ＋ <code>ViewPropertyAnimator</code> を使う</td><td>追加ライブラリと追加 <code>import</code> を不要にし、完全修飾名も避けます。終了処理はメソッド参照（<code>::</code>）を使わず、波かっこ付きラムダ <code>withEndAction(() -&gt; { splashScreenView.remove(); })</code> で統一します。<code>icon == null</code> の場合はそのまま <code>splashScreenView.remove()</code> して戻ります。</td></tr>
 <tr><td>バウンス・パルスも <code>icon.animate()</code> の2段階チェーンで書く</td><td><code>ObjectAnimator</code> や <code>PropertyValuesHolder</code> を混ぜず、全6種類を同じ <code>ViewPropertyAnimator</code> の型に揃えます。往路と復路はそれぞれ <code>durationMs / 2</code> とし、<code>withEndAction</code> でつなぎます。</td></tr>
 <tr><td>回転ツールUIは「回る向き」＋角度を残し、出力変数だけ符号付き1つにする</td><td>UI上では学生が直感的に選べる「反時計回り／時計回り」と正の角度（15〜360°）を残し、生成コードでは <code>int rotationDegrees = -180;</code> のように1変数で表現します。初期値は750 ms・反時計回り・180°で、見本アプリの <code>MainActivity.java</code> と一致します。</td></tr>
@@ -24,12 +24,12 @@
 <section><h2>授業の進め方</h2>
 <table><thead><tr><th>STEP</th><th>学生の操作</th><th>区切りで見るところ</th></tr></thead><tbody>
 <tr><td>00〜01</td><td>見本動画で猫の星を追い、新規プロジェクトを作る。</td><td>初期状態で <code>Hello World!</code> を表示できる。Minimum SDKがAPI 31であることを確認しておく。</td></tr>
-<tr><td>02〜03</td><td>絵を描いて <code>res/drawable/my_icon.png</code> を置き、<code>values/themes.xml</code> に1行追加する。</td><td>Project表示で <code>res/drawable</code> の中に <code>my_icon.png</code> が見える。<code>Base.Theme.A17SplashMotionLab</code> に <code>android:windowSplashScreenAnimatedIcon</code> がある。</td></tr>
+<tr><td>02〜03</td><td>絵を描いて <code>res/drawable/my_icon.png</code> を置き、<code>splash_art.xml</code> を作って <code>values/themes.xml</code> に1行追加する。</td><td>Project表示で <code>res/drawable</code> の中に <code>my_icon.png</code> と <code>splash_art.xml</code> が見える。<code>Base.Theme.A17SplashMotionLab</code> に <code>@drawable/splash_art</code> を指す1行がある。</td></tr>
 <tr><td>04〜05</td><td>自分のPNGをツールで開き、動きを選んでコードをコピーし、<code>MainActivity.java</code> のコメント間に貼って実行・再起動する。</td><td>追加 <code>import</code> なしでビルドが通り、アプリ一覧から起動すると絵が動いて本画面が開く。</td></tr>
 <tr><td>06</td><td>Javaの <code>durationMs</code> を1か所変更し、再び起動する。</td><td>同じ絵と動きで、変更前と後の時間を比べられる。回転を選んだ学生には向きを保って速度が変わったかを聞く。</td></tr>
 </tbody></table></section>
 <section><h2>STEPごとの照合コード</h2>
-<ul><li>STEP 03　<a href="code/03-themes.xml">起動画面の絵を1行追加した themes.xml</a></li>
+<ul><li>STEP 03　<a href="code/03-splash_art.xml">余白を付ける splash_art.xml</a>・<a href="code/03-themes.xml">起動画面の絵を1行追加した themes.xml</a></li>
 <li>STEP 05　<a href="code/05-MainActivity.java">回転例を貼り付けた MainActivity.java</a>（750ミリ秒・<code>rotationDegrees = -180</code>）</li></ul></section>
 <section><h2>完成の確認とつまずいたときの声かけ</h2>
 <ul><li>学生のアプリを停止し、アプリ一覧からもう一度起動したときに、自分のPNGが選んだ動きで <code>Hello World!</code> に切り替わるかを見ます。見本と異なる絵、色、動きも認めます。</li>
