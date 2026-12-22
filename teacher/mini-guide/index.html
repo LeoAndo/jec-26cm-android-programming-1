@@ -4,8 +4,8 @@
 <link rel="stylesheet" href="../../docs/assets/textbook.css"><script src="../../docs/assets/textbook.js" defer></script></head>
 <body class="plain"><a class="skip" href="#main">本文へ移動</a>
 <header class="topbar"><span class="brand">JEC / Androidプログラミング1</span><a href="../../docs/mini-guide/index.html">A16の教科書へ戻る</a></header>
-<main id="main"><div class="hero"><p class="eyebrow">ANDROID PROGRAMMING 1 / 教員用</p><h1>A16 自分で作って、人に読んでもらうパン図鑑</h1>
-<p class="lede">最初にメロンパンの絵を押し、格子模様に触れた紹介文を読んでみせます。そのあと「自分なら、誰にどのパンを紹介したいか」を決めてから制作に入ります。</p></div>
+<main id="main"><div class="hero"><p class="eyebrow">ANDROID PROGRAMMING 1 / 教員用</p><h1>A16 自分の絵で作るパン図鑑</h1>
+<p class="lede">最初にメロンパンの絵を押し、格子模様に触れた紹介文を読んでみせます。そのあと図鑑に載せたいパンを3種類選んでから制作に入ります。</p></div>
 
 <section><h2>授業前の準備</h2>
 <ul><li>展開した教材で<a href="../../docs/mini-guide/index.html">学生用教科書</a>を開き、STEP 02のボタンから<a href="../../docs/icon-sketch/draw.html">お絵描きツール</a>がパソコンのChromeで開くことを確かめます。「食べ物」の絵を選び、PNGを保存してImage Assetで登録するところまで、同じMacで実演します。テンプレートの元のPNGは<a href="artwork/entry_01.png">あんぱん</a>、<a href="artwork/entry_02.png">メロンパン</a>、<a href="artwork/entry_03.png">クロワッサン</a>です。</li>
@@ -14,33 +14,33 @@
 
 <section><h2>この単元の教材方針</h2>
 <table><thead><tr><th>学生の経験</th><th>そうする理由と授業での見せ方</th></tr></thead><tbody>
-<tr><td>読む相手を思い浮かべて、パン3種類の絵・名前・紹介を用意する</td><td>パンを3種類選ぶと、押す行を変えて紹介が切り替わることを確かめられます。学生は見本のパンを選んでそのまま保存したり、焼き目や模様を描き足したりできます。ほかに紹介したいパンがあれば白紙から描けます。紹介には、読者に気づいてほしい特徴や自分が好きなところを一言入れます。</td></tr>
+<tr><td>パン3種類の絵・名前・紹介を用意する</td><td>パンを3種類選ぶと、押す行を変えて紹介が切り替わることを確かめられます。学生は見本のパンを選んでそのまま保存したり、焼き目や模様を描き足したりできます。ほかに紹介したいパンがあれば白紙から描けます。紹介には、絵で見分けられる特徴や自分が好きなところを一言入れます。</td></tr>
 <tr><td>パンの絵をImage Assetで登録する</td><td>一覧の3枚には <strong>Launcher Icons (Legacy only)</strong> で <strong>Shape → None</strong> を選び、パンの色と透明な背景を保ちます。各行の <code>ImageView</code> は <code>mipmap</code> の画像を表示します。起動アイコンを作るときは1枚目の元のPNGをもう一度選び、<strong>Launcher Icons (Adaptive and Legacy)</strong> で背景色と大きさを決めます。</td></tr>
 <tr><td>A15の1行のレイアウトとアダプターを使う</td><td>選んだパンのデータを固定の配列に入れます。<code>RecyclerView.Adapter</code> がパンの種類の数を返し、表示する行に画像と名前を割り当てます。実行中の追加・更新・削除や差分比較を省けるので、「どの絵にどの文章が付くか」を追えます。</td></tr>
-<tr><td>A12のダイアログを読者が開く</td><td>表示中の行に結び付けた <code>GuideEntry</code> のゲッターから名前と紹介文を取得し、<code>alertDialogBuilder.show()</code> でダイアログを表示します。メロンパンを押せば、表示した名前と同じタイトルでメロンパンの紹介が開きます。</td></tr>
+<tr><td>行をタップしてA12のダイアログを開く</td><td>表示中の行に結び付けた <code>GuideEntry</code> のゲッターから名前と紹介文を取得し、<code>alertDialogBuilder.show()</code> でダイアログを表示します。メロンパンを押せば、表示した名前と同じタイトルでメロンパンの紹介が開きます。</td></tr>
 <tr><td>A13の言語リソースをタイトルと閉じるボタンに使う</td><td>「パン図鑑／Bread Guide」「閉じる／Close」は端末言語に応じて切り替わります。パンの名前と紹介文は、どちらの言語設定でも学生が入力した通りに表示されます。</td></tr></tbody></table></section>
 
 <section><h2>授業の進め方</h2>
 <p>90分×2コマの配分例です。手入力や初回同期に時間がかかるクラスでは、STEP 08で自分の図鑑を読めるところまでを2コマ目の区切りにし、STEP 09・10を次の授業の冒頭に置きます。</p>
 <table><thead><tr><th>時間</th><th>STEP</th><th>学生の到達点・実演の要点</th></tr></thead><tbody>
-<tr><td>1コマ目 0〜20分</td><td>00・01</td><td>作例の2行を開きます。誰にどのパンを紹介するかを決め、新規作成して「Hello World!」を起動します。同期の待ち時間に紹介文を考えられます。</td></tr>
+<tr><td>1コマ目 0〜20分</td><td>00・01</td><td>作例の2行を開きます。図鑑に載せるパン3種類を決め、新規作成して「Hello World!」を起動します。同期の待ち時間に紹介文を考えられます。</td></tr>
 <tr><td>20〜55分</td><td>02・03</td><td>描き足す学生には、ペンの不透明度を下げて薄く描く方法と、消しゴムではみ出した部分を消す方法を示します。1枚目を保存して名前を付け、Image Assetで <strong>Path</strong> に <code>entry_01.png</code>、<strong>Name</strong> に <code>entry_01</code> を指定して実演します。学生は2枚目と3枚目も追加し、<code>mipmap</code> で番号と絵を照合します。</td></tr>
 <tr><td>55〜70分</td><td>04</td><td>Project表示で <code>res</code> を右クリックし、<strong>New → Android Resource Directory</strong> を開きます。<strong>values</strong> に英語の <strong>Locale</strong> を付けて <code>values-en</code> を作り、日英の <code>strings.xml</code> の同じキーを指し示します。</td></tr>
 <tr><td>70〜90分</td><td>05</td><td>行レイアウトを先に作り、画面レイアウトでその行を参照します。プレビューの絵と、Runした端末でタイトルだけが出る段階を見比べます。</td></tr>
 <tr><td>2コマ目 0〜40分</td><td>06・07</td><td>1件分のクラス、次にアダプターを作ります。画像・名前・クリックしたときの紹介がすべて同じ <code>entry</code> から来るところを一緒にたどります。</td></tr>
 <tr><td>40〜60分</td><td>08</td><td>3種類のパンに自分の絵と紹介文を割り当て、Runします。中央の行から先に開き、2枚目の絵と紹介が合っているか確かめます。</td></tr>
 <tr><td>60〜75分</td><td>09</td><td>1枚目の絵をランチャーに設定し、アプリ一覧にある自分の絵から起動します。</td></tr>
-<tr><td>75〜90分</td><td>10</td><td>日英のタイトル・閉じるボタンを読み、言語順を元に戻します。隣の人に食べてみたいパンの行を選んで読んでもらい、何が目を引いたかを聞きます。</td></tr>
+<tr><td>75〜90分</td><td>10</td><td>日英のタイトル・閉じるボタンを読み、言語順を元に戻します。各自の端末でパンの名前と紹介文を確認し、一覧に戻って別の行の紹介を開きます。</td></tr>
 </tbody></table></section>
 
 <section><h2>任意チャレンジの進め方</h2>
-<p>STEP 10で基本の3件と日英の完成チェックを終えた学生には、<a href="../../docs/mini-guide/index.html#optional-challenge">読者が好きなパンを追加する任意チャレンジ</a>があります。APKの提出は任意です。2コマの進行と基本課題の確認項目はSTEP 10までです。</p>
-<p>実演は画像選択に絞ります。「画像を選ぶ」で1枚選んで戻り、「パンを追加」で初めて行が増えるところを見せます。選ばずに戻ったときに結果が <code>null</code> になることも取り上げます。名前と紹介文の入力や行をタップしたときのダイアログは学生に任せます。</p>
+<p>STEP 10で基本の3件と日英の完成チェックを終えた学生には、<a href="../../docs/mini-guide/index.html#optional-challenge">新しいパンを追加する任意チャレンジ</a>があります。APKの提出は任意です。2コマの進行と基本課題の確認項目はSTEP 10までです。</p>
+<p>実演は画像選択に絞ります。「画像を選ぶ」で1枚選んで戻り、「パンを追加」で初めて行が増えるところを見せます。選ばずに戻ったときに結果が <code>null</code> になることも取り上げます。教科書の「ヒントコードで試す」で4ファイルの全文を開けます。学生は <code>GuideEntry.java</code> で選んだ画像のURIを返す箇所と、<code>GuideAdapter.java</code> で元の3件の絵を表示する箇所の <code>TODO</code> を埋めます。</p>
 <p>確認するときは、起動直後から入力欄・2つのボタン・一覧が見えるか、4件目が選んだ画像と入力した名前で表示されるか、4件目をタップして入力した紹介文が開くかを見ます。元の3件も順番に開けます。保存は求めません。</p></section>
 <section><h2>STEPごとの照合コード</h2>
 <p>リンク先はその段階のファイル全体です。STEP 01はPanda 2のひな形のパッケージ名をA16に合わせたものです。STEP 04では日英のタイトルを照合し、STEP 08では学生が選んだパンの絵と、その名前・紹介文が対応するかを確かめます。</p>
 <table><thead><tr><th>STEP</th><th>照合先</th><th>見るところ</th></tr></thead><tbody>
-<tr><td>00</td><td><a href="../../docs/mini-guide/index.html#step-0">パンを3種類選ぶ</a></td><td>誰にどのパンのどんな特徴を紹介したいかを決めます。</td></tr>
+<tr><td>00</td><td><a href="../../docs/mini-guide/index.html#step-0">パンを3種類選ぶ</a></td><td>3種類それぞれの絵で見分けられる特徴と、紹介文に書きたいことを決めます。</td></tr>
 <tr><td>01</td><td><a href="code/01-MainActivity.java">MainActivity.java</a> ／ <a href="code/01-activity_main.xml">activity_main.xml</a></td><td>新規作成直後。XMLの親のIDは <code>main</code>、Java側の <code>R.id.main</code> と対応します。</td></tr>
 <tr><td>02・03</td><td><a href="../../docs/mini-guide/index.html#step-2">パンのPNG</a> ／ <a href="../../docs/mini-guide/index.html#step-3">Image Assetでの登録</a></td><td>Android表示の <strong>app → res → mipmap</strong> に <code>entry_01</code>、<code>entry_02</code>、<code>entry_03</code> がそろい、それぞれ別のパンが見えます。</td></tr>
 <tr><td>04</td><td><a href="code/04-default-strings.xml">values/strings.xml</a> ／ <a href="code/04-en-strings.xml">values-en/strings.xml</a></td><td>同じ <code>guide_title</code> と <code>close</code> の値を見比べます。</td></tr>
