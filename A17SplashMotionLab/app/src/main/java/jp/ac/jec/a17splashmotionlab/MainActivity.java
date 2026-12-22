@@ -35,7 +35,7 @@ public class MainActivity extends AppCompatActivity {
                     .rotation(rotationDegrees)
                     .alpha(0f)
                     .setDuration(durationMs)
-                    .withEndAction(splashScreenView::remove)
+                    .withEndAction(() -> splashScreenView.remove())
                     .start();
         });
         // ここまで：アニメーションツールでコピーしたコード
