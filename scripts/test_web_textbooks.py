@@ -161,6 +161,17 @@ class WebTextbooksTest(unittest.TestCase):
         self.assertEqual(b"lesson video", (unit / "videos/demo.mp4").read_bytes())
         self.assertEqual(b"preview", (unit / "images/preview.png").read_bytes())
 
+    def test_history_lists_five_newest_releases_and_preserves_older_pages(self):
+        versions = [self.old] + [f"materials-2026.12.{day:02d}-bbbbbbbbbbbb" for day in range(2, 7)]
+        entries = [self.release(version) for version in versions]
+        self.build(entries)
+        rows = ReleaseList((self.output / "index.html").read_text()).rows
+        self.assertEqual([[f"versions/{version}/index.html"] for version in reversed(versions[1:])],
+                         [row["links"] for row in rows])
+        older = self.output / "versions" / self.old
+        self.assertTrue((older / "index.html").is_file())
+        self.assertTrue((older / "docs/one/index.html").is_file())
+
     def test_each_release_keeps_its_own_links_and_notes_even_on_the_same_day(self):
         same_day = "materials-2026.12.02-" + "c" * 12
         entries = [self.release(), self.release(self.new), self.release(same_day)]
