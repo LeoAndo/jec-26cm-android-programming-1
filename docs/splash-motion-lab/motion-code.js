@@ -19,7 +19,7 @@ function motionFrames(id, s) {
     case 'rotate':
       return fadingTransform('rotate(0deg)', 'rotate(' + (s.option === 'cw' ? amount : -amount) + 'deg)');
     case 'bounce':
-      return [0, -0.75 * amount, -amount, -0.75 * amount, 0]
+      return [0, -amount, 0]
         .map(y => ({ transform: 'translateY(' + y + '%)' }));
     case 'pulse':
       return [1, 1 + ratio, 1].map(scale => ({ transform: 'scale(' + scale + ')' }));
@@ -46,12 +46,14 @@ function motionParameters(id, s) {
       params.push('String direction = "' + s.option + '"; // 方向（up・down・left・right）');
       break;
     case 'zoom':
+      if (!['in', 'out'].includes(s.option)) throw new RangeError('拡大・縮小を選んでください。');
       addInt('scaleChangePercent', '大きさの変化量（元の大きさに対する%）');
       params.push('boolean zoomIn = ' + (s.option === 'in') + '; // true は拡大、false は縮小');
       break;
     case 'rotate':
-      addInt('rotationDegrees', '回転角度（度）');
-      params.push('boolean clockwise = ' + (s.option === 'cw') + '; // true は時計回り、false は反時計回り');
+      if (!['cw', 'ccw'].includes(s.option)) throw new RangeError('回る向きを選んでください。');
+      params.push('int rotationDegrees = ' + (s.option === 'cw' ? s.amount : -s.amount) +
+        '; // 回転角度（プラスで時計回り、マイナスで反時計回り）');
       break;
     case 'bounce':
       addInt('jumpHeightPercent', '跳ねる高さ（絵の高さに対する%）');
@@ -66,64 +68,83 @@ function motionParameters(id, s) {
 }
 
 function motionJava(id, s) {
-  const calc = [];
-  const properties = [];
-  const view = 'android.view.View.';
-  function add(property, values) {
-    properties.push('            android.animation.PropertyValuesHolder.ofFloat(\n' +
-      '                    ' + property + ', ' + values + ')');
+  const prep = [];
+  const chain = [];
+  function endAction(indent) {
+    return [
+      indent + '.withEndAction(() -> {',
+      indent + '    splashScreenView.remove();',
+      indent + '})',
+      indent + '.start();'
+    ];
   }
-  function addScale(values) {
-    add(view + 'SCALE_X', values);
-    add(view + 'SCALE_Y', values);
+  function twoStep(firstLines, secondLines) {
+    chain.push(
+      'icon.animate()',
+      ...firstLines.map(line => '        ' + line),
+      '        .setDuration(durationMs / 2)',
+      '        .withEndAction(() -> {',
+      '            icon.animate()',
+      ...secondLines.map(line => '                    ' + line),
+      '                    .setDuration(durationMs / 2)',
+      ...endAction('                    '),
+      '        })',
+      '        .start();'
+    );
   }
-  function addFade() {
-    add(view + 'ALPHA', '1f, 0f');
+  function oneStep(lines) {
+    chain.push(
+      'icon.animate()',
+      ...lines.map(line => '        ' + line),
+      '        .setDuration(durationMs)',
+      ...endAction('        ')
+    );
   }
   switch (id) {
     case 'fade':
-      add(view + 'ALPHA', '1f, endOpacityPercent / 100f');
+      oneStep(['.alpha(endOpacityPercent / 100f)']);
       break;
     case 'slide':
-      calc.push('boolean horizontal = direction.equals("left") || direction.equals("right");',
+      prep.push(
+        'boolean horizontal = direction.equals("left") || direction.equals("right");',
         'boolean negative = direction.equals("up") || direction.equals("left");',
         'float distance = (horizontal ? icon.getWidth() : icon.getHeight()) * distancePercent / 100f;',
-        'float endPosition = negative ? -distance : distance;');
-      add('horizontal ? ' + view + 'TRANSLATION_X : ' + view + 'TRANSLATION_Y', '0f, endPosition');
-      addFade();
+        'float endPosition = negative ? -distance : distance;'
+      );
+      oneStep([
+        '.translationX(horizontal ? endPosition : 0f)',
+        '.translationY(horizontal ? 0f : endPosition)',
+        '.alpha(0f)'
+      ]);
       break;
     case 'zoom':
-      calc.push('float endScale = 1f + (zoomIn ? scaleChangePercent : -scaleChangePercent) / 100f;');
-      addScale('1f, endScale');
-      addFade();
+      prep.push('float endScale = 1f + (zoomIn ? scaleChangePercent : -scaleChangePercent) / 100f;');
+      oneStep(['.scaleX(endScale)', '.scaleY(endScale)', '.alpha(0f)']);
       break;
     case 'rotate':
-      calc.push('float endAngle = clockwise ? rotationDegrees : -rotationDegrees;');
-      add(view + 'ROTATION', '0f, endAngle');
-      addFade();
+      oneStep(['.rotation(rotationDegrees)', '.alpha(0f)']);
       break;
     case 'bounce':
-      calc.push('float top = -icon.getHeight() * jumpHeightPercent / 100f;');
-      add(view + 'TRANSLATION_Y', '0f, top * 0.75f, top, top * 0.75f, 0f');
+      prep.push('float top = -icon.getHeight() * jumpHeightPercent / 100f;');
+      twoStep(['.translationY(top)'], ['.translationY(0f)']);
       break;
     case 'pulse':
-      calc.push('float peakScale = 1f + pulsePercent / 100f;');
-      addScale('1f, peakScale, 1f');
+      prep.push('float peakScale = 1f + pulsePercent / 100f;');
+      twoStep(['.scaleX(peakScale)', '.scaleY(peakScale)'], ['.scaleX(1f)', '.scaleY(1f)']);
       break;
     default:
       throw new RangeError('未対応のアニメーションです。');
   }
   return [
     motionParameters(id, s), '',
-    'splashScreen.setOnExitAnimationListener(provider -> {',
-    '    android.view.View icon = provider.getIconView();',
-    ...calc.map(line => '    ' + line), '',
-    '    android.animation.ObjectAnimator animation = android.animation.ObjectAnimator.ofPropertyValuesHolder(',
-    '            icon,', properties.join(',\n') + ');',
-    '    animation.setDuration(durationMs);',
-    '    animation.setInterpolator(new android.view.animation.LinearInterpolator());',
-    '    animation.addListener(new android.animation.AnimatorListenerAdapter() {',
-    '        @Override', '        public void onAnimationEnd(android.animation.Animator animator) {',
-    '            provider.remove();', '        }', '    });', '    animation.start();', '});'
+    'getSplashScreen().setOnExitAnimationListener(splashScreenView -> {',
+    '    var icon = splashScreenView.getIconView();',
+    '    if (icon == null) {',
+    '        splashScreenView.remove();',
+    '        return;',
+    '    }',
+    ...prep.map(line => '    ' + line),
+    ...chain.map(line => '    ' + line),
+    '});'
   ].join('\n');
 }

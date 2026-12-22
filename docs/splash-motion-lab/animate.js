@@ -19,7 +19,7 @@ for (const button of buttons) {
   const fields = byId('settings-' + id);
   const firstOption = fields.querySelector('[data-option]');
   settings.set(id, {
-    duration: 500,
+    duration: 750,
     amount: Number(fields.dataset.initial),
     option: firstOption ? firstOption.dataset.option : 'default'
   });
@@ -90,7 +90,7 @@ function play() {
   const state = settings.get(id);
   for (const image of [hero, selectedButton.querySelector('img')]) {
     image.getAnimations().forEach(animation => animation.cancel());
-    image.animate(motionFrames(id, state), {duration: state.duration, easing: 'linear'});
+    image.animate(motionFrames(id, state), {duration: state.duration, easing: 'ease-in-out'});
   }
 }
 

@@ -2,14 +2,14 @@
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="手描きのPNGをアプリの起動アイコンに設定し、ツールで選んだ動きをJavaに組み込む実習。">
 <title>A17 SplashMotionLab — 自分の絵を起動画面で動かそう | Androidプログラミング1</title>
-<link rel="stylesheet" href="../assets/textbook.css"><link rel="stylesheet" href="../room-sample/room-diff.css"><script src="../assets/textbook.js" defer></script></head>
+<link rel="stylesheet" href="../assets/textbook.css"><script src="../assets/textbook.js" defer></script></head>
 <body class="textbook" data-progress-key="jec-android1-splashmotionlab-v1"><a class="skip" href="#main">本文へ移動</a>
 <header class="topbar"><span class="brand">JEC / Androidプログラミング1</span><a href="../mini-guide/index.html">A16 MiniGuide</a></header>
 <div class="shell"><aside class="sidebar"><div class="sidebar-inner"><p class="eyebrow">CONTENTS / 学習の順番</p>
-<nav aria-label="学習ステップ"><ol><li><a href="#step-0">00　起動画面の見本を再生する</a></li><li><a href="#step-1">01　アプリを作って初期画面を確かめる</a></li><li><a href="#step-2">02　絵を描いてPNGをアプリに入れる</a></li><li><a href="#step-3">03　SplashScreenライブラリを追加する</a></li><li><a href="#step-4">04　起動画面の絵とテーマを設定する</a></li><li><a href="#step-5">05　起動時に使うテーマとJavaの貼り付け場所を決める</a></li><li><a href="#step-6">06　自分の絵で動きを選び、コードを生成する</a></li><li><a href="#step-7">07　コードを貼ってアプリを起動する</a></li><li><a href="#step-8">08　ミニ練習：再生時間を変えて比べる</a></li></ol></nav>
-<div class="progress"><span data-progress-label>0 / 9 ステップ確認済み</span><progress value="0" max="9" aria-label="学習の進み具合"></progress></div>
+<nav aria-label="学習ステップ"><ol><li><a href="#step-0">00　起動画面の見本を再生する</a></li><li><a href="#step-1">01　アプリを作って初期画面を確かめる</a></li><li><a href="#step-2">02　絵を描いてPNGをアプリに入れる</a></li><li><a href="#step-3">03　起動画面の絵をテーマに1行追加する</a></li><li><a href="#step-4">04　自分の絵で動きを選び、コードを生成する</a></li><li><a href="#step-5">05　コードを貼ってアプリを起動する</a></li><li><a href="#step-6">06　ミニ練習：再生時間を変えて比べる</a></li></ol></nav>
+<div class="progress"><span data-progress-label>0 / 7 ステップ確認済み</span><progress value="0" max="7" aria-label="学習の進み具合"></progress></div>
 <div class="resources"><a href="#help">困ったとき</a><a href="../hello-android/index.html">A01：HelloAndroid</a><a href="../calc-game/index.html">A02：CalcGame</a><a href="../rock-paper-scissors-game/index.html">A03：RockPaperScissorsGame</a><a href="../webview-app/index.html">A04：WebViewApp</a><a href="../bomb-game/index.html">A05：BombGame</a><a href="../screen-transition-sample/index.html">A06：ScreenTransitionSample</a><a href="../bill-splitter/index.html">A07：BillSplitter</a><a href="../shared-preferences-sample/index.html">A08：SharedPreferencesSample</a><a href="../memo-app/index.html">A09：MemoApp</a><a href="../room-sample/index.html">A10：RoomSample</a><a href="../vocabulary-book/index.html">A11：VocabularyBook</a><a href="../dialog-sample/index.html">A12：DialogSample</a><a href="../localization-sample/index.html">A13：LocalizationSample</a><a href="../icon-sketch/index.html">A14：IconSketch</a><a href="../recycler-view-sample/index.html">A15：RecyclerViewSample</a><a href="../mini-guide/index.html">A16：MiniGuide</a><span aria-current="page">A17：SplashMotionLab</span><a href="../common/setup.html?from=splash-motion-lab">共通：はじめの準備</a><a href="../common/emulator.html?from=splash-motion-lab">共通：エミュレータ</a><a href="../common/auto-import.html?from=splash-motion-lab">共通：Auto Import</a><a href="../common/apk.html?from=splash-motion-lab">共通：APKの提出</a><a href="../common/dev-tips.html?from=splash-motion-lab">共通：開発Tips</a><a href="../common/other-versions.html?from=splash-motion-lab">共通：Android Studioのバージョン</a><a href="../common/help.html?from=splash-motion-lab">共通：困ったとき</a></div></div></aside><main id="main"><div class="hero"><span class="unit">17</span><p class="eyebrow">SPLASH MOTION LAB</p><h1>自分の絵を起動画面で動かそう</h1><p class="lede">アプリを開いた瞬間に、自分の絵がくるっと回ったら？　絵と動きを選んで、自分だけの起動画面を作りましょう。</p></div><section id="step-0" aria-labelledby="title-0"><p class="step-meta">STEP 00</p><h2 id="title-0">起動画面の見本を再生する</h2>
-<p>下の動画を再生して、猫の右耳の黄色い星を追ってください。猫が白い画面の中央で回り、薄くなって消えると、<strong>Hello World!</strong> が現れます。アプリの本画面に切り替わるまでの短い起動画面を<strong>スプラッシュ画面</strong>といいます。</p>
+<p>下の動画を再生して、猫の右耳の黄色い星を追ってください。猫が画面の中央で回り、薄くなって消えると、<strong>Hello World!</strong> が現れます。アプリの本画面に切り替わるまでの短い起動画面を<strong>スプラッシュ画面</strong>といいます。</p>
 <figure><video controls playsinline preload="none" poster="images/splash-rotation.webp" style="display:block;max-width:100%;max-height:26rem;margin:auto"><source src="videos/splash-rotation.mp4" type="video/mp4"></video><figcaption>猫が反時計回りに半回転して、本画面に切り替わります。<a href="videos/splash-rotation.mp4">動画を開く</a></figcaption></figure>
 <p>今日は <strong>A17SplashMotionLab</strong> を作ります。動かす絵を1つ思い浮かべましょう。片方の耳に星を描いた猫のように、上下や左右が見分けられる絵は回った向きが分かりやすくなります。</p>
 <div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-0"><span>動画で起動画面と、その後に現れる画面を見分け、自分が動かす絵を決めた。</span></label></div>
@@ -36,160 +36,50 @@
 <section id="step-2" aria-labelledby="title-2"><p class="step-meta">STEP 02</p><h2 id="title-2">絵を描いてPNGをアプリに入れる</h2>
 <p>お絵描きとアニメーションの設定は、Android Studioを使っているMacで行います。スマートフォンで教科書を読んでいる人は、Macでもこのページを開いてから次のリンクを押してください。</p>
 <p><a href="../icon-sketch/draw.html" target="_blank" rel="noopener">お絵描きツールを開く（別タブ）</a></p>
-<ol><li>白紙にペンで絵を描きます。「動物」の「猫」などを押し、用意された絵に好きな色や模様を加えても構いません。絵を中央に寄せ、端に少し透明な余白を残すと、起動画面の丸い表示範囲に収まりやすくなります。</li><li><strong>PNGを保存</strong>を押します。<code>my-icon.png</code> が保存されます。</li></ol>
+<ol><li>白紙にペンで絵を描きます。「動物」の「猫」などを押し、用意された絵に好きな色や模様を加えても構いません。起動画面のアイコンは丸く切り抜かれるため、絵を中央に寄せて端に少し透明な余白を残すと収まりやすくなります。猫の右耳の星の先端のように外側へ出た部分が少し見切れることがありますが、そのまま進めて構いません。</li><li><strong>PNGを保存</strong>を押します。<code>my-icon.png</code> が保存されます。</li></ol>
 <figure><a href="../icon-sketch/images/draw-finish.png"><img src="../icon-sketch/images/draw-finish.png" alt="お絵描きツールで描き終わった猫と「PNGを保存」ボタン" loading="lazy"></a><figcaption>市松模様の場所は透明になります。保存したら、この教科書のタブに戻ります。</figcaption></figure>
-<ol start="3"><li>保存したPNGを <code>app/src/main/res/drawable-nodpi</code> フォルダに <strong><code>my_icon.png</code></strong> という名前で置きます。</li></ol>
-<div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-2"><span>Android StudioのProject表示で、<code>drawable-nodpi</code> の中に <code>my_icon.png</code> が見える。</span></label></div>
-<div class="next"><a href="#step-3">次へ：SplashScreenライブラリを追加する →</a></div>
+<ol start="3"><li>保存したPNGを <code>app/src/main/res/drawable</code> フォルダに <strong><code>my_icon.png</code></strong> という名前で置きます。ハイフン（<code>-</code>）ではなくアンダースコア（<code>_</code>）にします。</li></ol>
+<div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-2"><span>Android StudioのProject表示で、<code>res/drawable</code> の中に <code>my_icon.png</code> が見える。</span></label></div>
+<div class="next"><a href="#step-3">次へ：起動画面の絵をテーマに1行追加する →</a></div>
 </section>
-<section id="step-3" aria-labelledby="title-3"><p class="step-meta">STEP 03</p><h2 id="title-3">SplashScreenライブラリを追加する</h2>
-<p>Android Studioの<strong>Project</strong>表示で、次の2つのファイルを開きます。<strong>左に「＋」が付いた緑の行</strong>を追加します。「＋」は画面上の目印です。</p>
-<h3>ライブラリとバージョンを登録する</h3>
-<p><code>gradle/libs.versions.toml</code> で、<code>[versions]</code> の末尾にバージョンを1行、<code>[libraries]</code> の直下にライブラリを1行追加します。次の見本は追加位置の周辺です。</p>
-<pre class="room-diff"><span class="room-diff-lines">[versions]
-agp = "9.1.1"
-junit = "4.13.2"
-junitVersion = "1.3.0"
-espressoCore = "3.7.0"
-appcompat = "1.8.0"
-material = "1.14.0"
-activity = "1.13.0"
-constraintlayout = "2.2.2"
-<ins>coreSplashscreen = "1.0.1"</ins>
-
-[libraries]
-<ins>androidx-core-splashscreen = { group = "androidx.core", name = "core-splashscreen", version.ref = "coreSplashscreen" }</ins>
-junit = { group = "junit", name = "junit", version.ref = "junit" }</span></pre>
-<h3>アプリで使うライブラリに加える</h3>
-<p><strong>appフォルダの中</strong>の <code>app/build.gradle.kts</code> で、<code>dependencies</code> 内の <code>implementation(libs.constraintlayout)</code> の次に1行追加します。</p>
-<pre class="room-diff"><span class="room-diff-lines">dependencies {
-    implementation(libs.appcompat)
-    implementation(libs.material)
-    implementation(libs.activity)
-    implementation(libs.constraintlayout)
-<ins>    implementation(libs.androidx.core.splashscreen)</ins>
-    testImplementation(libs.junit)
-    androidTestImplementation(libs.ext.junit)
-    androidTestImplementation(libs.espresso.core)
-}</span></pre>
-<p>エディタ上部の <strong>Sync Now</strong> を押し、同期が終わるまで待ちます。バーが見当たらなければ <strong>File → Sync Project with Gradle Files</strong> を選びます。</p>
-<div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-3"><span>Gradleの同期が成功し、<code>libs.androidx.core.splashscreen</code> の参照が解決された。</span></label></div>
-<div class="next"><a href="#step-4">次へ：起動画面の絵とテーマを設定する →</a></div>
-</section>
-<section id="step-4" aria-labelledby="title-4"><p class="step-meta">STEP 04</p><h2 id="title-4">起動画面の絵とテーマを設定する</h2>
-<h3>絵の周りに余白を付ける</h3>
-<p>起動アイコンは丸く切り抜かれるため、絵の周りに余白を付けて、猫の耳などが欠けにくくします。</p>
-<p>Android StudioのProject表示で <code>app/src/main/res/drawable</code> を右クリックし、<strong>New → File</strong> で <code>splash_art.xml</code> を作ります。次の内容を入力します。<code>@drawable/my_icon</code> はSTEP 02のPNGを指し、<code>12%</code> は各辺の内側に取る余白です。</p>
-<pre id="code-art"><code>&lt;inset xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;
-    android:inset=&quot;12%&quot; android:drawable=&quot;@drawable/my_icon&quot; /&gt;</code></pre>
-<h3>起動時と起動後のテーマを結び付ける</h3>
-<p><code>app/src/main/res/values/themes.xml</code> を開きます。一番下の <code>&lt;/resources&gt;</code> の手前に、下の見本の <code>Theme.A17SplashMotionLab.Splash</code> を追加します。</p>
+<section id="step-3" aria-labelledby="title-3"><p class="step-meta">STEP 03</p><h2 id="title-3">起動画面の絵をテーマに1行追加する</h2>
+<p>Android 12（API 31）以降は、最初からあるテーマファイルに1行追加するだけで起動画面の絵を指定できます。ライブラリの追加や <code>AndroidManifest.xml</code> の編集はいりません。</p>
+<p>Android Studioの<strong>Project</strong>表示で <code>app/src/main/res/values/themes.xml</code> を開きます。最初からある <code>Base.Theme.A17SplashMotionLab</code> の中に、下の見本にある <code>android:windowSplashScreenAnimatedIcon</code> の行を1行追加します。</p>
 <pre id="code-themes"><code>&lt;resources xmlns:tools=&quot;http://schemas.android.com/tools&quot;&gt;
     &lt;!-- Base application theme. --&gt;
     &lt;style name=&quot;Base.Theme.A17SplashMotionLab&quot; parent=&quot;Theme.Material3.DayNight.NoActionBar&quot;&gt;
         &lt;!-- Customize your light theme here. --&gt;
         &lt;!-- &lt;item name=&quot;colorPrimary&quot;&gt;@color/my_light_primary&lt;/item&gt; --&gt;
+        &lt;item name=&quot;android:windowSplashScreenAnimatedIcon&quot;&gt;@drawable/my_icon&lt;/item&gt;
     &lt;/style&gt;
 
     &lt;style name=&quot;Theme.A17SplashMotionLab&quot; parent=&quot;Base.Theme.A17SplashMotionLab&quot; /&gt;
-
-    &lt;style name=&quot;Theme.A17SplashMotionLab.Splash&quot; parent=&quot;Theme.SplashScreen&quot;&gt;
-        &lt;item name=&quot;windowSplashScreenBackground&quot;&gt;#FFFFFF&lt;/item&gt;
-        &lt;item name=&quot;windowSplashScreenAnimatedIcon&quot;&gt;@drawable/splash_art&lt;/item&gt;
-        &lt;item name=&quot;android:windowSplashScreenBehavior&quot; tools:targetApi=&quot;33&quot;&gt;icon_preferred&lt;/item&gt;
-        &lt;item name=&quot;postSplashScreenTheme&quot;&gt;@style/Theme.A17SplashMotionLab&lt;/item&gt;
-    &lt;/style&gt;
 &lt;/resources&gt;</code></pre>
-<p><code>windowSplashScreenBackground</code> は起動画面の背景色、<code>windowSplashScreenAnimatedIcon</code> は中央に表示する絵です。<code>postSplashScreenTheme</code> は起動画面が閉じた後に使うテーマです。</p>
-<p>Android 13以降で起動アイコンを表示する指定が <code>icon_preferred</code> です。この行の <code>tools:targetApi="33"</code> は、対象のAPIレベルをAndroid Studioの検査ツールに伝えます。</p>
-<div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-4"><span><code>values/themes.xml</code> の起動用テーマが <code>@drawable/splash_art</code> を参照し、<code>splash_art.xml</code> が自分の絵 <code>@drawable/my_icon</code> を参照している。</span></label></div>
-<div class="next"><a href="#step-5">次へ：起動時に使うテーマとJavaの貼り付け場所を決める →</a></div>
+<p><code>@drawable/my_icon</code> は、STEP 02で <code>res/drawable</code> に入れた <code>my_icon.png</code> を指します。この時点では、追加した絵は起動画面に表示されますが、まだ動きません。</p>
+<div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-3"><span><code>values/themes.xml</code> の <code>Base.Theme.A17SplashMotionLab</code> 内に <code>@drawable/my_icon</code> を指す1行が入っている。</span></label></div>
+<div class="next"><a href="#step-4">次へ：自分の絵で動きを選び、コードを生成する →</a></div>
 </section>
-<section id="step-5" aria-labelledby="title-5"><p class="step-meta">STEP 05</p><h2 id="title-5">起動時に使うテーマとJavaの貼り付け場所を決める</h2>
-<h3>アプリ一覧のアイコンと起動時のテーマを指定する</h3>
-<p><code>app/src/main/AndroidManifest.xml</code> を開きます。<code>&lt;application</code> の <code>android:icon</code> と <code>android:roundIcon</code> の値を <code>@drawable/splash_art</code> に変えます。次に <code>android:name=".MainActivity"</code> を探し、その <code>&lt;activity</code> の属性に <code>android:theme="@style/Theme.A17SplashMotionLab.Splash"</code> を1行追加します。アプリ一覧にも、起動時にも同じ絵が使われます。</p>
-<details><summary>AndroidManifest.xml の属性の位置を確認する</summary>
-<pre id="code-manifest"><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
-&lt;manifest xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;
-    xmlns:tools=&quot;http://schemas.android.com/tools&quot;&gt;
-
-    &lt;application
-        android:allowBackup=&quot;true&quot;
-        android:dataExtractionRules=&quot;@xml/data_extraction_rules&quot;
-        android:fullBackupContent=&quot;@xml/backup_rules&quot;
-        android:icon=&quot;@drawable/splash_art&quot;
-        android:label=&quot;@string/app_name&quot;
-        android:roundIcon=&quot;@drawable/splash_art&quot;
-        android:supportsRtl=&quot;true&quot;
-        android:theme=&quot;@style/Theme.A17SplashMotionLab&quot;&gt;
-        &lt;activity
-            android:name=&quot;.MainActivity&quot;
-            android:theme=&quot;@style/Theme.A17SplashMotionLab.Splash&quot;
-            android:exported=&quot;true&quot;&gt;
-            &lt;intent-filter&gt;
-                &lt;action android:name=&quot;android.intent.action.MAIN&quot; /&gt;
-
-                &lt;category android:name=&quot;android.intent.category.LAUNCHER&quot; /&gt;
-            &lt;/intent-filter&gt;
-        &lt;/activity&gt;
-    &lt;/application&gt;
-
-&lt;/manifest&gt;</code></pre>
-</details>
-<h3>MainActivityに貼り付け場所を用意する</h3>
-<p><code>app/src/main/java/jp/ac/jec/a17splashmotionlab/MainActivity.java</code> を開きます。最初からある <code>onCreate()</code> に次の変更を加えます。</p>
-<ol><li><code>import</code> が並ぶところに <code>import androidx.core.splashscreen.SplashScreen;</code> を入力します。</li>
-<li><code>super.onCreate(savedInstanceState);</code> の<strong>直前</strong>に <code>SplashScreen splashScreen = SplashScreen.installSplashScreen(this);</code> を入力します。この変数を、あとでツールのコードが使います。</li>
-<li><code>return insets;</code> の次の行の <code>});</code> を探します。これは元からある余白の処理の終わりです。その<strong>次の行</strong>に、下の見本の「ここから」と「ここまで」のコメントを入力し、間に空行を作ります。2つとも <code>onCreate()</code> の閉じ波かっこの内側です。</li></ol>
-<pre id="code-prepare"><code>package jp.ac.jec.a17splashmotionlab;
-
-import android.os.Bundle;
-
-import androidx.activity.EdgeToEdge;
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.splashscreen.SplashScreen;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
-
-public class MainActivity extends AppCompatActivity {
-
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        SplashScreen splashScreen = SplashScreen.installSplashScreen(this);
-        super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_main);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -&gt; {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
-
-        // ここから：アニメーションツールでコピーしたコード
-        // ここまで：アニメーションツールでコピーしたコード
-    }
-}</code></pre>
-<p><strong>Run ▶</strong> で実行します。この段階では、絵はまだ回転しません。起動が終わり、中央に <code>Hello World!</code> が表示されれば、次のSTEPで動きを付けられます。</p>
-<div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-5"><span><code>MainActivity.java</code> に貼り付け場所を作り、エラーなく本画面まで進めた。</span></label></div>
-<div class="next"><a href="#step-6">次へ：自分の絵で動きを選び、コードを生成する →</a></div>
-</section>
-<section id="step-6" aria-labelledby="title-6"><p class="step-meta">STEP 06</p><h2 id="title-6">自分の絵で動きを選び、コードを生成する</h2>
+<section id="step-4" aria-labelledby="title-4"><p class="step-meta">STEP 04</p><h2 id="title-4">自分の絵で動きを選び、コードを生成する</h2>
 <p><a href="animate.html" target="_blank" rel="noopener">お絵描きアニメーションを開く（別タブ）</a></p>
-<ol><li><strong>PNGを選ぶ</strong>を押し、STEP 02で置いた <code>app/src/main/res/drawable-nodpi/my_icon.png</code> を開きます。プレビューの絵が自分の絵に変わります。</li>
-<li>「動きを選ぶ」で<strong>回転</strong>を押します。「回る向き」を<strong>反時計回り</strong>にし、「再生時間」を <strong>750 ms</strong>、「回転角度」を <strong>180°</strong> にして<strong>再生</strong>を押しましょう。右耳の星のように、絵の一部を目で追うと動きが分かります。</li></ol>
+<ol><li><strong>PNGを選ぶ</strong>を押し、STEP 02で置いた <code>app/src/main/res/drawable/my_icon.png</code> を開きます。プレビューの絵が自分の絵に変わります。</li>
+<li>開いた直後は「動きを選ぶ」が<strong>回転</strong>、「回る向き」が<strong>反時計回り</strong>、「再生時間」が <strong>750 ms</strong>、「回転角度」が <strong>180°</strong> になっています。<strong>再生</strong>を押して、動きを確かめましょう。右耳の星のように、絵の一部を目で追うと向きが分かります。</li></ol>
 <figure><a href="images/animation-settings.webp"><img src="images/animation-settings.webp" alt="自分の猫のPNGで、回転・反時計回り・750ミリ秒・180度を選んだ画面" loading="lazy"></a><figcaption>180°は半回転、750 msは0.75秒です。「Javaで変える値」にも同じ設定が表示されます。</figcaption></figure>
-<p>ほかの動きも押してみましょう。<strong>バウンス</strong>は絵を上に跳ねさせ、<strong>パルス</strong>は同じ位置で一度ふくらませます。違いを試したら、自分のアプリに使う動きを1つ決めて選びます。以下の完成例は回転を選んだ場合です。</p>
+<p>ほかの動きも押してみましょう。<strong>バウンス</strong>は絵を上に跳ねさせて元へ戻し、<strong>パルス</strong>は同じ位置で一度ふくらませて元へ戻します。違いを試したら、自分のアプリに使う動きを1つ決めて選びます。以下の完成例は回転（反時計回り・180°・750 ms）を選んだ場合です。</p>
 <ol start="3"><li><strong>Javaコードを見る</strong>を開きます。出力の最初にある <code>durationMs</code> の数値を「再生時間」と見比べてから、<strong>コードをコピー</strong>を押します。ツールのタブを開いたまま、Android Studioに戻ります。</li></ol>
 <figure><a href="images/animation-code.webp"><img src="images/animation-code.webp" alt="Javaコードを見るを開き、選んだ値を反映したコードとコピーボタンが表示された画面" loading="lazy"></a><figcaption>「コードをコピー」は、設定した動き1種類について、値を指定する行からアニメーション終了時の処理までをまとめてコピーします。</figcaption></figure>
-<div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-6"><span>自分のPNGで動きを試し、使いたい動きのJavaコードをコピーできた。</span></label></div>
-<div class="next"><a href="#step-7">次へ：コードを貼ってアプリを起動する →</a></div>
+<div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-4"><span>自分のPNGで動きを試し、使いたい動きのJavaコードをコピーできた。</span></label></div>
+<div class="next"><a href="#step-5">次へ：コードを貼ってアプリを起動する →</a></div>
 </section>
-<section id="step-7" aria-labelledby="title-7"><p class="step-meta">STEP 07</p><h2 id="title-7">コードを貼ってアプリを起動する</h2>
-<ol><li><code>MainActivity.java</code> に戻り、STEP 05で入力した「ここから」と「ここまで」の<strong>間の空行</strong>をクリックします。<kbd>⌘</kbd>＋<kbd>V</kbd> でツールのコードを貼り付けます。</li>
-<li>冒頭の <code>durationMs</code> が自分の決めた時間か確かめます。回転を選んだときは、その下の <code>rotationDegrees</code> が角度、<code>clockwise</code> が向きです。最後の <code>});</code> の下に「ここまで」が残っていることも確かめます。</li>
-<li><strong>Run ▶</strong> を押して変更を反映します。もう一度起動画面を見るには、実行中のアプリをAndroid Studioの <strong>Stop ■</strong> で停止します。エミュレータのホーム画面から上へスワイプし、アプリ一覧で <strong>A17SplashMotionLab</strong> の自分の絵をタップします。</li></ol>
-<figure><a href="images/splash-rotation.webp"><img src="images/splash-rotation.webp" alt="指定エミュレータの白い起動画面で猫が回転している途中の様子" loading="lazy"></a><figcaption>回転を選んだ見本です。自分の絵が選んだ通りに動き、その後で中央に「Hello World!」が表示されます。</figcaption></figure>
+<section id="step-5" aria-labelledby="title-5"><p class="step-meta">STEP 05</p><h2 id="title-5">コードを貼ってアプリを起動する</h2>
+<ol><li><code>app/src/main/java/jp/ac/jec/a17splashmotionlab/MainActivity.java</code> を開きます。<code>onCreate()</code> 内の <code>return insets;</code> の次の行の <code>});</code> を探します。その<strong>次の行</strong>に、次の2行のコメントを入力して間に空行を作ります。どちらも <code>onCreate()</code> の閉じ波かっこの内側です。</li></ol>
+<pre><code>        // ここから：アニメーションツールでコピーしたコード
+
+        // ここまで：アニメーションツールでコピーしたコード</code></pre>
+<ol start="2"><li>「ここから」と「ここまで」の<strong>間の空行</strong>をクリックし、<kbd>⌘</kbd>＋<kbd>V</kbd> でツールのコードを貼り付けます。新しい <code>import</code> を足す必要はありません。</li>
+<li>冒頭の <code>durationMs</code> が自分の決めた時間か確かめます。回転を選んだときは、その下の <code>rotationDegrees</code> が角度（プラスで時計回り、マイナスで反時計回り）です。最後の <code>});</code> の下に「ここまで」が残っていることも確かめます。</li>
+<li><strong>Run ▶</strong> を押して変更を反映します。もう一度起動画面を見るには、実行中のアプリをAndroid Studioの <strong>Stop ■</strong> で停止します。エミュレータのホーム画面から上へスワイプし、アプリ一覧で <strong>A17SplashMotionLab</strong> のアイコンをタップします。</li></ol>
+<figure><a href="images/splash-rotation.webp"><img src="images/splash-rotation.webp" alt="指定エミュレータの起動画面で猫が回転している途中の様子" loading="lazy"></a><figcaption>回転を選んだ見本です。自分の絵が選んだ通りに動き、その後で中央に「Hello World!」が表示されます。</figcaption></figure>
+<p><code>getSplashScreen().setOnExitAnimationListener(...)</code> で起動画面が閉じるときの動きを登録します。<code>icon.animate()</code> で動きと再生時間を指定し、終わったら <code>withEndAction</code> の中で <code>splashScreenView.remove()</code> を呼んで起動画面を取り除きます。</p>
 <details><summary>回転を選んだ場合の MainActivity.java 全体を照合する</summary>
 <pre id="code-main"><code>package jp.ac.jec.a17splashmotionlab;
 
@@ -198,7 +88,6 @@ import android.os.Bundle;
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
-import androidx.core.splashscreen.SplashScreen;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
@@ -206,7 +95,6 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        SplashScreen splashScreen = SplashScreen.installSplashScreen(this);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
@@ -218,38 +106,32 @@ public class MainActivity extends AppCompatActivity {
 
         // ここから：アニメーションツールでコピーしたコード
         int durationMs = 750; // 再生時間（ミリ秒）
-        int rotationDegrees = 180; // 回転角度（度）
-        boolean clockwise = false; // true は時計回り、false は反時計回り
+        int rotationDegrees = -180; // 回転角度（プラスで時計回り、マイナスで反時計回り）
 
-        splashScreen.setOnExitAnimationListener(provider -&gt; {
-            android.view.View icon = provider.getIconView();
-            float endAngle = clockwise ? rotationDegrees : -rotationDegrees;
-
-            android.animation.ObjectAnimator animation = android.animation.ObjectAnimator.ofPropertyValuesHolder(
-                    icon,
-                    android.animation.PropertyValuesHolder.ofFloat(
-                            android.view.View.ROTATION, 0f, endAngle),
-                    android.animation.PropertyValuesHolder.ofFloat(
-                            android.view.View.ALPHA, 1f, 0f));
-            animation.setDuration(durationMs);
-            animation.setInterpolator(new android.view.animation.LinearInterpolator());
-            animation.addListener(new android.animation.AnimatorListenerAdapter() {
-                @Override
-                public void onAnimationEnd(android.animation.Animator animator) {
-                    provider.remove();
-                }
-            });
-            animation.start();
+        getSplashScreen().setOnExitAnimationListener(splashScreenView -&gt; {
+            var icon = splashScreenView.getIconView();
+            if (icon == null) {
+                splashScreenView.remove();
+                return;
+            }
+            icon.animate()
+                    .rotation(rotationDegrees)
+                    .alpha(0f)
+                    .setDuration(durationMs)
+                    .withEndAction(() -&gt; {
+                        splashScreenView.remove();
+                    })
+                    .start();
         });
         // ここまで：アニメーションツールでコピーしたコード
     }
 }</code></pre>
 </details>
 <p>動きを選び直したときは、ツールで新しいコードをコピーします。「ここから」と「ここまで」の間にある以前のコード全体を選び、貼り替えてから <strong>Run ▶</strong> を押します。</p>
-<div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-7"><span>アプリ一覧から起動すると自分の絵が選んだ通りに動いて消え、その後に <code>Hello World!</code> が表示された。</span></label></div>
-<div class="next"><a href="#step-8">次へ：ミニ練習：再生時間を変えて比べる →</a></div>
+<div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-5"><span>アプリ一覧から起動すると自分の絵が選んだ通りに動いて消え、その後に <code>Hello World!</code> が表示された。</span></label></div>
+<div class="next"><a href="#step-6">次へ：ミニ練習：再生時間を変えて比べる →</a></div>
 </section>
-<section id="step-8" aria-labelledby="title-8"><p class="step-meta">STEP 08</p><h2 id="title-8">ミニ練習：再生時間を変えて比べる</h2>
+<section id="step-6" aria-labelledby="title-6"><p class="step-meta">STEP 06</p><h2 id="title-6">ミニ練習：再生時間を変えて比べる</h2>
 <p>同じ絵、同じ動きで<strong>再生時間だけ</strong>を変えてみましょう。生成コードの先頭付近を見ると、「Javaで変える値」と同じ変数が並んでいます。</p>
 <ol><li><code>MainActivity.java</code> の「ここから」のすぐ下で、<code>int durationMs =</code> を探します。元の数値をメモし、<strong>1000</strong> に書き換えます。すでに1000なら <strong>500</strong> にします。1,000ミリ秒は1秒です。</li>
 <li><strong>Run ▶</strong> を押し、起動画面の動きをもう一度見ます。例えば元が750なら、同じ角度を前よりゆっくり回ります。元が1000で500に変えたときは、半分の時間で同じ動きを終えます。</li></ol>
@@ -259,20 +141,20 @@ public class MainActivity extends AppCompatActivity {
 <tr><td>フェード</td><td>終了時の不透明度 <code>endOpacityPercent</code></td><td><code>0</code> で透明、<code>50</code> で半分の濃さになってから閉じます。</td></tr>
 <tr><td>スライド</td><td>方向 <code>direction</code>、移動距離 <code>distancePercent</code></td><td><code>"up"</code> は上、<code>"down"</code> は下、<code>"left"</code> は左、<code>"right"</code> は右。<code>100</code> は絵の枠1個分の幅または高さです。</td></tr>
 <tr><td>ズーム</td><td>拡大・縮小 <code>zoomIn</code>、大きさの変化量 <code>scaleChangePercent</code></td><td><code>true</code> と <code>50</code> なら元の1.5倍、<code>false</code> と <code>50</code> なら半分の大きさへ変わります。</td></tr>
-<tr><td>回転</td><td>回る向き <code>clockwise</code>、回転角度 <code>rotationDegrees</code></td><td><code>false</code> は反時計回り、<code>true</code> は時計回り。<code>90</code> は4分の1回転、<code>180</code> は半回転です。</td></tr>
-<tr><td>バウンス</td><td>跳ねる高さ <code>jumpHeightPercent</code></td><td><code>50</code> なら絵の枠の高さの半分だけ跳ねて戻ります。</td></tr>
-<tr><td>パルス</td><td>ふくらむ割合 <code>pulsePercent</code></td><td><code>35</code> なら幅と高さがいったん1.35倍になり、元の大きさに戻ります。</td></tr>
+<tr><td>回転</td><td>回転角度 <code>rotationDegrees</code></td><td>プラスで時計回り、マイナスで反時計回り。<code>-180</code> は反時計回りに半回転、<code>90</code> は時計回りに4分の1回転です。</td></tr>
+<tr><td>バウンス</td><td>跳ねる高さ <code>jumpHeightPercent</code></td><td><code>50</code> なら絵の枠の高さの半分だけ跳ねて戻ります。前半の <code>durationMs / 2</code> で上がり、後半で戻ります。</td></tr>
+<tr><td>パルス</td><td>ふくらむ割合 <code>pulsePercent</code></td><td><code>35</code> なら幅と高さがいったん1.35倍になり、元の大きさに戻ります。前半の <code>durationMs / 2</code> でふくらみ、後半で戻ります。</td></tr>
 </tbody></table></details>
-<div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-8"><span>Javaで変更した再生時間に合わせて動きが速く、または遅くなったことを自分の目で確認した。</span></label></div>
+<div class="check"><p class="box-title">ここで止まって、確認</p><label><input type="checkbox" data-check="step-6"><span>Javaで変更した再生時間に合わせて動きが速く、または遅くなったことを自分の目で確認した。</span></label></div>
 
 </section>
 
 <section id="help"><h2>困ったとき</h2>
 <table><thead><tr><th>起きていること</th><th>最初に見るところ</th></tr></thead><tbody>
-<tr><td>名前に使えない文字のエラー、または <code>my_icon</code> が赤い</td><td>Project表示で <code>app/src/main/res/drawable-nodpi/my_icon.png</code> を探します。Finderの「情報を見る」で、拡張子が二重になっていないか、名前の区切りがアンダースコアか確認します。</td></tr>
-<tr><td><code>libs.androidx.core.splashscreen</code> や <code>SplashScreen</code> が赤い</td><td>STEP 03の2つの見出しの位置と <code>app/build.gradle.kts</code> を確かめ、同期します。STEP 05のimportの先頭が <code>androidx.core</code> かを見ます。</td></tr>
-<tr><td>絵が違う、または動かない</td><td>ツールのプレビューだけが自分の絵なら、STEP 02のアプリ側のPNGを確認します。STEP 05の起動テーマと <code>installSplashScreen</code> の位置を見直して <strong>Run ▶</strong> します。Android Studioから停止したあと、アプリ一覧のA17をタップして起動し直します。</td></tr>
-<tr><td>クリップボードにコピーできない</td><td>「Javaコードを見る」に表示されたコード全体を選んで <kbd>⌘</kbd>＋<kbd>C</kbd> します。コードの最終行 <code>});</code> までをSTEP 07の場所に貼ります。</td></tr>
-<tr><td>貼ったあとに変数の重複や波かっこのエラーが出た</td><td>「ここから」と「ここまで」の間を空に戻し、使う動きのコード一式を1回貼ります。元からある余白の処理と2つの閉じ波かっこはSTEP 05の見本と照合します。</td></tr>
+<tr><td>名前に使えない文字のエラー、または <code>my_icon</code> が赤い</td><td>Project表示で <code>app/src/main/res/drawable/my_icon.png</code> を探します。Finderの「情報を見る」で、拡張子が二重になっていないか、名前の区切りがアンダースコア（<code>_</code>）か確認します。</td></tr>
+<tr><td><code>getSplashScreen()</code> が赤い</td><td><code>app/build.gradle.kts</code> の <code>minSdk</code> が <code>31</code> 以上か確かめます。STEP 01でMinimum SDKに <strong>API 31（Android 12.0）</strong> を選んでいれば使えます。</td></tr>
+<tr><td>絵が違う、または動かない</td><td>ツールのプレビューだけが自分の絵なら、STEP 02のPNGの置き場所と名前、STEP 03の <code>values/themes.xml</code> の1行を確認します。コードが「ここから」と「ここまで」の間にあるかを確かめて <strong>Run ▶</strong> し、一度 <strong>Stop ■</strong> で停止してからアプリ一覧のA17をタップして起動し直します。</td></tr>
+<tr><td>クリップボードにコピーできない</td><td>「Javaコードを見る」に表示されたコード全体を選んで <kbd>⌘</kbd>＋<kbd>C</kbd> します。コードの最終行 <code>});</code> までをSTEP 05の場所に貼ります。</td></tr>
+<tr><td>貼ったあとに変数の重複や波かっこのエラーが出た</td><td>「ここから」と「ここまで」の間を空に戻し、使う動きのコード一式を1回貼ります。元からある余白の処理と閉じ波かっこはSTEP 05の見本と照合します。</td></tr>
 </tbody></table><p>まだ進めないときは、作業中のSTEP番号と、最初に出たエラーまたはエミュレータ画面を先生に見せてください。</p></section>
 </main></div></body></html>

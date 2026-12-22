@@ -6,37 +6,35 @@
 <header class="topbar"><span class="brand">JEC / Androidプログラミング1</span><a href="../../docs/splash-motion-lab/index.html">A17の教科書へ戻る</a></header>
 <main id="main"><div class="hero"><p class="eyebrow">ANDROID PROGRAMMING 1 / 教員用</p><h1>A17 手描きの起動アイコン</h1>
 
-<p class="lede">学生が描いた透明PNGをアプリに入れ、自分で選んだ動きで起動画面から本画面へ移るところを確認します。新しく扱うのはAndroidXの <code>SplashScreen</code> です。</p></div>
+<p class="lede">学生が描いた透明PNGをアプリに入れ、自分で選んだ動きで起動画面から本画面へ移るところを確認します。新しく扱うのはAndroid 12（API 31）以降のOS標準 <code>getSplashScreen()</code> と <code>ViewPropertyAnimator</code> です。</p></div>
 <section><h2>授業前の準備</h2>
 <ol><li>Android Studio Panda 2 | 2025.3.2、Java、Empty Views Activity、Minimum SDK API 31を用意します。プロジェクト名は <code>A17SplashMotionLab</code>、パッケージ名は <code>jp.ac.jec.a17splashmotionlab</code> です。</li>
-<li>指定エミュレータ <strong>jec_26cm_android1_Pixel 9a</strong> でシステムのアニメーションが有効なことを確かめます。Gradleでライブラリを初めて取得するMacはネットワーク接続が必要です。</li>
-<li>配布用の教材を展開し、<a href="../../docs/splash-motion-lab/index.html">教科書</a>から<a href="../../docs/icon-sketch/draw.html">お絵描きツール</a>と<a href="../../docs/splash-motion-lab/animate.html">アニメーションツール</a>を開きます。作例には右耳に星を描いた猫を用い、白い背景で回る向きを追えるようにしています。</li></ol></section>
+<li>指定エミュレータ <strong>jec_26cm_android1_Pixel 9a</strong> でシステムのアニメーションが有効なことを確かめます。</li>
+<li>配布用の教材を展開し、<a href="../../docs/splash-motion-lab/index.html">教科書</a>から<a href="../../docs/icon-sketch/draw.html">お絵描きツール</a>と<a href="../../docs/splash-motion-lab/animate.html">アニメーションツール</a>を開きます。作例には右耳に星を描いた猫を用い、回る向きを追えるようにしています。</li></ol></section>
 <section><h2>この単元の教材方針</h2>
 <table><thead><tr><th>決めたこと</th><th>理由と授業での見せ方</th></tr></thead><tbody>
-<tr><td>Panda 2のひな形から <code>MainActivity.java</code> だけを編集する</td><td>学生が動かすのは起動時のアイコンです。<code>AppCompatActivity</code>、<code>EdgeToEdge</code>、<code>ViewCompat</code> の余白処理と、本画面の初期レイアウトを生かします。<code>Hello World!</code> が出れば本画面に到着したと判断できます。補助Javaクラスや本画面の動き選択ボタンは追加しません。</td></tr>
-<tr><td>自分のPNGをアプリとツールの両方に読み込む</td><td>アプリでは <code>res/drawable-nodpi/my_icon.png</code> を起動用テーマから参照します。ツールでプレビューする画像も同じPNGにすると、選んだ動きが自分の絵に合うかを、ビルドの前に試せます。学生がテンプレートをそのまま使う選択も認めます。</td></tr>
-<tr><td>生成結果を学生自身が貼り付ける</td><td>ツールが出すコードは、学生自身が選んだ動きと数値の組み合わせです。教科書では、ライブラリや起動テーマの設定、インストールする1行、貼り付け位置を入力します。その後、学生がツールの「コードをコピー」を押し、<code>onCreate()</code> のコメント間に貼ります。教材本文のコードブロックは目視で照合するために置きます。</td></tr>
-<tr><td>起動用テーマを <code>values/themes.xml</code> にまとめる</td><td>Android 13（API 33）以降は <code>icon_preferred</code> を読み取ります。Android 12・12Lはその項目を使わず、同じテーマから背景と絵を読み取ります。<code>tools:targetApi="33"</code> は、その1行の対象バージョンをAndroid StudioのLintに伝えます。</td></tr>
-<tr><td>スプラッシュが閉じるタイミングで絵を動かす</td><td><code>setOnExitAnimationListener</code> が起動アイコンのViewを受け取るため、自作PNGをベクター化せずに動かせます。<code>provider.remove()</code> は演出の終了後に起動画面を取り除くための処理です。起動を一定時間止める処理や専用Activityは用意しません。</td></tr>
-<tr><td>6種類から1つ選び、時間を1か所だけ変える</td><td>見本では回転の向き・角度を猫の耳で見せます。他の5種類を選んだ学生も同じ達成条件です。アニメーターの全APIを習得させる課題にはせず、ツール上の値とJavaの変数が対応するところを実感させます。</td></tr>
+<tr><td>Panda 2のひな形から3か所だけ変える</td><td>変更するのは <code>res/drawable/my_icon.png</code> の配置、<code>values/themes.xml</code> の1行追加、<code>MainActivity.java</code> への貼り付けだけです。<code>gradle/libs.versions.toml</code>・<code>app/build.gradle.kts</code>（AndroidX <code>core-splashscreen</code> なし）・<code>AndroidManifest.xml</code>（ランチャーアイコンは初期値 <code>@mipmap/ic_launcher</code> のまま）・<code>activity_main.xml</code> は初期状態のまま保ちます。</td></tr>
+<tr><td><code>res/drawable/my_icon.png</code> に直接置く</td><td>他単元と同じ <code>res/drawable/</code> に置き、<code>drawable-nodpi/</code> や余白用XML（<code>splash_art.xml</code>）は作りません。右耳の星の先端などが円形マスクで少し見切れる点は、手順の単純さを優先して許容します。ツールでも同じPNGを読み込んでビルド前に確認させます。</td></tr>
+<tr><td>既存テーマ <code>Base.Theme.A17SplashMotionLab</code> に1行だけ足す</td><td><code>&lt;item name="android:windowSplashScreenAnimatedIcon"&gt;@drawable/my_icon&lt;/item&gt;</code> の1行だけに絞ります。背景色指定・<code>windowSplashScreenBehavior</code>・別テーマ <code>*.Splash</code>・<code>postSplashScreenTheme</code> は扱いません。</td></tr>
+<tr><td>OS標準 <code>getSplashScreen()</code> ＋ <code>ViewPropertyAnimator</code> を使う</td><td>追加ライブラリと追加 <code>import</code> を不要にし、完全修飾名も避けます。終了処理はメソッド参照（<code>::</code>）を使わず、波かっこ付きラムダ <code>withEndAction(() -&gt; { splashScreenView.remove(); })</code> で統一します。<code>icon == null</code> の場合はそのまま <code>splashScreenView.remove()</code> して戻ります。</td></tr>
+<tr><td>バウンス・パルスも <code>icon.animate()</code> の2段階チェーンで書く</td><td><code>ObjectAnimator</code> や <code>PropertyValuesHolder</code> を混ぜず、全6種類を同じ <code>ViewPropertyAnimator</code> の型に揃えます。往路と復路はそれぞれ <code>durationMs / 2</code> とし、<code>withEndAction</code> でつなぎます。</td></tr>
+<tr><td>回転ツールUIは「回る向き」＋角度を残し、出力変数だけ符号付き1つにする</td><td>UI上では学生が直感的に選べる「反時計回り／時計回り」と正の角度（15〜360°）を残し、生成コードでは <code>int rotationDegrees = -180;</code> のように1変数で表現します。初期値は750 ms・反時計回り・180°で、見本アプリの <code>MainActivity.java</code> と一致します。</td></tr>
+<tr><td>6種類から1つ選び、時間を1か所だけ変える</td><td>見本では回転の向き・角度を猫の耳で見せます。他の5種類を選んだ学生も同じ達成条件です。APIの網羅は目的とせず、ツール上の値とJavaの変数が対応するところを実感させます。</td></tr>
 </tbody></table></section>
 <section><h2>授業の進め方</h2>
 <table><thead><tr><th>STEP</th><th>学生の操作</th><th>区切りで見るところ</th></tr></thead><tbody>
-<tr><td>00〜01</td><td>見本動画で猫の星を追い、新規プロジェクトを作る。</td><td>初期状態で <code>Hello World!</code> を表示できる。ここで一度起動できていると、以降の入力との差を切り分けられる。</td></tr>
-<tr><td>02〜03</td><td>絵を描いてPNGを配置し、Version Catalogとapp側の依存関係を入力して同期する。</td><td>Project表示で <code>drawable-nodpi</code> の中に <code>my_icon.png</code> が見える。<code>libs.androidx.core.splashscreen</code> が解決できる。</td></tr>
-<tr><td>04〜05</td><td>絵に余白を付け、起動用テーマを1つ追加する。Manifestにそのテーマを指定し、Javaに貼り付け範囲を用意する。</td><td>通常テーマに戻る指定があり、<code>installSplashScreen(this)</code> は <code>super.onCreate</code> の直前。アプリが本画面に進む。</td></tr>
-<tr><td>06〜07</td><td>自分のPNGをツールで開き、動きを選んで再生し、コードを1回貼る。エミュレータで停止・再起動する。</td><td>起動画面で絵が動き、直後に本画面が開く。起動中に一瞬だけ見えるため、必要に応じてもう一度起動し、向きや大きさを観察する。</td></tr>
-<tr><td>08</td><td>Javaの <code>durationMs</code> を1か所変更し、再び起動する。</td><td>同じ絵と動きで、変更前と後の時間を比べられる。回転を選んだ学生には向きを保って速度が変わったかを聞く。</td></tr>
+<tr><td>00〜01</td><td>見本動画で猫の星を追い、新規プロジェクトを作る。</td><td>初期状態で <code>Hello World!</code> を表示できる。Minimum SDKがAPI 31であることを確認しておく。</td></tr>
+<tr><td>02〜03</td><td>絵を描いて <code>res/drawable/my_icon.png</code> を置き、<code>values/themes.xml</code> に1行追加する。</td><td>Project表示で <code>res/drawable</code> の中に <code>my_icon.png</code> が見える。<code>Base.Theme.A17SplashMotionLab</code> に <code>android:windowSplashScreenAnimatedIcon</code> がある。</td></tr>
+<tr><td>04〜05</td><td>自分のPNGをツールで開き、動きを選んでコードをコピーし、<code>MainActivity.java</code> のコメント間に貼って実行・再起動する。</td><td>追加 <code>import</code> なしでビルドが通り、アプリ一覧から起動すると絵が動いて本画面が開く。</td></tr>
+<tr><td>06</td><td>Javaの <code>durationMs</code> を1か所変更し、再び起動する。</td><td>同じ絵と動きで、変更前と後の時間を比べられる。回転を選んだ学生には向きを保って速度が変わったかを聞く。</td></tr>
 </tbody></table></section>
 <section><h2>STEPごとの照合コード</h2>
-<ul><li>STEP 03　<a href="code/03-libs.versions.toml">ライブラリの版と参照名</a>・<a href="code/03-build.gradle.kts">app側の依存関係</a></li>
-<li>STEP 04　<a href="code/04-splash_art.xml">絵の余白</a>・<a href="code/04-themes.xml">起動用テーマと起動後のテーマ</a></li>
-<li>STEP 05　<a href="code/05-AndroidManifest.xml">起動テーマを指定するManifest</a>・<a href="code/05-MainActivity.java">インストールと貼り付け場所</a></li>
-<li>STEP 07　<a href="code/07-MainActivity.java">回転例を貼り付けたMainActivity</a>。時間は750ミリ秒、角度は180度、反時計回りです。</li></ul></section>
+<ul><li>STEP 03　<a href="code/03-themes.xml">起動画面の絵を1行追加した themes.xml</a></li>
+<li>STEP 05　<a href="code/05-MainActivity.java">回転例を貼り付けた MainActivity.java</a>（750ミリ秒・<code>rotationDegrees = -180</code>）</li></ul></section>
 <section><h2>完成の確認とつまずいたときの声かけ</h2>
 <ul><li>学生のアプリを停止し、アプリ一覧からもう一度起動したときに、自分のPNGが選んだ動きで <code>Hello World!</code> に切り替わるかを見ます。見本と異なる絵、色、動きも認めます。</li>
-<li>画像が解決できないときは、Finderの「情報を見る」でファイル名と拡張子を確かめ、<code>my-icon.png</code> や <code>my_icon.png.png</code> になっていないかを見ます。</li>
-<li>絵が静止したままなら、試しているのがプレビューかアプリかを最初に確かめます。アプリでは、生成結果がコメント間にあり、再ビルド・停止後の再起動を行ったか、システム設定でアニメーションが無効になっていないかを確認します。</li>
-<li>同期後もコンパイルが通らなければ、<code>androidx.core.splashscreen.SplashScreen</code> のimportを確認します。<code>AppCompatActivity</code> がテーマ関連で停止する場合は、<code>postSplashScreenTheme</code> が元のMaterialテーマを指すかを見ます。</li></ul></section>
-<section><h2>写真と動画</h2><p>STEP 01の新規作成・テンプレート選択の画像は、A01で使用しているPanda 2の共通操作画面です。STEP 02はお絵描きツールの画面、STEP 06は学生用アニメーションツールに自作PNGを読み込んだ画面です。起動時の動画と回転途中の画像を、指定エミュレータで確認する基準にします。</p></section>
+<li>画像が解決できないときは、Finderの「情報を見る」でファイル名と拡張子を確かめ、<code>my-icon.png</code> や <code>my_icon.png.png</code> になっていないか、<code>res/drawable</code> の直下にあるかを見ます。</li>
+<li><code>getSplashScreen()</code> が赤いときは <code>app/build.gradle.kts</code> の <code>minSdk</code> が31未満になっていないか確認します。</li>
+<li>絵が静止したままなら、試しているのがプレビューかアプリかを最初に確かめます。アプリでは、生成結果がコメント間にあり、再ビルド・停止後の再起動を行ったか、システム設定でアニメーションが無効になっていないかを確認します。</li></ul></section>
+<section><h2>写真と動画</h2><p>STEP 01の新規作成・テンプレート選択の画像は、A01で使用しているPanda 2の共通操作画面です。STEP 02はお絵描きツールの画面、STEP 04は学生用アニメーションツールに自作PNGを読み込んだ画面です。起動時の動画と回転途中の画像を、指定エミュレータで確認する基準にします。</p></section>
 </main></body></html>
