@@ -6,7 +6,7 @@
 <body class="textbook"><a class="skip" href="#main">本文へ移動</a>
 <header class="topbar"><span class="brand">JEC / Androidプログラミング1</span><a href="../hello-android/index.html" data-back>もとのページへ戻る</a></header>
 <main id="main"><div class="hero"><p class="eyebrow">ANDROID PROGRAMMING 1 / 共通資料・授業サポート</p><h1>困ったとき</h1><p class="lede">コードが赤くなった、アプリが動かない、原因がわからない。<br>エラーに向き合い、自分で解決するための調べ方をまとめています。</p>
-<nav aria-label="このページの内容"><ol><li><a href="#how-to-debug">1. エラーが起きたときの調べ方</a></li><li><a href="#common-tools">2. 共通資料を活用する</a></li><li><a href="#layout-editor-split">3. SplitにするとXMLが見えない</a></li></ol></nav></div>
+<nav aria-label="このページの内容"><ol><li><a href="#how-to-debug">1. エラーが起きたときの調べ方</a></li><li><a href="#common-tools">2. 共通資料を活用する</a></li><li><a href="#layout-editor-split">3. SplitにするとXMLが見えない</a></li><li><a href="#emulator-not-enough-space">4. エミュレータにアプリをインストールできない（容量不足エラー）</a></li></ol></nav></div>
 
 <section id="how-to-debug"><h2>1. エラーが起きたときの調べ方</h2>
 <p>プログラミングでエラーが出るのは自然なことです。エラーメッセージには「どのファイルの何行目で、何が問題か」が必ず書かれています。焦らずに上から順に確認しましょう。</p>
@@ -25,6 +25,7 @@
 <tr><td>赤い文字が出てシンボルが見つからないと言われる</td><td><a href="auto-import.html" data-keep-from>共通資料：Auto Import</a> で必要なクラスを読み込めているか確認します。</td></tr>
 <tr><td>アプリが起動時に落ちる、実行中にエラーになる</td><td><a href="logcat.html" data-keep-from>共通資料：Logcat</a> で赤いエラーログ（例外）を確認します。</td></tr>
 <tr><td>エミュレータが起動しない、動かない</td><td><a href="emulator.html" data-keep-from>共通資料：エミュレータ</a> で再起動や設定を確認します。</td></tr>
+<tr><td>エミュレータでRunすると <code>not enough space</code> と出てインストールできない</td><td><a href="#emulator-not-enough-space">エミュレータを初期化する手順（Wipe Data）</a>を確認します。</td></tr>
 <tr><td>レイアウトのプレビューだけが見えて、XMLも行番号も見えない</td><td><a href="#layout-editor-split">XMLとプレビューを左右に並べる手順</a>を確認します。</td></tr>
 <tr><td>画面の余白が消える、キーボードでボタンが隠れる</td><td><a href="dev-tips.html" data-keep-from>共通資料：開発Tips</a> でレイアウトの注意点を確認します。</td></tr>
 <tr><td>Android Studioのバージョンが違う</td><td><a href="other-versions.html" data-keep-from>共通資料：ちがうAndroid Studioのバージョンで進めるとき</a> を確認します。</td></tr>
@@ -43,6 +44,22 @@
 </ol>
 <p><strong>左にXMLのコード、右にプレビューが1つ</strong>表示されたら完了です。</p>
 <figure><a href="images/layout-split-restored.png"><img src="images/layout-split-restored.png" width="1440" height="1003" alt="左にactivity_main.xmlのコード、右にアプリのプレビューが1つ並んだレイアウトエディタ"></a><figcaption>左右に並べると、XMLを編集しながら画面を確認できます。 <a href="images/layout-split-restored.png">画像を大きく開く</a></figcaption></figure>
+</section>
+
+<section id="emulator-not-enough-space"><h2>4. エミュレータにアプリをインストールできない（容量不足エラー）</h2>
+<p>エミュレータを選んで <strong>Run ▶</strong> を押したときに、<code>The application could not be installed</code> や <code>Requested internal only, but not enough space</code> というエラーが出てアプリが入らないことがあります。エミュレータの内部ストレージ（空き容量）が足りなくなっている状態です。</p>
+<figure><a href="images/emulator-not-enough-space-error.png"><img src="images/emulator-not-enough-space-error.png" width="2236" height="964" alt="Android StudioでRunしたときに表示されるエラー画面。The application could not be installedとRequested internal only, but not enough spaceが書かれている"></a><figcaption>エラーの中に <code>not enough space</code> と出ているときは、エミュレータの空き容量不足です。 <a href="images/emulator-not-enough-space-error.png">画像を大きく開く</a></figcaption></figure>
+
+<p>次の手順で、エミュレータのデータを初期化（<strong>Wipe Data</strong>）して空き容量を戻します。</p>
+<ol>
+<li>Android Studioの右側にある <strong>Device Manager</strong> のアイコンをクリックします。見つからないときは、上のメニューで <strong>View → Tool Windows → Device Manager</strong> を選びます。</li>
+<li>一覧から使っているエミュレータ（例：<code>jec_26cm_android1_Pixel 9a</code>）を探します。起動している場合は、その行の停止ボタン <strong>■</strong> を押して、いったん停止します。</li>
+<li>その行の右端にある <strong>⋮</strong>（縦に並んだ3つの点）をクリックし、開いたメニューから <strong>Wipe Data</strong> を選びます。確認ダイアログが出たら <strong>Yes</strong> を押します。
+<figure><a href="images/emulator-device-manager-wipe-data.png"><img src="images/emulator-device-manager-wipe-data.png" width="749" height="524" alt="Android StudioのDevice Managerを開き、jec_26cm_android1_Pixel 9aのメニューからWipe Dataを選んでいる画面。右上のDevice Managerアイコンとメニュー内のWipe Dataが赤枠で示されている"></a><figcaption>右上の赤枠が <strong>Device Manager</strong>、メニュー内の赤枠が <strong>Wipe Data</strong> です。 <a href="images/emulator-device-manager-wipe-data.png">画像を大きく開く</a></figcaption></figure></li>
+<li>初期化が終わったら、その行の <strong>▶</strong> を押してエミュレータを起動し直し、もう一度 <strong>Run ▶</strong> を押します。</li>
+</ol>
+<div class="check"><p class="box-title">成功の目印</p><p><code>not enough space</code> のエラーが出ず、エミュレータにアプリがインストールされて画面が開く。</p></div>
+<div class="note"><p class="box-title">Wipe Dataで消えるものと、直らないとき</p><p><strong>Wipe Data</strong> をすると、そのエミュレータに入っていたアプリや保存データ、設定は初期状態に戻ります。Android Studioに書いているプロジェクトのコードは消えません。</p><p>初期化したあとでも同じエラーが出るときは、Mac本体の空き容量不足や、エミュレータの容量設定が小さいことが考えられます。先生に画面を見せてください。</p></div>
 </section>
 
 </main></body></html>
